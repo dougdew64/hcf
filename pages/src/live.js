@@ -23,6 +23,7 @@ function simulator(source, model) {
     };
   };
   const next = () => {
+    document.body.dataset.running = busy || Object.values(channels).some(c => c.want) ? "yes" : "no";  // for the tests
     if (state !== "ready" || busy) return;
     const c = Object.values(channels).filter(c => c.want).sort((a, b) => a.want.id - b.want.id)[0]; if (!c) return;
     busy = {c, ...c.want}; c.want = null; worker.postMessage({id: busy.id, set: busy.set, T: busy.T});

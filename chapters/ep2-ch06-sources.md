@@ -7,13 +7,11 @@ Abbreviations below are for this file only. **INSAG-7**: IAEA Safety Series No. 
 | 1 | Unit 4 went into operation December 1983 | Annex II, II-1, p. 107 ("brought into operation in December 1983"); Annex I, 1-4.1, p. 51 ("commissioned in December 1983") |
 | 2 | Rated thermal power 3200 MW | Annex II, Table II-I, p. 105 |
 | 3 | Shutdown for medium-term maintenance scheduled for 25 April 1986 | Annex II, II-1, p. 107 |
-| 4 | About three quarters (75%) of the fuel assemblies from the first core charge | Annex II, II-1, p. 107 |
 | 5 | Test of turbogenerator No. 8 supplying power during rundown for the unit's own needs | Annex I, 1-4.1, p. 51 |
 | 6 | Purpose: supply power during station blackout for a short period until the standby diesel generators could supply power | INSAG-1, Section 5, p. 3 ("to test the ability of a turbogenerator, during station blackout, to supply electrical energy for a short period until the standby diesel generators could supply emergency power"); Annex II, II-2.1, p. 111 |
 | 7 | The design required, for total loss of power in a design basis accident, that the feedwater pumps of the ECCS third subsystem be powered by the turbogenerator rundown | Annex I, 1-4.1, p. 51 |
 | 8 | Unit 4 commissioned without having been tested under these conditions; such tests should have been part of pre-operational testing | Annex I, 1-4.1, p. 51 |
-| 9 | 1982 tests at Unit 3; current could not be maintained long enough; excitation regulation had to be improved | Annex I, 1-4.1, p. 51; Annex II, II-2.1, p. 111 |
-| 10 | Additional tests 1984 and 1985 with a modernized rundown unit | Annex I, 1-4.1, p. 51 |
+| 9 | 1982 tests at Unit 3; current could not be maintained long enough | Annex I, 1-4.1, p. 51; Annex II, II-2.1, p. 111 |
 | 12 | Commission: wrong to regard as purely electrical; should be classified as complex unit tests approved by General Designer, Chief Design Engineer, Scientific Manager and regulator | Annex I, 1-4.1, pp. 51-52 |
 | 13 | Regulations then in force (NSR-04-74, GSP-82) did not require such approval | Annex I, 1-4.1, p. 52 |
 | 14 | "nothing wrong with the programme itself"; safety measures "not entirely satisfactory"; causes lie in "the ignorance on the part of the programme developers of the characteristics of the behaviour of the RBMK-1000 reactor under the planned operating conditions" | Annex I, 1-4.1, p. 52 |
@@ -65,3 +63,13 @@ The old text said the delay left a reactor "whose neutron absorbers were still m
 | 45 | 30 rods is about 100 rods each lowered to 1.4 m; the scram at 30, 15 and 7 rods | Annex I, 1-3.3, p. 39 |
 | 46 | Water column under the displacer of a withdrawn rod | INSAG-7, 2.2, p. 4 |
 | 47 | The designers "did not inform the operating personnel" of the danger of a low ORM | Annex I, 1-4.8, p. 81 |
+
+## Revised 2026-12-19, second time
+The account now says who acted and why: the operators lowered the power to prepare the test and the maintenance shutdown, withdrew rods to hold it, put rods back as the xenon decayed, withdrew them again, and went ahead with the test while xenon was building. Nothing in the sources says they had to run it then (INSAG-7, 5.2.2, p. 19: they "did not stop and think"; GRS-121, p. 41: the reactor should have been shut down). The fuel's age (claim 4) and the modernized rundown unit (claim 10) were cut for length.
+
+| # | Claim | Source |
+|---|---|---|
+| 48 | Further tests in 1984 and 1985 | Annex I, 1-4.1, p. 51 |
+| 49 | The second reduction went further than intended | Annex I, Table I-I, p. 53 (the fall to 30 MW "was not envisaged in the testing programme") |
+| 50 | The operators put rods back through the delay | Follows from the logged margins (claim 41), since the margin counts the rods' worth in the core |
+| 51 | Xenon still building at the test, and many hours from decaying | DOE-HDBK-1019/2-93, module 3, p. 38 (the peak comes about 10 to 11 hours after a shutdown); the series' own calculation agrees |

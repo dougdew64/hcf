@@ -3,6 +3,7 @@ const page6 = new URL("../pages/ep2-ch06-the-test.html", import.meta.url).href;
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
 const open = async (page, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(page6); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
+const idle = page => expect(page.locator("body")).toHaveAttribute("data-running", "no");
 const drag = (page, name, v) => page.evaluate(([n, v]) => { const e = document.getElementById("lab").querySelector(`[id="c-core.${n}"]`); e.value = v; e.dispatchEvent(new Event("input")); }, [name, v]);
 const margin = async page => +(await page.locator("#res b").first().textContent()).replace("\u2212", "-");
 
@@ -27,9 +28,10 @@ test("a question re-runs the model and redraws the plots", async ({page}) => {
 test("dragging fast ends on the last value", async ({page}) => {
   const errors = await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   for (let i = 0; i < 25; i++) await drag(page, "t_resume", 14 + i * .8);
-  await expect(page.locator("#lM")).toContainText("at the test"); await page.waitForTimeout(1200);
+  await idle(page);
   const fast = await page.locator("#res").innerHTML();
-  await drag(page, "t_resume", 20); await page.waitForTimeout(600); await drag(page, "t_resume", 14 + 24 * .8); await page.waitForTimeout(900);
+  await drag(page, "t_resume", 20); await idle(page); expect(await page.locator("#res").innerHTML()).not.toBe(fast);
+  await drag(page, "t_resume", 14 + 24 * .8); await idle(page);
   expect(await page.locator("#res").innerHTML()).toBe(fast); expect(errors).toEqual([]);
 });
 test("the uncertain constants reach the model, and keep the record on the plot", async ({page}) => {
