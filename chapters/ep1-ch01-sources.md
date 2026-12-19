@@ -60,3 +60,15 @@ Source key:
 
 ## Revised 2026-12-18
 - **The definition of reactivity** (refueling paragraph). It said "Reactivity, as a reminder, measures how far the chain reaction is from steady." Both parts were wrong: nothing earlier had defined reactivity, and reactivity is calculated from the condition of the core (the neutron balance), which then makes the power grow or fall; it is not a measure of the chain reaction's own state. Now: a number calculated from the condition of the core, with GRS-121 p. 23 for what it does: "The neutron balance in the reactor core which determines the temporal procedure of the reactor power is described by the effective multiplication factor keff or by the reactivity ... (keff - 1)/keff", and its table (reactivity 0: "critical, stable chain reaction", power "constant"; positive: growth; negative: "decrease"). The list of conditions (rods, fuel temperature, steam) matches chapter 3's wording.
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| Beloyarsky, Bilibino and Siberian plants; over 580 reactor-years | Annex II §II-1, p. 103 |
+| Site near the village of Kopachi, named the Chernobyl nuclear power plant, 1967 | Annex I §I-2, pp. 32–33 |
+| Gas cooled reactor approved 21 September 1968; changed to the RBMK 19 June 1969 | Annex I §I-2, p. 33 |
+| Loose coupling; power distribution controlled "almost as if there were several independent reactors within the core volume" | INSAG-7 §2.6, p. 6 |
+| No list of violations, none analyzed or authorized | Annex I §I-3.1, pp. 34–35 |
+| Design not brought into line with GSP-82 (1982) | Annex I §I-3.13, p. 50 |

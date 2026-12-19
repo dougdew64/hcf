@@ -47,3 +47,6 @@ Less than fully confident:
 
 
 Revised 2026-12-17 after a fact-check: "never told" narrowed as in ch. 14; Leningrad causes not told to "those who were in charge of the operation of plants" (Annex I p. 48); the Scientific Manager as a single role (p. 82); the regulator a ministry division until 1984 (Annex I p. 35), a separate committee about three years before the accident (p. 88).
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists. Wording only; no new claims.

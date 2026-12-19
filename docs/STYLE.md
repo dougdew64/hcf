@@ -34,6 +34,9 @@ night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
 - **Say who acted.** Operators withdraw rods and lower the power; rods don't "come out" and power doesn't "come
   down" on their own. Give the purpose (what it prepared for) and the order of events, and don't write that someone
   had to do a thing the sources say they chose (Doug, 2026-12-19).
+- **Say why a fact matters, where it's stated.** Not "the reactor ran at half power for most of a day" but "the delay
+  gave the reactor time to burn away the extra xenon, which let the operators insert rods again" (Doug,
+  2026-12-19).
 - **Make every pronoun's noun unmistakable.** If "they" or "it" could mean two things, or its noun is a sentence
   back, repeat the noun: the operators, the rods, the xenon (Doug, 2026-12-19).
 - **Engineering precision.** Say what quantity changes, in which direction, by how much and for how long, and by

@@ -61,3 +61,10 @@ Abbreviations as in `ep2-ch06-sources.md`. Page numbers are printed page numbers
 
 
 Revised 2026-12-17 after a fact-check: the commission identified as the Soviet commission INSAG-7 reprints; GRS-121 (1996) chronology pp. 163–164 on power rising from 01:23:04 and AR rods inserted from 01:23:10; the excursion calculations separated (Refs [21], [35]: several tens of times in about 5 s; Ref. [28]: about 30 times; Annex I pp. 66–67); GRS-121 p. 165 on the drum pressure difference; "chief reactor control engineer" (Annex I Table I-I p. 55); cover plate mass given as disputed (INSAG-1 p. 4, 1000 t); p. 39 "less than βeff of negative reactivity"; p. 66 "at a height of about 2 m".
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| The Japanese test fuel was "not entirely identical"; the critical enthalpies may differ, the mechanism does not | Annex I §1-4.6.3, p. 67 (Note) |

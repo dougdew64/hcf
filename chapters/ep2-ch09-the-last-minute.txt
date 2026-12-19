@@ -62,7 +62,7 @@ So the shape is agreed, and the size is not.
 
 The fuel.
 
-The commission cites Japanese experiments. Fuel begins to break up when its stored energy reaches about two hundred and twenty calories per gram, ruptures at about two hundred and eighty-five, and at about three hundred and twenty explodes into small pieces. In some channels in the lower part of the core, the fuel reached those levels.
+The commission explains how the fuel failed, using Japanese experiments. Fuel begins to break up when its stored energy reaches about two hundred and twenty calories per gram. It ruptures at about two hundred and eighty-five. At about three hundred and twenty, it explodes into small pieces. The commission notes that the fuel in those experiments was not identical to the reactor's, so the exact energies may differ, but holds that the mechanism is the same. In some channels in the lower part of the core, the fuel reached those levels.
 
 From here, the commission says plainly, its account is no longer based on calculation. It describes the likely sequence. Fuel broke apart in a limited zone. Hot fuel met water, making steam fast, and burst the pressure tubes. With the tubes breaking, steam formed over the whole core, and the large void effect took over. It adds that damage to as few as three or four fuel assemblies could destroy the reactor.
 

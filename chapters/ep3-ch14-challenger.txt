@@ -6,7 +6,7 @@ This chapter is a contrast. Three months before Chernobyl, on the other side of 
 
 On the twenty-eighth of January, nineteen eighty-six, at eleven thirty-eight in the morning, Eastern Standard Time, the space shuttle Challenger, on mission fifty-one L, was launched from the Kennedy Space Center in Florida. The flight ended seventy-three seconds later. All seven crew members died.
 
-A presidential commission investigated. Its chairman was William Rogers, a former Secretary of State, and it is usually called the Rogers Commission. One of its members was the physicist Richard Feynman. It reported to the President on the sixth of June, nineteen eighty-six. That is about six weeks after Chernobyl, and more than two months before the Vienna meeting.
+A presidential commission investigated. Its chairman was William Rogers, a former Secretary of State, and it is usually called the Rogers Commission. Its members included the astronaut Neil Armstrong, who was its vice chairman, and the physicist Richard Feynman. It reported to the President on the sixth of June, nineteen eighty-six. That is about six weeks after Chernobyl, and more than two months before the Vienna meeting.
 
 The commission found the physical cause first. In its words, the cause of the Challenger accident was the failure of the pressure seal in the aft field joint of the right Solid Rocket Motor. The space shuttle's two solid rocket boosters were built in sections, and the joints between sections were sealed by rubber rings, called O rings. The commission said the failure was due to a faulty design, unacceptably sensitive to a number of factors. The first factor it named was the effects of temperature.
 
@@ -26,7 +26,7 @@ The teleconference ended its main session with Thiokol's Vice President of Engin
 
 NASA's managers at Marshall did not accept it. The booster project manager, Lawrence Mulloy, challenged the rationale. George Hardy, Marshall's deputy director of science and engineering, said he was appalled at the recommendation. But Hardy also said, according to testimony, that he would not recommend launching if Thiokol did not. Thiokol's program manager for the boosters, Joe Kilminster, was asked whether he would recommend launch, and said he could not, based on the engineering recommendation.
 
-A remark of Mulloy's has become famous. In his own account to the commission, the quote as he had seen it reported was, my God, Thiokol, when do you want me to launch, next April? He said it was out of context. His point was that Thiokol was proposing a new launch rule on the eve of launch, after twenty-four successful flights, and that under it they might not launch until next April. He could not remember whether he said it during the caucus or after it.
+A remark of Mulloy's has become famous. In his own account to the commission, the quote as he had seen it reported was, my God, Thiokol, when do you want me to launch, next April? He said it was out of context. His point, he said, was that there was no launch rule for the temperature of the joints, that Thiokol was proposing to create one on the eve of launch, after twenty-four successful flights, and that under such a rule they might not launch until next April. He could not remember whether he said it during the caucus or after it.
 
 Then Thiokol asked for a caucus, off the line, for five minutes. It lasted about thirty.
 

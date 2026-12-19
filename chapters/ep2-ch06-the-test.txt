@@ -10,7 +10,7 @@ Unit Four at Chernobyl went into operation in December, nineteen eighty-three. I
 
 The age of the fuel matters to this story. About three quarters of the fuel assemblies were still from the first load the reactor had ever received, and they were well used. A new core of this kind starts with about two hundred and forty extra absorbers, to hold down the reactivity of the fresh fuel. As the fuel is used up, the absorbers are taken out. By April, Unit Four had one left. INSAG seven says that removing those absorbers made the void coefficient much more positive. It also made the void coefficient depend strongly on how far the control rods were inserted.
 
-A test was planned for the shutdown. All the times in this chapter, and up to the explosion, come from the main source, the International Nuclear Safety Advisory Group's report of nineteen ninety-two, called INSAG seven, and from the reports of two Soviet expert groups that it reprints as its annexes.
+A planned shutdown is a convenient time for a test, because the operators have to lower the reactor's power anyway. So a test was planned for this one. All the times in this chapter, and up to the explosion, come from the main source, the International Nuclear Safety Advisory Group's report of nineteen ninety-two, called INSAG seven, and from the reports of two Soviet expert groups that it reprints as its annexes.
 
 What the test was for.
 
@@ -27,6 +27,8 @@ The earlier attempts.
 This was not the first try. In nineteen eighty-two, the test was carried out at Chernobyl Unit Three. It showed that the electrical current from the turbine's rundown could not be held at the required level for long enough. The system that regulated the generator's excitation, which sets how much voltage the generator produces, had to be improved.
 
 More tests followed in nineteen eighty-four and nineteen eighty-five, with a modernized rundown unit. The programmes grew over the years. In nineteen eighty-two and nineteen eighty-four, the turbine was to power one main circulating pump on each side of the reactor. In nineteen eighty-five and nineteen eighty-six, it was to power two on each side. That is half of the reactor's eight main pumps, all slowing down together. And from nineteen eighty-four on, the programmes called for the emergency core cooling system to be disconnected by closing manual valves.
+
+So by April, nineteen eighty-six, this was a test with a history. It had been tried, it had fallen short, and it had been tried again.
 
 How the test was classified.
 
@@ -60,7 +62,7 @@ Why would lowering the power require the operators to withdraw rods? A reactor h
 
 A German safety report names xenon as the cause of the morning's low margin. The series' own calculation, from the reactor's published characteristics, finds three causes.
 
-The first is xenon. Xenon one thirty-five absorbs neutrons very strongly, so more xenon means more negative reactivity. Most of the xenon comes from the decay of iodine one thirty-five, which fission makes. When the power drops, fewer neutrons are there to destroy xenon, and that change is immediate. But the iodine made at the old, higher power goes on decaying into xenon for hours. So after a power reduction, the amount of xenon rises for several hours. It falls only after the iodine has run down.
+The first is xenon. Xenon one thirty-five absorbs neutrons very strongly, so more xenon means more negative reactivity. Most of the xenon comes from the decay of iodine one thirty-five, which fission makes. Two things remove it. Neutrons burn it away, and it decays. At full power, the neutrons do most of the work. When the power drops, fewer neutrons are there to burn the xenon, and that change is immediate. But the iodine made at the old, higher power goes on decaying into xenon for hours. So after a power reduction, the amount of xenon rises for several hours. It falls only when the iodine has run down far enough for the burning and the decay to overtake the supply.
 
 The second is steam. In this reactor, the void coefficient is positive, so steam adds reactivity. At lower power, less water boils. Less steam means less reactivity.
 
@@ -84,7 +86,7 @@ INSAG seven is critical of those hours. It says the reactor was run at half powe
 
 What the delay did.
 
-You might expect that xenon built up in the core during those nine hours. The margin shows the opposite. The xenon had reached its peak in the morning, and through the afternoon and evening it was decaying. As the xenon decayed, the reactivity rose, and the operators balanced the rise by inserting rods. The log records sixteen point eight rods at twenty past three in the afternoon, and twenty-six rods at ten minutes past eleven that night. One of the Soviet expert groups calculated the whole day, and found the margin almost back to its starting value by ten that night. The series' own calculation finds the same recovery, and it comes from the xenon.
+You might expect that xenon built up in the core during those nine hours. The margin shows the opposite. The xenon had reached its peak in the morning. Through the afternoon and evening, the iodine left over from full power was running down, so it supplied less and less new xenon. Meanwhile, the neutrons at half power went on burning xenon away, and xenon went on decaying. Together, the burning and the decay removed more xenon than the iodine supplied, and the burning did more than half of the work. With less xenon in the core, the reactivity rose, and the operators balanced the rise by inserting rods. The log records sixteen point eight rods at twenty past three in the afternoon, and twenty-six rods at ten minutes past eleven that night. One of the Soviet expert groups calculated the whole day, and found the margin almost back to its starting value by ten that night. The series' own calculation finds the same recovery, and it comes from the xenon.
 
 So the delay did not leave the operators short of rods. It gave them time to insert rods again.
 
@@ -94,7 +96,7 @@ Setting the stage.
 
 At ten minutes past eleven, the operators began the second reduction. This time the power went much lower than the programme called for. At twenty-eight minutes past midnight it fell to about thirty megawatts, and the operators were able to raise it only to two hundred. The reactor lost reactivity again, and for the same three reasons. Xenon began to build up. At such low power, the core held almost no steam. And the graphite cooled. To raise the power to two hundred megawatts and hold it there, the operators withdrew more rods. In a little over two hours, the margin fell from twenty-six rods to between six and eight.
 
-During the day, the xenon had decayed, and the operators had been able to insert rods again. Waiting for the xenon to decay a second time would have taken many hours. The operators did not wait. They began the test while the xenon was still building up, and while almost every rod was fully withdrawn.
+During the day, nine extra hours at half power had burned away the morning's xenon, and the operators had been able to insert rods again. At two hundred megawatts, there were few neutrons to burn the new xenon, so most of it could disappear only by decay, and that would have taken far longer. The operators did not wait. They began the test while the xenon was still building up, and while almost every rod was fully withdrawn.
 
 What does a margin of six to eight rods look like in the core? The commission describes a margin of about thirty rods as roughly one hundred rods, each inserted one point four meters from the top. At six to eight, almost every rod is fully withdrawn.
 
@@ -110,6 +112,6 @@ Recap.
 
 So, to recap. The test was meant to show that a turbine slowing down could keep the essential pumps running until the diesel generators took over. The design depended on it, and Unit Four had gone into service without it being shown. The test was treated as an electrical test, and nobody who designed or regulated the reactor had to approve it.
 
-To prepare for the test, the operators lowered the power in two steps. After the first step, they withdrew rods until the margin was below the limit of fifteen. Then, through a long delay that the grid controller had asked for, the xenon decayed, and the operators inserted rods again. After the second step, they withdrew rods again, and began the test while xenon was still building up. The margin was six to eight rods. At that margin, an emergency shutdown would make the reactivity higher, not lower, for about its first eight seconds.
+To prepare for the test, the operators lowered the power in two steps. After the first step, they withdrew rods until the margin was below the limit of fifteen. Then the grid controller asked for a delay, and that delay worked in the operators' favor. The reactor burned away the extra xenon, and the operators could insert rods again. After the second step, they withdrew rods again, and began the test while xenon was still building up. The margin was six to eight rods. At that margin, an emergency shutdown would make the reactivity higher, not lower, for about its first eight seconds.
 
 In the next chapter, we follow that second reduction. The power falls much further than anyone intended, and the operators struggle to bring it back.

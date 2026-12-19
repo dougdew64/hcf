@@ -93,3 +93,11 @@ There is no word limit. What was cut for one is back: the fuel, the earlier prog
 | 57 | Positions of absorber, displacer and water; graphite absorbs less than water; the rise at the bottom of the core | INSAG-7, 2.2, p. 4 and Fig. 1; chapter 4's sources |
 | 58 | Power coefficient positive under the conditions of the accident | INSAG-7, 4.2, p. 14 |
 | 59 | The designers had "realized the full extent of the danger of reducing the ORM in terms of the ability of the EPS to perform its functions" and did not inform the staff | Annex I, 1-4.8, p. 81. The same report (p. 50) says the designers did not understand that the deficiencies could lead to a disaster. |
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists. The chapter had said that the xenon "decayed" through the delay. At half power the reactor burned most of it.
+
+| Claim | Source |
+|---|---|
+| Neutrons, and then decay, remove xenon; at half power neutrons still remove more | DOE-HDBK-1019/2-93, module 3, pp. 36, 40-41, for the two removal terms; **the series' own calculation** for the ratio: burnup over decay about 3.7 at full power, 1.7 at 1500 MW, 0.2 at 200 MW (`models/Day.mo`) |
+| The delay let the reactor burn away the extra xenon | The same calculation; INSAG-1, Table I, says the hold reduced xenon's buildup at test power |

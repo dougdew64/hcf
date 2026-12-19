@@ -57,3 +57,6 @@ Renumbered from chapter 19 to chapter 20 when "No safe way out" was inserted as 
 
 ## Revised 2026-12-18
 Margin wording: "reserve" replaced by the total negative reactivity (worth) of the rods in the core, as chapter 3 (GRS-121, p. 28). Chapter 11 keeps INSAG-1's word "reserve", attributed (INSAG-1, p. 13 area, line 969 of the text).
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists. Wording only; no new claims.

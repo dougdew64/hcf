@@ -54,3 +54,14 @@ Xenon was given as the only cause of the lost reactivity. Two US reports name ot
 | 34 | Rods withdrawn for xenon "and reactivity loss due to the cooling of the reactor core" | DOE/NE-0076 (1986), p. 3-2 |
 | 35 | Xenon cost fewer rods than steam or cooling; most of its rise was still to come | **The series' own calculation**, `models/Day.mo` and `tools/day.py`; labeled so in the narration. One average core: it can't show that xenon was heaviest in the middle. |
 | 36 | About an hour from the fall to the accident; xenon peaks about 10 to 11 hours after a shutdown | Annex I, Table I-I, pp. 53-54; DOE-HDBK-1019/2-93, module 3, p. 38 |
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists. The text now says who acted, and gives the causes by amount.
+
+| Claim | Source |
+|---|---|
+| The margin of the day before, and its recovery | Claims 4 and 5, above; GRS-121, p. 40 |
+| "very difficult to make an unambiguous analysis" | Claim 14, above |
+| Short-term shutdown defined as a reduction to zero power; no clear definitions | Claim 19, above |
+| The 700 MW rule came from oral remarks after Vienna | Claim 27, above |
+| About 12 rods' worth to graphite, 8 to steam, 4 to xenon | **The series' own calculation**, `tools/day.py`: medians 11.7, 8.0 and 3.7, from 23:10 to 01:22 |

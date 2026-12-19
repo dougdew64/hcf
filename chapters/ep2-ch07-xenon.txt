@@ -2,17 +2,19 @@ How Chernobyl Failed. Episode two. Chapter seven. Xenon.
 
 In the last chapter, the test was postponed. The reactor sat at half power for more than nine hours, at the request of the grid controller in Kiev. At ten minutes past eleven on the night of the twenty-fifth of April, the power reduction resumed.
 
-In this chapter, the power falls much further than anyone planned. And then the operators work to bring it back, against a poison that is building up in the core, and against a core that is losing its steam and its heat.
+In this chapter, the power falls much further than anyone planned. Then the operators work to raise it again, while three things take reactivity away. Xenon is building up in the core. The steam in the core has collapsed. And the graphite is cooling.
 
 A one-sentence reminder about xenon.
 
-Xenon one thirty-five is a fission product that absorbs neutrons very strongly. After a shutdown, neutrons stop burning it away, but the iodine already in the fuel keeps decaying into it. Because the iodine decays faster than the xenon does, xenon builds up to a peak. The United States Department of Energy's reactor theory handbook puts that peak at about ten to eleven hours after shutdown. A cut in power has a smaller effect of the same kind. The same handbook says that after a cut from full power to half power, xenon keeps rising for roughly seven to eight hours.
+Xenon one thirty-five is a fission product that absorbs neutrons very strongly. It is made directly by fission, and by the decay of iodine one thirty-five, another fission product. After a shutdown, fission stops making xenon, and neutrons stop burning it away. But the iodine already in the fuel keeps decaying into xenon, and because the iodine decays faster than the xenon does, xenon builds up to a peak. The United States Department of Energy's reactor theory handbook puts that peak at about ten to eleven hours after shutdown. A cut in power has a smaller effect of the same kind. The same handbook says that after a cut from full power to half power, xenon keeps rising for roughly seven to eight hours.
 
 The margin, during the day.
 
-In the last chapter, we heard what the first power reduction did. The margin fell to thirteen point two rods in the morning, and then came back through the long delay, as the xenon passed its peak and decayed.
+We already have a clue from the day before. When the operators lowered the power to half, early on the twenty-fifth, the reactor lost reactivity, and the operators withdrew rods to hold the power. At ten minutes past seven in the morning, the operational reactivity margin was thirteen point two rods, below the limit of fifteen. A German safety report of nineteen ninety-six names xenon as the cause.
 
-Then, at ten minutes past eleven that night, the power reduction resumed. The margin at that moment was twenty-six rods. And the power was about to change again.
+Then the grid controller's delay kept the reactor at half power for nine more hours. In those hours, neutrons burned xenon away and xenon decayed, and together they removed more of it than the remaining iodine supplied. The reactivity rose, and the operators could insert rods again. One of the Soviet expert groups whose report is reprinted in INSAG seven calculated the whole day. It says that by ten that night, the margin had recovered almost to its starting value.
+
+Then, at ten minutes past eleven that night, the power reduction resumed. The margin at that moment was twenty-six rods. And the power, and with it the xenon, was about to change again.
 
 Down toward test power.
 
@@ -32,41 +34,45 @@ The first account, given by Soviet experts at the meeting in Vienna in August, n
 
 INSAG seven, six years later, says that recent reports suggest there was no operator error as such. The Soviet commission refers to an unknown cause and an inability to control the power. And the plant's former deputy chief engineer for operations, Dyatlov, said in a private communication that the system was not working properly.
 
-The commission tried to reconstruct what happened from the operator's log and the plant's recordings. It presumes the following, on incomplete information. For some unknown reason, possibly a disturbance in the cooling circuit, the local automatic controller switched off. The first main range controller came into automatic, responded to an imbalance, and drove its rods to their upper limit. The second could not come into automatic, because of an unacceptable imbalance in its own measuring circuit. And as a result of the continued poisoning, the power started to fall. The senior reactor control engineer then worked the controller set points until he could put the first automatic controller back into service, and began to restore power.
+The commission tried to reconstruct what happened from the operator's log and the plant's recordings. It presumes the following. For some unknown reason, possibly a disturbance in the cooling circuit, the local automatic controller switched off. The first main range controller came into automatic, responded to an imbalance, and drove its rods to their upper limit. The second could not come into automatic, because of an unacceptable imbalance in its own measuring circuit. And as a result of the continued poisoning, the power started to fall. The senior reactor control engineer then worked the controller set points until he could put the first automatic controller back into service, and began to restore power.
+
+The commission is careful to call this a presumption. It writes that, on the incomplete information available, it is very difficult to make an unambiguous analysis of why the power fell.
 
 Flying blind at low power.
 
-At low power, with the in-core control systems switched off, the operator had mainly the detectors outside the core, called the lateral ionization chambers. INSAG seven explains their limits. They could not show how the neutron flux was distributed inside the core. And they could not even show the average flux from top to bottom, because they were all mounted at the core's mid-height. This core was seven meters tall and eleven point eight meters across.
+Why was the reactor so hard to control at that moment? Part of the answer is the instruments.
 
-The report's conclusion is blunt. When controlling the reactor at lower power levels, the operator had to rely mainly on experience and intuition rather than on the instruments. An operator could be required to make up to one thousand control manipulations an hour. And it adds that controlling a reactor at low power with uneven xenon poisoning was much harder than starting up a clean reactor, and that the operators had little or no experience of it.
+At low power, with the in-core control systems switched off, the operator had mainly the detectors outside the core, called the lateral ionization chambers. INSAG seven explains their limits. The chambers could not show how the neutron flux was distributed inside the core. And the chambers could not even show the average flux from top to bottom, because all of them were mounted at the core's mid-height. This core was seven meters tall and eleven point eight meters across.
+
+The report's conclusion is blunt. When controlling the reactor at lower power levels, the operator had to rely mainly on experience and intuition rather than on the instruments. Under those conditions, it says, an operator could be required to make up to one thousand control manipulations an hour. And the report adds that controlling a reactor at low power with uneven xenon poisoning was much harder than starting up a clean reactor, and that the operators had little or no experience of it.
 
 How far was down.
 
 For about five minutes, the neutron power recorder showed zero. Then it showed a level corresponding to thirty to forty megawatts. The commission notes that at such a low power the instruments are inaccurate, so the reactor's power had in effect fallen to the minimum level at which it could be controlled.
 
-That matters, because the rules treated those two situations differently. The procedures allowed a reduction to any level not below the minimum controllable power, followed by a return to rated power. But they treated a reduction to zero power as a shutdown, and did not say whether that meant neutron power or thermal power. If it meant neutron power, the commission says, the operators broke the rules by bringing the reactor back up. If it meant thermal power, they did not. It concludes that it is impossible to say finally whether the operators' actions were correct. The German safety report of nineteen ninety-six is firmer. It says the margin was already below the level required for a restart, so the reactor should have been shut down and the test delayed.
+That matters, because the rules treated those two situations differently. The procedures allowed a reduction to any level not below the minimum controllable power, followed by a return to rated power. But the procedures also defined a short-term shutdown as a reduction to zero power, and did not say whether that meant neutron power or thermal power. If the procedures meant neutron power, the commission says, the operators broke the rules by bringing the reactor back up. If the procedures meant thermal power, the operators did not break them. The commission's conclusion is that the documents in force did not define minimum controllable power, or a shut down reactor, clearly enough to judge, and that it is impossible to draw a final conclusion on whether the operators' actions were correct. The German safety report of nineteen ninety-six is firmer. It says the margin was already below the level required for a restart, so the reactor should have been shut down and the test delayed.
 
 Bringing the power back.
 
-The operators chose to bring the power back. After a pause of four to five minutes, they began to raise it.
+The operators chose to bring the power back. After a pause of four to five minutes, the operators began to raise it.
 
-To raise power, you need positive reactivity from somewhere. And this core was losing reactivity. Xenon was building. An American report on the accident, from nineteen eighty-seven, adds a second cause. The steam in the core had collapsed, and in this reactor, losing steam takes reactivity away. Another, by the Department of Energy, adds a third. The core was cooling.
+To raise the power of a reactor, its operators need positive reactivity. But this core was losing reactivity, for three reasons. Xenon was building up. An American report on the accident, from nineteen eighty-seven, adds a second reason. The steam in the core had collapsed, and in this reactor, less steam means less reactivity. Another American report, by the Department of Energy, adds a third. The core was cooling.
 
-Which mattered most? The sources do not say. The series' own calculation puts xenon behind the other two. The accident came less than an hour after the power fell, and xenon needs many hours to reach its peak. Most of it was still to come.
+Which of the three took the most reactivity? The sources do not say. The series' own calculation, from the start of the second reduction to the test, gives about twelve rods' worth to the cooling graphite, about eight to the lost steam, and about four to the xenon. Xenon comes last because it is slow. The test began less than an hour after the power fell, and xenon takes many hours to reach its peak. Most of the rise in xenon was still to come.
 
-The only place to get reactivity back was the control rods. So rods came out.
+The operators had one way to add reactivity. They withdrew control rods.
 
-The Soviet commission describes this directly. To compensate for the extra negative reactivity from xenon poisoning, at low power and during the rise to two hundred megawatts, some of the rods that made up the operational reactivity margin had to be withdrawn. In doing so, the commission believes, the operators brought the reactor into a state that did not comply with the operating rules, and in which the emergency protection system could no longer guarantee to stop the chain reaction. Then it adds a sentence worth hearing twice. It is not clear whether or not the personnel realized the serious consequences of their actions.
+The Soviet commission describes this directly. To compensate for the extra negative reactivity from xenon poisoning, at low power and during the rise to two hundred megawatts, some of the rods that made up the operational reactivity margin had to be withdrawn. In doing so, the commission believes, the operators brought the reactor into a state that did not comply with the operating rules, and in which the emergency protection system could no longer guarantee to stop the chain reaction. Then the commission adds a sentence worth hearing twice. It is not clear whether or not the personnel realized the serious consequences of their actions.
 
-By one in the morning, the power had stopped rising. The plant's log records that at three minutes past one, the reactor's thermal power reached two hundred megawatts and was stabilized there. Not seven hundred. Two hundred.
+By one in the morning, the operators could raise the power no further. The plant's log records that at three minutes past one, the reactor's thermal power reached two hundred megawatts and was stabilized there. Not seven hundred. Two hundred.
 
 Why two hundred and not seven hundred.
 
-INSAG seven sets out the chain of reasons. The operators could not reach the prescribed power. That was because of the reactor conditions left by the long operation at half power and the later fall to very low power. Xenon was part of that, with the lost steam and the cooling core. And so, when the test began, the rod positions, the power distribution and the coolant conditions made the reactor highly unstable.
+INSAG seven does not dispute that the test was started well below the power the programme prescribed. It sets out the chain of reasons. The operators could not reach the prescribed power. That was because of the reactor conditions left by the long operation at half power and the later fall to very low power. Xenon was one of those conditions, and so were the lost steam and the cooling core. And so, when the test began, the rod positions, the power distribution and the coolant conditions made the reactor highly unstable.
 
-When the power could not be restored to seven hundred megawatts, it says, the operating staff did not stop and think. They changed the test conditions on the spot.
+The report's judgement is harsh. When the power could not be restored to seven hundred megawatts, it says, the operating staff did not stop and think. They changed the test conditions on the spot.
 
-But the Soviet commission adds context that INSAG also accepts. Nothing in the design, the regulations or the operating procedures forbade running the reactor at two hundred megawatts. There was no minimum safe power. INSAG's own first report had said that continuous operation below seven hundred megawatts was forbidden. INSAG seven corrects that. No such rule existed. After the fact, INSAG says, it is clear that one should have.
+But the Soviet commission adds context that INSAG also accepts. Nothing in the design, the regulations or the operating procedures forbade running the reactor at two hundred megawatts. There was no minimum safe power. INSAG's own first report had said that continuous operation below seven hundred megawatts was forbidden. INSAG seven corrects that. The statement came from oral remarks by Soviet experts after the Vienna meeting, and in fact no such rule existed. After the fact, INSAG says, it is clear that one should have.
 
 The core the operators had made.
 
@@ -74,12 +80,12 @@ What did the core look like, after all this? The commission describes it. The po
 
 The commission calls this distribution perfectly normal for the reactor's state at that time. And then it says that, in combination with the design of the control rods, it was very unfavorable for stability.
 
-Hold that picture. Two loosely connected reactors, one above the other, with poison between them, and almost every rod at the top, with its graphite displacer and the water below it. In chapter nine, those rods start to move down.
+Hold that picture. The core behaves like two loosely connected reactors, one above the other, with the heaviest xenon between them. Almost every rod is fully withdrawn. Below each of those rods, inside the core, is a graphite displacer, and below the displacer is a column of water one and a quarter meters long. In chapter nine, we will see what happens to the reactivity when those rods start to move down.
 
-The commission's own authors go further. They believe the fall in power at twenty-eight minutes past midnight, and the rise that followed, were largely to blame for the tragic consequences. The change in conditions, they say, set off a new xenon reshaping of the power distribution that the operators were unable to control. And they add that no calculations had been made of how the power distribution evolved from then until the accident.
+The commission's authors go further. The authors believe the fall in power at twenty-eight minutes past midnight, and the rise that followed, were largely to blame for the tragic consequences. The change in conditions, the commission says, set off a new xenon reshaping of the power distribution that the operators were unable to control. And it adds that no calculations had been made of how the power distribution evolved from then until the accident.
 
 Recap.
 
-So, to recap. At twenty-eight minutes past midnight, the reactor's power fell to about thirty megawatts. The first account blamed an operator. The later account says the cause is unknown. To raise the power, against building xenon, lost steam and a cooling core, the operators withdrew rods, below the margin the rules required. They reached two hundred megawatts, not seven hundred, and went ahead anyway, with two peaks of power, poison in the middle, and almost every rod at the top.
+So, to recap. At twenty-eight minutes past midnight, during a transfer between control systems, the reactor's power fell to about thirty megawatts. The first account blamed an operator. The later account says the cause is unknown, and that the control system may not have worked properly. Xenon was building up, the steam had collapsed and the graphite was cooling, so the core was losing reactivity. To raise the power in spite of that, the operators withdrew rods until the margin was below the limit the rules set. The operators reached two hundred megawatts, not seven hundred, and went ahead with the test. The core then had two peaks of power, the heaviest xenon between them, and almost every rod fully withdrawn.
 
 In the next chapter, the last hour before the test. Eight pumps, very little steam, and a reactor that was very hard to control.

@@ -50,3 +50,12 @@ Revised 2026-12-17 after a fact-check: "three questions" (the drum level change 
 
 ## Revised 2026-12-18
 "With so little margin" (the subcooling) reworded as "With the water so close to boiling", so that "margin" means only the operational reactivity margin in this series. Same source as before.
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| The operator brought the feedwater back to about 120 t/h on each side, the average for 200 MW | Annex I §1-4.5, p. 61 (note by the Commission) |
+| DREG: no power, reactivity or channel flow; nine of 211 rods; one of the lowest priorities; three interruptions from SKALA restarts | Annex I §1-4.3.2, p. 56 |
+| Reactivity lost to xenon, steam and cooling | Chapter 7, claims 33 to 35 |

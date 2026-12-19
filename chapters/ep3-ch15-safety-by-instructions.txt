@@ -1,6 +1,6 @@
 How Chernobyl Failed. Episode three. Chapter fifteen. Safety by instructions.
 
-In the last chapter, you heard about Challenger, where the engineers knew of the danger and were overruled. At Chernobyl, the operators were never told what they needed to know. This last chapter of the episode asks what kind of thinking made the night possible. And it ends with the part of the story that is about honesty and responsibility.
+In the last chapter, you heard about Challenger, where the engineers knew of the danger and were overruled. At Chernobyl, the operators were never told what they needed to know. This last chapter of the episode asks a harder question than what went wrong on the night. It asks what kind of thinking made the night possible. And it ends with the part of the story that is about honesty and responsibility.
 
 Start with a quotation. It comes from the Soviet commission chaired by Shteynberg, whose report is printed in INSAG seven. The commission had just shown that many functions of the reactor's emergency protection had been handed to the operators. In its words, those functions were transferred to the personnel with a deep faith in the personnel's absolute reliability.
 
@@ -10,7 +10,7 @@ Many years of accident free operation of military reactors in the USSR led to th
 
 The commission's reply was one sentence. To that correct, but late, statement must be added the comment that it is difficult to claim that the RBMK operating instructions in force prior to nineteen eighty-six were correct.
 
-So there are two failures here. A philosophy, that safety comes from writing the right instructions. And instructions that were not right.
+So there are two failures here. The first is a philosophy, that safety comes from writing the right instructions, and having people follow them. The second is that the instructions themselves were not right.
 
 Notice what the quotation does and does not say about where the philosophy came from. It says that long accident free experience with military reactors produced it. INSAG seven does not say more about those reactors, and this series will not guess. What the quotation does show is a habit of mind carried from one kind of plant to another. A record of no accidents was taken as proof that the approach was sound.
 

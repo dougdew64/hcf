@@ -1,6 +1,6 @@
 How Chernobyl Failed. Episode two. Chapter eight. The last hour.
 
-In the last chapter, the reactor's power fell to about thirty megawatts at twenty-eight minutes past midnight. The operators pulled rods out to fight the xenon, and by three minutes past one in the morning they held the reactor at two hundred megawatts. About six percent of full power. Well below the planned test power, and with too few rods left in the core.
+In the last chapter, the reactor's power fell to about thirty megawatts at twenty-eight minutes past midnight. The core was losing reactivity, to building xenon, to lost steam and to cooling graphite, and the operators withdrew rods to make up for it. By three minutes past one in the morning, the operators held the reactor at two hundred megawatts. About six percent of full power. Well below the planned test power, and with too few rods left in the core.
 
 This chapter covers the hour before the test. Pumps are started. Feedwater is adjusted. Protection settings are changed. Most of it was permitted. But by the end of the hour, the reactor was in a state that no one in the control room could fully see.
 
@@ -46,6 +46,8 @@ Meanwhile, the steam drums were hard to manage. INSAG's first report says the in
 
 The Soviet working group's chronology gives some of the numbers. At six minutes past one, the feedwater flow was raised to between twelve hundred and fourteen hundred tonnes an hour to restore the drum level. At nine minutes past one, it was cut sharply, to ninety tonnes an hour on one side and one hundred and eighty on the other. The water at the pump inlets reached two hundred and eighty point eight degrees on the left side and two hundred and eighty-three point two on the right.
 
+INSAG's first report, in nineteen eighty-six, made much of the feedwater changes in the last minutes. The commission disagrees with part of that account. Where the Soviet report of nineteen eighty-six said that an operator reduced the feedwater shortly before the test, the commission notes that the operator in fact brought the feedwater back to the average value for two hundred megawatts, about one hundred and twenty tonnes an hour on each side.
+
 By the start of the test, the commission lists the conditions. Two hundred megawatts. Coolant flow of fifty-six thousand cubic meters an hour. Feedwater of two hundred tonnes an hour. And the plant's parameters close to stable.
 
 What the control room could see.
@@ -60,7 +62,7 @@ And the people in the control room did not have it. The commission says the cont
 
 INSAG's first report had said the opposite. It said that the operator got a printout before the test showing that too many rods were out, and that at that point he should have shut the reactor down. INSAG seven, drawing on the commission, says that it is likely the operator did not know the value of the margin during the critical part of the test. It adds that he probably knew that the rising xenon was reducing the margin. And it says the operators saw the margin's lower limit as a matter of controlling the power distribution. They were not aware that it had a safety meaning, because a lower margin made the void coefficient more positive. Nor, it says, were they alerted to the need to keep some rods partly inserted, ready to cut reactivity fast.
 
-Even the recordings were patchy. In the last hour, the program that recorded the plant's signals stopped three times, and it tracked only nine of the two hundred and eleven control rods. That is part of why so much of the last minute has to be reconstructed by calculation.
+The recordings themselves were patchy. During the last hour, the program that recorded the plant's signals stopped three times, while the plant computer restarted. The program recorded the positions of only nine of the two hundred and eleven control rods. It did not record the reactor's power, its reactivity, or the flow in each channel. And its timing was uncertain, because it ran at one of the lowest priorities on the computer. These gaps are part of why, as we will hear, so much of the last minute has to be reconstructed by calculation.
 
 Recap.
 

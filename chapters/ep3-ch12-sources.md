@@ -53,3 +53,11 @@ Added 2026-12-17, the size of the positive scram and the series' own check:
 
 
 Revised 2026-12-17 after a fact-check: the IAEA translated the annexes (INSAG-7 p. 2); "nothing extraordinary" (Annex I p. 31); the Shteynberg commission's view of the ECCS (Annex I §I-4.7.2, p. 72); the steam drum item split into the drum level trip, technically a violation (INSAG-7 p. 12), and the steam pressure protection, not blamed; the 00:28 drop as the annex puts it (Annex I pp. 73–74); the "not known for certain" sentence is in INSAG-7's conclusions, §6(4), p. 23.
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| Steam drum protection changed "as early as 00:36", not 01:19:00 | INSAG-7 §3(6), p. 12 |
+| Eight pumps "not forbidden by any document, including the test procedures" | INSAG-7 §5.2.1, p. 18 |

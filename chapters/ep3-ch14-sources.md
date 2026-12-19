@@ -51,3 +51,11 @@ Less than fully confident:
 
 
 Revised 2026-12-17 after a fact-check: "never told" narrowed: dissemination "was not followed up" (INSAG-7 §6(4), p. 23); operators "had no idea" what the margin governed (Annex I p. 82). Mulloy could not remember whether his remark came "during the caucus or subsequent to" (Rogers Report, Ch. V).
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| Neil Armstrong, vice chairman; former astronaut | Rogers Commission report, Vol. I, The Commission, https://www.nasa.gov/history/rogersrep/v1comm.htm (read 2026-12-19) |
+| No launch rule for joint temperature | Claim 22, above |
