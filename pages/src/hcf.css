@@ -23,7 +23,7 @@ header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
 header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
 
 .film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}
-@media(min-width:980px){.leads{columns:2;column-gap:44px;margin-bottom:.6em}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
+@media(min-width:980px){.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-bottom:.6em}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
 header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
 .scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px;align-items:end;margin:0 0 12px}
 .scene .say{font-size:18px;line-height:1.45;min-height:7.7em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}

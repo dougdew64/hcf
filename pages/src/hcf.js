@@ -78,20 +78,20 @@ function chart(svg, get) {
 }
 
 // Horizontal bars about zero, with a range. rows: [{name, c, v:[lo, mid, hi]}]
-function bars(svg, rows, [lo, hi], ticks) {
+function bars(svg, rows, [lo, hi], ticks, o = {f: 0, unit: "rods", of: "90% of runs", sign: "+"}) {
   const draw = () => {
     const W = svg.clientWidth, l = 78, r = 12, rh = 38, H = rows.length * rh + 26, X = v => l + (v - lo) / (hi - lo) * (W - l - r);
-    let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? "+" + v : minus(v)}</text>`).join("");
+    let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? (o.sign ?? "") + v.toLocaleString("en") : minus(v)}</text>`).join("");
     rows.forEach((q, i) => {
       const y = i * rh + 9, [a, m, b] = q.v, x0 = X(Math.min(0, m));
       s += `<text class="strong" x="0" y="${y + 14}">${q.name}</text><rect x="${x0}" y="${y}" width="${Math.abs(X(m) - X(0))}" height="20" rx="3" fill="${q.c}"/><line x1="${X(a)}" x2="${X(b)}" y1="${y + 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="1.5"/>`
         + [a, b].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${y + 5}" y2="${y + 15}" stroke="var(--ink)" stroke-width="1.5"/>`).join("")
-        + `<text class="strong" x="${m < 0 ? X(0) + 7 : X(0) - 7}" y="${y + 14}" text-anchor="${m < 0 ? "start" : "end"}">${m > 0 ? "+" : ""}${minus(m.toFixed(0))}</text>`;
+        + `<text class="strong" x="${m < 0 ? X(0) + 7 : X(0) - 7}" y="${y + 14}" text-anchor="${m < 0 ? "start" : "end"}">${m > 0 ? o.sign ?? "" : ""}${minus(m.toFixed(o.f))}</text>`;
     });
     svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
   };
   const ro = new ResizeObserver(draw); ro.observe(svg);
-  svg.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - svg.getBoundingClientRect().top) / 38), q = rows[i]; if (q) showTip(`<b>${q.name}</b><br>${minus(q.v[1].toFixed(1))} rods<br>90% of runs: ${minus(q.v[0].toFixed(1))} to ${minus(q.v[2].toFixed(1))}`, e); else tip.hidden = true; });
+  svg.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - svg.getBoundingClientRect().top) / 38), q = rows[i]; if (q) showTip(`<b>${q.name}</b><br>${minus(q.v[1].toFixed(1))} ${o.unit}<br>${o.of}: ${minus(q.v[0].toFixed(1))} to ${minus(q.v[2].toFixed(1))}`, e); else tip.hidden = true; });
   svg.addEventListener("pointerleave", () => tip.hidden = true);
 }
 

@@ -121,3 +121,15 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | The operators lower the regulators' target; the regulators insert rods | Annex I, 1-4.7.1, p. 71, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. 103 (the control system "automatically maintains the preset power level"); NUREG-1250, section 2.4 (the automatic regulating rods hold the power) |
 | Less than a tenth of one rod's worth | **The series' own calculation:** a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and lambda 0.08 per second (`models/Night.mo`), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded. |
 | The half-power operation was one reason the planned power could not be reached | INSAG-7, 5.2.2, p. 19 |
+
+## Added 2026-12-19: why low power was dangerous
+| Claim | Source |
+|---|---|
+| "No matter how paradoxical it may seem, low power levels proved to be the most dangerous ones" | Annex I, 1-4.7.9, p. 79 |
+| Holding 700 MW would have left about six more rods' worth | **The series' own calculation**, `models/Day.mo` (DayWhatIf.no_fall): 13.2 rods against 7.1 |
+| Steam fills about a third of the channels at full power and almost none at 200 MW; each added megawatt makes about three times as much new steam at 200 MW | **The series' own calculation**, `tools/lowpower.py`: 33% against 3.5% settled (about 0 as that night, with eight pumps and water 3 degrees below boiling); ratio 3.4, 90% of runs 2.5 to 4.9 |
+| Below about 700 MW small power changes lead to large steam volume changes | INSAG-1, p. 23 ("highly non-linear") |
+| Power coefficient negative at full power, positive below about 20% | INSAG-1, pp. 3 and 23 |
+| Total loss of coolant adds 4 to 5 beta in the steady refueling regime | INSAG-7, 2.1, p. 3 |
+| At 700 MW "the accident might not have happened. However, this theory needs to be tested by studies which have not yet been carried out" | Annex I, 1-4.7.9, p. 79 |
+| The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; runs away from all four with the best values | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all six variations tried. Whether 1600 and 3200 MW run away does not: with a steam response of 0.5 s they don't. |

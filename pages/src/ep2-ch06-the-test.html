@@ -6,9 +6,10 @@
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode two, chapter six.</p>
 <h1>The test</h1>
-<div class="leads"><p class="lead">Before the test could begin, the operators had to lower the reactor’s power. The operators did so in two steps, by lowering the target of the automatic regulators, which insert control rods until the power reaches the new target. Lowering the power took very little rod movement. What followed took a great deal. At the lower power, xenon built up and the core cooled, the reactor lost reactivity, and the operators had to withdraw many rods to keep the power from falling further.</p>
+<div class="leads"><div><p class="lead">Before the test could begin, the operators had to lower the reactor’s power. The operators did so in two steps, by lowering the target of the automatic regulators, which insert control rods until the power reaches the new target. Lowering the power took very little rod movement. What followed took a great deal. At the lower power, xenon built up and the core cooled, the reactor lost reactivity, and the operators had to withdraw many rods to keep the power from falling further.</p>
 <p class="lead">After the first step, the operators were fortunate. The electrical grid still needed the plant’s output, the grid controller refused to allow a further reduction, and the operators held the reactor at half power for nine more hours. Those hours gave the reactor time to burn away the extra xenon, and the operators could insert rods again. After the second step there was no such delay. The operators began the test while xenon was still building up and most of the rods were fully withdrawn.</p>
-<p class="lead">Withdrawing the rods exposed a flaw in the design of the rods. Under each rod’s absorber hangs a graphite displacer that is shorter than the core. When a rod is fully withdrawn, the displacer doesn’t reach the bottom of the core, and cooling water fills the last 1.25 meters of the channel. Water absorbs neutrons. An emergency shutdown drives the rods down together, and the displacers push the water out of the bottom of the core. Graphite absorbs fewer neutrons than water, so the shutdown begins by adding reactivity at the bottom of the reactor. In the film below, watch the bright blue at the bottom of the core.</p></div>
+</div><div><p class="lead">Withdrawing the rods exposed a flaw in the design of the rods. Under each rod’s absorber hangs a graphite displacer that is shorter than the core. When a rod is fully withdrawn, the displacer doesn’t reach the bottom of the core, and cooling water fills the last 1.25 meters of the channel. Water absorbs neutrons. An emergency shutdown drives the rods down together, and the displacers push the water out of the bottom of the core. Graphite absorbs fewer neutrons than water, so the shutdown begins by adding reactivity at the bottom of the reactor. In the film below, watch the bright blue at the bottom of the core.</p>
+<p class="lead">The low power made the withdrawn rods more dangerous. At 200 megawatts, the fuel channels held almost no steam. Steam adds reactivity in this reactor, so nearly all the reactivity that steam could add was still to come. At full power, a small rise in power dies out, because the hotter fuel takes away more reactivity than the new steam adds. At 200 megawatts, the new steam adds more than the hotter fuel takes away, and a small rise in power grows. The shutdown started that rise at the bottom of the core.</p></div></div>
 <div id="hero">
 <div class="scene"><p class="say" id="hsay"></p>
 <dl class="gauges"><div><dt>Power</dt><dd id="gP"></dd><i id="bP" style="--c:#f2f4f4"></i></div><div><dt>Xenon</dt><dd id="gX"></dd><i id="bX" style="--c:var(--xenon)"></i></div><div><dt>Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div></dl></div>
@@ -18,7 +19,7 @@
 <p class="small">The core from the side, 7 meters tall. Each column stands for six of the 211 rods. The last position before the shutdown is the plant’s own recording of every rod at 01:22:30. Earlier positions are estimated from the calculated margin, and which rod moves when is not known. Not every rod had a displacer of this kind: 24 rods entered from below, and 12 had no displacer. The insertion that lowered the power is too small to see: less than a tenth of one rod’s worth, in the series’ own calculation.</p>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
-<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
+<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#why-low-power-was-dangerous">Why low power was dangerous</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
@@ -135,6 +136,21 @@
 <figcaption>The flux by height, the reactivity and the power are results that the Soviet expert group calculated after the accident, read by eye from INSAG-7, Figs. II-9 and II-11. Between the published moments, 0, 4, 6 and 7 seconds, the flux shape is interpolated. The steam is an illustration: bubbles are drawn where the calculated power is high. The group warned that none of the group’s three models reproduced the real excursion. In the real excursion, the power alarms tripped three seconds after the button was pressed. The film stops at 7 seconds, because the fuel began to break up soon afterward. What happened next is in <i>chapter 9, The last minute</i>.</figcaption>
 </figure></template>
 
+<template data-after="Third, at low power"><figure id="lowpower">
+<h3>What one more percent of power does, at full power and at 200 megawatts</h3>
+<div class="film" id="pfilm"></div>
+<p class="say" id="psay" style="min-height:4.8em;margin:0 0 12px"></p>
+<div class="trio"><div><svg id="pchan"></svg></div><div><svg id="pcurve"></svg></div></div>
+<p style="margin-top:16px">Follow the two lines. Hotter fuel takes away the same reactivity for each added megawatt at any power. New steam doesn’t add the same: the less steam the channels already hold, the more room each new bit of steam takes from the water. Where the steam line is above the fuel line, a rise in power adds reactivity, and the rise grows. (A beta is the unit of reactivity from chapter 3: the share of neutrons that come late, about half a percent.)</p>
+<figcaption>The series’ own calculation, with the steam formula and constants of the day’s model, after the power, the flow and the inlet water have settled. The shape is firmer than the crossing point. The model puts the crossing at about <span id="pcross"></span> megawatts, with a range from <span id="pband"></span> when the uncertain inputs vary. INSAG’s 1986 report puts the crossing at about 20 percent of full power, 640 megawatts. With as few rods inserted as on that night, the void coefficient is larger, and the crossing moves to a higher power. Bubbles are an illustration; the fraction of steam is calculated.</figcaption>
+</figure></template>
+
+<template data-after="Would the planned seven hundred"><figure id="fourpowers">
+<h3>The same shutdown, from four starting powers</h3>
+<div class="two"><div><h3>Highest reactivity reached, beta</h3><svg id="q1"></svg></div><div><h3>Energy added to the fuel, joules per gram</h3><svg id="q2"></svg></div></div>
+<figcaption>The series’ own model of the last seconds, <code>models/NightPowers.mo</code>, with the rods of that night at every power. Bars are the model’s best values. Thin lines span six runs with the steam’s response time, the void coefficient or the rods’ reactivity changed. In every one of the six, a lower starting power gives a higher reactivity and at least as much energy. The sizes are not reliable: the core is one point, and the model doesn’t let the fuel break up. In one of the six runs, the reactor doesn’t run away from 1,600 or 3,200 megawatts at all. At 700 megawatts the operators would also have had more rods inserted, which this comparison leaves out.</figcaption>
+</figure></template>
+
 <section class="lab" id="lab"><div class="in">
 <h2>Run the day yourself</h2>
 <p class="prose">This page carries the model and Rumoca, the Modelica compiler that runs the model. Change what the operators did, or what the model assumes about the reactor, and the whole day is simulated again in your browser. Guess first: which change would have left the most rods in the core?</p>
@@ -203,6 +219,7 @@
 <tr><td>One channel</td><td>INSAG-7, 2.2, p. 4, for why the displacer is there; Annex I, 1-3.8, p. 43, for graphite absorbing less than water; Annex II, Fig. II-10, p. 123, for where reactivity rises and falls; rod speed, p. 103.</td></tr>
 <tr><td>The excursion</td><td>Annex II, Fig. II-9, p. 122, and Fig. II-11 (Model 1), p. 124, read by eye; the models’ limits, pp. 121-122; subcooling of 3 degrees, Annex I, 1-4.6.1, p. 64.</td></tr>
 <tr><td>The plan</td><td>INSAG-1 (1986), p. 23, for the pumps and their supplies. The drawing is simplified, and leaves out turbine 7, the steam drums and the feedwater.</td></tr>
+<tr><td>Why low power was dangerous</td><td>INSAG-1 (1986), p. 23, for steam volume below 700 MW; pp. 3 and 23, for the power coefficient turning positive below about 20 percent; INSAG-7, 2.1, p. 3, for +4 to 5 beta on losing all the coolant; Annex I, 1-4.7.9, p. 79, for 700 MW. The rest is the series’ own calculation: <code>tools/lowpower.py</code> and <code>models/NightPowers.mo</code>.</td></tr>
 <tr><td>How the power was lowered</td><td>INSAG-7 Annex I, 1-4.7.1, p. 71, quoting the Operating Procedures (“using the set point adjusters of the automatic regulators”); Annex II, II-1, p. 103 (the control system holds the preset power). The size of the insertion is the series’ own calculation, from the recorded rate of the reduction and the delayed neutrons (beta 0.0048 and 0.08 per second, as in <code>models/Night.mo</code>): at most about 0.04 of one rod’s worth.</td></tr>
 <tr><td>Power</td><td>Annex I, Table I-I, p. 53, and 1-4.7.1, p. 71; between 01:06 and 03:47, read by eye from Annex II, Fig. II-3, p. 117.</td></tr>
 <tr><td>Margins in the record</td><td>Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113, calculated after the accident.</td></tr>
@@ -225,6 +242,7 @@
 <!--data D=day.json-->
 <!--model MO=Day-->
 <!--params PAR=Day-->
+<!--data LOW=lowpower.json-->
 const T = D.t, d = D.day, END = 24.28;
 const clock = t => { const m = Math.round((t + 1.1) * 60), h = Math.floor(m / 60) % 24; return String(h).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 const date = t => t + 1.1 >= 24 ? "26 April" : "25 April";
@@ -245,7 +263,7 @@ const ACTS = [[0, "The reactor is at full power. The margin is 31 rods, which me
   [14, "The grid controller refuses to allow a further reduction, and the test must wait. For nine more hours the reactor burns away xenon, and the operators insert more rods."],
   [19, "The operators lower the regulators’ target again. The power falls, xenon builds up, the steam collapses, the graphite cools, and the operators withdraw rods a second time."],
   [23.5, "The power has fallen much too far, to 30 megawatts. The operators withdraw still more rods to raise the power, and reach only 200 megawatts."],
-  [29, "The operators are ready to start the test. Of the 211 rods, 164 are not inserted at all. Look at the bottom: under each withdrawn rod stand 1.25 meters of water."]];
+  [29, "The operators are ready to start the test. Of the 211 rods, 164 are not inserted at all. Look at the bottom: under each withdrawn rod stand 1.25 meters of water. At only 200 megawatts, the fuel channels hold almost no steam."]];
 const hazeOf = x => Math.max(0, Math.min(.42, (x - .97) * 1.35));
 const heroDraw = f => {
   const t = dayAt(f), m = t >= END - .01 ? 7 : at(T, d.m, t), q = Math.max(0, (f - PRESS) * SLOW), dz = .4 * Math.min(q, 3.4), out = Math.min(1, dz / 1.25), X = at(T, d.X, t);
@@ -328,10 +346,33 @@ film($("#hfilm"), {name: "The day, then the emergency button", length: DAYLEN, d
   const sec = [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v + (v === 7 ? " s" : "")]), say2 = x => x.toFixed(1) + " seconds after the button";
   const dR = chart($("#erho"), () => ({x: [0, 7], xt: sec, y: [-.25, 1.1], yt: [0, .5, 1], h: 190, fx: say2, cursor: te, pick: v => ef.show(v), title: "Reactivity, beta", value: minus(at(RHO[0], RHO[1], te).toFixed(2)), fv: v => v.toFixed(2), series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: RHO[0], ys: RHO[1]}, {name: "Reactivity", c: "var(--ink)", xs: upto(RHO, te)[0], ys: upto(RHO, te)[1]}]}));
   const dP = chart($("#epow"), () => ({x: [0, 7], xt: sec, y: [0, 3.7], yt: [0, 1, 2, 3], h: 190, fx: say2, cursor: te, pick: v => ef.show(v), title: "Power, times full power", value: at(POW[0], POW[1], te).toFixed(2), fv: v => v.toFixed(2), series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: POW[0], ys: POW[1]}, {name: "Power", c: "var(--alarm)", xs: upto(POW, te)[0], ys: upto(POW, te)[1]}]}));
-  const ST = [[0, "Absorbers enter at the top", "For the first second or so the total reactivity dips below zero."], [1, "Water leaves the bottom", "Graphite replaces the water, and absorbs fewer neutrons. By about 1.7 seconds the total is positive."], [2.6, "Power shifts to the bottom", "The chain reaction speeds up where the water was, and the flux peak moves to a little over a meter above the bottom."], [4.6, "The added power boils water", "The water at the bottom of the fuel channels was about 3 degrees below boiling. Steam adds reactivity, and the added reactivity raises the power again."]];
+  const ST = [[0, "Absorbers enter at the top", "For the first second or so the total reactivity dips below zero."], [1, "Water leaves the bottom", "Graphite replaces the water, and absorbs fewer neutrons. By about 1.7 seconds the total is positive."], [2.6, "Power shifts to the bottom", "The chain reaction speeds up where the water was, and the flux peak moves to a little over a meter above the bottom."], [4.6, "The added power boils water", "The water at the bottom of the fuel channels was about 3 degrees below boiling, and at 200 megawatts the channels held almost no steam yet. Steam adds reactivity, and the added reactivity raises the power again."]];
   $("#esteps").innerHTML = ST.map(q => `<li><b>${q[1]}</b>${q[2]}</li>`).join("");
   const ef = film($("#efilm"), {name: "Seconds after the emergency button", length: 7, rate: .7, auto: true, still: 7, watch: $("#excursion"), say: v => v.toFixed(1) + " seconds", draw: v => { te = v; drawCore(); drawRest(); }});
   function drawRest() { if (typeof dR === "function") { dR(); dP(); } $$("#esteps li").forEach((l, i) => l.classList.toggle("on", te >= ST[i][0])); }
+}
+
+// low power
+{
+  const ch = $("#pchan"), bub = Array.from({length: 420}, (_, i) => ({x: (i * .618034) % 1, z: (i * .7548777) % 1, s: (i * .5698403) % 1})); let p = 3200;
+  const V = q => at(LOW.P, LOW.void, q), ST = q => at(LOW.P, LOW.steam, q) * 1000, FU = -LOW.fuel * 1000;
+  const channel = () => {
+    const W = ch.clientWidth, H = 300, top = 30, h = H - top - 4, w = Math.min(150, W * .4), v = V(p) / 100; let s = `<rect x="0" y="${top}" width="${w}" height="${h}" fill="var(--d-low)" opacity=".55"/>`;
+    for (const b of bub) { const z = b.z, here = Math.max(0, (1 - z - .26) / .74); if (b.s < Math.min(1, v * 1.9 * here * 1.6)) s += `<circle cx="${6 + b.x * (w - 12)}" cy="${top + 5 + z * (h - 10)}" r="${2.4 + 4.6 * b.s}" fill="var(--bg)" stroke="var(--muted)"/>`; }
+    const bx = w + 34, bw = W - bx - 8, k = bw / 28, bar = (y, val, c, n, sign) => `<text class="strong" x="${bx}" y="${y}">${n}</text><rect x="${bx}" y="${y + 8}" width="${val * k}" height="20" rx="3" fill="var(--${c})"/><text class="strong" x="${bx + 2}" y="${y + 46}">${sign}${val.toFixed(0)}</text>`;
+    s += `<text class="strong" x="0" y="14">${Math.round(V(p))}% steam</text>` + bar(52, ST(p), "steam", "New steam adds", "+") + bar(122, FU, "fuel", "Hotter fuel takes", "\u2212");
+    const net = ST(p) - FU; s += `<text class="strong" x="${bx}" y="204">Together</text><text x="${bx}" y="230" style="font-size:21px;font-weight:700;fill:${net > 0 ? "var(--alarm)" : "var(--ink)"}">${net > 0 ? "+" : "\u2212"}${Math.abs(net).toFixed(0)}</text><text x="${bx}" y="254">thousandths of a beta,</text><text x="${bx}" y="271">for 32 megawatts more</text>`;
+    ch.setAttribute("viewBox", `0 0 ${W} ${H}`); ch.setAttribute("height", H); ch.setAttribute("role", "img"); ch.setAttribute("aria-label", `A fuel channel at ${Math.round(p)} megawatts, ${Math.round(V(p))} percent steam. Thirty-two more megawatts: steam adds ${ST(p).toFixed(0)} and fuel takes ${FU.toFixed(0)} thousandths of a beta`); ch.innerHTML = s;
+  };
+  new ResizeObserver(channel).observe(ch);
+  const curve = chart($("#pcurve"), () => ({x: [0, 3200], xt: [[200, "200"], [1000, "1,000"], [2000, "2,000"], [3200, "3,200"]], y: [0, 29], yt: [0, 10, 20], h: 300, fx: x => Math.round(x).toLocaleString("en") + " megawatts", fv: v => v.toFixed(0), cursor: p, pick: x => pf.show(3200 - Math.max(200, x)), title: "Thousandths of a beta, by starting power, MW",
+    spans: [{x: [0, LOW.cross], label: "a rise grows"}], series: [{name: "New steam adds", c: "var(--steam)", xs: LOW.P, ys: LOW.steam.map(v => v * 1000), label: [3150, 24, "end"]}, {name: "Hotter fuel takes", c: "var(--fuel)", xs: [0, 3200], ys: [FU, FU], label: [2000, -9]}]}));
+  $("#pcross").textContent = (Math.round(LOW.cross / 100) * 100).toLocaleString("en"); $("#pband").textContent = LOW.crossBand.map(v => (Math.round(v / 100) * 100).toLocaleString("en")).join(" to ");
+  const pf = film($("#pfilm"), {name: "Power, from full power down to 200 megawatts", length: 3000, rate: 430, auto: true, still: 3000, watch: $("#lowpower"), say: v => Math.round(3200 - v) + " megawatts", draw: v => { p = 3200 - v; if (typeof curve === "function") curve(); channel();
+    const n = ST(p) - FU; $("#psay").innerHTML = `<b>${(Math.round(p / 10) * 10).toLocaleString("en")} megawatts${p > 3190 ? ", full power" : p < 206 ? ", when the test began" : ""}.</b> Steam fills about ${Math.round(V(p))} percent of the fuel channels. If the power rises by 32 megawatts, one percent of full power, ${n > .5 ? "the new steam adds more reactivity than the hotter fuel takes away, and the rise grows." : n < -.5 ? "the hotter fuel takes away more reactivity than the new steam adds, and the rise dies out." : "the new steam and the hotter fuel cancel."}`; }});
+  const R4 = LOW.runs.map((r, i) => ({name: r.P.toLocaleString("en") + " MW", c: i ? "var(--steam)" : "var(--alarm)", r, i})), span = a => [Math.min(...a), Math.max(...a)];
+  bars($("#q1"), R4.map(q => ({...q, v: [span(LOW.spreadRho[q.i])[0], q.r.rho, span(LOW.spreadRho[q.i])[1]]})), [-.55, 4], [0, 1, 2, 3, 4], {f: 1, unit: "beta", of: "Six runs"});
+  bars($("#q2"), R4.map(q => ({...q, v: [span(LOW.spread[q.i])[0], q.r.h, span(LOW.spread[q.i])[1]]})), [-190, 1400], [0, 500, 1000], {f: 0, unit: "J/g", of: "Six runs"});
 }
 
 // the day

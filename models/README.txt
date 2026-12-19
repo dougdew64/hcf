@@ -1,5 +1,6 @@
 Companion models for How Chernobyl Failed. Day.mo: 01:06 on 25 April to the test, in hours; why the
-margin fell, recovered and fell again. Night.mo: the last fifty seconds. Each opens in HRW:
+margin fell, recovered and fell again. Night.mo: the last fifty seconds. NightPowers.mo: the same shutdown from four starting
+powers (a counterfactual; it uses Night.mo's core, so load both).  Each opens in HRW:
 
   cd ~/dev/rumoca/hrw/gpui
   cargo run -- ~/dev/hcf/models/Night.mo

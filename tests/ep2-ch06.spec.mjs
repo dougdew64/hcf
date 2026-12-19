@@ -75,3 +75,11 @@ test("films play by themselves once, and stand still for a reader who prefers th
   const c = await browser.newContext({reducedMotion: "reduce"}), p = await c.newPage(); await p.goto(page6); await p.waitForTimeout(1600);
   await expect(p.locator("#hfilm")).toHaveAttribute("data-on", "no"); await expect(p.locator("#hsay")).toContainText("164 are not inserted"); await c.close();
 });
+test("low power: the balance turns over as the power falls, and the four runs are in order", async ({page}) => {
+  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url)));
+  expect(L.order).toEqual([true, true]);
+  await page.locator("#lowpower").scrollIntoViewIfNeeded(); await scrub(page, "#pfilm", 0); await expect(page.locator("#psay")).toContainText("dies out");
+  await scrub(page, "#pfilm", 3000); await expect(page.locator("#psay")).toContainText("the rise grows"); await expect(page.locator("#psay")).toContainText("200 megawatts, when the test began");
+  // the page's steam is the model's: Day.mo at 1,500 MW
+  await scrub(page, "#pfilm", 1700); await expect(page.locator("#pchan")).toHaveAttribute("aria-label", new RegExp(`1500 megawatts, ${Math.round(D.day.v[D.t.indexOf(12)])} percent steam`)); expect(errors).toEqual([]);
+});
