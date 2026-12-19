@@ -5,3 +5,4 @@ audio/*.m4b
 # and text extracted from them; each is cited with its URL in chapters/*-sources.md
 sources/*
 !sources/README.md
+__pycache__/
