@@ -133,3 +133,13 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Total loss of coolant adds 4 to 5 beta in the steady refueling regime | INSAG-7, 2.1, p. 3 |
 | At 700 MW "the accident might not have happened. However, this theory needs to be tested by studies which have not yet been carried out" | Annex I, 1-4.7.9, p. 79 |
 | The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; runs away from all four with the best values | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all six variations tried. Whether 1600 and 3200 MW run away does not: with a steam response of 0.5 s they don't. |
+
+## Added 2026-12-19: from the hot inlet water to prompt criticality
+| Claim | Source |
+|---|---|
+| Steam condensed after the turbines returns as cooler feedwater; with less power there is less feedwater and the core inlet is hotter | INSAG-7, 2.9, p. 7 |
+| Delayed neutrons make control possible; above one beta the prompt neutrons alone sustain the chain reaction | GRS-121, section 2 (the table of reactor states, and the text on "prompt-overcritical"); DOE-HDBK-1019/2-93, module 4 |
+| "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
+| "The accident ended with a prompt neutron runaway" | INSAG-7, Annex I, 1-4.5, p. 63 (quoting its Ref. [36]), which names the low margin, the slightly subcooled inlet water, the void coefficient and the rod design as the conditions |
+| Not known for certain what started the excursion; the rod insertion "probably a decisive contributory factor" | INSAG-7, section 6 (4), p. 23 |
+| In the Soviet experts' calculation the reactivity reaches one beta at about 7 s (on the page) | Annex II, Fig. II-11, p. 124 |
