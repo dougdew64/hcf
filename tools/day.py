@@ -100,7 +100,8 @@ def main():
     c = round(6.05/.05); morn = {n: [round(q([r[c][i]-(31 if i == 0 else 0) for r in runs], f), 1) for f in (.05, .5, .95)] for i, n in enumerate(["margin", "xe", "void", "fuel", "graphite"])}
     share = sum((r[b][1]-r[a][1]) > (r[c][1]) for r in runs)/N; big = sum(abs(r[b][1]-r[a][1]) < abs(r[b][4]-r[a][4]) for r in runs)/N
     print("night change", night, "\nmorning change", morn, f"\nnight xenon smaller than morning xenon in {share:.1%} of runs; smaller than graphite at night in {big:.1%}")
-    gain = [r[b][0]-solve(p, T=15.15, dt=.05, hold=False)[303][0] for p, r in zip(ins, runs)]; gain = [round(q(gain, f), 1) for f in (.05, .5, .95)]
+    nh0 = [solve(p, T=15.15, dt=.05, hold=False)[303][0] for p in ins]; print('no hold: margin below zero at the test in', sum(v < 0 for v in nh0)/N)
+    gain = [r[b][0]-v for v, r in zip(nh0, runs)]; gain = [round(q(gain, f), 1) for f in (.05, .5, .95)]
     print('rods the hold gave back, at the test', gain)
     def corr(x, y):
         mx, my = sum(x)/N, sum(y)/N; return sum((u-mx)*(v-my) for u, v in zip(x, y))/math.sqrt(sum((u-mx)**2 for u in x)*sum((v-my)**2 for v in y))

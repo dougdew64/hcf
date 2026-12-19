@@ -1,8 +1,21 @@
 # Chapter 6's page: the xenon transient and the rods
 
 **Purpose:** the thread on how chapters 6 and 7 treat xenon, and what chapter 6's web page should add.
-**Status:** live notes, for resuming the discussion; nothing in the narration has been changed.
+**Status:** acted on 2026-12-19: the model, the narration changes and the first page exist. Kept for the reasoning
+and for chapter 7's page. Sections below "What was found" are as first written.
 **Read when:** resuming this thread, or designing the chapter 6 or 7 page.
+
+## What was found (2026-12-19)
+- **A logged reading these notes missed: 16.8 rods at 15:20** (Annex I, Table I-I, p. 53). The log itself shows the
+  recovery during the hold.
+- **Xenon alone doesn't explain the margin.** Steam, fuel and graphite temperature matter as much, with
+  published coefficients (INSAG-7 Table II-I). At night xenon cost about 4 rods, steam 8, graphite 12; fuel gave
+  back 6 (the series' own calculation).
+- **The hold helped, for xenon:** about 9 rods (7 to 12). INSAG-1 Table I says the same in direction.
+- **A rod's worth:** 10.5% over 211 rods, 0.050% (Table II-I, p. 105). **Margin as a picture:** 30 rods is about 100
+  rods at 1.4 m (Annex I, p. 39).
+- **Still open:** the RBMK's flux (estimated from power and fuel); why the model loses margin too fast before 04:00;
+  whether INSAG-7's Fig. II-4 clock is offset (its power falls about half an hour after the record's).
 
 ## Doug's observation (2026-12-19)
 

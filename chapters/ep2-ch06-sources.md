@@ -14,7 +14,6 @@ Abbreviations below are for this file only. **INSAG-7**: IAEA Safety Series No. 
 | 8 | Unit 4 commissioned without having been tested under these conditions; such tests should have been part of pre-operational testing | Annex I, 1-4.1, p. 51 |
 | 9 | 1982 tests at Unit 3; current could not be maintained long enough; excitation regulation had to be improved | Annex I, 1-4.1, p. 51; Annex II, II-2.1, p. 111 |
 | 10 | Additional tests 1984 and 1985 with a modernized rundown unit | Annex I, 1-4.1, p. 51 |
-| 11 | 1982 and 1984 programmes: one MCP per side; 1985 and 1986: two per side; 1984, 1985, 1986 programmes: ECCS disconnected by manual valves | Annex I, 1-4.1, p. 51 |
 | 12 | Commission: wrong to regard as purely electrical; should be classified as complex unit tests approved by General Designer, Chief Design Engineer, Scientific Manager and regulator | Annex I, 1-4.1, pp. 51-52 |
 | 13 | Regulations then in force (NSR-04-74, GSP-82) did not require such approval | Annex I, 1-4.1, p. 52 |
 | 14 | "nothing wrong with the programme itself"; safety measures "not entirely satisfactory"; causes lie in "the ignorance on the part of the programme developers of the characteristics of the behaviour of the RBMK-1000 reactor under the planned operating conditions" | Annex I, 1-4.1, p. 52 |
@@ -23,20 +22,16 @@ Abbreviations below are for this file only. **INSAG-7**: IAEA Safety Series No. 
 | 17 | 01:06 on 25 April: power reduction begins; ORM 31 manual control rods | Annex I, Table I-I, p. 53 |
 | 18 | ORM at nominal power should be 26-30 rods | Annex I, 1-4.8, p. 79; Annex II, II-1, p. 105 |
 | 19 | 03:47: thermal power 1600 MW (half of 3200) | Annex I, Table I-I, p. 53 |
-| 20 | 04:13 to 12:36: measurement of control system and vibration characteristics of TG 7 and 8 at 1500 MW | Annex I, Table I-I, p. 53 |
 | 21 | 07:10: ORM 13.2 rods | Annex I, Table I-I, p. 53 |
 | 22 | At ORM of 15 rods the reactor should be shut down immediately | Annex I, 1-4.8, p. 79; 1-4.7.1, p. 71 |
-| 23 | Operation with ORM of 15 or less from 07:00 until 13:30 on 25 April; commission assumes deliberate violation; PRIZMA unreliable (omitted positions of automatic regulators' 12 rods); procedures silent on unreliable calculation; not the cause of the accident | Annex I, 1-4.7.1, p. 71; 1-4.7.8, p. 78 |
-| 24 | 13:05: TG 7 disconnected | Annex I, Table I-I, p. 53 |
+| 23 | Operation with ORM of 15 or less from about 07:00 until 13:30 on 25 April; commission assumes deliberate violation; PRIZMA unreliable at the time; not the cause of the accident | Annex I, 1-4.7.1, p. 71; 1-4.7.8, p. 78 |
 | 25 | 14:00: ECCS disconnected per test programme | Annex I, Table I-I, p. 53; 1-4.7.2, p. 72 |
 | 26 | ECCS isolation permissible with Chief Engineer's authorization, which was given; did not affect initiation and development | INSAG-7, Section 3 item (1), p. 10 |
 | 27 | 14:00: postponement requested by the Kiev power grid controller | Annex I, Table I-I, p. 53; Annex II, Table II-III, p. 112 ("postponed by request of the grid controller Kievehnergo") |
 | 28 | Reason: "the electrical load dispatcher refused to allow further shutdown, as the power was needed for the grid" | NEA 2002, Chapter I, "Events leading to the accident" (quotation returned by fetch tool; not checked against the PDF) |
 | 29 | 23:10: power reduction continued (more than nine hours after 14:00) | Annex I, Table I-I, p. 53. INSAG-1 says about 9 h later, at 23:00. |
-| 30 | About 11 hours at half power with ECCS blocked; no violation only if part of the planned test, "which it clearly was not"; "indicative of an absence of safety culture" | INSAG-7, Section 3 item (1), p. 10 |
+| 30 | Operating so long with a vital safety system unavailable was "indicative of an absence of safety culture" | INSAG-7, Section 3 item (1), p. 10 |
 | 31 | The test ran in the middle of the night | Annex I, Table I-I, p. 54 (test begins 01:23:04 on 26 April) |
-| 32 | Xenon absorbs neutrons and changes over hours after a power change | General physics, one-line reminder; see ch07 sources (DOE-HDBK-1019/2-93, p. 38) |
-| 33 | When the prescribed test power could not be restored, staff "did not stop and think" and modified test conditions on the spot | INSAG-7, 5.2.2, p. 19 |
 | 34 | Power reduction on 25 April and continued reduction after 00:00 on 26 April "did not play an initiating role in the accident" | Annex I, 1-4.6.1, p. 63 |
 
 ## Less than fully confident
@@ -51,7 +46,7 @@ Revised 2026-12-17 after a fact-check: times scoped to "up to the explosion" (ch
 A reminder of what the margin is was added after the first figure (31 rods): INSAG-7 §2.5, p. 6; §4.2, p. 14 (as in chapter 3).
 
 ## Revised 2026-12-19
-The chapter now explains why the margin fell and recovered, and what "setting the stage" means for the rods. A sentence that repeated the one before it (on the emergency cooling) was removed, and the history of the tests was shortened to stay within 1,800 words. Claims 11, 20 and 24, the detail in 23 on the 12 automatic rods and the silent procedures, and 30's "about eleven hours" and 33 are no longer in the narration.
+The chapter now explains why the margin fell and recovered, and what "setting the stage" means for the rods. A sentence that repeated the one before it (on the emergency cooling) was removed, and the history of the tests was shortened to stay within 1,800 words. Claims 11, 20, 24, 32 and 33 left the narration and this table (32 is replaced by 38), and 23 and 30 were shortened.
 
 The old text said the delay left a reactor "whose neutron absorbers were still moving". The margin record says otherwise: it was recovering through the delay.
 

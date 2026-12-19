@@ -34,7 +34,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   acronyms without periods; 1,500 to 1,800 words; title line, recap, one-line pointer).
 - **After editing a script:** `python3 tools/check.py chapters/<file>.txt` (hyphenated ordinals
   like twenty-fifth are flagged but acceptable), then add a dated "Revised" note to the chapter's
-  sources table, then re-render.
+  sources table, then re-render. If the chapter has a page, run `tools/align.py` and `tools/page.py` too.
 - **Rendering:** `tools/render.sh chapters/<file>.txt "How Chernobyl Failed. Episode X. Chapter Y. Name"`
   (Alan voice only), then `tools/stale.sh` until it reports all recordings current. Check a doubtful
   word with Piper's `PiperVoice.phonemize` before rendering; respellings go in `~/dev/audio/pronounce.sed`.
@@ -49,14 +49,15 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 
 ## State (2026-12-19)
 - **All 21 recordings are current** (the introduction and chapters 1 to 20).
-- **Next, when Doug chooses:** the first narration web pages. Suggested start: one diagram chapter
-  and one simulation chapter. Chapter 9 (the last minute) has its model already; chapter 4 (the
-  positive scram) is the strongest demonstration but needs a two-axial-zone model with each rod's
-  water column tracked, which would also make chapter 19's question computable.
-- **Open thread: xenon in chapters 6 and 7, and chapter 6's page** ([docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)).
-  INSAG-7 Fig. II-4 shows the margin recovering during the hold, not falling; a proposed `models/Day.mo`
-  would drive the iodine-xenon equations with the day's power history and validate against Fig. II-4.
-  Page design notes for other chapters go in `docs/pages/` too.
+- **In progress: chapter 6's page** (`pages/ep2-ch06-the-test.html`), which sets the standard for the rest
+  ([docs/PAGES.md](docs/PAGES.md)). First version built 2026-12-19; Doug is iterating on it.
+- **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
+  from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
+  it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
+- **Next pages, when Doug chooses:** chapter 7 (same model; what its page should show is in
+  [docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)), chapter 9 (has `Night.mo`), chapter 4 (the positive scram; needs a
+  two-axial-zone model with each rod's water column tracked, which would also make chapter 19's question
+  computable). Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
   *VVUQ in Context*, the narrated accident-report tool (learning first from the US Chemical Safety
   Board's videos), and closing a VVUQ experience gap. Doug will consolidate them soon.
@@ -76,6 +77,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 | Study ideas | [docs/STUDY.html](docs/STUDY.html) |
 | Scripts and sources tables | `chapters/` |
 | Recordings (not in git) | `audio/` |
+| Web pages (edit `pages/src/`), and their standard | `pages/`, [docs/PAGES.md](docs/PAGES.md) |
 | Models | `models/` |
 | Tools | `tools/` |
 | Reference library (not in git) | `sources/` |

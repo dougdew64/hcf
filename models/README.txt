@@ -1,4 +1,5 @@
-Companion models for How Chernobyl Failed. Each opens in HRW:
+Companion models for How Chernobyl Failed. Day.mo: 01:06 on 25 April to the test, in hours; why the
+margin fell, recovered and fell again. Night.mo: the last fifty seconds. Each opens in HRW:
 
   cd ~/dev/rumoca/hrw/gpui
   cargo run -- ~/dev/hcf/models/Night.mo
@@ -52,3 +53,16 @@ GRS-S-40) and ../sources/iaea (IAEA-TECDOC-1496).
 
 retired/VoidFeedback.mo: the earlier teaching model, a hypothetical push and regulator rather than
 an account. Kept for reference only.
+
+Day.mo: the model Day is the account; DayWhatIf holds counterfactuals. Plot core.margin, core.X_rel, and the four
+core.rods_ terms (what each cause gave or took, in rods). The inputs and their sources are at the top of the
+file. Nothing is fitted to the margin after 01:06. Run, verify and vary it with: python3 tools/day.py
+
+  time    logged margin   model   nine of ten uncertainty runs
+  07:10   13.2            10.8    0.9 to 15.2
+  15:20   16.8            17.5    9.5 to 22.5
+  23:10   26              24.3    17.5 to 29.2
+  01:22   6 to 8          7.2     -4.5 to 15.9
+
+It loses margin too fast in the first hours: 21 rods at 03:00, where the record says just under 26.
+Checked 2026-12-19: Rumoca runs it, and a separate solver agrees to 0.01 rod. Not yet opened in HRW.

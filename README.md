@@ -14,14 +14,15 @@ It exists for its author's own education. It is public so it can be seen, not as
 | `chapters/` | The twenty narration scripts and the introduction, each with its sources table (`*-sources.md`) |
 | `audio/` | The recordings, one per script (not in the repository; rebuilt with `tools/render.sh`) |
 | `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
-| `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), and the study ideas (`STUDY.html`) |
+| `pages/` | Web pages, one per chapter: the narration's prose with its figures (chapter 6 so far) |
+| `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), the page standard (`PAGES.md`), and the study ideas (`STUDY.html`) |
 | `tools/` | Checking scripts and rendering recordings |
 | `sources/` | The local reference library (not in the repository; see `sources/README.md`) |
 | `DECISIONS.md`, `CLAUDE.md` | The settled decisions, and how Claude works here |
 
 ## What comes next
 
-A web page for each narration: the narration's prose, with the images, diagrams and Modelica
+A web page for each narration, chapter 6 first: the narration's prose, with the images, diagrams and Modelica
 simulations it needs. About six chapters need simulations (the void coefficient, the control rods,
 xenon, the last hour, the last minute, and whether a safe way out existed); others need diagrams;
 the rest are prose, timelines and sources.

@@ -21,6 +21,11 @@ Doug can overrule.
 - **A web page for each narration** (Doug, 2026-12-19): the narration's prose, with the images,
   diagrams and Modelica simulations it needs. About six chapters need simulations (3, 4, 7, 8, 9,
   19); others need diagrams (2, 4, 16, 18); the rest are prose, timelines and sources.
+- **Chapter 6's page sets the standard for the others** (Doug, 2026-12-19). Iterate on it first; the
+  standard is `docs/PAGES.md`.
+- **Pages are built from the script, and are self-contained** (Claude, 2026-12-19): `tools/page.py` takes the
+  prose from `chapters/`, so page and recording can't drift apart. Model results are computed ahead and
+  embedded; no simulation runs in the page yet.
 - **Learn from robot-risk-lab's ideas, not its code** (Doug, 2026-12-19). What carries over: Rumoca
   run off the page's main thread (a web worker), uncertain inputs as distributions swept, and a
   credibility statement beside every result (NASA-STD-7009B there). Code is not shared, so
@@ -41,6 +46,11 @@ Doug can overrule.
 - **Models are accounts of what happened** (Doug, 2026-12-17): "I want an account of the Chernobyl
   disaster, not a description of a hypothetical push or of a hypothetically regulated system."
   Every input of `models/Night.mo` is recorded or published, and cited in the file.
+- **Nothing in `models/Day.mo` is fitted to the margin** (Claude, 2026-12-19): only the starting 31 rods come
+  from the log, so every later reading tests it. Don't tune it to agree better; find what's missing.
+- **The night's lost reactivity had three causes, not xenon alone** (Claude, 2026-12-19): NUREG-1250 and
+  DOE/NE-0076 add the steam's collapse and the core's cooling. Chapters 6 and 7 say so; the ranking (xenon
+  smallest) is the series' own calculation and is labeled.
 - **Titles: "How Chernobyl Failed. Episode X. Chapter Y. Name"** (Doug, 2026-12-18); the
   introduction is "How Chernobyl Failed. Episode one. Introduction". `tools/render.sh` adds the
   voice name to the title tag.
