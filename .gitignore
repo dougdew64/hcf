@@ -6,3 +6,6 @@ audio/*.m4b
 sources/*
 !sources/README.md
 __pycache__/
+pages/vendor/
+node_modules/
+test-results/

@@ -15,7 +15,7 @@
 <p class="small">The core from the side, 7 meters tall. Each column stands for five of the 175 rods that enter from the top and carry graphite. A schematic, not a map: it scales one published example, that a margin of 30 rods is about 100 rods lowered 1.4 meters. The margin counts rods’ worth, not rods.</p>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
-<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
+<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
@@ -73,6 +73,9 @@
 <template data-after="The first is xenon."><figure id="xenon">
 <h3>Why xenon rises when the power falls</h3>
 <svg id="fX"></svg>
+<ul class="key"><li><i class="l" style="background:var(--ink)"></i>Iodine</li><li><i class="l" style="background:var(--xenon)"></i>Xenon</li><li><i class="l ghost"></i>As it happened, once you change the run</li></ul>
+<div id="cX"></div><p class="status" id="sX"></p>
+<p>Move the power, and the model runs again. The less the power falls in the morning, the smaller the rise.</p>
 <p style="margin-top:14px">Think of two tanks in a row. Fission fills the first with iodine. Iodine drains into the second, where it is xenon. The second has two drains. One is slow: xenon decays by half in about nine hours. The other is fast, and it is the power itself, because neutrons destroy xenon.</p>
 <p>Cut the power by half, and the second drain narrows at once. The first tank is still nearly full, and it empties only by half every six and a half hours. So xenon climbs. It stops climbing when the iodine has run down enough, and then it falls to a new, lower level.</p>
 <p>That is the morning of 25 April. In the calculation xenon peaks about 28 percent above its starting level around 08:00, and is back near the start by 23:10. At the second cut it starts up again, but the test comes less than an hour after the fall to 30 megawatts. It has had time to rise only a little.</p>
@@ -88,7 +91,8 @@
 <template data-after="So the delay did not use up"><figure id="hold">
 <h3>Without the delay, the margin would have been lower still</h3>
 <svg id="fH"></svg>
-<figcaption>The same reduction, resumed at 23:10 as it happened, or at 14:00 as first planned. At 14:00 the morning’s xenon was still high, so the margin starts lower and ends lower. In the calculation the delay gave back about 9 rods, and between 7 and 12 in nine runs of ten. The red line happens to end near zero, where no rods would be left to pull. Don’t read much into that: either line could sit ten rods higher or lower. The gap between them is the result, and it is the series’ own. INSAG’s 1986 report agrees on the direction: the long hold “would further reduce the buildup rate of xenon at test power level”.</figcaption>
+<div id="cH"></div><p class="status" id="sH"></p>
+<figcaption>The same reduction, resumed at 23:10 as it happened, or at a time you choose. The red line starts at 14:00, with no delay. At 14:00 the morning’s xenon was still high, so the margin starts lower and ends lower. In this run the delay gave back about 8 rods, and between 7 and 12 in nine uncertainty runs of ten. At 14:00 the red line happens to end near zero, where no rods would be left to pull. Don’t read much into that: either line could sit ten rods higher or lower. The gap between them is the result, and it is the series’ own. INSAG’s 1986 report agrees on the direction: the long hold “would further reduce the buildup rate of xenon at test power level”.</figcaption>
 </figure></template>
 
 <template data-after="What used up the rods"><figure id="twice">
@@ -109,6 +113,24 @@
 <figcaption>Results: the Soviet commission, in INSAG-7, p. 39. Drawings: the schematic at the top of the page. The shutdown and the steam belong to <i>chapter 9, The last minute</i>.</figcaption>
 </figure></template>
 
+<section class="lab" id="lab"><div class="in">
+<h2>Run the day yourself</h2>
+<p class="prose">This page carries the model and Rumoca, the Modelica compiler that runs it. Change what the operators did, or what the model assumes about the reactor, and the whole day is simulated again in your browser. Guess first: which change would have left the most rods in the core?</p>
+<div class="asks" id="asks"></div>
+<div class="split"><div>
+<h3 style="margin-top:0">What the operators and the grid did</h3><div id="c1"></div>
+<details id="more"><summary>What the model assumes about the reactor</summary><p class="small">These are the uncertain constants, each across its range. Change only these and the red readings stay on the plot, so you can see whether the model still fits the record.</p><div id="c2"></div></details>
+<div class="row"><button class="btn" id="reset">Back to the record</button></div>
+<p class="status" id="sL" role="status"></p>
+</div><div>
+<p class="result" id="res" aria-live="polite"></p>
+<svg id="lP"></svg><svg id="lX"></svg><svg id="lM"></svg><svg id="lC"></svg>
+<ul class="key"><li><i class="l" style="background:var(--ink)"></i>Your run</li><li><i class="l ghost"></i>As it happened, by this model</li><li id="dotkey"><i style="background:var(--alarm);border-radius:50%"></i>The record</li></ul>
+<h3>The core when the test begins</h3><svg id="lR"></svg><p class="small" id="lRt" style="margin:8px 0 0"></p>
+</div></div>
+<p class="small prose">The red mark on each slider is the recorded or best value. Changed runs are the series’ own reasoning, not history. Any single margin could be wrong by ten rods, so trust the difference between two runs more than either run. The model takes the power as given: it will hold a power that the real rods could not.</p>
+</div></section>
+
 <section class="trust" id="trust"><div class="in">
 <h2>Can you trust the calculation?</h2>
 <div class="two"><div>
@@ -125,7 +147,7 @@
 </div></div>
 <div class="two"><div>
 <h3>Verified</h3>
-<p>The Modelica model, run with Rumoca, and a second solver written separately agree to within 0.01 rod. That says the equations are solved correctly, not that they are the right equations.</p>
+<p>The Modelica model, run with Rumoca, and a second solver written separately agree to within 0.01 rod. So does the copy of Rumoca in this page, in 14 test runs with up to 17 inputs changed. That says the equations are solved correctly, not that they are the right equations.</p>
 <h3>Uncertain</h3>
 <p>The range is wide because the margin is what remains when large effects pull in opposite directions, so a modest error in one moves it a lot. Some of the close agreement may be luck. What holds in every one of 2,000 runs is narrower: xenon cost fewer rods at night than in the morning, and fewer at night than the cooling graphite did.</p>
 </div><div>
@@ -142,7 +164,8 @@
 <p class="eq">τ d<i>T</i>/d<i>t</i> = <i>T</i><sub>0</sub> <i>n</i> − <i>T</i>/<i>R</i></p>
 <p>The margin <i>M</i>, with each reactivity change ρ counted from 01:06 and <i>w</i> one rod’s worth:</p>
 <p class="eq"><i>M</i> = 31 + (ρ<sub>xenon</sub> + ρ<sub>steam</sub> + ρ<sub>fuel</sub> + ρ<sub>graphite</sub>) / <i>w</i></p>
-<p>Every constant and its source is at the top of <code>models/Day.mo</code>.</p></details>
+<p>Every constant and its source is at the top of the model, below.</p></details>
+<details><summary>The model, in Modelica</summary><div class="tw"><pre style="font-size:13px;line-height:1.45;margin:0"><!--modeltext Day--></pre></div></details>
 <details><summary>The readings, and the model at each</summary><div class="tw" id="tV"></div></details>
 <details><summary>The uncertain inputs, and which matter most</summary><p>Each input was drawn evenly from its range, 2,000 times. The last two columns are correlations with the margin: near 0, the input hardly matters; toward 1 or −1, it dominates. The ranges are judgments.</p><div class="tw" id="tS"></div></details>
 <details><summary>The plotted values, every two hours and through the night</summary><div class="tw" id="tD"></div></details>
@@ -170,9 +193,12 @@
 <label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
 </div></div>
 
-<script><!--js--></script>
+<script><!--js-->
+<!--live--></script>
 <script>{
 <!--data D=day.json-->
+<!--model MO=Day-->
+<!--params PAR=Day-->
 const T = D.t, d = D.day, END = 24.28;
 const clock = t => { const m = Math.round((t + 1.1) * 60), h = Math.floor(m / 60) % 24; return String(h).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 const date = t => t + 1.1 >= 24 ? "26 April" : "25 April";
@@ -207,13 +233,8 @@ $$("[data-at]").forEach(b => b.onclick = () => { set(+b.dataset.at); $("#day").s
 set(0);
 
 const end = {x: [0, 24.3], xt: dayT, fx: full};
-chart($("#fX"), () => ({...end, h: 250, top: 12, y: [0, 1.4], yt: [0, .5, 1], fy: v => v * 100 + "%", fv: v => Math.round(v * 100) + "%", spans: hold.map(z => ({x: z.x})),
-  series: [{name: "Iodine", c: "var(--muted)", xs: T, ys: d.I, label: [9.5, 20]}, {name: "Xenon", c: "var(--xenon)", xs: T, ys: d.X, label: [9.5, -8]}]}));
 chart($("#fL"), () => ({...end, h: 300, top: 12, y: [-25, 17], yt: [-20, -10, 0, 10], fv: v => (v > 0 ? "+" : "") + v.toFixed(1) + " rods", spans: hold.map(z => ({x: z.x})),
   series: [{name: "Cooler fuel", c: "var(--fuel)", xs: T, ys: d.fu, label: [8, -8]}, {name: "Xenon", c: "var(--xenon)", xs: T, ys: d.xe, label: [20.2, -9, "end"]}, {name: "Less steam", c: "var(--steam)", xs: T, ys: d.vo, label: [4.6, -7]}, {name: "Cooler graphite", c: "var(--graphite)", xs: T, ys: d.gr, label: [12.5, 19]}]}));
-{ const a = T.map((x, i) => [x - 22.067, d.m[i]]).filter(q => q[0] >= -.02), n = D.nohold, b = n.t.map((x, i) => [x - 12.9, n.m[i]]).filter(q => q[0] >= -.02);
-  chart($("#fH"), () => ({x: [0, 2.2], xt: [[0, "start"], [.5, "30 min"], [1, "1 h"], [1.5, "1 h 30"], [2, "2 h"]], h: 270, top: 12, y: [-4, 28], yt: [0, 10, 20], refs: [{y: 15, label: "15, shut down"}, {y: 0, label: "0, no rods left to pull", left: true}], fx: x => Math.round(x * 60) + " minutes after the reduction resumes", fv: v => v.toFixed(0) + " rods",
-    series: [{name: "As it happened, from 23:10", c: ink, xs: a.map(q => q[0]), ys: a.map(q => q[1]), label: [.62, -9]}, {name: "From 14:00, no delay", c: "var(--alarm)", xs: b.map(q => q[0]), ys: b.map(q => q[1]), label: [.08, 46]}]})); }
 { const r = q => [["Xenon", "xenon", q.xe], ["Steam", "steam", q.void], ["Graphite", "graphite", q.graphite], ["Fuel", "fuel", q.fuel]].map(([name, c, v]) => ({name, c: `var(--${c})`, v}));
   bars($("#b1"), r(D.morning), [-19, 13], [-15, -10, -5, 0, 5, 10]); bars($("#b2"), r(D.night), [-19, 13], [-15, -10, -5, 0, 5, 10]); }
 
@@ -227,6 +248,72 @@ $("#tV").innerHTML = table(["Time", "Record", "Model", "Nine runs of ten"], [["A
 const num = v => Math.abs(v) < .005 ? v.toExponential(1).replace(/e-(\d+)/, " × 10<sup>\u2212$1</sup>") : String(+v.toPrecision(3));
 $("#tS").innerHTML = table(["Input", "Used", "Range", "At 07:10", "At 01:22"], D.sens.map(s => [esc(s.label) + `<br><span class="small">${esc(s.why)}</span>`, num(s.nom), num(s.lo) + " to " + num(s.hi), s.am.toFixed(2), s.night.toFixed(2)]));
 $("#tD").innerHTML = table(["Time", "Power, MW", "Iodine", "Xenon", "Xenon, rods", "Steam", "Fuel", "Graphite", "Margin"], [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 22.5, 23, 23.3, 23.45, 23.7, 24, 24.28].map(x => [full(x), Math.round(at(T, d.P, x)), ...["I", "X"].map(k => Math.round(at(T, d[k], x) * 100) + "%"), ...["xe", "vo", "fu", "gr", "m"].map(k => at(T, d[k], x).toFixed(1))]));
+
+// live: the same model, compiled and run in this page
+const sim = simulator(MO, "Day"), TEST = 2.213;
+const sci = v => v.toExponential(2).replace(/e-(\d+)/, " × 10<sup>\u2212$1</sup>").replace(/^-/, "\u2212"), pct = v => (v * 100).toFixed(v < .01 ? 3 : 1) + "%", K = v => Math.round(v) + " K";
+const hm = h => { const m = Math.round(h * 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : ""); };
+const show = {T_first: hm, P_half: v => Math.round(v).toLocaleString("en") + " MW", t_resume: full, P_low: v => Math.round(v) + " MW", P_test: v => Math.round(v).toLocaleString("en") + " MW", fissile: pct, w_rod: pct,
+  c_void: sci, alpha_f: sci, alpha_g: sci, dTf: K, dTg: K, gasTime: hm, cpg: v => Math.round(v) + " J/kg K", xeWorth: v => Math.round(v * 100) + "%"};
+const snap = {T_first: 1 / 12, P_half: 20, t_resume: 1 / 12, P_low: 10, P_test: 10};
+const label = {P_test: "Power held for the test (never below the lowest)"};
+const series = r => ({t: r.t, P: r.of("core.P_MW"), X: r.of("core.X_rel"), I: r.of("core.I_rel"), m: r.of("core.margin"), xe: r.of("core.rods_xe"), vo: r.of("core.rods_void"), fu: r.of("core.rods_fuel"), gr: r.of("core.rods_graphite")});
+const past = {t: T, ...d}, MU = "var(--muted)", dash = "4 4";
+const why = (id, e) => $(id).textContent = "That run stopped: " + e;
+
+// in the figures
+simStatus($("#sX"), sim); simStatus($("#sH"), sim); simStatus($("#sL"), sim);
+let xr = null, hr = null;
+const dX = chart($("#fX"), () => ({...end, h: 250, top: 12, y: [0, 1.7], yt: [0, .5, 1, 1.5], fy: v => v * 100 + "%", fv: v => Math.round(v * 100) + "%", spans: hold.map(z => ({x: z.x})),
+  series: [...(xr ? [{name: "Iodine, as it happened", c: MU, w: 1.5, dash, xs: T, ys: d.I}, {name: "Xenon, as it happened", c: MU, w: 1.5, dash, xs: T, ys: d.X}] : []),
+    {name: "Iodine", c: ink, xs: (xr ?? past).t, ys: (xr ?? past).I, label: xr ? null : [9.5, 20]}, {name: "Xenon", c: "var(--xenon)", xs: (xr ?? past).t, ys: (xr ?? past).X, label: xr ? null : [9.5, -8]}]}));
+controls($("#cX"), PAR, ["P_half"], {show, snap, change: s => sim.run("xenon", s, 24.3, r => { xr = Object.keys(s).length ? series(r) : null; dX(); }, e => why("#sX", e))});
+const t0 = D.nohold, from = (q, a) => q.t.map((x, i) => [x - a, q.m[i]]).filter(p => p[0] >= -.02 && p[0] <= 2.24), really = from(past, 22.067);
+let hold2 = {at: 12.9, pts: from(t0, 12.9)};
+const dH = chart($("#fH"), () => ({x: [0, 2.2], xt: [[0, "start"], [.5, "30 min"], [1, "1 h"], [1.5, "1 h 30"], [2, "2 h"]], h: 270, top: 12, y: [-4, 30], yt: [0, 10, 20, 30], refs: [{y: 15, label: "15, shut down"}, {y: 0, label: "0, no rods left to pull", left: true}], fx: x => Math.round(x * 60) + " minutes after the reduction resumes", fv: v => v.toFixed(0) + " rods",
+  series: [{name: "As it happened, from 23:10", c: ink, xs: really.map(q => q[0]), ys: really.map(q => q[1]), ...(hold2.at < 21 ? {label: [.62, -9]} : {label: [.05, 46]})},
+    {name: "From " + clock(hold2.at), c: "var(--alarm)", xs: hold2.pts.map(q => q[0]), ys: hold2.pts.map(q => q[1]), label: hold2.at < 21 ? [.08, 34] : [.62, -9]}]}));
+const cH = controls($("#cH"), PAR, ["t_resume"], {show, snap, change: s => { const a = s["core.t_resume"] ?? 22.067; sim.run("hold", s, a + 2.24, r => { hold2 = {at: a, pts: from(series(r), a)}; dH(); }, e => why("#sH", e)); }});
+cH.set({t_resume: 12.9});
+for (const f of ["#xenon", "#hold", "#lab"]) sim.near($(f));
+
+// the whole day
+const OPS = ["T_first", "P_half", "t_resume", "P_low", "P_test"], CON = PAR.map(p => p.name.slice(5)).filter(n => !OPS.includes(n));
+let R = past, set1 = {}, ended = 22.067 + TEST;
+const moved = () => OPS.some(n => "core." + n in set1), changed = () => Object.keys(set1).length > 0;
+const six = hi => { const o = []; for (let h = 3; h - 1.1 < hi; h += 6) o.push([h - 1.1, String(h % 24).padStart(2, "0") + ":00"]); return o; };
+const was = (k, name) => changed() ? [{name, c: MU, w: 1.5, dash, xs: T, ys: d[k]}] : [];
+const base = (shade = 1) => { const hi = Math.max(24.3, ended + .02); return {x: [0, hi], xt: six(hi), fx: full, spans: shade && ended - TEST > 12.9 ? [{x: [12.9, ended - TEST]}] : []}; };
+const last = k => at(R.t, R[k], ended);
+const lab = [
+  chart($("#lP"), () => ({...base(), h: 104, bottom: 8, y: [0, 3300], yt: [0, 1600, 3200], title: "Power, megawatts", value: "at the test: " + Math.round(last("P")).toLocaleString("en"), fv: v => Math.round(v).toLocaleString("en"), series: [...was("P", "As it happened"), {name: "Power", c: ink, xs: R.t, ys: R.P}]})),
+  chart($("#lX"), () => ({...base(), h: 104, bottom: 8, y: [.5, 1.6], yt: [.5, 1, 1.5], fy: v => v * 100 + "%", title: "Xenon, against its level at 01:06", value: "at the test: " + Math.round(last("X") * 100) + "%", fv: v => Math.round(v * 100) + "%", series: [...was("X", "As it happened"), {name: "Xenon", c: "var(--xenon)", xs: R.t, ys: R.X}]})),
+  chart($("#lM"), () => ({...base(), h: 190, bottom: 8, y: [-10, 36], yt: [0, 10, 20, 30], title: "Margin, rods", value: "at the test: " + minus(Math.round(last("m"))), refs: [{y: 15, label: "15, shut down", x: 6.5}], dots: moved() ? [] : [{x: 1.9, lo: 26, hi: 26}, ...logged.map(q => ({...q, label: ""}))], series: [...was("m", "As it happened"), {name: "Margin", c: ink, xs: R.t, ys: R.m}]})),
+  chart($("#lC"), () => ({...base(), h: 250, y: [-32, 18], yt: [-30, -20, -10, 0, 10], title: "What the rods were paying for, in rods\u2019 worth", fv: v => (v > 0 ? "+" : "") + v.toFixed(1), series: [["Fuel", "fuel", "fu"], ["Xenon", "xenon", "xe"], ["Steam", "steam", "vo"], ["Graphite", "graphite", "gr"]].map(([name, c, k]) => ({name, c: `var(--${c})`, xs: R.t, ys: R[k]}))}))];
+const legend = document.createElement("ul"); legend.className = "key"; legend.innerHTML = [["fuel", "Cooler fuel"], ["xenon", "Xenon"], ["steam", "Less steam"], ["graphite", "Cooler graphite"]].map(([c, n]) => `<li><i class="l" style="background:var(--${c})"></i>${n}</li>`).join(""); $("#lC").after(legend);
+function say() {
+  const m = last("m"), m0 = at(T, d.m, END), low = R.t.map((x, i) => [R.m[i], x]).filter(q => q[1] <= ended), z = low.find(q => q[0] < 0);
+  let under = 0; for (let i = 1; i < low.length; i++) if (low[i][0] < 15) under += low[i][1] - low[i - 1][1];
+  const about = h => h < .08 ? "no time" : h < 1 ? "about " + Math.round(h * 6) * 10 + " minutes" : "about " + Math.round(h) + (Math.round(h) === 1 ? " hour" : " hours");
+  const diff = Math.round(m) - Math.round(m0), n = k => `<b>${minus(k)}</b>`;
+  let s = changed() ? `At the test the margin is about ${n(Math.round(m))} rods, ${diff ? `${Math.abs(diff)} ${diff > 0 ? "more" : "fewer"} than` : "the same as"} in the run as it happened.` : `This is the day as it happened. At the test the margin is about ${n(Math.round(m))} rods.`;
+  s += ` It spends ${about(under)} below the limit of 15.`;
+  if (z) s += ` Around ${full(Math.round((z[1] + 1.1) * 6) / 6 - 1.1)} it passes zero: no rods are left to pull, and this power could not have been held.`;
+  if (changed() && !moved()) { const e = D.checks.map(c => { const v = at(R.t, R.m, c.t); return [c, v < c.lo ? c.lo - v : v > c.hi ? v - c.hi : 0]; }).sort((a, b) => b[1] - a[1])[0]; s += ` Against the record from 07:10 on, its worst miss is ${n(e[1].toFixed(1))} rods, at ${e[0].clock}. The best values miss by at most 2.4.`; }
+  $("#res").innerHTML = s; core($("#lR"), m, 150); $("#lRt").textContent = `About ${Math.round(partway(m) / 5) * 5} of 175 rods partway in, ${175 - Math.round(partway(m) / 5) * 5} at the top with water below.`;
+  $("#dotkey").hidden = moved();
+}
+const c1 = controls($("#c1"), PAR, OPS, {show, snap, label, change: go}), c2 = controls($("#c2"), PAR, CON, {show, change: go});
+function go() {
+  const s = {...c1.get(), ...c2.get()}, stop = (s["core.t_resume"] ?? 22.067) + TEST;
+  $$("#asks button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  sim.run("lab", s, stop + .03, r => { R = series(r); set1 = s; ended = stop; lab.forEach(f => f()); say(); $("#sL").textContent = `Simulated in ${Math.round(r.ms)} ms.`; }, e => why("#sL", e));
+}
+const ASK = [["As it happened", {}], ["No call from the grid", {t_resume: 12.9}], ["Stop at 700 MW, as planned", {P_low: 700, P_test: 700}], ["A slower first cut", {T_first: 12}], ["Wait until noon", {t_resume: 34.9}], ["Leave the gas alone", {resist: 1}]];
+$("#asks").innerHTML = ASK.map(([n], i) => `<button class="btn" aria-pressed="${!i}">${n}</button>`).join("");
+const ask = i => { c1.set(ASK[i][1]); c2.set(ASK[i][1]); if (ASK[i][1].resist) $("#more").open = true; go(); $$("#asks button")[i].setAttribute("aria-pressed", "true"); };
+$$("#asks button").forEach((b, i) => b.onclick = () => ask(i)); $("#reset").onclick = () => ask(0);
+say();
 
 listen(<!--total-->, p => set(+p.dataset.cue));
 }</script>

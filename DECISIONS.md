@@ -25,7 +25,13 @@ Doug can overrule.
   standard is `docs/PAGES.md`.
 - **Pages are built from the script, and are self-contained** (Claude, 2026-12-19): `tools/page.py` takes the
   prose from `chapters/`, so page and recording can't drift apart. Model results are computed ahead and
-  embedded; no simulation runs in the page yet.
+  embedded. *Superseded in part the same day: see the next entry.*
+- **A page with a model carries the compiler, so the reader can change it and run it again** (Doug, 2026-12-19),
+  as robot-risk-lab does. Rumoca runs in a web worker; the controls are built from the ranges the `.mo` file
+  declares. Unlike robot-risk-lab: no framework and no server, so that a page still opens from disk
+  (Claude, 2026-12-19). `tools/vendor.mjs` packs the compiler as a script the page adds when it's needed.
+- **Rumoca 0.10.4 in the pages** (Claude, 2026-12-19), from npm: the same answers as 0.11.1 in every test case, and
+  a quarter smaller. HRW's version is separate.
 - **Learn from robot-risk-lab's ideas, not its code** (Doug, 2026-12-19). What carries over: Rumoca
   run off the page's main thread (a web worker), uncertain inputs as distributions swept, and a
   credibility statement beside every result (NASA-STD-7009B there). Code is not shared, so

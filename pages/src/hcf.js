@@ -121,7 +121,7 @@ function listen(total, onCue) {
   let cur = -1, wait = null;
   try { stop.checked = localStorage.hcfStop !== "0"; } catch {}
   stop.onchange = () => { try { localStorage.hcfStop = stop.checked ? "1" : "0"; } catch {} };
-  a.addEventListener("error", () => { $(".bar .in").innerHTML = '<p class="none" style="margin:0">The recording isn\u2019t beside this page. It is rebuilt with tools/render.sh; the text and figures below work without it.</p>'; document.body.dataset.silent = 1; }, true);
+  a.addEventListener("error", () => { $(".bar .in").innerHTML = '<p class="none" style="margin:0">The recording can\u2019t be played here. If its file is missing, tools/render.sh rebuilds it. The text and figures work without it.</p>'; document.body.dataset.silent = 1; }, true);
   const idx = t => { let i = T.length - 1; while (i > 0 && T[i] > t + .05) i--; return i; };
   const label = t => { const h = heads.filter(h => +h.dataset.h <= t + .05).at(-1); sec.innerHTML = `${h ? esc(h.textContent) : "Opening"} <span>${mmss(t)} of ${mmss(total)}</span>`; };
   const seek = (t, go) => { a.currentTime = t + .01; cur = -1; tick(); if (go) a.play().catch(() => {}); };

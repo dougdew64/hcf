@@ -35,6 +35,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **After editing a script:** `python3 tools/check.py chapters/<file>.txt` (hyphenated ordinals
   like twenty-fifth are flagged but acceptable), then add a dated "Revised" note to the chapter's
   sources table, then re-render. If the chapter has a page, run `tools/align.py` and `tools/page.py` too.
+- **After editing a model a page uses:** `npm run vendor`, `tools/day.py`, `tools/page.py`, `npm test`, `npm run test:browser`.
 - **Rendering:** `tools/render.sh chapters/<file>.txt "How Chernobyl Failed. Episode X. Chapter Y. Name"`
   (Alan voice only), then `tools/stale.sh` until it reports all recordings current. Check a doubtful
   word with Piper's `PiperVoice.phonemize` before rendering; respellings go in `~/dev/audio/pronounce.sed`.
@@ -50,7 +51,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 ## State (2026-12-19)
 - **All 21 recordings are current** (the introduction and chapters 1 to 20).
 - **In progress: chapter 6's page** (`pages/ep2-ch06-the-test.html`), which sets the standard for the rest
-  ([docs/PAGES.md](docs/PAGES.md)). First version built 2026-12-19; Doug is iterating on it.
+  ([docs/PAGES.md](docs/PAGES.md)). Doug is iterating on it. Second version, 2026-12-19: it carries Rumoca and the
+  model, so the reader changes inputs and runs the day again (two figures, and "Run the day yourself").
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).

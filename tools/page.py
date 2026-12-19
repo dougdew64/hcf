@@ -4,15 +4,18 @@
   python3 tools/page.py ep2-ch06-the-test      pages/src/<name>.html -> pages/<name>.html
 
 The source file is plain HTML with these marks:
-  <!--css--> <!--js--> <!--sources-->           the shared style, the shared code, the chapter's sources table
+  <!--css--> <!--js--> <!--live--> <!--sources-->  the shared style and code, the simulator's code, the sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
+  <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
+  <!--params name=Day-->                        the model's parameters that have ranges, for its controls (npm run vendor)
+  <!--modeltext Day-->                          models/Day.mo as text to read
   <!--prose from="Heading." to="Heading."-->    the script from one heading up to the next ("" is the start or the end)
   <!--cue "Paragraph starts" 6.07 "07:10"-->    a moment (hours) that a paragraph sets in the page's drawing
   <template data-after="Paragraph starts">      a figure, placed after that paragraph
 Every paragraph named must match exactly one in the script, or the build stops. Recording times come from
 tools/align.py; run it again after rendering.
 """
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from align import sentences, root
 R = lambda *p: open(os.path.join(root, *p)).read()
@@ -67,8 +70,15 @@ def main(name):
     missing = [text[i][:60] for i in range(1, len(text)) if i not in used]
     if missing: sys.exit(f"script text missing from the page: {missing}")
     src = re.sub(r"<!--data (\w+)=(\S+)-->", lambda m: f"const {m[1]} = {R('pages/data', m[2])};", src)
+    def params(m):
+        j = json.loads(R("pages/data", m[2]+".params.json"))
+        if j["sha"] != hashlib.sha256(R("models", m[2]+".mo").encode()).hexdigest(): sys.exit(f"models/{m[2]}.mo has changed: run npm run vendor")
+        return f"const {m[1]} = {json.dumps(j['params'])};"
+    src = re.sub(r"<!--params (\w+)=(\w+)-->", params, src)
+    src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
+    src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
     md = R("chapters", re.match(r"ep\d-ch\d\d|ep1-intro", name)[0]+"-sources.md")
-    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
+    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
     if "<!--" in src: sys.exit("unknown mark: "+src[src.index("<!--"):][:80])
     open(os.path.join(root, "pages", name+".html"), "w").write(src)
     print(f"pages/{name}.html  {len(src)//1024} KB")

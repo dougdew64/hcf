@@ -33,6 +33,9 @@ page's sources table records every image's origin and license.
 
 ## Working on it
 
+The pages open straight from `pages/`. Their live figures need the simulator, made once with
+`npm install && npm run vendor`; `docs/PAGES.md` says how a page is built and tested.
+
 ```sh
 python3 tools/check.py chapters/ep1-ch03-void-coefficient.txt    # writing rules a voice can trip on
 tools/render.sh chapters/ep1-ch03-void-coefficient.txt \

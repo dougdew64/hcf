@@ -34,7 +34,19 @@ def power(t):
     for (a,p),(b,q) in zip(PTS, PTS[1:]):
         if t < b: return p + (q-p)*(t-a)/(b-a)
 
-def solve(p, T=24.3, dt=.02, hold=True):
+def history(T_first=3.12, P_half=1500, t_resume=22.067, P_low=30, P_test=200):
+    """The power with the operators' choices changed, written again here rather than read from the model."""
+    top = max(P_low, P_test); r = P_half/1500
+    def p(t):
+        s = t-t_resume
+        if s < 0: return 3200-(3200-power(min(t*3.12/T_first, 10)))*(3200-P_half)/1700
+        if s < 1.3: return max(P_low, power(22.067+s)*r)
+        for a, b, x, y in ((1.3, 1.32, max(P_low, 500*r), P_low), (1.32, 1.395, P_low, P_low), (1.395, 1.883, P_low, top)):
+            if s < b: return x+(y-x)*(s-a)/(b-a)
+        return top
+    return p
+
+def solve(p, T=24.3, dt=.02, hold=True, pw=None, t8=23.95):
     """Independent solution: exact linear steps with power and gas frozen at mid-step."""
     lI, lX = math.log(2)/6.57, math.log(2)/9.10
     burn = 3.2e9/3.204e-11/(190e6/238*6.022e23*p["fissile"])*2.6e6/582*3600/lX
@@ -46,7 +58,8 @@ def solve(p, T=24.3, dt=.02, hold=True):
         f = lambda s: s*x/(s*x + cs*(1-s*x)); m = 24
         return 100/(1+hs)*sum((1 if i in (0,m) else 4 if i%2 else 2)*f(i/m) for i in range(m+1))/(3*m)
     v0 = void(.145); Tg = p["dTg"]; tau = 1.7e6*p["cp"]*Tg/(.055*3.2e9)/3600
-    if hold: pw, t8 = power, 23.95
+    if pw: pass
+    elif hold: pw = power
     else: pw, t8 = (lambda t: power(t if t < 12.9 else t+9.167)), 14.783
     out = []; n = round(T/dt); w = p["w_rod"]
     for k in range(n+1):
@@ -76,7 +89,23 @@ def at(ts, ys, t):
     i = min(max(bisect.bisect_left(ts, t), 1), len(ts)-1); a, b = ts[i-1], ts[i]
     return ys[i] if b == a else ys[i-1]+(ys[i]-ys[i-1])*(t-a)/(b-a)
 
+def cases():
+    """Runs with changed parameters, for tests/day.test.mjs to compare with Rumoca in WebAssembly."""
+    rnd = random.Random(26); out = []
+    ops = dict(T_first=(.5, 12), P_half=(800, 2400), t_resume=(12.9, 36), P_low=(0, 700), P_test=(0, 1000))
+    names = dict(xe="xeWorth", cp="cpg")
+    for i in range(14):
+        o = {k: round(rnd.uniform(*v), 3) for k, v in ops.items()} if i % 2 else {}
+        c = {k: rnd.uniform(*RANGE[k][:2]) for k in RANGE} if i > 1 else {}
+        if i == 0: o = {}
+        T = o.get("t_resume", 22.067)+2.2
+        y = solve({**NOM, **c}, T=T, dt=.01, pw=history(**o), t8=o.get("t_resume", 22.067)+1.883)
+        out.append(dict(set={f"core.{names.get(k, k)}": v for k, v in {**o, **c}.items()}, T=T, t=[k*.5 for k in range(int(T/.5)+1)],
+                        margin=[round(y[k*50][0], 3) for k in range(int(T/.5)+1)], xenon=[round(y[k*50][5], 4) for k in range(int(T/.5)+1)]))
+    json.dump(out, open(os.path.join(ROOT, "tests/day.cases.json"), "w"), separators=(",", ":"))
+
 def main():
+    cases()
     day, wi = rumoca("Day"), rumoca("DayWhatIf")
     mine, fine = solve(NOM), solve(NOM, dt=.01)
     diff = max(abs(at(day["t"], day["core.margin"], k*.02)-mine[k][0]) for k in range(len(mine)))

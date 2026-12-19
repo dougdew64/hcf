@@ -67,83 +67,98 @@
 // the rods came out. Steam pressure, feedwater swings and fuel burnup are left out.
 // Xenon's effect is strongest where the flux is highest, which one average flux misses.
 
+// The power history is given by five parameters whose defaults are the record, so that it can be changed. Any
+// parameter with both a min and a max can be changed on chapter 6's web page, which builds its controls from this
+// file. A changed run is the series' own reasoning, not an account of what happened.
+
 model Day "The margin, 01:06 on 25 April to the test, driven by the recorded power"
-  RbmkDayCore core(scenario = 1);
+  RbmkDayCore core;
   annotation(experiment(StartTime = 0, StopTime = 24.3));
 end Day;
 
 model DayWhatIf "Counterfactuals: the series' own reasoning, not an account"
-  RbmkDayCore logged(scenario = 1) "the recorded power; after 24.3 h, 200 MW continued, which did not happen";
-  RbmkDayCore no_hold(scenario = 2) "the reduction resumes at 14:00, not 23:10";
-  RbmkDayCore no_fall(scenario = 3) "the night's reduction stops at 700 MW, the planned power";
-  RbmkDayCore shut(scenario = 4) "the reactor is shut down at 00:28";
-  RbmkDayCore eps3(scenario = 5, orm0 = 26, helium = true) "INSAG-7 p. 77: from rated power and 26 rods, a fast cut to 250 MW; below 15 rods in about an hour";
+  RbmkDayCore no_hold(t_resume = 12.9) "the reduction resumes at 14:00, not 23:10";
+  RbmkDayCore no_fall(P_low = 700) "the night's reduction stops at 700 MW, the planned power";
+  RbmkDayCore shut(P_low = 0, P_test = 0) "the reactor is shut down at 00:28";
+  RbmkDayCore eps3(fastCut = true, orm0 = 26, helium = true) "INSAG-7 p. 77: from rated power and 26 rods, a fast cut to 250 MW; below 15 rods in about an hour";
   annotation(experiment(StartTime = 0, StopTime = 60));
 end DayWhatIf;
 
-function recordedPower "Thermal power, MW, t hours after 01:06 on 25 April 1986"
+function firstReduction "Share of the first reduction done, t hours after 01:06, as recorded (3200 to 1500 MW)"
   input Real t;
-  output Real p;
+  output Real f;
 algorithm
   if t < 0.5 then
-    p := 3200 - 400 * t / 0.5;
+    f := 400 * t / 0.5 / 1700;
   elseif t < 1.2 then
-    p := 2800 - 750 * (t - 0.5) / 0.7;
+    f := (400 + 750 * (t - 0.5) / 0.7) / 1700;
   elseif t < 2.1 then
-    p := 2050 - 100 * (t - 1.2) / 0.9;
+    f := (1150 + 100 * (t - 1.2) / 0.9) / 1700;
   elseif t < 2.68 then
-    p := 1950 - 350 * (t - 2.1) / 0.58;
+    f := (1250 + 350 * (t - 2.1) / 0.58) / 1700;
   elseif t < 3.12 then
-    p := 1600 - 100 * (t - 2.68) / 0.44;
-  elseif t < 22.067 then
-    p := 1500;
-  elseif t < 22.983 then
-    p := 1500 - 780 * (t - 22.067) / 0.916;
-  elseif t < 23.367 then
-    p := 720 - 220 * (t - 22.983) / 0.384;
-  elseif t < 23.387 then
-    p := 500 - 470 * (t - 23.367) / 0.02;
-  elseif t < 23.462 then
-    p := 30;
-  elseif t < 23.95 then
-    p := 30 + 170 * (t - 23.462) / 0.488;
+    f := (1600 + 100 * (t - 2.68) / 0.44) / 1700;
   else
-    p := 200;
+    f := 1;
   end if;
-end recordedPower;
+end firstReduction;
+
+function secondReduction "Power as a share of the day's, s hours after the reduction resumes, up to the fall (1500 to 720 to 500 MW)"
+  input Real s;
+  output Real f;
+algorithm
+  if s < 0 then
+    f := 1;
+  elseif s < 0.916 then
+    f := 1 - 780 * s / 0.916 / 1500;
+  else
+    f := (720 - 220 * (s - 0.916) / 0.384) / 1500;
+  end if;
+end secondReduction;
 
 model RbmkDayCore "Iodine, xenon, steam, fuel and graphite, and the rods' worth that balances them"
-  parameter Integer scenario = 1;
+  // What the operators and the grid did. The defaults are the record.
+  parameter Real T_first(unit = "h", min = 0.5, max = 12) = 3.12 "How long the first reduction takes";
+  parameter Real P_half(unit = "MW", min = 800, max = 2400) = 1500 "Power through the day";
+  parameter Real t_resume(unit = "h", min = 12.9, max = 36) = 22.067 "When the second reduction starts";
+  parameter Real P_low(unit = "MW", min = 0, max = 700) = 30 "Lowest power in the night";
+  parameter Real P_test(unit = "MW", min = 0, max = 1000) = 200 "Power the test is run at";
+  parameter Boolean fastCut = false "a fast cut from full power to 250 MW at the start, instead of all the above";
   parameter Boolean helium = false "keep the helium-nitrogen gas";
   parameter Real orm0 = 31 "margin at the start, rods";
+  // The reactor. Ranges are the uncertainty in each, explained in tools/day.py.
   parameter Real P_nom = 3200 "MW";
   parameter Real gI = 0.06;
   parameter Real gX = 0.003;
   parameter Real lI(unit = "1/h") = log(2) / 6.57;
   parameter Real lX(unit = "1/h") = log(2) / 9.10;
-  parameter Real fissile = 0.012 "fissile fraction of the uranium (estimate)";
+  parameter Real fissile(min = 0.009, max = 0.016) = 0.012 "Fissile share of the uranium, which sets how fast xenon burns";
   parameter Real perAtom = P_nom * 1e6 / 3.204e-11 / (190e6 / 238 * 6.022e23 * fissile) "fissions per second per fissile atom";
   parameter Real burn = perAtom * 2.6e6 / 582 * 3600 / lX "xenon burnup over decay, at full power";
+  parameter Real xeWorth(min = 0.85, max = 1.15) = 1 "Xenon's strength as an absorber, against our estimate";
   parameter Real nu = 2.42;
-  parameter Real c_void = 2.0e-4 "per percent void";
-  parameter Real alpha_f = -1.2e-5;
-  parameter Real alpha_g = 6e-5;
+  parameter Real c_void(min = 1.5e-4, max = 3e-4) = 2.0e-4 "Void coefficient, per percent of steam";
+  parameter Real alpha_f(unit = "1/K", min = -1.4e-5, max = -1.0e-5) = -1.2e-5 "Fuel temperature coefficient, per degree";
+  parameter Real alpha_g(unit = "1/K", min = 4.5e-5, max = 6.5e-5) = 6e-5 "Graphite temperature coefficient, per degree";
   parameter Real x_nom = 0.145;
   parameter Real h_sub = 5400 * 14 / 1505e3 / x_nom "subcooling per unit of steam, over latent heat";
-  parameter Real slip = 1.6;
+  parameter Real slip(min = 1, max = 2.5) = 1.6 "Steam's speed over water's";
   parameter Real cs = slip * 36.5 / 740;
-  parameter Real dTf = 600;
-  parameter Real dTg = 341;
-  parameter Real resist = 1.6 "thermal resistance of the graphite in nitrogen, over helium-nitrogen";
-  parameter Real gasTime(unit = "h") = 1.0 "time to change the gas (assumed)";
-  parameter Real tau_g(unit = "h") = 1.7e6 * 1644 * dTg / (0.055 * P_nom * 1e6) / 3600 "graphite time constant in helium-nitrogen";
-  parameter Real w_rod = 0.105 / 211 "one rod's reactivity";
+  parameter Real dTf(unit = "K", min = 450, max = 750) = 600 "Fuel above coolant at full power";
+  parameter Real dTg(unit = "K", min = 316, max = 366) = 341 "Graphite above coolant at full power";
+  parameter Real resist(min = 1, max = 1.8) = 1.6 "How well nitrogen insulates the graphite (1 means the gas is never changed)";
+  parameter Real gasTime(unit = "h", min = 0.5, max = 4) = 1.0 "Time to change the gas";
+  parameter Real cpg(unit = "J/(kg.K)", min = 1560, max = 1730) = 1644 "Graphite's heat capacity";
+  parameter Real tau_g(unit = "h") = 1.7e6 * cpg * dTg / (0.055 * P_nom * 1e6) / 3600 "graphite time constant in helium-nitrogen";
+  parameter Real w_rod(min = 0.0004, max = 0.00055) = 0.105 / 211 "One rod's worth of reactivity";
+  parameter Real P_fall = max(P_low, P_half * secondReduction(1.3)) "power just before the fall, MW";
   parameter Real X0 = (gI + gX) / (lX * (1 + burn)) "equilibrium xenon at full power";
   parameter Real void0 = 100 * (1 / (1 + h_sub)) * (1 / (1 - cs) - cs / (1 - cs) ^ 2 * log((cs + (1 - cs) * x_nom) / cs) / x_nom);
 
   Real I(start = gI / lI, fixed = true) "iodine-135, per unit of full-power fission rate";
   Real X(start = X0, fixed = true) "xenon-135, the same units";
   Real Tg(start = dTg, fixed = true) "graphite above coolant, K";
+  Real s "hours after the second reduction starts";
   Real P_MW "thermal power";
   Real n "power over rated";
   Real flowRel "core flow over nominal";
@@ -160,24 +175,27 @@ model RbmkDayCore "Iodine, xenon, steam, fuel and graphite, and the rods' worth 
   Real rods_graphite "the same, graphite temperature";
   Real margin "operational reactivity margin, rods";
 equation
-  P_MW = if scenario == 1 then recordedPower(time)
-    else if scenario == 2 then (if time < 12.9 then recordedPower(time) else recordedPower(time + 9.167))
-    else if scenario == 3 then max(700, recordedPower(time))
-    else if scenario == 4 then (if time < 23.367 then recordedPower(time) else 0)
-    else (if time < 0.02 then P_nom - (P_nom - 250) * time / 0.02 else 250);
+  s = time - t_resume;
+  P_MW = if fastCut then (if time < 0.02 then P_nom - (P_nom - 250) * time / 0.02 else 250)
+    elseif s < 0 then P_nom - (P_nom - P_half) * firstReduction(time * 3.12 / T_first)
+    elseif s < 1.3 then max(P_low, P_half * secondReduction(s))
+    elseif s < 1.32 then P_fall - (P_fall - P_low) * (s - 1.3) / 0.02
+    elseif s < 1.395 then P_low
+    elseif s < 1.883 then P_low + (max(P_low, P_test) - P_low) * (s - 1.395) / 0.488
+    else max(P_low, P_test);
   n = P_MW / P_nom;
   der(I) = gI * n - lI * I;
   der(X) = gX * n + lI * I - lX * X * (1 + burn * n);
   I_rel = I * lI / gI;
   X_rel = X / X0;
-  flowRel = if (scenario == 1 or scenario == 3) and time > 23.95 then 1.15 else if scenario == 2 and time > 14.783 then 1.15 else 1.0;
+  flowRel = if not fastCut and s > 1.883 then 1.15 else 1.0;
   x_out = x_nom * n / flowRel;
   x_b = max(x_out, 1e-4);
   void_pct = 100 * (1 / (1 + h_sub)) * (1 / (1 - cs) - cs / (1 - cs) ^ 2 * log((cs + (1 - cs) * x_b) / cs) / x_b);
   R = if helium or time < 2.65 then 1 else if time < 2.65 + gasTime then 1 + (resist - 1) * (time - 2.65) / gasTime else resist;
   tau_g * der(Tg) = dTg * n - Tg / R;
   T_graphite_C = 284 + Tg;
-  rods_xe = -burn * lX * (X - X0) / nu / w_rod;
+  rods_xe = -xeWorth * burn * lX * (X - X0) / nu / w_rod;
   rods_void = c_void * (void_pct - void0) / w_rod;
   rods_fuel = alpha_f * dTf * (n - 1) / w_rod;
   rods_graphite = alpha_g * (Tg - dTg) / w_rod;

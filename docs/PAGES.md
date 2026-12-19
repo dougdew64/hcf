@@ -11,16 +11,20 @@ first and sets the standard, so change this file when an iteration changes the s
    stop at each figure, so the listener can read the explanation and go on.
 4. **Figures where the narration needs them.** Each explains the mechanism, in a title that states the
    finding. An explorable one only where moving it teaches something.
-5. **"Can you trust the calculation?"** wherever there's a model: where it agrees with the record, where it
+5. **The model itself, to run** where there is one: sliders in the figures that ask a "what if", and a section
+   with every input. A changed run is drawn over the recorded one, with a sentence saying what changed.
+6. **"Can you trust the calculation?"** wherever there's a model: where it agrees with the record, where it
    doesn't, how it was verified, how uncertain it is, what it leaves out, what to use it for.
-6. **Sources:** every claim (from the chapter's sources table) and every figure, with each image's origin.
+7. **Sources:** every claim (from the chapter's sources table) and every figure, with each image's origin.
 
 ## Rules
 - Results of our own models are labeled "the series' own calculation" beside the result.
 - State a result only as strongly as the uncertainty runs allow. A difference is often firm when the level isn't.
 - The record is red, our model is ink, and a cause keeps its color on every page (`pages/src/hcf.css`:
   xenon violet, steam blue, graphite green, fuel orange).
-- Self-contained: no libraries, no network. Light and dark, phone and desktop. A table behind every plot.
+- A slider's range, default and description come from the `.mo` file: a parameter with a `min` and a `max` can be
+  changed. Plots redraw while a slider moves; the recorded result shows before the compiler has loaded.
+- Opens from disk: no server, no framework, no network. Light and dark, phone and desktop. A table behind every plot.
 - IAEA figures are never copied; values read from them by eye say so.
 
 ## Building one
@@ -29,7 +33,16 @@ tools/render.sh chapters/<name>.txt "<title>"     # the recording
 python3 tools/align.py chapters/<name>.txt        # sentence times -> pages/data/<name>.times.json
 python3 tools/day.py                              # the day model -> pages/data/day.json (chapters 6, 7)
 python3 tools/page.py <name>                      # pages/src/<name>.html -> pages/<name>.html
+npm install && npm run vendor                     # Rumoca for the page, and the model's parameters
+npm test                                          # the page's simulator against tools/day.py's solver
+npm run test:browser                              # the page in Firefox and Chromium, opened from disk
 ```
+Run `npm run vendor` again after changing a model; `tools/page.py` stops if it's stale.
+
+**How a live figure works:** `pages/src/live.js`. `simulator(source, model)` adds `pages/vendor/rumoca.js` when a live
+figure comes near, and starts a worker that compiles the model. `run(channel, changes, end, done)` sends a request; on
+each channel only the newest one waits, so dragging never builds a queue. `controls(...)` makes the sliders.
+
 Edit `pages/src/`, never `pages/*.html`. `tools/page.py` documents the marks a source file uses, and stops if
 a figure's paragraph has changed or the recording is older than the script's wording. Open the page from
-`pages/`, so that it finds `../audio/`; without the recording it still works as text and figures.
+`pages/`, so that it finds `../audio/`; without the recording, or the simulator, it still works as text and figures.

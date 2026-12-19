@@ -1,0 +1,55 @@
+import {test, expect} from "@playwright/test"; import fs from "node:fs";
+const page6 = new URL("../pages/ep2-ch06-the-test.html", import.meta.url).href;
+const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
+const open = async (page, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(page6); return errors; };
+const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
+const drag = (page, name, v) => page.evaluate(([n, v]) => { const e = document.getElementById("lab").querySelector(`[id="c-core.${n}"]`); e.value = v; e.dispatchEvent(new Event("input")); }, [name, v]);
+const margin = async page => +(await page.locator("#res b").first().textContent()).replace("\u2212", "-");
+
+test("the compiler loads only when a live figure is near, then the page's run matches the stored one", async ({page}) => {
+  const errors = await open(page);
+  expect(await page.locator("body").getAttribute("data-sim")).toBe("idle");
+  await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  await page.click("#reset"); await expect(page.locator("#sL")).toContainText("Simulated in");
+  expect(await margin(page)).toBe(Math.round(D.day.m.at(-1)));
+  expect(errors).toEqual([]);
+});
+test("a question re-runs the model and redraws the plots", async ({page}) => {
+  const errors = await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  const before = await page.locator("#lM").innerHTML();
+  await page.click("text=No call from the grid"); await expect(page.locator("#res")).toContainText("fewer than");
+  expect(await margin(page)).toBe(Math.round(D.nohold.m.at(-1)));
+  expect(await page.locator("#lM").innerHTML()).not.toBe(before);
+  await page.click("text=Stop at 700 MW"); await expect(page.locator("#res")).toContainText("more than"); expect(await margin(page)).toBeGreaterThan(11);
+  await page.click("#reset"); await expect(page.locator("#res")).toContainText("as it happened. At the test");
+  expect(errors).toEqual([]);
+});
+test("dragging fast ends on the last value", async ({page}) => {
+  const errors = await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  for (let i = 0; i < 25; i++) await drag(page, "t_resume", 14 + i * .8);
+  await expect(page.locator("#lM")).toContainText("at the test"); await page.waitForTimeout(1200);
+  const fast = await page.locator("#res").innerHTML();
+  await drag(page, "t_resume", 20); await page.waitForTimeout(600); await drag(page, "t_resume", 14 + 24 * .8); await page.waitForTimeout(900);
+  expect(await page.locator("#res").innerHTML()).toBe(fast); expect(errors).toEqual([]);
+});
+test("the uncertain constants reach the model, and keep the record on the plot", async ({page}) => {
+  await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  await page.click("#more summary"); await drag(page, "c_void", 3e-4);
+  await expect(page.locator("#res")).toContainText("worst miss"); expect(await margin(page)).toBe(1);  // 0.9 in Node and in tools/day.py
+  await expect(page.locator("#dotkey")).toBeVisible(); await drag(page, "P_low", 300); await expect(page.locator("#dotkey")).toBeHidden();
+});
+test("the figures in the narration run too, by keyboard", async ({page}) => {
+  const errors = await open(page); await page.locator("#hold").scrollIntoViewIfNeeded(); await ready(page);
+  const h = page.locator('#cH input'), before = await page.locator("#fH").innerHTML(); await h.focus(); for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#fH")).not.toContainText("From 14:00"); expect(await page.locator("#fH").innerHTML()).not.toBe(before);
+  const x = page.locator("#cX input"); await x.focus(); await page.keyboard.press("ArrowRight"); await expect(page.locator("#fX path")).toHaveCount(4); expect(errors).toEqual([]);
+});
+test("without the simulator the page still reads, and says so", async ({page}, testInfo) => {
+  const alone = testInfo.outputPath("alone.html"); fs.copyFileSync(new URL(page6), alone);
+  const errors = []; page.on("pageerror", e => errors.push(String(e))); await page.goto("file://" + alone);
+  await page.locator("#lab").scrollIntoViewIfNeeded(); await expect(page.locator("#sL")).toContainText("npm run vendor"); await expect(page.locator("#lM path")).toHaveCount(1); expect(errors).toEqual([]);
+});
+for (const [w, h] of [[390, 800], [820, 1000], [1280, 860]]) test(`nothing widens the page at ${w}`, async ({page}) => {
+  await page.setViewportSize({width: w, height: h}); await open(page); await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
