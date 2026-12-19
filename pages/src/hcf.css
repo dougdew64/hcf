@@ -21,11 +21,12 @@ svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-si
 header{background:var(--hero);color:#f2f4f4;color-scheme:dark;padding:26px 0 34px}
 header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
 header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
-@media(min-width:980px){.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}header .leads .lead{font-size:17.5px;line-height:1.5}}
+
 .film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}
+@media(min-width:980px){.leads{columns:2;column-gap:44px;margin-bottom:.6em}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
 header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
 .scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px;align-items:end;margin:0 0 12px}
-.scene .say{font-size:18px;line-height:1.45;min-height:4.4em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}
+.scene .say{font-size:18px;line-height:1.45;min-height:7.7em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}
 .gauges{display:flex;gap:22px;margin:0}.gauges div{width:116px}.gauges dt{font-size:14px;color:var(--muted)}.gauges dd{margin:0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gauges i{display:block;height:6px;border-radius:3px;background:#454c50;margin-top:4px;overflow:hidden}.gauges i::before{content:"";display:block;height:100%;width:calc(var(--v)*100%);background:var(--c)}
 @media(max-width:820px){.scene{grid-template-columns:minmax(0,1fr)}.scene .say{min-height:7.4em}.gauges div{flex:1;width:auto}}

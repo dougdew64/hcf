@@ -38,7 +38,11 @@ night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
   gave the reactor time to burn away the extra xenon, which let the operators insert rods again" (Doug,
   2026-12-19).
 - **Make every pronoun's noun unmistakable.** If "they" or "it" could mean two things, or its noun is a sentence
-  back, repeat the noun: the operators, the rods, the xenon (Doug, 2026-12-19).
+  back, repeat the noun: the operators, the rods, the xenon (Doug, 2026-12-19). A label on a drawing has no
+  pronouns at all. `python3 tools/pronouns.py <chapter or page>` lists every sentence to check.
+- **Give each actor only the powers that actor had, and name the means** (Doug, 2026-12-19). The grid controller can
+  refuse a reduction; the operators hold the power; the regulators move the rods. Not "the operators lowered the
+  power" alone, the first time, but how.
 - **Engineering precision.** Say what quantity changes, in which direction, by how much and for how long, and by
   what mechanism. Not "a shutdown would first push the wrong way" but "an emergency shutdown would make the
   reactivity higher, not lower, for about its first eight seconds" (Doug, 2026-12-19). Then check the precise

@@ -114,3 +114,10 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Water about 3 degrees below boiling; a small power rise could make much more steam in the lower core than in the upper | Annex I, 1-4.6.1, p. 64 |
 | The void coefficient "significantly enhanced" the power rise, because the inlet water was so near boiling | Annex II, II-2.5.3, p. 121 |
 | That none of the three models reproduced the real excursion | Annex II, II-2.5.3, p. 121 (on the page, not in the narration) |
+
+## Added 2026-12-19: how the power was lowered
+| Claim | Source |
+|---|---|
+| The operators lower the regulators' target; the regulators insert rods | Annex I, 1-4.7.1, p. 71, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. 103 (the control system "automatically maintains the preset power level"); NUREG-1250, section 2.4 (the automatic regulating rods hold the power) |
+| Less than a tenth of one rod's worth | **The series' own calculation:** a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and lambda 0.08 per second (`models/Night.mo`), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded. |
+| The half-power operation was one reason the planned power could not be reached | INSAG-7, 5.2.2, p. 19 |

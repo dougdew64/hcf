@@ -55,7 +55,7 @@ function simulator(source, model) {
 
 // The line that says what the simulator is doing.
 function simStatus(el, sim) {
-  const say = {idle: "", loading: "Loading the simulator\u2026", ready: "", failed: "The simulator stopped: ", missing: "The simulator isn\u2019t beside this page, so these controls do nothing. Run npm run vendor to make it."};
+  const say = {idle: "", loading: "Loading the simulator\u2026", ready: "", failed: "The simulator stopped: ", missing: "The simulator isn\u2019t beside this page, so the sliders do nothing. To build the simulator, run npm run vendor."};
   sim.watch((s, n) => { el.textContent = s === "failed" ? say.failed + n : say[s]; document.body.dataset.sim = s; });
 }
 

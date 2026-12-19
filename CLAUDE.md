@@ -35,6 +35,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **After editing a script:** `python3 tools/check.py chapters/<file>.txt` (hyphenated ordinals
   like twenty-fifth are flagged but acceptable), then add a dated "Revised" note to the chapter's
   sources table, then re-render. If the chapter has a page, run `tools/align.py` and `tools/page.py` too.
+- **Before recording or building:** `python3 tools/pronouns.py <script or pages/src/page>`, and check each pronoun's noun.
 - **After editing a model a page uses:** `npm run vendor`, `tools/day.py`, `tools/page.py`, `npm test`, `npm run test:browser`.
 - **Rendering:** `tools/render.sh chapters/<file>.txt "How Chernobyl Failed. Episode X. Chapter Y. Name"`
   (Alan voice only), then `tools/stale.sh` until it reports all recordings current. Check a doubtful

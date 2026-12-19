@@ -6,7 +6,7 @@ set -euo pipefail
 root=$(dirname "$(dirname "$(readlink -f "$0")")")
 script=$(readlink -f "$1"); title=$2
 voice=en_GB-alan-medium
-start=$(date +%s)   # the recording carries this time, so an edit made while it renders shows as stale
+start=$(date +%s.%N)   # the recording carries this time, so an edit made while it renders shows as stale
 out=$("$HOME/dev/audio/render.sh" "$script" "$voice" "$title")
 touch -d "@$start" "$out"
 mv "$out" "$root/audio/"

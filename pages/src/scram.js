@@ -30,14 +30,14 @@ function rodView(svg, o = {}) {
   const N = "http://www.w3.org/2000/svg", make = (n, a, p = svg) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
   let parts = null, last = null;
   function build() {
-    const W = svg.clientWidth || 420, H = typeof o.h === "function" ? o.h(W) : o.h ?? 150, gut = o.labels && W > 720 ? 190 : 0, cw = W - gut, top = Math.round(H * .13), k = (H - top) / 7, w = cw / COLS, pad = w * .17;
+    const W = svg.clientWidth || 420, H = typeof o.h === "function" ? o.h(W) : o.h ?? 150, gut = o.labels && W > 720 ? 206 : 0, cw = W - gut, top = Math.round(H * .13), k = (H - top) / 7, w = cw / COLS, pad = w * .17;
     svg.textContent = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
     make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--d-core)"});
     const haze = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--xenon)", opacity: 0});
     const cols = Array.from({length: COLS}, (_, i) => ["water", "gr", "low", "rod"].map(c => make("rect", {x: i * w + pad, width: w - 2 * pad, y: 0, height: 0, fill: `var(--d-${c})`})));
     const glow = make("rect", {x: 0, y: top + 5.75 * k, width: cw, height: 1.25 * k, fill: "var(--alarm)", opacity: 0});
     make("line", {x1: 0, x2: cw, y1: top, y2: top, stroke: "var(--ink)", "stroke-width": 1.5});
-    if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below it", "1.25 meters, the culprit"]]) {
+    if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
       const yy = y ? top + y * k : top * .45; make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"});
       const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}); u.textContent = b; }
     }
