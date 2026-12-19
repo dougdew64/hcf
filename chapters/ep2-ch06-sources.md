@@ -49,3 +49,24 @@ Revised 2026-12-17 after a fact-check: times scoped to "up to the explosion" (ch
 
 ## Revised 2026-12-18
 A reminder of what the margin is was added after the first figure (31 rods): INSAG-7 §2.5, p. 6; §4.2, p. 14 (as in chapter 3).
+
+## Revised 2026-12-19
+The chapter now explains why the margin fell and recovered, and what "setting the stage" means for the rods. A sentence that repeated the one before it (on the emergency cooling) was removed, and the history of the tests was shortened to stay within 1,800 words. Claims 11, 20 and 24, the detail in 23 on the 12 automatic rods and the silent procedures, and 30's "about eleven hours" and 33 are no longer in the narration.
+
+The old text said the delay left a reactor "whose neutron absorbers were still moving". The margin record says otherwise: it was recovering through the delay.
+
+| # | Claim | Source |
+|---|---|---|
+| 35 | ORM below 26 rods at around 03:00, at about 2000 MW | Annex I, 1-4.7.1, p. 71 |
+| 36 | Xenon as the cause of the 07:10 margin | GRS-121, p. 40 ("because of instationary xenon poisoning") and Appendix, p. 161 |
+| 37 | At steady power, reactivity lost must be given back by withdrawing rods | GRS-121, "Operational Reactivity Margin" (rods withdrawn "upon changes of the load, e.g. for compensating xenon poisoning") |
+| 38 | Iodine-135 decays into xenon-135; about 95% of xenon comes that way; after a power cut xenon rises, then falls | DOE-HDBK-1019/2-93, module 3, pp. 35-36, 40-41 |
+| 39 | Steam adds reactivity; hot graphite adds it; cooler fuel gives it back | Annex II, Table II-I, p. 105: void +2.0e-4 per %, graphite +6e-5 per degree, fuel -1.2e-5 per degree |
+| 40 | Three causes, not one; xenon peaked in the morning and decayed through the delay | **The series' own calculation**, `models/Day.mo`, checked by `tools/day.py`; labeled so in the narration |
+| 41 | ORM 16.8 rods at 15:20; 26 at 23:10 | Annex I, Table I-I, p. 53 |
+| 42 | ORM restored almost to its initial value by 22:00 | Annex II, II-2.5.1, p. 116; Fig. II-4, p. 117 |
+| 43 | In the second reduction xenon rose, steam almost vanished, graphite cooled | Annex I, 1-4.6.1, pp. 63-64 (xenon); INSAG-1 Table I ("Calculated core average void is now zero", 01:19:30); NUREG-1250 section 5 (steam collapse); DOE/NE-0076, p. 3-2 ("cooling of the reactor core"). That the graphite was what cooled is **the series' own reasoning**. |
+| 44 | ORM 6 to 8 rods at 01:22:30 | Annex II, Table II-III, p. 113; Annex I, p. 65 (8 rods) |
+| 45 | 30 rods is about 100 rods each lowered to 1.4 m; the scram at 30, 15 and 7 rods | Annex I, 1-3.3, p. 39 |
+| 46 | Water column under the displacer of a withdrawn rod | INSAG-7, 2.2, p. 4 |
+| 47 | The designers "did not inform the operating personnel" of the danger of a low ORM | Annex I, 1-4.8, p. 81 |

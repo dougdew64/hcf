@@ -44,3 +44,13 @@ Abbreviations as in `ep2-ch06-sources.md`. **DOE handbook**: US Department of En
 
 
 Revised 2026-12-17 after a fact-check: xenon after a power cut now cited to the local DOE-HDBK-1019/2-93 p. 40 ("roughly 7 to 8 hours") in sources/doe/v2.txt, replacing the commercial mirror; 07:10 margin fall attributed to xenon by GRS-121 p. 40 ("instationary xenon poisoning"); "Anatoly" removed (INSAG-7 p. 11 gives "A.S. Dyatlov"); GRS-121 p. 41 on the prohibited restart added; LAC transfer at about 500 MW no longer implied to be forced by the 10% limit.
+
+## Revised 2026-12-19
+Xenon was given as the only cause of the lost reactivity. Two US reports name others, so the chapter now gives all three, and "In other words, xenon" is gone: INSAG-7 5.2.2, p. 19, says only "reactor conditions". The day's margin (claims 4 and 5) moved to chapter 6. The oral origin of INSAG-1's 700 MW statement (claim 27) and claim 19's detail were cut for length.
+
+| # | Claim | Source |
+|---|---|---|
+| 33 | The steam's collapse took reactivity away and, with xenon, prevented the return to 700-1000 MW | NUREG-1250 (1987), section 5, item (5) after p. 5-6 |
+| 34 | Rods withdrawn for xenon "and reactivity loss due to the cooling of the reactor core" | DOE/NE-0076 (1986), p. 3-2 |
+| 35 | Xenon cost fewer rods than steam or cooling; most of its rise was still to come | **The series' own calculation**, `models/Day.mo` and `tools/day.py`; labeled so in the narration. One average core: it can't show that xenon was heaviest in the middle. |
+| 36 | About an hour from the fall to the accident; xenon peaks about 10 to 11 hours after a shutdown | Annex I, Table I-I, pp. 53-54; DOE-HDBK-1019/2-93, module 3, p. 38 |
