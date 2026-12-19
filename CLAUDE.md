@@ -53,6 +53,10 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   and one simulation chapter. Chapter 9 (the last minute) has its model already; chapter 4 (the
   positive scram) is the strongest demonstration but needs a two-axial-zone model with each rod's
   water column tracked, which would also make chapter 19's question computable.
+- **Open thread: xenon in chapters 6 and 7, and chapter 6's page** ([docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)).
+  INSAG-7 Fig. II-4 shows the margin recovering during the hold, not falling; a proposed `models/Day.mo`
+  would drive the iodine-xenon equations with the day's power history and validate against Fig. II-4.
+  Page design notes for other chapters go in `docs/pages/` too.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
   *VVUQ in Context*, the narrated accident-report tool (learning first from the US Chemical Safety
   Board's videos), and closing a VVUQ experience gap. Doug will consolidate them soon.
