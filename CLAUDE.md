@@ -11,7 +11,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 ## Every session
 1. Read [DECISIONS.md](DECISIONS.md) and the **State** section below.
 2. Use `date` for today's date.
-3. Commit each piece of work as it lands. No remote yet: don't create one unless Doug asks.
+3. Commit each piece of work as it lands. The repository is public (github.com/dougdew64/hcf), and a push to `main`
+   publishes the site, so push only when Doug asks.
 
 ## Craft
 - **Verify, never recite.** Every fact in a chapter, a page or a document comes from a source read
@@ -26,7 +27,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   Mechanism, not analogy. Answer first, then the reason.
 - **Documents Doug reads are HTML** (self-contained, contents list, light and dark themes, like
   `docs/STUDY.html`); working files can be Markdown.
-- **Nothing private in this repository.** It may become public: no employers, no career, no personal
+- **Nothing private in this repository.** It is public: no employers, no career, no personal
   details. Nothing from US Navy or naval reactor knowledge (`docs/STYLE.md`).
 
 ## The series
