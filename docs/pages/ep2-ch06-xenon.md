@@ -89,7 +89,13 @@ Placed at "setting the stage", for pausing the narration:
   4. The axial flux shapes of Fig. II-5, redrawn (IAEA figures are copyrighted; the data can be redrawn).
 - **Diagrams:** the core in elevation at a few moments (01:06, 07:10, 22:00, 01:22), rods drawn by
   how far in they are. No per-rod positions are known before 01:22, so these are schematic and say so.
-- Chapter 7's page shares the model and plots, and zooms into 23:10 to 01:23.
+- Chapter 7's page shares the model and plots, and zooms into 23:10 to 01:23. **The point to show
+  there** (discussed 2026-12-19): the first reduction was full to half, and its xenon had all morning to
+  rise, peak and begin decaying before the hold. The second was nearly a shutdown (about 30 MW at
+  00:28), so its peak would have come many hours later (the DOE handbook: about 10 to 11 hours after a
+  shutdown); the accident came less than an hour after the fall, while xenon was still in the early,
+  steep part of its rise. A plot: the xenon the operators were fighting, with its continuation had the
+  reactor been shut down at 00:28 (the series' own model, labeled).
 
 ## The model (proposed): `models/Day.mo`
 
