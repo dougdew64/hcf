@@ -1,0 +1,72 @@
+# Decisions
+
+**Purpose:** the project's settled decisions, each with its reason and date. **Status:** record:
+append new decisions; when one changes, mark the old entry superseded in the same commit.
+**Read when:** before changing the series, its rules, the repository's layout or its plans.
+
+"Doug" marks Doug's decisions; "Claude" marks decisions Claude made while doing the work, which
+Doug can overrule.
+
+## The project
+
+- **The audience is Doug alone** (Doug, 2026-12-19). The project is personal education, like HRW:
+  public so it can be seen, never a product. No users to serve, no features for others; don't
+  propose productizing it.
+- **HCF is one accident report, the first** (Doug, 2026-12-19). The larger idea is a tool that
+  generates accident reports combining voice narration, diagrams, video, simulation plots and
+  walks; HCF would be one of its reports. See `docs/STUDY.html`, "A possible tool".
+- **Extract the tool from reports; don't design it first** (Claude, 2026-12-19). One example can't
+  show what's general. Finish HCF as a report with pages, then build a deliberately different
+  second report (Columbia or Challenger); the tool is what the two share.
+- **A web page for each narration** (Doug, 2026-12-19): the narration's prose, with the images,
+  diagrams and Modelica simulations it needs. About six chapters need simulations (3, 4, 7, 8, 9,
+  19); others need diagrams (2, 4, 16, 18); the rest are prose, timelines and sources.
+- **Learn from robot-risk-lab's ideas, not its code** (Doug, 2026-12-19). What carries over: Rumoca
+  run off the page's main thread (a web worker), uncertain inputs as distributions swept, and a
+  credibility statement beside every result (NASA-STD-7009B there). Code is not shared, so
+  Rumoca versions needn't match.
+- **Brainstorming mode** (Doug, 2026-12-19). The study ideas (`docs/STUDY.html`) and related notes
+  will be consolidated soon, when Doug says; until then capture ideas where he asks, and don't
+  reorganize them.
+- **Weapons history: only the published, declassified record** (Claude, 2026-12-19, recorded in
+  `docs/STUDY.html`): the Los Alamos Primer, Rhodes, the Smyth report, the physics of criticality
+  and reactors. Nothing on weapon design beyond that; nothing on defense systems.
+
+## The series
+
+- **One voice: Piper's en_GB-alan-medium, only** (Doug, 2026-12-17). It alone said RBMK correctly,
+  and its serious tone suits the subject.
+- **Every fact from a public source, cited; inference labeled in the narration** (Doug, 2026-12-17).
+  The rules are in `docs/STYLE.md`.
+- **Models are accounts of what happened** (Doug, 2026-12-17): "I want an account of the Chernobyl
+  disaster, not a description of a hypothetical push or of a hypothetically regulated system."
+  Every input of `models/Night.mo` is recorded or published, and cited in the file.
+- **Titles: "How Chernobyl Failed. Episode X. Chapter Y. Name"** (Doug, 2026-12-18); the
+  introduction is "How Chernobyl Failed. Episode one. Introduction". `tools/render.sh` adds the
+  voice name to the title tag.
+- **Chapter 19, "No safe way out", is over the 1,800-word limit (about 2,000)** (Doug, 2026-12-18):
+  it carries the most lessons for a safety engineer. The old chapter 19 became chapter 20.
+- **"Margin" means only the operational reactivity margin** (Claude, approved by Doug, 2026-12-18).
+  Defined in chapter 3 as the negative reactivity all the rods in the core put in, counted in rods'
+  worth. The words "hold back" and "reserve" were removed from chapters 3, 6, 11, 16, 19 and 20,
+  because they suggest shutdown capacity; INSAG-1's word "reserve" is quoted once in chapter 11 as
+  its word. Subcooling is never called a margin ("barely below boiling").
+- **Chapter 4 gives the 1.25 m figure** (Doug, 2026-12-18): only the first 1.25 m of a rod's travel
+  (about three seconds) adds reactivity, from INSAG-7 Fig. 1 and Annex II Fig. II-13.
+
+## The repository
+
+- **Moved from `~/dev/audio/hcf` to `~/dev/hcf` and made a git repository** (Doug, 2026-12-19).
+  Local only; no GitHub remote until Doug asks.
+- **Recordings stay out of git** (Claude, 2026-12-19): about 350 MB, rebuilt from the scripts with
+  `tools/render.sh`.
+- **The reference library stays out of git** (Claude, 2026-12-19): mostly copyrighted (IAEA,
+  UNSCEAR, GRS). Each document is cited with its URL in the chapters' sources tables, so the
+  library can be rebuilt.
+- **Piper stays in `~/dev/audio`** (Claude, 2026-12-19): it's shared; `tools/render.sh` calls
+  `~/dev/audio/render.sh` and moves the result into `audio/`.
+- **Images: only ones the repository may hold** (Claude, 2026-12-19). US government works are
+  generally public domain; IAEA figures, INSAG-7's included, are copyrighted and get redrawn. Each
+  page's sources table records every image's origin and license.
+- **Before going public, rework `docs/STYLE.md`** (Claude, 2026-12-19): it describes the listener
+  personally. Public documents describe the project, not its author.

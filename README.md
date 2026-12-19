@@ -17,6 +17,7 @@ It exists for its author's own education. It is public so it can be seen, not as
 | `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), and the study ideas (`STUDY.html`) |
 | `tools/` | Checking scripts and rendering recordings |
 | `sources/` | The local reference library (not in the repository; see `sources/README.md`) |
+| `DECISIONS.md`, `CLAUDE.md` | The settled decisions, and how Claude works here |
 
 ## What comes next
 
