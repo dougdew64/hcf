@@ -1,0 +1,39 @@
+# How Chernobyl Failed — the writing rules for every chapter
+
+The series is heard, not read: a commute, about an hour per episode, a British male text-to-speech
+voice (Piper, en_GB-alan-medium). The listener is Doug: a former naval nuclear propulsion plant
+operator (so general reactor physics can move quickly: fission, neutrons, moderation, reactivity,
+delayed neutrons, decay heat need only a one-sentence reminder), and an engineer who is studying how
+controlled systems fail. What must be explained fully is everything specific to the RBMK, to the
+night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
+
+## Facts
+- **Every fact comes from a public source, cited in the chapter's sources file.** No fact from
+  memory. If a source can't be found, leave the fact out.
+- **Nothing from US Navy or naval reactor knowledge.** Comparisons with pressurized-water reactors
+  use only public, general facts about commercial plants (Three Mile Island, the Kemeny report).
+- **Where sources disagree, or the fact is uncertain, say so in the narration** ("the report says",
+  "estimates differ"). INSAG-7 itself says it is not known for certain what started the excursion.
+- **INSAG-7** (IAEA Safety Series No. 75-INSAG-7, 1992) is the main source: its text is
+  `sources/insag7.txt` (from `sources/insag7.pdf`). Cite it by section or page.
+
+## Writing for the ear
+- Plain sentences, mostly short. One idea per sentence. No parentheses, no footnotes, no lists read
+  aloud as lists unless they are short and introduced ("three things happened").
+- **No colons, no semicolons, no dashes.** Use a period. Fragments after a period are fine.
+- **No abbreviations with periods.** Write RBMK, INSAG, IAEA as plain capitals; spell out anything
+  the listener might not know the first time ("the International Atomic Energy Agency, the IAEA").
+- **Numbers as a speaker says them**: "one thousand six hundred and sixty-one channels", "twenty-three
+  minutes and forty seconds past one", "seven percent". Units spelled out ("megawatts", "meters").
+- Define every term the first time it appears. Repeat key ideas; the listener can't scroll back.
+- Each chapter opens with its title line, like `How Chernobyl Failed. Episode one. Chapter one. Why it was built that way.`,
+  then a sentence or two linking to what came before; it closes with a short recap and a one-line
+  pointer to the next chapter.
+- About 1,500 to 1,800 words (eleven to thirteen minutes at the voice's pace).
+- No analogies unless labeled as one. Mechanism, plainly.
+- Name no employer of Doug's and say nothing about his career. The series is about Chernobyl.
+
+## Files
+- Chapter script: `chapters/epN-chNN-short-name.txt` (plain text, the words to be spoken only).
+- Sources: `chapters/epN-chNN-sources.md`: each factual claim in the chapter, in order, with its
+  source and section, page or URL. Note anything stated with less than full confidence.

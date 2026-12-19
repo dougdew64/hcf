@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning through the Manhattan Project and Chernobyl</title>
+<style>
+:root{--bg:#fdfdfb;--fg:#1f2328;--muted:#59636e;--line:#d8dee4;--head:#f3f4f2;--link:#0b5cad;--code:#eff1f3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16181c;--fg:#e6e8eb;--muted:#9aa4ae;--line:#33383f;--head:#20242a;--link:#6cb6ff;--code:#262a31}}
+:root[data-theme="dark"]{--bg:#16181c;--fg:#e6e8eb;--muted:#9aa4ae;--line:#33383f;--head:#20242a;--link:#6cb6ff;--code:#262a31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:1.3em;margin:2em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:1.1em;margin:1.6em 0 .4em}
+a{color:var(--link)}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.9em}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:.92em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--head)}
+nav{border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:0 0 1.5em;background:var(--head)}
+nav ul{margin:.3em 0;padding-left:1.1em}
+nav b{font-size:.9em;color:var(--muted)}
+li{margin:.2em 0}
+.src{font-size:.88em;color:var(--muted)}
+</style></head>
+<body><main>
+<nav><b>Contents</b><ul>
+<li><a href="#idea">The idea</a></li>
+<li><a href="#map">The map: subjects and where they appear</a></li>
+<li><a href="#vvuq">VVUQ: both are validation stories</a></li>
+<li><a href="#exercises">Possible first exercises</a></li>
+<li><a href="#book">A possible book: VVUQ in Context</a></li>
+<li><a href="#tool">A possible tool: accident reports that narrate</a></li>
+<li><a href="#gap">Closing the VVUQ experience gap</a></li>
+<li><a href="#boundary">The boundary</a></li>
+<li><a href="#reading">Reading</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></nav>
+
+<h1>Learning through the Manhattan Project and Chernobyl</h1>
+<p><strong>Purpose:</strong> math, science, engineering, simulation and VVUQ learned with the Manhattan Project and Chernobyl as the context.
+<strong>Status:</strong> reference: a map of ideas, not a schedule. <strong>Read when:</strong> choosing what to study or build next.
+Facts checked against the sources below on 2026-12-19.</p>
+<p><strong>The audience is Doug alone.</strong> Everything here, the reports, the book, the tool, is for personal
+education, the way HRW is a public repository built only for its author's learning. Not a product: no users to
+serve, no features for others. Where it is public, it is public so it can be seen, not so it can be used.</p>
+
+<h2 id="idea">The idea</h2>
+<p>Learn each subject by the question it answers in one of these two stories. Each piece of math then answers a
+question already worth asking: why did Hanford's first reactor shut itself down, why did a scram add reactivity,
+how do you trust a model you can't test? The episodes of How Chernobyl Failed supply the questions on the Chernobyl side.</p>
+
+<h2 id="map">The map: subjects and where they appear</h2>
+<div class="tw"><table>
+<tr><th>Subject</th><th>Where it appears</th><th>What it teaches</th></tr>
+<tr><td>Linear algebra</td>
+<td>Criticality. The neutron balance is an eigenvalue problem, Tφ = (1/k)Mφ. Only the largest eigenvalue is
+k-effective, and its eigenvector, the one with all positive entries, is the flux shape. The standard method of
+finding it is the power method, called outer or source iteration [13].</td>
+<td>Eigenvalues and eigenvectors with a physical meaning; why power iteration converges to the dominant one,
+and why it converges slowly when the second eigenvalue is close to the first.</td></tr>
+<tr><td>ODEs and stiffness</td>
+<td>Point kinetics: prompt neutron generations take about a millisecond or less, delayed neutrons arrive over seconds to about a minute.
+<code>models/Night.mo</code> already solves this system.</td>
+<td>Stiff systems, time scales, why the solver's step size matters.</td></tr>
+<tr><td>Coupled decay chains</td>
+<td>Hanford's B Reactor in September 1944 [1–3]; Chernobyl's xenon (episode 2, chapter 7).</td>
+<td>Bateman equations; equilibrium versus transient xenon; why xenon peaks hours after power drops.</td></tr>
+<tr><td>PDEs and spatial models</td>
+<td>Chernobyl's positive scram (episode 1, chapter 4). It happens in the bottom 1.25 m of the core, so a
+one-point model can't show it. It needs at least two axial zones.</td>
+<td>Discretizing space; when a lumped model stops being valid.</td></tr>
+<tr><td>Probability and Monte Carlo</td>
+<td>Invented at Los Alamos after the war. Ulam had the idea in 1946, with neutron diffusion as its first use.
+Von Neumann laid out a neutron diffusion calculation for Richtmyer in March 1947, and Metropolis named the method.
+The first runs were on ENIAC in 1948 [4].</td>
+<td>Random sampling as a solver; today the core tool of uncertainty quantification.</td></tr>
+<tr><td>Control and safety</td>
+<td>Chernobyl, episode 4, chapter 19: safe sets, reachability, a safety action that makes things worse.</td>
+<td>Invariant sets and reachability, with a real case; the HCSF material.</td></tr>
+<tr><td>Separation and cascades</td>
+<td>Oak Ridge. With no one sure which method could be built, three were pursued at once: electromagnetic
+(Y-12, the calutrons), gaseous diffusion (K-25) and liquid thermal diffusion (S-50). In the end the plants
+ran in series [7]. One diffusion stage enriches by at most √(352/349) ≈ 1.0043, the square root of the ratio of
+the UF₆ molecules' masses, so K-25 had 2,892 stages [8].</td>
+<td>Graham's law, cascade theory, engineering at industrial scale.</td></tr>
+</table></div>
+
+<h3>Hanford's xenon, in brief</h3>
+<p>B Reactor went critical at 10:48 p.m. on September 26, 1944 [1]. Its power fell within hours, and by the
+evening of the 27th it had shut down completely [2]. After it shut down, the xenon decayed, and the reactor started
+up again by itself [1]. John Wheeler identified the cause: iodine-135 decaying into xenon-135, which absorbs
+neutrons strongly [2]. Fermi's design had called for 1,500 process tubes; DuPont built 2,004. Loading the extra
+tubes added enough reactivity to override the xenon [2][3], and the reactor was running smoothly by November [3].
+<span class="src">(OSTI's page gives other dates, September 13 for the start of operations; the DOE fact sheet and the
+museum agree on the 26th.)</span></p>
+
+<h2 id="vvuq">VVUQ: both are validation stories</h2>
+<ul>
+<li><strong>The Manhattan Project validated with almost no computers.</strong> Hand calculation, then IBM punched-card
+machines, delivered in April 1944, which ran the implosion calculations [5]. Then Trinity, on July 16, 1945: a
+full-scale test of the plutonium implosion design, because doubt remained about whether it would work. Confidence
+in the uranium gun design was high, and it was never tested before it was used [6]. That's the basic validation
+decision: test where the model can't be trusted.</li>
+<li><strong>Chernobyl is a story of validation failures.</strong> The positive scram was found during the startup of
+Ignalina Unit 1 in 1983, and the design wasn't corrected (INSAG-7; episode 3, chapter 13). The official account
+was itself revised: INSAG-7 in 1992 replaced INSAG-1's 1986 account (episode 3, chapter 12).</li>
+<li><strong>Uncertainty quantification has a real target.</strong> The sources disagree on the power history of the
+last minute (episode 2, chapter 9). Reconstructing it, with stated uncertainty, from the recorded data is a UQ
+problem on real data.</li>
+</ul>
+
+<h2 id="exercises">Possible first exercises</h2>
+<p>Suggestions only; nothing here is scheduled.</p>
+<ul>
+<li><strong>Hanford's shutdown:</strong> the iodine and xenon equations coupled to point kinetics; find how many extra
+tubes' worth of reactivity overrides the peak.</li>
+<li><strong>k-effective by power iteration:</strong> a one-dimensional slab, discretized; watch the iterates converge
+to the positive eigenvector, and the convergence slow as the slab grows.</li>
+<li><strong>Monte Carlo against diffusion:</strong> neutrons random-walking through a slab, compared with the diffusion
+equation's answer; where they disagree, and why.</li>
+<li><strong>The positive scram:</strong> a two-axial-zone Chernobyl model with each rod's water column tracked, so that
+chapter 19's question (was there a safe way out?) becomes computable.</li>
+<li><strong>K-25's cascade:</strong> the number of stages from natural to weapons-grade enrichment, ideal and real.</li>
+</ul>
+
+<h2 id="book">A possible book: VVUQ in Context</h2>
+<p>An idea, not a decision. The model is <em>Calculus in Context</em>, by the Five College Calculus Project
+(Callahan, Cox, Hoffman, O'Shea, Pollatsek and Senechal; 1994–95, now free online). It grew out of a course
+already taught at Hampshire College, and it opens with a model, the SIR model of an epidemic, and brings in
+differential equations as the tools that model needs [14]. <em>VVUQ in Context</em> would do the same for math,
+science, engineering, computing and VVUQ, with the Manhattan Project and Chernobyl as the contexts. Each topic
+arrives as the answer to a question the history forces:</p>
+<ul>
+<li>Why did B Reactor shut itself down?</li>
+<li>Why was Trinity necessary, when the gun design was never tested?</li>
+<li>Why was the positive scram not corrected after Ignalina?</li>
+</ul>
+<p><strong>What would be new.</strong> VVUQ textbooks exist: Oberkampf and Roy, <em>Verification and Validation in
+Scientific Computing</em> (Cambridge, 2010; a second edition with uncertainty quantification added to the title,
+2025) [15], and Ralph Smith, <em>Uncertainty Quantification</em> (SIAM, 2014; second edition 2024), whose examples
+include nuclear power plant design [16]. As far as the publishers' descriptions show, they teach by engineering
+examples, not through one continuous historical case. Chernobyl offers what isolated examples can't: a model,
+the designers' understanding of their own reactor, that failed validation with real consequences, and the full
+record of how it happened.</p>
+<p><strong>Not an ordinary textbook: three layers.</strong></p>
+<ol>
+<li><strong>A fixed, sourced core:</strong> the narrative and its facts, every one cited, written as this series' chapters are.</li>
+<li><strong>Live models</strong> the reader runs and changes, as HRW's walkthroughs do; Rumoca already runs in the
+browser in robot-risk-lab.</li>
+<li><strong>Claude as the tutor,</strong> answering the reader's questions and debating the explanations.</li>
+</ol>
+<p><strong>The hard part is the third layer, and it fits the subject.</strong> A VVUQ book with an AI tutor has to
+apply VVUQ to the tutor. On the morning this page was written, three of Claude's statements from memory were
+corrected by the source check: when B Reactor restarted, who founded Monte Carlo, and why Oak Ridge pursued three
+methods. A reader alone would not have caught them. So the book needs a rule: the tutor's claims are checked against
+the sourced core, and anything beyond the core is marked unverified. The book would teach validation and practice
+it on itself.</p>
+<p><strong>How to start:</strong> not by writing a textbook. Do the <a href="#exercises">exercises</a> one at a time,
+and keep each as a model, a walkthrough and a short sourced write-up. Five or six of those are a book's first
+chapters, and they show whether the three layers work. <em>Calculus in Context</em> likewise grew from a course
+that was already being taught.</p>
+
+<h2 id="tool">A possible tool: accident reports that narrate</h2>
+<p>An idea, converging. Listening to the narrations makes the gap plain: they would teach far more with diagrams,
+simulation plots and walks beside them. The tool would be something like HRW, but its subject is how a system
+failed, not how a compiler works. It generates accident reports that are not dry, experts-only documents: voice
+narration, diagrams, video, simulation plots and walks, together. It is the engine for the
+<a href="#book">book</a>: the book is the content, the tool produces it.</p>
+
+<h3>Learn from the US Chemical Safety Board first</h3>
+<p>The CSB, the federal board that investigates chemical accidents, publishes narrated, animated videos of its
+investigations, most of them using animation to show what happened. Its YouTube channel holds over a hundred of
+them, with over 400,000 subscribers and over 70 million views; <em>Blowout in Oklahoma</em> alone has about 3.7 million.
+Industry uses them in safety training [17]. They prove the demand for accident reports people actually watch.
+Things to study in them:</p>
+<ul>
+<li>How the animation is sequenced against the narration: when a diagram appears, how long it stays, what is drawn first.</li>
+<li>How they show a process or physical mechanism to viewers who are not specialists.</li>
+<li>How they handle uncertainty and what the investigation could not establish.</li>
+<li>How a video relates to the written report it accompanies: what is left out, what is added.</li>
+<li>Their length and structure, and where the lessons come.</li>
+</ul>
+<p>What CSB's videos don't offer, and the tool would: a live model the viewer can run, and every claim linked to its source.</p>
+
+<h3>How it could work</h3>
+<ul>
+<li><strong>The narration script is the backbone.</strong> The series' chapters already are scripts. Cue markers in a
+script ("the rod diagram here", "plot power from 01:23:30 to 01:23:45 here") tell the tool what to show at that
+moment of the audio. HRW's walkthrough JSON already does a version of this: steps with text, chosen variables
+and time windows.</li>
+<li><strong>Sources are part of the report.</strong> Each claim links to its entry in the chapter's sources table. An
+accident report is an argument, and the reader can check it.</li>
+<li><strong>Validation is shown.</strong> Where the model can be compared with the record, as with INSAG-7's power and
+flow history, the report plots the model against the record with stated uncertainty: VVUQ applied to the report
+itself.</li>
+<li><strong>The output is an interactive web page,</strong> since walks and live models need interaction; a video is an
+export from it.</li>
+</ul>
+<p><strong>What's hard: the diagrams.</strong> Plots come from the model automatically; a good diagram of the RBMK rod
+and its water column takes judgment and drawing. Find out early how much a tool can generate and how much must be
+drawn by hand.</p>
+<p><strong>How to start:</strong> one chapter by hand before designing the tool. A chapter whose model already exists:
+<code>models/Night.mo</code> covers the last minute, so chapter 9. Narration, two or three plots, one diagram, one walk.
+What has to be done by hand shows what the tool must do. Chapter 4, the positive scram, would be the strongest
+demonstration, but needs the two-zone model first.</p>
+<p><strong>How the projects fit:</strong> How Chernobyl Failed supplies the story, HRW the machinery, How Controlled
+Systems Fail the analysis.</p>
+
+<h2 id="gap">Closing the VVUQ experience gap</h2>
+<p>The aim: use the tool to learn decades of accidents and their analyses, and keep the reports as evidence of
+what was learned. Two conditions make that work.</p>
+
+<h3>1. Reading about accidents is not VVUQ experience; doing VVUQ on them is</h3>
+<p>Reading analyses gives breadth: how systems fail, how investigators reason. VVUQ experience is the work itself:
+verifying a code against known solutions, validating a model against recorded data, quantifying what's uncertain.
+So each report carries its own model and its own VVUQ:</p>
+<ul>
+<li>the model of the event, and why that model;</li>
+<li>how it was verified (known solutions, convergence, conservation checks);</li>
+<li>how it compares with the record, with stated uncertainty;</li>
+<li>what can't be determined, and why.</li>
+</ul>
+<p>A report that only summarizes others' analyses is reading. A report with its own validated model is experience.</p>
+
+<h3>Choose accidents where validation was part of the failure</h3>
+<p>Each of these is a model or a design used outside the conditions where it had been validated: the central idea of VVUQ.</p>
+<div class="tw"><table>
+<tr><th>Accident</th><th>What went outside its validated range</th></tr>
+<tr><td>Columbia, 2003</td><td>Engineers judged the foam strike with Crater, a model validated for debris up to 3 cubic
+inches. The first estimate of the foam piece was 1,200 cubic inches, about 400 times larger. Within its limits Crater
+was conservative; outside them, the investigation board says, its precision was unknown, and "the use of Crater in
+this new and very different situation compromised NASA's ability to accurately predict debris damage" [18].</td></tr>
+<tr><td>Ariane 5 flight 501, 1996</td><td>The inertial reference system's software was practically the same as
+Ariane 4's. Ariane 5's early trajectory gave "considerably higher horizontal velocity values", a conversion to a
+16-bit integer overflowed, and both inertial systems stopped about 37 seconds into flight. The function that failed
+wasn't even needed after liftoff [19].</td></tr>
+<tr><td>Challenger, 1986</td><td>The coldest previous flight had a calculated O-ring temperature of 53 °F; Challenger
+launched at an air temperature of 36 °F. Thiokol's engineering recommendation was not to launch below 53 °F;
+Roger Boisjoly testified that "we should not fly outside of our data base, which was 53 degrees." Thiokol's management,
+calling the data "admittedly inconclusive", reversed and recommended launch, which the commission found was "at the
+urging of Marshall and contrary to the views of its engineers in order to accommodate a major customer" [20].</td></tr>
+<tr><td>Chernobyl, 1986</td><td>The positive scram was found at Ignalina in 1983 and not corrected (INSAG-7; episode 3,
+chapter 13). The reactor was then run at low power with a margin of about 7 rods, where the scram added
+reactivity, and the Soviet commission found grounds to think the designers had not assessed the scram from such
+states (episode 4, chapter 19).</td></tr>
+</table></div>
+
+<h3>2. The evidence is the judgment, not the tool's output</h3>
+<p>The same rule as HRW: Claude writes much of the code and text, and the work is evidence of the author's idea,
+design and direction. So each report has a short <strong>decisions and why</strong> section, recording what only the
+author contributed:</p>
+<ul>
+<li>the questions asked;</li>
+<li>which model was chosen, and why;</li>
+<li>what was accepted as validation, and what was rejected;</li>
+<li>where the sources, or Claude, were corrected.</li>
+</ul>
+<p>Examples from this series' first week: the displacer reasoning (partly right, and it led to the 1.25 m figure in
+chapter 4), and the question whether any safe way out existed, which became chapter 19.</p>
+
+<h3>Depth before speed</h3>
+<p>One report with a real validated model is worth more than ten summaries. Speed comes later, because the tool and
+the method carry over from one report to the next.</p>
+
+<h2 id="boundary">The boundary</h2>
+<p>On the weapons side, only the published, declassified history: the Los Alamos Primer, Rhodes, the Smyth report,
+and the physics of criticality and reactors. Weapon design beyond that public material is out of scope.
+Reactors, Hanford, Oak Ridge and Chernobyl are fully open, and most of the map is there.</p>
+
+<h2 id="reading">Reading</h2>
+<ul>
+<li>Richard Rhodes, <em>The Making of the Atomic Bomb</em> (1986; Pulitzer Prize for General Nonfiction, 1988 [10]).</li>
+<li>Rhodes, <em>Dark Sun: The Making of the Hydrogen Bomb</em> (Simon &amp; Schuster, 1995) [12].</li>
+<li>Rhodes, <em>Arsenals of Folly</em> (Knopf, 2007): chapter 1 is "To the Chernobyl Sarcophagus" [11].</li>
+<li>Rhodes, <em>Nuclear Renewal: Common Sense about Energy</em> (Viking, 1993, 144 pages), on nuclear power [12].</li>
+<li>Robert Serber, <em>The Los Alamos Primer</em>: the April 1943 lectures, report LA-1, declassified 1965, published
+with Serber's annotations by University of California Press in 1992 [9].</li>
+<li>Toru Sekimoto, <em>Nuclear Reactor Theory</em> (free textbook, Tokyo Institute of Technology): the eigenvalue
+problem and the power method [13].</li>
+<li>Roger Eckhardt, "Stan Ulam, John von Neumann, and the Monte Carlo Method", and Nicholas Metropolis, "The Beginning
+of the Monte Carlo Method", both in <em>Los Alamos Science</em> No. 15 (1987) [4].</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<p class="src">Read 2026-12-19. Where a fact rests on a search summary instead of the fetched page, it says so.</p>
+<ol class="src">
+<li>DOE, <em>The Manhattan Project: Making the Atomic Bomb</em> (text at <a href="https://www.atomicarchive.com/history/manhattan-project/p4s36.html">atomicarchive.com</a>):
+"With shutdown, the xenon decayed, neutron flow began, and the pile started up again." DOE,
+<a href="https://www.energy.gov/sites/default/files/2020/07/f76/B%20Reactor%20Fact%20Sheet%207.9%20Final.pdf">B Reactor fact sheet</a>: critical at 10:48 p.m., September 26, 1944.</li>
+<li>Atomic Heritage Foundation, <a href="https://ahf.nuclearmuseum.org/ranger/tour-stop/control-room/">B Reactor control room</a>:
+"By Wednesday evening, it had completely shut down"; Wheeler's iodine-to-xenon explanation; "Enrico Fermi said 1,500
+tubes was sufficient"; the extra tubes loaded and the reactor restarted.</li>
+<li>OSTI, <a href="https://www.osti.gov/opennet/manhattan-project-history/Processes/PlutoniumProduction/reactor-operations.html">Reactor operations</a>:
+2,004 aluminum tubes; "xenon-135, which absorbed neutrons and ended the chain reaction".</li>
+<li>Eckhardt, <a href="https://faculty.washington.edu/seattle/MC-2008/ulam-1.pdf">Los Alamos Science No. 15, p. 131</a>, quoting
+Ulam: "I immediately thought of problems of neutron diffusion and other questions of mathematical physics."
+Metropolis and Ulam, "The Monte Carlo Method", <em>J. Amer. Stat. Assoc.</em> 44(247):335–341, 1949 (citation from
+JSTOR metadata, not fetched). LANL's <a href="https://www.lanl.gov/media/publications/actinide-research-quarterly/1123-hitting-the-jackpot-the-birth-of-the-monte-carlo-method">Actinide Research Quarterly</a>
+ties the first use to the hydrogen bomb; Eckhardt ties von Neumann's 1947 plan to fission devices.</li>
+<li>OSTI, <a href="https://www.osti.gov/opennet/manhattan-project-history/Science/ParticleAccelerators/computer.html">Computing at Los Alamos</a>:
+IBM machines ordered September 1943, delivered April 4, 1944. Archer, <a href="https://arxiv.org/abs/2103.05705">arXiv:2103.05705</a>:
+the 601 Multiplying Punch did the bulk of the implosion calculations (search summary).</li>
+<li>OSTI, <a href="https://www.osti.gov/opennet/manhattan-project-history/Places/Other/trinity.html">Trinity</a>:
+"doubt remained about the plutonium implosion device's effectiveness"; "confidence in the uranium gun-type design
+was high". LANL, <a href="https://www.lanl.gov/media/publications/national-security-science/0720-why-wasnt-little-boy-tested">Why wasn't Little Boy tested?</a></li>
+<li>Atomic Heritage Foundation, <a href="https://ahf.nuclearmuseum.org/ahf/history/isotope-separation-methods">Isotope separation methods</a>:
+"completely unclear in 1940 and 1941 how to construct a satisfactory apparatus for gaseous diffusion"; Groves could
+"simultaneously pursue multiple speculative projects".</li>
+<li>OSTI, <a href="https://www.osti.gov/opennet/manhattan-project-history/Places/OakRidge/oak-ridge-k25.html">K-25</a>:
+"2,892 diffusion stages". The factor computed here: √(352/349) = 1.00429; real stages achieve less.</li>
+<li>University of California Press, <a href="https://www.ucpress.edu/books/the-los-alamos-primer/paper">The Los Alamos Primer</a>:
+"Though declassified in 1965"; "Published for the first time in 1992."</li>
+<li>Pulitzer Prizes, 1988, General Nonfiction (pulitzer.org refuses automated fetches; confirmed through
+<a href="https://en.wikipedia.org/wiki/1988_Pulitzer_Prize">Wikipedia's list</a>).</li>
+<li>Library catalog, <a href="https://library.usi.edu/record/342836">Arsenals of Folly table of contents</a> (search summary):
+"A rigid system 1. To the Chernobyl sarcophagus."</li>
+<li><a href="https://www.kirkusreviews.com/book-reviews/richard-rhodes/nuclear-renewal/">Kirkus, Nuclear Renewal</a>;
+<a href="https://www.publishersweekly.com/9780684824147">Publishers Weekly, Dark Sun</a>.</li>
+<li>Sekimoto, <a href="https://www.ne.titech.ac.jp/archive/coe21/eng/events/NuclReactorTheoryTextbook.pdf">Nuclear Reactor Theory</a>,
+§2-2-2-1, p. 83: "only the largest k<sub>n</sub> is the effective neutron multiplication factor"; "The most popular
+method to obtain k<sub>eff</sub> and φ is the power method."</li>
+<li><a href="https://www.science.smith.edu/~callahan/intromine.html">Calculus in Context</a> (free online);
+<a href="https://hampshire.edu/sites/default/files/2024-12/Front%20matter%20to%20Calculus%20in%20Context.pdf">front matter</a>:
+the Five College project, the Hampshire College course it grew from, the 1994 copyright. The SIR opening and the
+1995 date from search summaries.</li>
+<li>Cambridge University Press, <a href="https://assets.cambridge.org/97805211/13601/frontmatter/9780521113601_frontmatter.htm">Oberkampf and Roy, 2010</a>;
+<a href="https://prod-drupal.cambridge.org/im/universitypress/subjects/computer-science/scientific-computing-scientific-software/verification-validation-and-uncertainty-quantification-scientific-computing-2nd-edition">second edition, 2025</a> (search summary).</li>
+<li><a href="https://rsmith.math.ncsu.edu/UQ_TIA">Smith, Uncertainty Quantification (2014)</a> and
+<a href="https://rsmith.math.ncsu.edu/CS30/">second edition (2024)</a>; the nuclear example from
+<a href="https://www.mathworks.com/academia/books/uncertainty-quantification-smith.html">MathWorks' listing</a> (search summary).</li>
+<li>US Chemical Safety Board: <a href="https://www.csb.gov/videos/">its videos</a>;
+<a href="https://www.csb.gov/the-us-chemical-safety-and-hazard-investigation-board-youtube-channel-surpasses-400000-subscribers-marking-a-major-milestone-in-viewership-and-engagement/">the channel passes 400,000 subscribers</a>;
+<a href="https://www.csb.gov/csb-safety-video-reaches-one-million-views/">a video reaches one million views</a>;
+<a href="https://www.csb.gov/safety-video-animation-stills-/">animation stills</a>;
+<a href="https://losh.ucla.edu/wp-content/uploads/sites/37/2021/02/CSB-Guide.pdf">UCLA LOSH's guide to the videos</a>.
+Counts (over 100 videos, over 70 million views, Blowout in Oklahoma at 3.7 million) are from search summaries and change over time.</li>
+<li>Columbia Accident Investigation Board, <a href="https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf">Report, Volume I</a>
+(2003), §6.3 and its sidebar "The Crater Model": "designed and validated for projectiles up to 3 cubic inches";
+"1,200 cubic inches – 400 times larger"; "When used outside its validated limits, Crater's precision is" unknown;
+quotation as in the table. Read in the PDF.</li>
+<li>Ariane 5 Flight 501 Inquiry Board report (Lions, 19 July 1996), <a href="https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html">text</a>:
+"the early part of the trajectory of Ariane 5 differs from that of Ariane 4 and results in considerably higher
+horizontal velocity values"; the 16-bit overflow and the 36.7-second stop. ESA's <a href="https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report">press release</a>.</li>
+<li>Report of the Presidential Commission on the Space Shuttle Challenger Accident (1986),
+<a href="https://www.nasa.gov/history/rogersrep/v1ch5.htm">Volume 1, chapter 5</a> and
+<a href="https://www.nasa.gov/history/rogersrep/v2apph.htm">Volume 2, appendix H</a>: 36 °F at launch; STS 51-C's calculated
+O-ring temperature of 53 °F, "the coldest prior to STS 51-L" (appendix, search summary). Chapter 5, read in full:
+Boisjoly's testimony, "the data were admittedly inconclusive", and finding 4 on the reversal.</li>
+</ol>
+</main></body></html>

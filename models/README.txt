@@ -1,0 +1,54 @@
+Companion models for How Chernobyl Failed. Each opens in HRW:
+
+  cd ~/dev/rumoca/hrw/gpui
+  cargo run -- ~/dev/hcf/models/Night.mo
+
+The model declares its stop time, 50 seconds, in annotation(experiment(StopTime = 50)). If HRW
+does not yet read it, set the stop time to 50 seconds on the Simulation tab (the default is 2).
+
+Night.mo: Chernobyl Unit 4 from 01:23:00 to 01:23:50 on 26 April 1986. Time zero is 01:23:00, so
+t = 43 is 01:23:43. Every input is recorded or published, and cited at the top of the file. Two
+things are disputed in the sources, so the run carries six copies of the same core:
+  - the reactivity the emergency rods added in their first seconds: soviet (the Soviet curve as
+    the US DOE team read it), doe (the DOE team's own estimate), grs (the GRS curve of 1996);
+  - whether the power rose before the button: the plain copies stay at 200 MW (INSAG-7's Soviet
+    commission); the _rise copies rise from 200 MW at 01:23:31 to 336 MW at 01:23:40 (INSAG-1,
+    GRS-S-40).
+Each copy can be checked against the record, which says the power passed 530 MW at 01:23:43.
+
+  Plot the six P_MW (a log scale helps); the three rho_rods_dollars; and each copy's above_530MW,
+  prompt_critical and fuel_failed.
+
+When each copy passes 530 MW (rtol 1e-7 and 1e-9 agree; the range is over the sensitivity runs):
+
+  rods     power flat to the button     power rising to the button
+  soviet   41.8 s (41.6 to 42.0)        41.0 s (40.9 to 41.0)
+  doe      45.3 s (44.2 to 48.5)        41.6 s (41.4 to 41.9)
+  grs      43.7 s (43.5 to 43.9)        42.7 s (42.6 to 43.0)
+  record   01:23:43                     01:23:43
+
+What this says. The Soviet curve is too strong under either start: it passes 530 MW one to two
+seconds before the record. The GRS curve fits under either start. The DOE team's small value fits
+neither: with a flat start it is late, and it runs away at all only because its +0.5 thousandths is
+held after 3 s, ignoring the rods' later negative effect; with a rising start it is more than a
+second early. The peaks, 150 to 200 times rated power, come from a model that cannot fail and are
+not estimates.
+
+Sensitivity runs, each changing one assumed or uncertain number: steam response time 0.5 s and
+2 s (assumed 1 s); inlet subcooling 2 K and 4 K (INSAG-7: 3 K); the stand-in's gains halved; the
+fuel's full-power temperature rise 400 K (assumed 600 K). The steam response time moves the results
+most.
+
+What the model cannot do: it is one point, so it cannot show the power moving to the bottom of the
+core, or the hottest fuel, which fails first. Drum pressure is held constant. Until the button, a
+stand-in holds the power on its recorded or published course, because the model lacks what held it (rising
+pressure and the regulator's rods); without the stand-in the model runs away at 01:23:29, which the
+record rules out. After a copy's fuel_failed turns true, its numbers are not an account of
+anything.
+
+Checked 2026-12-17: HRW's pipeline compiles it (30 states). The sources are in ../sources/
+(INSAG-7, and in sources/us the DOE team's report DOE/NE-0076, NUREG-1250, NUREG-1251, GRS-121,
+GRS-S-40) and ../sources/iaea (IAEA-TECDOC-1496).
+
+retired/VoidFeedback.mo: the earlier teaching model, a hypothetical push and regulator rather than
+an account. Kept for reference only.

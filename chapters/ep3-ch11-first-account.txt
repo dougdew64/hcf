@@ -1,0 +1,67 @@
+How Chernobyl Failed. Episode three. Chapter eleven. The first account.
+
+Episode two ended in the first hours after the explosions. The fire, the instruments that could not measure, the disbelief. This episode is about what came after. How the world was told what had happened, how that story was later corrected, and what had been known before the night, by people who were never in the control room.
+
+We begin four months after the accident, in Vienna.
+
+From the twenty-fifth to the twenty-ninth of August, nineteen eighty-six, the International Atomic Energy Agency, the IAEA, held what it called a Post Accident Review Meeting. The Agency and the Soviet Union had agreed to hold it. According to the report that came out of it, more than five hundred experts from sixty-two countries and twenty-one international organizations attended. The Agency's own bulletin put the number at about six hundred. At the head of the Soviet delegation was Professor Legasov.
+
+The Soviet experts presented a report in two parts. It gave technical information about the plant, an account of the accident and its causes, the sequence of events, the consequences, and the countermeasures taken. The international experts responded with hundreds of written questions.
+
+Their reception was warm. The summary report called the Soviet report thorough and professional. It said the frank and open presentation by the Soviet experts was well received, and that the feeling was general that the results of the meeting exceeded expectations.
+
+Remember that phrase. Frank and open. We will come back to it.
+
+The Director General of the Agency asked its International Nuclear Safety Advisory Group to write a summary report of the meeting, and to have it ready for the Agency's Board of Governors before its September meeting. The group's experts wrote it in the week after Vienna, with several Soviet experts made available to help. It was published in September nineteen eighty-six. Its formal name is a mouthful, so it is usually called by its series number. INSAG one. The correction that came six years later is called INSAG seven. Those are the two names you will hear in this episode.
+
+So what did INSAG one say?
+
+It told the story of a test. The test was meant to show that a turbine generator, spinning down after its steam was cut off, could supply electrical power for a short time during a station blackout. The report described it as an electrical test that was thought to have no effect on nuclear safety. As a result, it said, the test was left to electrical experts, little emphasis was put on nuclear safety, and proper authorizations were not obtained.
+
+Then it described the operators. In the report's own words, improper written test procedures from the safety point of view and serious violations of basic operating rules put the reactor at low power. And the operators, it said, deliberately and in violation of rules withdrew most control and safety rods from the core and switched off some important safety systems.
+
+INSAG one listed the main contributing factors. Its list begins with three headings.
+
+The first was the disabling of automatic trips. A trip is an automatic shutdown. The report said that had these trips not been disabled, the insertion of the emergency rods would have terminated the transient regardless of all other circumstances. In the table of events, beside the moment the turbine's steam was cut off, it wrote one plain sentence. This trip would have saved the reactor.
+
+The second was operation at unacceptably low power. The report said that continuous operation below seven hundred megawatts of heat was forbidden by normal safety procedures.
+
+The third was the decision to go ahead with the test, under conditions different from those specified, and despite evidence that the plant was difficult to control.
+
+And the report pointed to a warning the operators had in front of them. Just before the test began, the plant computer printed the positions of all the control rods. According to INSAG one, this showed the reserve of rods needed for an emergency was no longer there, and the reactor should have been shut down at once. INSAG one's word was reserve. The quantity is the operational reactivity margin from episode one. The negative reactivity that all the rods in the core are putting in, counted in rods' worth.
+
+The report summed it up. A series of wilful violations of procedure, extraordinary as they were, in combination with specific characteristics of the reactor design at low power, led to the disaster. And in its general conclusions it went further. The root cause of the Chernobyl accident, it said, is to be found in the so called human element.
+
+The Soviet account behind this, as INSAG seven later described it, asserted that the accident arose through a low probability coincidence of a number of violations of rules and procedures by the operating staff, and by those responsible for authorizing the test.
+
+Now, to be fair to INSAG one, it was not only about the operators.
+
+It said plainly that the reactor's power coefficient was negative at full power, but became positive below about twenty percent of full power. That is the danger at low power you heard about in episode one. It said the reactor's automatic protection had been designed many years earlier, when more confidence was placed in proper operator action than in automatic safety circuits, and that heavy reliance on proper operator action still remained. And the first of its lessons was this. Nuclear plant designs must be as far as possible invulnerable to operator error and to deliberate violation of safety procedure.
+
+It also introduced an idea that outlived the report. It called for a nuclear safety culture, and INSAG later said that this was where it coined the term.
+
+And it was honest about its own limits. It said it would be surprising indeed if the report, issued after a short period of preparation, were found to be correct in every detail.
+
+So INSAG one was not careless. But it was built on what it was given. And it was not given everything.
+
+Here is what was missing. Nowhere in INSAG one is there any mention of the graphite displacers hanging below the control rods. Nothing about the water below them. Nothing about the positive scram. In episode one, you heard how the emergency rods, starting from the top, first pushed water out of the bottom of their channels and replaced it with graphite. For a few seconds, they added reactivity at the bottom of the core instead of removing it.
+
+INSAG seven, in nineteen ninety-two, said this directly. The deficient emergency shutdown system, which laid the basis for the positive scram, was not pointed out in the initial Soviet account. And it added. Certainly the account in INSAG one would have been different had the features of the control and safety rods been revealed at the Post Accident Review Meeting in nineteen eighty-six.
+
+Was it known in Moscow at the time? On this, the strongest evidence comes from a Soviet source. In nineteen ninety, the Soviet state committee responsible for nuclear safety supervision set up a commission to examine the causes of the accident. Its chairman was a man named Shteynberg, and INSAG seven reprints its report as an annex. That commission said that some of the engineering defects in the reactor design, and violations of the safety standards, had already been realized by the end of May or the beginning of June, nineteen eighty-six. That is before Vienna. The information was in reports to the Soviet Government Commission. And in the commission's words, the defects were also not included in the papers presented to the IAEA.
+
+The same commission quoted a report from the Kurchatov Institute of Atomic Energy, approved after the Vienna presentation. It said that it is fairly obvious that the only version that does not contradict the available data is the version that deals with the effect of the control rod displacers.
+
+So the effect was known to Soviet specialists in nineteen eighty-six. It was not put in front of the international experts.
+
+What is not known, from these sources, is who decided that, or why, or what each member of the delegation in Vienna personally knew. The reports describe organizations and documents. They do not describe the decision. So this series will not guess.
+
+There is one more part of the story, and it is about the international experts themselves. INSAG seven looked back at how INSAG one was written, and it did not spare its own group. The Soviet explanation of the fault sequence, it said, was drawn from an analytical model normalized to sparse and inaccurate plant data. INSAG members found the explanation plausible, and made no attempt to generate alternative scenarios, although it was recognized that there were other possible explanations. INSAG one had said almost the same thing about itself in nineteen eighty-six. On the basis of this information, it wrote, we have a plausible explanation, and no attempt has been made to find alternative explanations.
+
+That is worth pausing on. A plausible explanation was offered by the only people with the data. It fitted the evidence that was shown. And the reviewers, with a week to write, accepted it. Nothing in that requires bad faith on the reviewers' part. It does show how a first account can harden around whatever the people with the data choose to show.
+
+Let's recap.
+
+In August nineteen eighty-six, the Soviet delegation in Vienna gave the world its first account of the accident. The international review that followed, INSAG one, described a test run by electrical experts, a chain of deliberate violations by the operators, and a reactor that was unstable at low power. It said the root cause was the human element. It also said, fairly, that the design relied too much on operators, and it introduced the idea of safety culture. But it said nothing about the graphite displacers and the positive scram, because that was not presented in Vienna. By the account of a later Soviet commission, defects in the design were already known in Moscow by early June, and were left out of the papers given to the IAEA.
+
+In the next chapter, we turn to nineteen ninety-two, when the same advisory group went back over its own report, item by item, and changed its mind.

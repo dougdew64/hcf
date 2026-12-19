@@ -1,0 +1,7 @@
+# Recordings: large, and rebuilt from the scripts with tools/render.sh
+audio/*.m4b
+*.wav
+# The local reference library: mostly copyrighted documents (IAEA, UNSCEAR, GRS)
+# and text extracted from them; each is cited with its URL in chapters/*-sources.md
+sources/*
+!sources/README.md

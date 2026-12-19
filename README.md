@@ -1,0 +1,41 @@
+# How Chernobyl Failed
+
+An account of the Chernobyl accident of 26 April 1986: how the RBMK reactor was designed, what
+happened that night, how the investigations explained it, and what it teaches about how
+controlled systems fail. Every fact comes from a public source and is cited; where the sources
+disagree, or where the account reasons beyond them, it says so.
+
+It exists for its author's own education. It is public so it can be seen, not as a product.
+
+## What's here
+
+| Folder | What it holds |
+|---|---|
+| `chapters/` | The twenty narration scripts and the introduction, each with its sources table (`*-sources.md`) |
+| `audio/` | The recordings, one per script (not in the repository; rebuilt with `tools/render.sh`) |
+| `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
+| `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), and the study ideas (`STUDY.html`) |
+| `tools/` | Checking scripts and rendering recordings |
+| `sources/` | The local reference library (not in the repository; see `sources/README.md`) |
+
+## What comes next
+
+A web page for each narration: the narration's prose, with the images, diagrams and Modelica
+simulations it needs. About six chapters need simulations (the void coefficient, the control rods,
+xenon, the last hour, the last minute, and whether a safe way out existed); others need diagrams;
+the rest are prose, timelines and sources.
+
+**Images:** only ones the repository may hold. US government works are generally in the public
+domain; IAEA figures, including INSAG-7's, are copyrighted, so those diagrams are redrawn. Each
+page's sources table records every image's origin and license.
+
+## Working on it
+
+```sh
+python3 tools/check.py chapters/ep1-ch03-void-coefficient.txt    # writing rules a voice can trip on
+tools/render.sh chapters/ep1-ch03-void-coefficient.txt \
+  "How Chernobyl Failed. Episode one. Chapter three. The void coefficient"
+tools/stale.sh                                                   # recordings older than their scripts
+```
+
+Rendering uses Piper with the en_GB-alan-medium voice, set up in `~/dev/audio`.

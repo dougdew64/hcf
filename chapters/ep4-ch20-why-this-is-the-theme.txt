@@ -1,0 +1,69 @@
+How Chernobyl Failed. Episode four. Chapter twenty. Why this is the theme.
+
+This is the last chapter. We have met Nancy Leveson's idea that every controller, human or automated, acts on a model of what it controls. We have seen that no single feature of the RBMK destroyed it, and that containment exists because, as the International Atomic Energy Agency's advisers put it, there can be no guarantee that conditions beyond the design basis will not occur. And we have seen a reactor led, one ordinary step at a time, into a state with no safe way out that anyone could see. Now we say plainly why Chernobyl is above all a study in controllers.
+
+Here is the claim. At Chernobyl, the plant did not fail because a part broke. It failed because four kinds of controller each acted on a wrong model of the reactor. The operators. The procedures. The protection system. And the organizations above them all. Each acted on the reactor it believed it had. None of them had the reactor that existed that night.
+
+First, a tool for looking at controllers. Leveson's method of hazard analysis is called System-Theoretic Process Analysis. It starts from a short list. A control action, she writes, can be hazardous in four ways. A control action required for safety is not provided. An unsafe control action is provided. A potentially safe control action is provided too late, too early, or out of sequence. Or a safe control action is stopped too soon or applied too long. She built it mainly to find hazards before an accident, and she has a separate method for analyzing accidents. Here we borrow its list of four.
+
+Start with the operators.
+
+The operators watched a limit on the reactivity margin, the total worth of the rods in the core. The main report says they had been accustomed to regarding that limit as necessary for control of the reactor's spatial power distribution. They were not aware that it had safety significance, because the positive void coefficient grew as the margin shrank. Nor, it says, were they sensitized to the need to keep enough rods partly inserted, ready for a fast reduction in reactivity. And it judges it likely that the operator did not know the value of the margin during the critical part of the test.
+
+So the operators' model held the right variable, with the wrong meaning attached to it. And it lacked the most important fact about their plant. The positive scram effect had been found in nineteen eighty-three. It never reached them in a form that changed what they did.
+
+Leveson has a warning for anyone judging operators after the fact. She writes that avoiding hindsight bias requires changing our emphasis from what people did wrong to why it made sense for them to act the way they did. That warning fits Chernobyl. But the main report does not excuse the operators. It says critical actions of the operators were most ill judged. And it says, most reprehensibly, that unapproved changes in the test procedure were deliberately made on the spot, although the plant was known to be in a condition very different from the one the test intended. Both things are true. The operators made serious errors, and they made them inside a model that others had left incomplete.
+
+Second, the procedures.
+
+It may seem strange to call a procedure a controller. But in Leveson's drawing of a human controller, written and trained procedures are one of the inputs that shape the operator's model and actions. A procedure is a model of the plant, written by someone else, and carried into the control room. Leveson draws a procedure as an input to the operator. We count it as a controller in its own right. When it is wrong, it steers the operator wrongly, with full authority.
+
+At Chernobyl, the main report found that the operating procedures were not founded satisfactorily in safety analysis, and that their poor quality and conflicting character put a heavy burden on the crew. Sustained operation below seven hundred megawatts thermal was not forbidden, in the design, in the regulations, or in the operating instructions. After the fact, the report says, it is clear that such a rule should have applied. The Soviet commission went further. It said the operators' violations were largely the result of the poor quality and contradictory nature of the operating documentation, which in turn came from the poor quality of the reactor's design.
+
+Behind those procedures was the philosophy you heard about in chapter fifteen. Representatives of the reactor's scientific management later called it the deep rooted philosophy that one only has to write correct reactor operating instructions to guarantee safety. Their own conclusion, four and a half years after the accident, was that the safety of nuclear power plants cannot be based on instructions.
+
+Third, the protection system.
+
+The emergency protection system was an automated controller. Its model of the reactor was built in by its designers, in steel and graphite. When it acts, its model says, reactivity falls. Run that through Leveson's list.
+
+An unsafe control action was provided. When the rods began to move down, their graphite displacers pushed water out of the bottom of the channels, and reactivity rose in the lower core before it fell. The main report says the insertion of the rods was probably a decisive contributory factor in the excursion.
+
+A control action was provided too late. The Soviet commission gives the insertion time for all the rods as eighteen to twenty-one seconds, and says that was not fast enough for a reactor with a large positive reactivity feedback.
+
+And a control action required for safety was not provided. The commission found that the design made no provision for the reactivity margin to trigger an alarm, or the emergency protection, when it reached its limit. The controller that could have acted on the margin was never connected to it.
+
+The fourth kind on Leveson's list, control stopped too soon or applied too long, is harder to point to cleanly in the record. We will not force it.
+
+There is one more thing about this automated controller. The Soviet commission says that many functions of the emergency protection system were transferred to the personnel, with a deep faith in the personnel's absolute reliability. And the scientific management's lesson, after the accident, was that if a parameter exceeds its limits, the reactor must be shut down automatically, without the operator, and that it must not be possible to switch the automatic protection off deliberately.
+
+That lesson is right, and it is not the whole lesson. Automation does not escape the problem of the wrong model. It fixes the designers' model in place. The positive scram was not a malfunction. The main report says it was a result of the faulty design of the rods. The automated protection carried its designers' wrong model into the core.
+
+Leveson adds a point that fits here. A human who supervises an automated controller needs two models, she writes. One of the process, and one of the automation. The Chernobyl operators needed to know what their protection system would do in the first seconds after the button. That was exactly the model they had not been given.
+
+Fourth, the organizations.
+
+The designers were controllers whose model was written in their documentation, and the documentation stated that the void coefficient was negative. The main report says that after Ignalina, there was apparently a widespread view that the conditions under which the positive scram effect would matter would never occur. And then, it says, they did appear, in almost every detail, in the actions leading to the accident.
+
+The Soviet commission adds that designers at the highest level kept asserting that the RBMK was extremely safe, and that this produced complacency among the personnel. A belief held at the top of the structure travelled down the reference channel into the control room.
+
+The organizations also controlled through incentives. The Soviet commission says that the system of rewards and penalties for operating staff put planned power production first, and that when economics and safety conflicted, it encouraged the staff to choose production. It says this played a role on the night. And the main report lists, among the accident's broader causes, a regulatory regime that was unable to counter pressures for production.
+
+So there they are. Four controllers, each with a model wrong in a way that mattered. And the channels that should have corrected them, from Ignalina, from Leningrad, from the computer fifty meters from the console, did not carry what was needed in time.
+
+Now, why is this the theme, and not just a way of retelling the story?
+
+Because it explains what the other ways cannot. A chain of events ends at the operator who pressed the button, or the one who withdrew the rods. That is where the first account of nineteen eighty-six stopped. The control view keeps asking. Why did that controller believe what it believed? Who gave it that model? What feedback should have corrected it, and why didn't it arrive? Those questions lead upward, to the designers, the ministries and the regulator, which is where the corrected account of nineteen ninety-two ended up.
+
+Because it treats people and machines alike, without excusing either. An operator and a protection system are both controllers with models. Both can be given the wrong model, or starved of the feedback that would correct it. Leveson writes that no control system will perform better than its measuring channel. That is as true of a shift crew as of a circuit.
+
+And because it is general. The same failure appeared on another continent seven years earlier. The Kemeny Commission heard a senior official of the American regulator describe the mindset as one in which the operator was a force for good. The commission added that the focus had been on equipment, on the assumption that operators could only improve the situation. At the RBMK plants, the Soviet commission says, protection functions were handed to the operators with a deep faith in their absolute reliability. Two countries, two systems, and the same mistaken model of one controller held by the controllers above it.
+
+The Soviet commission, in its report, quoted one of the Three Mile Island operators, writing after the accident. An operator must never be placed in a situation which an engineer has not previously analysed. An engineer must never analyse a situation without observing an operator's reaction to it.
+
+Those two sentences are the theme. The engineer's model and the operator's model have to meet. At Chernobyl, they never did.
+
+Let's recap. At Chernobyl, four kinds of controller each acted on a wrong model of the reactor. The operators misread the meaning of the reactivity margin and never learned of the positive scram. The procedures did not forbid the state the reactor reached. The protection system added reactivity, acted too slowly, and was never connected to the margin. And the organizations believed the reactor was safe, rewarded production, and let the warnings fade.
+
+And, as the main report says, it is not known for certain what started the power excursion. What is known is how many controllers, at how many levels, were acting on the wrong picture of the reactor when it happened.
+
+This is the end of How Chernobyl Failed. Thank you for listening.
