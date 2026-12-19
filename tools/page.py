@@ -4,7 +4,7 @@
   python3 tools/page.py ep2-ch06-the-test      pages/src/<name>.html -> pages/<name>.html
 
 The source file is plain HTML with these marks:
-  <!--css--> <!--js--> <!--live--> <!--sources-->  the shared style and code, the simulator's code, the sources table
+  <!--css--> <!--js--> <!--live--> <!--scram--> <!--sources-->  shared style and code, simulator, moving rods, sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
   <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
   <!--params name=Day-->                        the model's parameters that have ranges, for its controls (npm run vendor)
@@ -78,7 +78,7 @@ def main(name):
     src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
     md = R("chapters", re.match(r"ep\d-ch\d\d|ep1-intro", name)[0]+"-sources.md")
-    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
+    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--scram-->": R("pages/src/scram.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
     if "<!--" in src: sys.exit("unknown mark: "+src[src.index("<!--"):][:80])
     open(os.path.join(root, "pages", name+".html"), "w").write(src)
     print(f"pages/{name}.html  {len(src)//1024} KB")

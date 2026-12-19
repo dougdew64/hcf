@@ -5,12 +5,15 @@ first and sets the standard, so change this file when an iteration changes the s
 **Read when:** building or revising a page.
 
 ## What a page has
-1. **One picture that states the chapter's point,** at the top, with a sentence or two.
+1. **One picture that states the chapter's point,** at the top, with a summary that names what to look for in it.
 2. **The narration's prose, word for word,** taken from the script by the builder. Never typed into a page.
 3. **The recording,** with the spoken sentence marked, a click on any sentence to play from it, and a
    stop at each figure, so the listener can read the explanation and go on.
 4. **Figures where the narration needs them.** Each explains the mechanism, in a title that states the
    finding. An explorable one only where moving it teaches something.
+   **Motion where the subject moves** (`film()` in `pages/src/scram.js`): it plays once when first seen, can be paused
+   and scrubbed, stops out of sight, and stands still for a reader who prefers reduced motion. Say on the page which
+   parts are recorded, which calculated, and which only illustrate.
 5. **The model itself, to run** where there is one: sliders in the figures that ask a "what if", and a section
    with every input. A changed run is drawn over the recorded one, with a sentence saying what changed.
 6. **"Can you trust the calculation?"** wherever there's a model: where it agrees with the record, where it

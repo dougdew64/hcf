@@ -80,7 +80,11 @@ What did the core look like, after all this? The commission describes it. The po
 
 The commission calls this distribution perfectly normal for the reactor's state at that time. And then it says that, in combination with the design of the control rods, it was very unfavorable for stability.
 
-Hold that picture. The core behaves like two loosely connected reactors, one above the other, with the heaviest xenon between them. Almost every rod is fully withdrawn. Below each of those rods, inside the core, is a graphite displacer, and below the displacer is a column of water one and a quarter meters long. In chapter nine, we will see what happens to the reactivity when those rods start to move down.
+Hold that picture. The core behaves like two loosely connected reactors, one above the other, with the heaviest xenon between them. Of the two hundred and eleven rods, the plant's recording shows one hundred and sixty-four not inserted at all. Below each fully withdrawn rod, inside the core, is a graphite displacer, and below the displacer, at the bottom of the core, is a column of water one and a quarter meters long.
+
+Each of these facts matters for what comes next. The columns of water absorb neutrons in the lower reactor. If the rods that enter from the top all start down together, the displacers push that water out, and the lower reactor loses an absorber in well over one hundred channels at once. Its reactivity rises. The absorbers are entering at the top of the upper reactor, and the two reactors are so loosely connected that slowing the upper one does little, at first, to slow the lower one. So the power grows at the bottom. The water in the fuel channels there is close to boiling. More power makes steam, steam adds reactivity, and the added reactivity makes more power.
+
+That is why the operators' withdrawal of the rods mattered so much. It did not cause an explosion. It filled the bottom of the core with water that an emergency shutdown would remove. In chapter nine, we will follow what happens when the rods start to move down.
 
 The commission's authors go further. The authors believe the fall in power at twenty-eight minutes past midnight, and the rise that followed, were largely to blame for the tragic consequences. The change in conditions, the commission says, set off a new xenon reshaping of the power distribution that the operators were unable to control. And it adds that no calculations had been made of how the power distribution evolved from then until the accident.
 

@@ -77,24 +77,6 @@ function chart(svg, get) {
   return draw;
 }
 
-// The core from the side. 35 channels, each standing for five of the 175 rods that enter from the top and carry a graphite
-// displacer. The number partway in scales the Soviet commission's example: 30 rods' worth is about 100 rods at 1.4 m.
-const RODS = 35, rodOrder = [...Array(RODS).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1);
-const partway = m => Math.max(0, Math.min(175, m / 30 * 100));
-function core(svg, margin, H = 210) {
-  const W = 420, top = 34, k = (H - top - 4) / 7, n = partway(margin) / 5, w = W / RODS;
-  let s = `<rect x="0" y="${top}" width="${W}" height="${7 * k}" fill="var(--d-core)"/>`;
-  const box = (x, a, b, c) => { a = Math.max(a, -34 / k); b = Math.min(b, 7); return b > a ? `<rect x="${x + 2}" y="${top + a * k}" width="${w - 4}" height="${(b - a) * k}" fill="var(--d-${c})"/>` : ""; };
-  rodOrder.forEach((i, j) => {
-    const d = 1.4 * Math.max(0, Math.min(1, n - j)), x = i * w;
-    s += box(x, -2, d, "rod") + box(x, Math.max(0, d), d + 1.25, "water") + box(x, d + 1.25, d + 5.75, "gr") + box(x, d + 5.75, 7, "water");
-  });
-  s += `<line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `Schematic of the core from the side at a margin of ${Math.round(margin)} rods: about ${Math.round(partway(margin))} of 175 rods are partway in, and the rest are at the top with water below their graphite`);
-  svg.innerHTML = s;
-}
-
 // Horizontal bars about zero, with a range. rows: [{name, c, v:[lo, mid, hi]}]
 function bars(svg, rows, [lo, hi], ticks) {
   const draw = () => {

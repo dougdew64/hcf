@@ -6,13 +6,15 @@
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode two, chapter six.</p>
 <h1>The test</h1>
-<p class="lead">Before the test could begin, the operators had to lower the reactor’s power, and they did it in two steps. Each step cost the reactor reactivity, as xenon built up and the core cooled, and the operators withdrew control rods to hold the power. After the first step, the operators were fortunate. The electrical grid needed the power, and its controller kept the reactor at half power for nine more hours. That delay gave the reactor time to burn away the extra xenon, which let the operators insert rods again. The second step brought no such delay. The operators began the test a little over two hours after the second step began, while xenon was still building up and almost every rod was fully withdrawn. With the rods in that position, an emergency shutdown would make the reactivity higher, not lower, for about its first eight seconds.</p>
-<div class="pair">
-<div><h2><b>31 rods</b>01:06, 25 April. The operators begin to lower the power.</h2><svg id="h1"></svg></div>
-<div><h2><b>6 to 8 rods</b>01:22, 26 April. The operators are about to start the test.</h2><svg id="h2"></svg></div>
-</div>
-<ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber, stops neutrons</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water</li></ul>
-<p class="small">The core from the side, 7 meters tall. Each column stands for five of the 175 rods that enter from the top and carry graphite. A schematic, not a map: it scales one published example, that a margin of 30 rods is about 100 rods lowered 1.4 meters. The margin is a reactivity, counted in units of one fully inserted rod. It is not a count of rods.</p>
+<div class="leads"><p class="lead">Before the test could begin, the operators had to lower the reactor’s power, and they did it in two steps. Each step cost the reactor reactivity, as xenon built up and the core cooled, and the operators withdrew control rods to hold the power. After the first step, the operators were fortunate. The electrical grid needed the power, and its controller kept the reactor at half power for nine more hours. That delay gave the reactor time to burn away the extra xenon, which let the operators insert rods again. The second step brought no such delay. The operators began the test a little over two hours after the second step began, while xenon was still building up and most of the rods were fully withdrawn.</p>
+<p class="lead">Withdrawing the rods exposed a flaw in how the rods were designed. Under each rod’s absorber hangs a graphite displacer that is shorter than the core. When the rod is fully withdrawn, the displacer doesn’t reach the bottom of the core, and cooling water fills the last 1.25 meters of the channel. Water absorbs neutrons. An emergency shutdown drives the rods down together, and the displacers push that water out. Graphite absorbs fewer neutrons than water, so the shutdown begins by adding reactivity at the bottom of the reactor. In the film below, watch the bright blue at the bottom of the core.</p></div>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p>
+<dl class="gauges"><div><dt>Power</dt><dd id="gP"></dd><i id="bP" style="--c:#f2f4f4"></i></div><div><dt>Xenon</dt><dd id="gX"></dd><i id="bX" style="--c:var(--xenon)"></i></div><div><dt>Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div></dl></div>
+<svg id="hcore"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water above the displacer</li><li><i style="background:var(--d-low)"></i>Water below the displacer</li><li><i style="background:var(--xenon);opacity:.5"></i>More xenon, deeper violet</li></ul>
+<p class="small">The core from the side, 7 meters tall. Each column stands for six of the 211 rods. The last position before the shutdown is the plant’s own recording of every rod at 01:22:30. Earlier positions are estimated from the calculated margin, and which rod moves when is not known. Not every rod had this design: 24 entered from below, and 12 had no displacer.</p>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
 <a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
@@ -108,10 +110,28 @@
 <div><b>15 rods</b><svg id="c15"></svg><p>The shutdown adds <strong>less than one beta</strong> of negative reactivity in its first six seconds. At this margin the procedures required a shutdown.</p></div>
 <div><b>7 rods</b><svg id="c7"></svg><p>The reactivity added is <strong>positive</strong> for the first eight seconds. “The chain reaction is being accelerated rather than terminated.”</p></div>
 </div>
-<p style="margin-top:16px">Compare the bottom 1.25 meters of the three cores. Below each fully withdrawn rod, that length of the channel is filled with water. When the rod starts down, its graphite displacer replaces that water. Graphite absorbs fewer neutrons than water, so each of those channels adds reactivity at the bottom of the core during the rod’s first 1.25 meters of travel, which takes about three seconds at 0.4 meters per second. A rod already inserted 1.4 meters has no water left below its displacer, so moving it further only removes reactivity.</p>
-<p>The lower the margin, the more channels add reactivity at the start of a shutdown, and the fewer absorbers are already inside the core to remove it. The commission’s eight seconds is the time for which the total, over the whole core, stays positive at a margin of 7. A curve GRS published in 1996 shows that total rising for about five seconds, then falling, and passing below zero at about nine.</p>
+<p style="margin-top:16px">Compare the bright blue at the bottom of the three cores. Each column of it is an absorber that the shutdown takes away. The lower the margin, the more of those columns there are, and the fewer rods are already far enough in to have pushed theirs out.</p>
 <p>A low margin also increases the void coefficient, the reactivity added by each percent of steam. INSAG-7 says that in the conditions of the accident the void coefficient outweighed the other feedbacks, so that the power coefficient became positive: a rise in power added reactivity, which raised the power further. No instrument in the control room displayed the margin.</p>
-<figcaption>Results: the Soviet commission, in INSAG-7, p. 39. Drawings: the schematic at the top of the page. GRS’s curve: GRS-121, Fig. 7-4, read by eye. Rod speed: INSAG-7, p. 103. What these two effects did on the night is in <i>chapter 9, The last minute</i>.</figcaption>
+<figcaption>Results: the Soviet commission, in INSAG-7, p. 39. The 7-rod drawing uses the recorded rod positions; the other two are scaled from the commission’s description of a margin of 30.</figcaption>
+</figure></template>
+
+<template data-after="When the operator presses the emergency button"><figure id="channel">
+<h3>One channel, as the shutdown begins</h3>
+<div class="film" id="cfilm"></div>
+<p class="say" id="csay" style="min-height:3.2em;margin:0 0 12px"></p>
+<div class="zoom"><div><svg id="cwhole"></svg></div><div><canvas id="clens"></canvas><p class="small" id="clab" style="margin:8px 0 0"></p></div></div>
+<p style="margin-top:16px"><strong>Why the water is there.</strong> The displacer exists to keep water out. Without it, water would fill the channel as the absorber left, and the water would go on absorbing neutrons, so withdrawing a rod would change the reactivity less. But the displacer is 4.5 meters long in a core 7 meters tall. Fully withdrawn, it leaves 1.25 meters of water above it and 1.25 meters below.</p>
+<p><strong>Why removing it matters.</strong> Follow the three marks beside the channel. At the top, absorber replaces water: fewer neutrons survive, and reactivity falls. Just below, water replaces graphite: reactivity falls again. At the bottom, graphite replaces water: more neutrons survive, and reactivity rises. The three changes are in different parts of the core. When the neutrons are plentiful at the bottom, the change at the bottom counts for more.</p>
+<figcaption>Dimensions and speed: INSAG-7, pp. 4, 5 and 103. The three marks follow its Fig. II-10, redrawn. The neutrons in the close-up are an illustration: the share absorbed is exaggerated so that you can see the difference.</figcaption>
+</figure></template>
+
+<template data-after="Now the water in the fuel channels joins in."><figure id="excursion">
+<h3>How pushing out the water became a power excursion</h3>
+<div class="film" id="efilm"></div>
+<div class="trio"><div><svg id="ecore"></svg></div><div><svg id="erho"></svg><svg id="epow" style="margin-top:10px"></svg></div></div>
+<ol class="steps" id="esteps"></ol>
+<p style="margin-top:16px">The last two steps form a loop. More power at the bottom boils more water there, more steam adds more reactivity, and that raises the power again. The displaced water begins the rise. The boiling feeds it.</p>
+<figcaption>The flux by height, the reactivity and the power are results that the Soviet expert group calculated after the accident, read by eye from INSAG-7, Figs. II-9 and II-11. Between the published moments, 0, 4, 6 and 7 seconds, the flux shape is interpolated. The steam is an illustration: bubbles are drawn where the calculated power is high. The group warned that none of its three models reproduced the real excursion, which tripped the power alarms three seconds after the button. The film stops at 7 seconds, because soon after that the fuel was breaking up. What happened next is in <i>chapter 9, The last minute</i>.</figcaption>
 </figure></template>
 
 <section class="lab" id="lab"><div class="in">
@@ -178,7 +198,9 @@
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
-<tr><td>The core drawings</td><td>Rod dimensions: INSAG-7, 2.2, p. 4. Number of rods: 211, less 24 entering from below and 12 without displacers (the same page). 30 rods’ worth as about 100 rods at 1.4 m: Annex I, 1-3.3, p. 39. Scaling that to other margins is the series’ own.</td></tr>
+<tr><td>The core drawings and the opening film</td><td>Rod dimensions: INSAG-7, 2.2, p. 4. Every rod’s position at 01:22:30: Annex II, Fig. II-6, p. 119 (211 entries, 164 of them zero). A margin of 30 as about 100 rods at 1.4 m: Annex I, 1-3.3, p. 39. Positions between those two states are the series’ own estimate, from the calculated margin.</td></tr>
+<tr><td>One channel</td><td>INSAG-7, 2.2, p. 4, for why the displacer is there; Annex I, 1-3.8, p. 43, for graphite absorbing less than water; Annex II, Fig. II-10, p. 123, for where reactivity rises and falls; rod speed, p. 103.</td></tr>
+<tr><td>The excursion</td><td>Annex II, Fig. II-9, p. 122, and Fig. II-11 (Model 1), p. 124, read by eye; the models’ limits, pp. 121-122; subcooling of 3 degrees, Annex I, 1-4.6.1, p. 64.</td></tr>
 <tr><td>The plan</td><td>INSAG-1 (1986), p. 23, for the pumps and their supplies. A simplified drawing: it leaves out turbine 7, the steam drums and the feedwater.</td></tr>
 <tr><td>Power</td><td>Annex I, Table I-I, p. 53, and 1-4.7.1, p. 71; between 01:06 and 03:47, read by eye from Annex II, Fig. II-3, p. 117.</td></tr>
 <tr><td>Margins in the record</td><td>Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113, calculated after the accident.</td></tr>
@@ -195,7 +217,8 @@
 </div></div>
 
 <script><!--js-->
-<!--live--></script>
+<!--live-->
+<!--scram--></script>
 <script>{
 <!--data D=day.json-->
 <!--model MO=Day-->
@@ -208,8 +231,106 @@ const dayT = ticks([3, "03:00"], [9, "09:00"], [15, "15:00"], [21, "21:00"]), ni
 const full = t => clock(t) + ", " + date(t), ink = "var(--ink)";
 const logged = D.checks.map(c => ({x: c.t, lo: c.lo, hi: c.hi, label: c.lo === c.hi ? String(c.lo) : "6 to 8"}));
 
-core($("#h1"), 31); core($("#h2"), 7);
-core($("#c30"), 30, 290); core($("#c15"), 15, 290); core($("#c7"), 7, 290);
+core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
+
+// the opening film: the day, the night, then the button
+const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true});
+const LEG = [[0, 0], [1.5, 0], [8, 6.6], [14, 12.9], [19, 22.067], [23.5, 23.367], [25, 23.5], [29, END], [33, END]], PRESS = 33, SLOW = .55, DAYLEN = PRESS + 3.4 / SLOW + 3;
+const dayAt = f => at(LEG.map(q => q[0]), LEG.map(q => q[1]), f);
+const ACTS = [[0, "The reactor is at full power. The margin is 31 rods, which means that about 100 of the 211 rods are partly inserted."],
+  [1.5, "The operators lower the power to half. Xenon builds up, the core loses reactivity, and the operators withdraw rods to hold the power."],
+  [8, "The xenon has passed its peak. The reactor now removes xenon faster than iodine supplies it, and the operators insert rods again."],
+  [14, "The grid needs the power, and the test must wait. The delay gives the reactor nine more hours to burn away xenon, and the operators more time to insert rods."],
+  [19, "The operators lower the power again. Xenon builds up, the steam collapses, the graphite cools, and the operators withdraw rods a second time."],
+  [23.5, "The power has fallen much too far, to 30 megawatts. The operators withdraw still more rods to raise it, and reach only 200."],
+  [29, "The operators are ready to start the test. Of the 211 rods, 164 are not inserted at all. Look at the bottom: under each withdrawn rod stand 1.25 meters of water."]];
+const hazeOf = x => Math.max(0, Math.min(.42, (x - .97) * 1.35));
+const heroDraw = f => {
+  const t = dayAt(f), m = t >= END - .01 ? 7 : at(T, d.m, t), q = Math.max(0, (f - PRESS) * SLOW), dz = .4 * Math.min(q, 3.4), out = Math.min(1, dz / 1.25), X = at(T, d.X, t);
+  hv.set(depths(m).map(v => v + dz), {haze: hazeOf(X), glow: out * .5});
+  const a = ACTS.filter(a => a[0] <= f).at(-1);
+  $("#hsay").innerHTML = q > 0 ? `<b>If someone presses the emergency button</b>${out < 1 ? `The rods start down. After ${q.toFixed(1)} seconds, the displacers have pushed ${Math.round(dz * 100)} of the 125 centimeters of water out of the bottom of the core.` : "In about three seconds the water is gone, and graphite is in its place. The shutdown has removed an absorber from the bottom of the core, so reactivity rises there."}`
+    : `<b>${clock(t)}, ${date(t)}</b>${a[1]}`;
+  const P = at(T, d.P, t); $("#gP").textContent = Math.round(P).toLocaleString("en") + " MW"; $("#gX").textContent = Math.round(X * 100) + "%"; $("#gM").textContent = (t >= END - .01 ? "6 to 8" : Math.round(m)) + " rods";
+  $("#bP").style.setProperty("--v", P / 3200); $("#bX").style.setProperty("--v", X / 1.4); $("#bM").style.setProperty("--v", m / 31);
+};
+hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw the rods, insert them, withdraw them again, and what an emergency shutdown does to the water at the bottom.");
+film($("#hfilm"), {name: "The day, then the emergency button", length: DAYLEN, draw: heroDraw, auto: true, still: 31, watch: $("#hcore"), say: f => f > PRESS ? "After the emergency button" : clock(dayAt(f))});
+
+// one channel
+{
+  const w = $("#cwhole"), c = $("#clens"), LO = 4.9, dots = []; let tc = 0, last = 0;
+  const zone = z => z - .4 * tc;                                   // a height in the core, seen from the moving rod
+  const what = z => { const r = zone(z); return r < 0 ? "rod" : r < 1.25 ? "water" : r < 5.75 ? "gr" : "low"; };
+  const drawWhole = () => {
+    const W = w.clientWidth, H = 430, top = 44, k = (H - top) / 7, x = W * .36, cw = Math.min(46, W * .3), dz = .4 * tc, y = z => top + Math.max(-top / k, Math.min(7, z)) * k;
+    const seg = (a, b, f) => b > a ? `<rect x="${x}" y="${y(a)}" width="${cw}" height="${Math.max(0, y(b) - y(a))}" fill="var(--d-${f})"/>` : "";
+    const mark = (a, b, sign, col) => b - a > .02 ? `<rect x="${x + cw + 6}" y="${y(a)}" width="7" height="${y(b) - y(a)}" fill="var(--${col})"/><text class="strong" x="${x + cw + 19}" y="${(y(a) + y(b)) / 2 + 6}" style="font-size:19px">${sign}</text>` : "";
+    const n = Math.min(dz, 1.25);
+    w.setAttribute("viewBox", `0 0 ${W} ${H}`); w.setAttribute("height", H);
+    w.innerHTML = `<rect x="0" y="${top}" width="${W}" height="${7 * k}" fill="var(--d-core)"/>${seg(-2, dz, "rod")}${seg(dz, dz + 1.25, "water")}<rect x="${x + cw / 2 - 2}" y="${y(dz)}" width="4" height="${y(dz + 1.25) - y(dz)}" fill="var(--d-gr)"/>${seg(dz + 1.25, dz + 5.75, "gr")}${seg(dz + 5.75, 7, "low")}
+      ${mark(0, n, "\u2212", "steam")}${mark(1.25, 1.25 + n, "\u2212", "steam")}${mark(5.75, 5.75 + n, "+", "alarm")}
+      <line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x - 7}" y="${y(LO)}" width="${cw + 14}" height="${y(7) - y(LO) - 1}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="2" y="${top - 8}">${W > 170 ? "core top" : "top"}</text><text x="2" y="${y(LO) - 6}">${W > 170 ? "close-up" : ""}</text>`;
+  };
+  const css = v => getComputedStyle(c).getPropertyValue(v);
+  const lens = now => {
+    const W = c.clientWidth, H = Math.min(400, Math.max(300, W * .62)), r = devicePixelRatio || 1; if (!W) return;
+    if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = W * r; c.height = H * r; c.style.height = H + "px"; }
+    const g = c.getContext("2d"), dt = Math.min(.05, (now - last) / 1000 || 0); last = now; g.setTransform(r, 0, 0, r, 0, 0);
+    const col = n => { c.style.color = `var(--${n})`; return getComputedStyle(c).color; }, x0 = W * .34, x1 = W * .66, Z = y => LO + y / H * (7 - LO), Y = z => (z - LO) / (7 - LO) * H;
+    g.fillStyle = col("d-core"); g.fillRect(0, 0, W, H);
+    const yb = Y(Math.min(7, 5.75 + .4 * tc)); g.fillStyle = col("d-gr"); g.fillRect(x0, 0, x1 - x0, yb); g.fillStyle = col("d-low"); g.fillRect(x0, yb, x1 - x0, H - yb);
+    while (dots.length < Math.round(W / 5)) dots.push({x: (Math.random() * 1.6 - 1) * W * .34, y: Math.random() * H, v: 90 + Math.random() * 60, a: (Math.random() - .5) * .5, s: Math.random()});
+    const ink = col("ink"), al = col("alarm");
+    for (const p of dots) {
+      if (p.dead) { p.dead -= dt; g.strokeStyle = ink; g.lineWidth = 2; g.globalAlpha = Math.max(0, p.dead / .5); g.beginPath(); g.moveTo(p.x - 4, p.y - 4); g.lineTo(p.x + 4, p.y + 4); g.moveTo(p.x + 4, p.y - 4); g.lineTo(p.x - 4, p.y + 4); g.stroke(); g.globalAlpha = 1; if (p.dead > 0) continue; p.dead = 0; p.x = -Math.random() * W * .3; p.y = Math.random() * H; }
+      const px = p.x; p.x += p.v * dt; p.y += p.v * p.a * dt; const hit = x0 + (x1 - x0) * p.s;
+      if (px < hit && p.x >= hit && Math.random() < (what(Z(p.y)) === "low" ? .8 : .08)) { p.dead = .5; continue; }
+      if (p.x > W || p.y < 0 || p.y > H) { p.x = -Math.random() * W * .3; p.y = Math.random() * H; p.s = Math.random(); p.a = (Math.random() - .5) * .5; }
+      if (p.x < 0) continue; g.fillStyle = p.x > x1 ? al : ink; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill();
+    }
+    g.font = "600 14px system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = "#fff"; if (yb > 26) g.fillText("graphite", (x0 + x1) / 2, 20); if (H - yb > 26) { g.fillStyle = "#06263a"; g.fillText("water", (x0 + x1) / 2, H - 12); }
+  };
+  new ResizeObserver(drawWhole).observe(w);
+  const draw = v => { tc = v; drawWhole(); const cm = Math.round(Math.min(125, 40 * v)), left = 125 - cm;
+    $("#csay").innerHTML = v === 0 ? "<b>Before the button.</b> The rod is fully withdrawn. At the bottom of its channel, 125 centimeters of water absorb many of the neutrons that cross." : left > 0 ? `<b>${v.toFixed(1)} seconds after the button.</b> The displacer has pushed out ${cm} centimeters of water. ${left} remain.` : `<b>${v.toFixed(1)} seconds after the button.</b> No water is left under the displacer. Neutrons that the water would have absorbed now cross the channel and can cause more fissions.`;
+    $("#clab").textContent = "The bottom 2.1 meters of the channel. Dots are neutrons crossing it; a cross marks one absorbed."; };
+  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
+  let seen = false; const still = matchMedia("(prefers-reduced-motion: reduce)").matches, loop = n => { if (!seen) return; lens(n); requestAnimationFrame(loop); };
+  if (still) new ResizeObserver(() => { for (let i = 0; i < 60; i++) lens(last + 45); }).observe(c.parentNode);
+  else new IntersectionObserver(e => { const was = seen; seen = e.at(-1).isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }, {rootMargin: "100px"}).observe(c);
+}
+
+// the excursion
+{
+  const e = $("#ecore"); let te = 0;
+  const bub = Array.from({length: 260}, (_, i) => ({x: (i * .618034) % 1, z: (i * .7548777) % 1, s: (i * .5698403) % 1}));
+  const local = (cm, t) => flux(cm, t) * at(POW[0], POW[1], t);
+  const drawCore = () => {
+    const W = e.clientWidth, H = 400, top = 46, bot = 40, k = (H - top - bot) / 7, cw = W * .42, fx = cw + 26, fw = W - fx - 14, Y = z => top + z * k, dz = .4 * te, N = 7;
+    let s = `<rect x="0" y="${top}" width="${cw}" height="${7 * k}" fill="var(--d-core)"/>`;
+    for (let i = 0; i < N - 1; i++) s += `<rect x="${(i + .78) * cw / N}" y="${top}" width="${cw / N * .44}" height="${7 * k}" fill="var(--d-water)" opacity=".75"/>`;
+    for (const b of bub) { const z = b.z * 7, v = Math.max(0, local(z * 100, te) - .3); if (b.s < Math.min(1, v / 3)) { const q = b.x * (N - 1), c = Math.floor(q), x = (c + .86 + (q - c) * .28) * cw / N; s += `<circle cx="${x}" cy="${Y(z)}" r="${1.6 + 2.2 * b.s}" fill="var(--bg)" stroke="var(--muted)"/>`; } }
+    const seg = (x, a, b, f) => { a = Math.max(a, -top / k); b = Math.min(b, 7); return b > a ? `<rect x="${x}" y="${Y(a)}" width="${cw / N * .3}" height="${(b - a) * k}" fill="var(--d-${f})"/>` : ""; };
+    for (let i = 0; i < N; i++) { const x = (i + .35) * cw / N; s += seg(x, -2, dz, "rod") + seg(x, dz, dz + 1.25, "water") + seg(x, dz + 1.25, dz + 5.75, "gr") + seg(x, dz + 5.75, 7, "low"); }
+    const X = v => fx + v / 3 * fw, pts = Array.from({length: 71}, (_, i) => [X(flux(i * 10, te)), Y(i / 10)]), f0 = Array.from({length: 71}, (_, i) => [X(flux(i * 10, 0)), Y(i / 10)]);
+    const line = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+    s += `<line x1="${fx}" x2="${fx}" y1="${top}" y2="${Y(7)}" stroke="var(--muted)"/><path d="M${fx} ${top}${line(pts).replace("M", "L")}L${fx} ${Y(7)}Z" fill="var(--alarm)" opacity=".22"/>${te > .2 ? `<path d="${line(f0)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>` : ""}<path d="${line(pts)}" fill="none" stroke="var(--alarm)" stroke-width="2.4"/>
+      <line x1="0" x2="${cw}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="1.5"/><text class="strong" x="${fx}" y="16">Neutron flux</text><text x="${fx}" y="34">by height</text><text x="${W}" y="${top + 14}" text-anchor="end">core top</text><text x="${W}" y="${Y(7) - 6}" text-anchor="end">core bottom</text><text x="0" y="${H - 14}">Rods, and steam in the</text><text x="0" y="${H + 2}">fuel channels between them</text>`;
+    const p = pts.reduce((a, b) => b[0] > a[0] ? b : a); if (te > 3.4) s += `<text class="strong" x="${p[0] - 8}" y="${p[1] + 4}" text-anchor="end">peak</text>`;
+    e.setAttribute("viewBox", `0 0 ${W} ${H + 8}`); e.setAttribute("height", H + 8); e.setAttribute("role", "img"); e.setAttribute("aria-label", `The core ${te.toFixed(1)} seconds after the button: rods ${dz.toFixed(1)} meters further in; the flux peak is ${((700 - Array.from({length: 71}, (_, i) => i * 10).reduce((a, b) => flux(b, te) > flux(a, te) ? b : a)) / 100).toFixed(1)} meters above the bottom`); e.innerHTML = s;
+  };
+  new ResizeObserver(drawCore).observe(e);
+  const upto = (q, t) => { const k = q[0].filter(v => v < t); return [[...k, t], [...q[1].slice(0, k.length), at(q[0], q[1], t)]]; };
+  const sec = [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v + (v === 7 ? " s" : "")]), say2 = x => x.toFixed(1) + " seconds after the button";
+  const dR = chart($("#erho"), () => ({x: [0, 7], xt: sec, y: [-.25, 1.1], yt: [0, .5, 1], h: 190, fx: say2, cursor: te, pick: v => ef.show(v), title: "Reactivity, beta", value: minus(at(RHO[0], RHO[1], te).toFixed(2)), fv: v => v.toFixed(2), series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: RHO[0], ys: RHO[1]}, {name: "Reactivity", c: "var(--ink)", xs: upto(RHO, te)[0], ys: upto(RHO, te)[1]}]}));
+  const dP = chart($("#epow"), () => ({x: [0, 7], xt: sec, y: [0, 3.7], yt: [0, 1, 2, 3], h: 190, fx: say2, cursor: te, pick: v => ef.show(v), title: "Power, times full power", value: at(POW[0], POW[1], te).toFixed(2), fv: v => v.toFixed(2), series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: POW[0], ys: POW[1]}, {name: "Power", c: "var(--alarm)", xs: upto(POW, te)[0], ys: upto(POW, te)[1]}]}));
+  const ST = [[0, "Absorbers enter at the top", "For the first second or so the total reactivity dips below zero."], [1, "Water leaves the bottom", "Graphite takes its place and absorbs fewer neutrons. By about 1.7 seconds the total is positive."], [2.6, "Power shifts to the bottom", "The chain reaction speeds up where the water was, and the flux peak moves to a little over a meter above the bottom."], [4.6, "The added power boils water", "The water there was about 3 degrees below boiling. Steam adds reactivity, which raises the power again."]];
+  $("#esteps").innerHTML = ST.map(q => `<li><b>${q[1]}</b>${q[2]}</li>`).join("");
+  const ef = film($("#efilm"), {name: "Seconds after the emergency button", length: 7, rate: .7, auto: true, still: 7, watch: $("#excursion"), say: v => v.toFixed(1) + " seconds", draw: v => { te = v; drawCore(); drawRest(); }});
+  function drawRest() { if (typeof dR === "function") { dR(); dP(); } $$("#esteps li").forEach((l, i) => l.classList.toggle("on", te >= ST[i][0])); }
+}
 
 // the day
 let t = 0, night = false;
@@ -225,8 +346,8 @@ function set(x, z) {
   const m = at(T, d.m, t), p = partway(m);
   $("#now").innerHTML = `${clock(t)} <small>${date(t)}</small>`; $("#time").value = t;
   $("#zday").setAttribute("aria-pressed", !night); $("#znight").setAttribute("aria-pressed", night);
-  core($("#iC"), m, 128); draws.forEach(f => f());
-  $("#count").textContent = `About ${Math.round(p / 5) * 5} of 175 rods partway in, ${175 - Math.round(p / 5) * 5} at the top with water below.`;
+  core($("#iC"), m, 150); draws.forEach(f => f());
+  $("#count").textContent = `About ${Math.round(p / 5) * 5} of 211 rods at least partly inserted. The rest are fully withdrawn.`;
 }
 $("#time").oninput = e => set(+e.target.value);
 $("#zday").onclick = () => set(t, false); $("#znight").onclick = () => set(Math.max(t, 22.06), true);
@@ -301,7 +422,7 @@ function say() {
   s += ` The margin is below the limit of 15 for ${about(under)}.`;
   if (z) s += ` Around ${full(Math.round((z[1] + 1.1) * 6) / 6 - 1.1)} the margin reaches zero: every rod is fully withdrawn, and the operators could not have held this power.`;
   if (changed() && !moved()) { const e = D.checks.map(c => { const v = at(R.t, R.m, c.t); return [c, v < c.lo ? c.lo - v : v > c.hi ? v - c.hi : 0]; }).sort((a, b) => b[1] - a[1])[0]; s += ` Against the record from 07:10 on, this run’s largest error is ${n(e[1].toFixed(1))} rods, at ${e[0].clock}. With the best values the largest error is 2.4.`; }
-  $("#res").innerHTML = s; core($("#lR"), m, 150); $("#lRt").textContent = `About ${Math.round(partway(m) / 5) * 5} of 175 rods partway in, ${175 - Math.round(partway(m) / 5) * 5} at the top with water below.`;
+  $("#res").innerHTML = s; core($("#lR"), m, 150); $("#lRt").textContent = `About ${Math.round(partway(m) / 5) * 5} of 211 rods at least partly inserted. The rest are fully withdrawn, with water below their graphite.`;
   $("#dotkey").hidden = moved();
 }
 const c1 = controls($("#c1"), PAR, OPS, {show, snap, label, change: go}), c2 = controls($("#c2"), PAR, CON, {show, change: go});

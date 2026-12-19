@@ -101,3 +101,16 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 |---|---|
 | Neutrons, and then decay, remove xenon; at half power neutrons still remove more | DOE-HDBK-1019/2-93, module 3, pp. 36, 40-41, for the two removal terms; **the series' own calculation** for the ratio: burnup over decay about 3.7 at full power, 1.7 at 1500 MW, 0.2 at 200 MW (`models/Day.mo`) |
 | The delay let the reactor burn away the extra xenon | The same calculation; INSAG-1, Table I, says the hold reduced xenon's buildup at test power |
+
+## Added 2026-12-19: the water below the displacers, and the excursion
+| Claim | Source |
+|---|---|
+| Every rod's position at 01:22:30; 164 of 211 marked zero | Annex II, Fig. II-6, p. 119 (transcribed by eye; the count of entries, 211, checks) |
+| Displacer 4.5 m, core 7 m, 1.25 m of water at either end | INSAG-7, 2.2, p. 4; Fig. 1(a), p. 5 |
+| Rods move at 0.4 m/s, so 1.25 m takes about three seconds | Annex II, II-1, p. 103; arithmetic |
+| "Well over one hundred channels": 164 rods at zero, less at most 24 that enter from below and 12 without displacers, leaves at least 128 | The figure above; INSAG-7, 2.2, p. 4 |
+| Reactivity dips in the first second, then rises; the flux maximum shifts to the bottom | Annex II, II-2.5.3, pp. 119-121 (all three models); Fig. II-11, p. 124 |
+| At 4 s the flux peaks about 1.25 m above the bottom, and is near zero at the top | Annex II, Fig. II-9, p. 122 (read by eye: 575 cm from the top) |
+| Water about 3 degrees below boiling; a small power rise could make much more steam in the lower core than in the upper | Annex I, 1-4.6.1, p. 64 |
+| The void coefficient "significantly enhanced" the power rise, because the inlet water was so near boiling | Annex II, II-2.5.3, p. 121 |
+| That none of the three models reproduced the real excursion | Annex II, II-2.5.3, p. 121 (on the page, not in the narration) |

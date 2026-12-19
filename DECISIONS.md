@@ -57,6 +57,10 @@ Doug can overrule.
 - **The night's lost reactivity had three causes, not xenon alone** (Claude, 2026-12-19): NUREG-1250 and
   DOE/NE-0076 add the steam's collapse and the core's cooling. Chapters 6 and 7 say so; the ranking (xenon
   smallest) is the series' own calculation and is labeled.
+- **Chapters 6 and 7 must make the mechanism understandable** (Doug, 2026-12-19): displacing the water adds reactivity at
+  the bottom of the core, which raises the power there, which boils water there, which adds more reactivity. The
+  narration says it and chapter 6's page animates it, from INSAG-7's own calculations (Annex II, Figs. II-6, II-9 to
+  II-11); chapter 7's page should do the same.
 - **Titles: "How Chernobyl Failed. Episode X. Chapter Y. Name"** (Doug, 2026-12-18); the
   introduction is "How Chernobyl Failed. Episode one. Introduction". `tools/render.sh` adds the
   voice name to the title tag.

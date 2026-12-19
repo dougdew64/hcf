@@ -55,3 +55,23 @@ for (const [w, h] of [[390, 800], [820, 1000], [1280, 860]]) test(`nothing widen
   await page.setViewportSize({width: w, height: h}); await open(page); await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+const scrub = (page, id, v) => page.evaluate(([id, v]) => { const r = document.querySelector(id + " input"); r.value = v; r.dispatchEvent(new Event("input")); }, [id, v]);
+test("the opening film ends with the water pushed out, and passes through the recorded rod positions", async ({page}) => {
+  const errors = await open(page);
+  expect(await page.evaluate("[DEPTHS.length, DEPTHS.filter(d => d === 0).length, Math.round(depths(7).reduce((a, b) => a + b) * 600), DEPTHS.reduce((a, b) => a + b)]")).toEqual([211, 164, 4346, 4346]);
+  const low = () => page.locator('#hcore rect[fill="var(--d-low)"]').evaluateAll(r => r.reduce((a, b) => a + +b.getAttribute("height"), 0));
+  await scrub(page, "#hfilm", 0); const full = await low(); await expect(page.locator("#gM")).toHaveText("31 rods");
+  await scrub(page, "#hfilm", 31); const out = await low(); await expect(page.locator("#hsay")).toContainText("164 are not inserted"); expect(out).toBeGreaterThan(full * 1.3);
+  await scrub(page, "#hfilm", 42); expect(await low()).toBe(0); await expect(page.locator("#hsay")).toContainText("reactivity rises there"); expect(errors).toEqual([]);
+});
+test("the channel and the excursion follow their clocks", async ({page}) => {
+  const errors = await open(page);
+  await page.locator("#channel").scrollIntoViewIfNeeded(); await scrub(page, "#cfilm", 1.5); await expect(page.locator("#csay")).toContainText("60 centimeters"); await scrub(page, "#cfilm", 4); await expect(page.locator("#csay")).toContainText("No water is left");
+  await page.locator("#excursion").scrollIntoViewIfNeeded(); await scrub(page, "#efilm", 7); await expect(page.locator("#esteps li.on")).toHaveCount(4); await expect(page.locator("#epow")).toContainText("3.54");
+  await expect(page.locator("#ecore")).toHaveAttribute("aria-label", /peak is 1\.[12] meters above the bottom/); expect(errors).toEqual([]);
+});
+test("films play by themselves once, and stand still for a reader who prefers that", async ({page, browser}) => {
+  await open(page); await expect(page.locator("#hfilm")).toHaveAttribute("data-on", "yes", {timeout: 6000});
+  const c = await browser.newContext({reducedMotion: "reduce"}), p = await c.newPage(); await p.goto(page6); await p.waitForTimeout(1600);
+  await expect(p.locator("#hfilm")).toHaveAttribute("data-on", "no"); await expect(p.locator("#hsay")).toContainText("164 are not inserted"); await c.close();
+});

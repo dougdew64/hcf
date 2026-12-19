@@ -65,3 +65,10 @@ Material cut earlier only to meet a word limit that no longer exists. The text n
 | Short-term shutdown defined as a reduction to zero power; no clear definitions | Claim 19, above |
 | The 700 MW rule came from oral remarks after Vienna | Claim 27, above |
 | About 12 rods' worth to graphite, 8 to steam, 4 to xenon | **The series' own calculation**, `tools/day.py`: medians 11.7, 8.0 and 3.7, from 23:10 to 01:22 |
+
+## Added 2026-12-19: why the withdrawn rods mattered
+| Claim | Source |
+|---|---|
+| 164 of 211 rods not inserted at 01:22:30 | Annex II, Fig. II-6, p. 119 |
+| Displacers push out the water; the lower half loses an absorber; power grows at the bottom; steam adds more | INSAG-7, 2.2, p. 4, and 2.6, p. 6; Annex I, 1-4.6.3, pp. 66-67; Annex II, II-2.5.3, pp. 119-121 |
+| Slowing the upper half does little, at first, to slow the lower | **The series' own wording** of INSAG-7, 2.6, p. 6 (the halves "proceeding almost independently") |

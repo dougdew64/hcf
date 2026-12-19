@@ -17,6 +17,13 @@ and for chapter 7's page. Sections below "What was found" are as first written.
 - **Still open:** the RBMK's flux (estimated from power and fuel); why the model loses margin too fast before 04:00;
   whether INSAG-7's Fig. II-4 clock is offset (its power falls about half an hour after the record's).
 
+- **Correction: the rods' positions on the night ARE known.** INSAG-7 Annex II, Fig. II-6 (p. 119), prints the
+  insertion of all 211 rods at 01:22:30: 164 at zero, 47 inserted, the deepest 260 cm. Transcribed in
+  `pages/src/scram.js`. Positions earlier in the day are still unknown.
+- **The shutdown's physics is published too:** the flux by height at 0, 4, 6 and 7 s (Fig. II-9, p. 122), where one
+  rod adds and removes reactivity (Fig. II-10, p. 123), and reactivity and power against time (Fig. II-11, p. 124).
+  Chapter 9's page should use them with `models/Night.mo`.
+
 ## Doug's observation (2026-12-19)
 
 After listening to chapter 6: it doesn't adequately describe the xenon buildup after the power
