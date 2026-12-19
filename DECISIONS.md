@@ -87,6 +87,9 @@ Doug can overrule.
 
 - **Moved from `~/dev/audio/hcf` to `~/dev/hcf` and made a git repository** (Doug, 2026-12-19).
   Local only; no GitHub remote until Doug asks.
+- **To be published on GitHub, with the page on GitHub Pages** (Doug, 2026-12-19), the way robot-risk-lab is: a workflow
+  tests and deploys on every push. The recordings come from a GitHub release, so that git doesn't keep every
+  version of a large file (Claude, 2026-12-19). `docs/PAGES.md`, Publishing. Not pushed yet.
 - **Recordings stay out of git** (Claude, 2026-12-19): about 350 MB, rebuilt from the scripts with
   `tools/render.sh`.
 - **The reference library stays out of git** (Claude, 2026-12-19): mostly copyrighted (IAEA,

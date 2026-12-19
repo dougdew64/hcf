@@ -1,0 +1,63 @@
+# Test, assemble and publish the pages to GitHub Pages on every push to main (as robot-risk-lab does).
+# The pages are built before they're committed (tools/page.py). What isn't in git is added here: Rumoca, packed from
+# npm, and the recordings, from this repository's "recordings" release (tools/recordings.sh).
+# If any step fails, nothing is published and the previous site stays up.
+
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pack Rumoca for the pages
+        run: npm run vendor
+      - name: Check that the committed pages match their sources
+        run: |
+          for f in pages/src/*.html; do python3 tools/page.py "$(basename "$f" .html)"; done
+          git diff --exit-code --stat
+      - name: Test the model in Node
+        run: npm test
+      - name: Install browsers for Playwright
+        run: npx playwright install --with-deps firefox chromium
+      - name: Test the pages in Firefox and Chromium
+        run: npm run test:browser
+      - name: Fetch the recordings
+        run: gh release download recordings --dir audio --pattern '*.m4b'
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Assemble the site
+        run: tools/site.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,5 +1,9 @@
 # How Chernobyl Failed
 
+**[▶ Open chapter 6, "The test"](https://dougdew64.github.io/hcf/pages/ep2-ch06-the-test.html)**: why pressing the
+emergency button raised the reactor's power. Read it or listen to it, watch the control rods move, then change the inputs and
+run the day again in your browser. Nothing to install.
+
 An account of the Chernobyl accident of 26 April 1986: how the RBMK reactor was designed, what
 happened that night, how the investigations explained it, and what it teaches about how
 controlled systems fail. Every fact comes from a public source and is cited; where the sources
@@ -16,7 +20,7 @@ It exists for its author's own education. It is public so it can be seen, not as
 | `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
 | `pages/` | Web pages, one per chapter: the narration's prose with its figures (chapter 6 so far) |
 | `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), the page standard (`PAGES.md`), and the study ideas (`STUDY.html`) |
-| `tools/` | Checking scripts and rendering recordings |
+| `tools/` | Checking scripts, rendering recordings, building pages and the site |
 | `sources/` | The local reference library (not in the repository; see `sources/README.md`) |
 | `DECISIONS.md`, `CLAUDE.md` | The settled decisions, and how Claude works here |
 
@@ -32,6 +36,9 @@ domain; IAEA figures, including INSAG-7's, are copyrighted, so those diagrams ar
 page's sources table records every image's origin and license.
 
 ## Working on it
+
+Every push to `main` runs `.github/workflows/pages.yml`, which tests the pages and publishes them to GitHub Pages. If a
+test fails, nothing is published.
 
 The pages open straight from `pages/`. Their live figures need the simulator, made once with
 `npm install && npm run vendor`; `docs/PAGES.md` says how a page is built and tested.

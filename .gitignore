@@ -9,3 +9,5 @@ __pycache__/
 pages/vendor/
 node_modules/
 test-results/
+site/
+playwright-report/

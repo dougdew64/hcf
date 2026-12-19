@@ -53,3 +53,11 @@ each channel only the newest one waits, so dragging never builds a queue. `contr
 Edit `pages/src/`, never `pages/*.html`. `tools/page.py` documents the marks a source file uses, and stops if
 a figure's paragraph has changed or the recording is older than the script's wording. Open the page from
 `pages/`, so that it finds `../audio/`; without the recording, or the simulator, it still works as text and figures.
+
+## Publishing
+`.github/workflows/pages.yml` publishes to `https://dougdew64.github.io/hcf/` on every push to `main`, following
+robot-risk-lab. It packs Rumoca, checks that each committed page matches its source, runs every test, fetches the
+recordings from the `recordings` release, and publishes what `tools/site.sh` assembles. If a step fails, the old site stays.
+- **After rendering a chapter that has a page:** `tools/recordings.sh --upload`, then commit `audio/SHA256SUMS` with the page.
+- **The picture a shared link shows:** `node tools/preview.mjs <name> <seconds into the opening film>`.
+- **A new page** needs its own `og:` tags, its picture, and a place in `pages/index.html`, which opens chapter 6 for now.
