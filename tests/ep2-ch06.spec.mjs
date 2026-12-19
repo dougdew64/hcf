@@ -92,3 +92,8 @@ test("one failure fewer: only the two together pass prompt criticality", async (
   await page.locator("#oneless").scrollIntoViewIfNeeded(); await expect(page.locator("#fO path")).toHaveCount(3); await expect(page.locator("#oneless .lanes li")).toHaveCount(11);
   await page.click(".close a"); await expect(page.locator("#many-failures-at-once")).toBeInViewport(); expect(errors).toEqual([]);
 });
+test("the clock in the film doesn't shift as it runs", async ({page}) => {
+  await open(page); const at = async f => { await scrub(page, "#hfilm", f); return page.evaluate(() => { const b = document.querySelector("#hsay b"), n = b.firstChild, r = document.createRange(); r.setStart(n, n.length - 5); r.setEnd(n, n.length); const q = r.getBoundingClientRect(); return [b.textContent, Math.round(q.left * 10), Math.round(q.width * 10)]; }); };
+  const A = []; for (let f = 2; f < 18.8; f += .37) A.push(await at(f));
+  expect(A[0][0]).toMatch(/^25 April, \d\d:\d\d$/); expect(new Set(A.map(a => a[1])).size).toBe(1); expect(new Set(A.map(a => a[2])).size).toBe(1);
+});

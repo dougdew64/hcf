@@ -104,3 +104,4 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .close{margin-top:10px!important;font-size:19px!important;max-width:52em!important}
 .push .up{color:var(--alarm);font-weight:600}.push .down{font-weight:600}.push td:first-child{font-weight:600}
 .lanes{display:grid;gap:6px 30px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}.lanes ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.45}.lanes li{margin:0 0 .5em}.lanes h3{margin:.6em 0 .4em}
+.say,.say b,.result,.tip{font-variant-numeric:tabular-nums}

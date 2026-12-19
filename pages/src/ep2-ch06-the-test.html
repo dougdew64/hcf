@@ -271,7 +271,7 @@ const clock = t => { const m = Math.round((t + 1.1) * 60), h = Math.floor(m / 60
 const date = t => t + 1.1 >= 24 ? "26 April" : "25 April";
 const ticks = (...c) => c.map(([h, n]) => [h - 1.1, n]);
 const dayT = ticks([3, "03:00"], [9, "09:00"], [15, "15:00"], [21, "21:00"]), nightT = ticks([23, "23:00"], [23.5, "23:30"], [24, "00:00"], [24.5, "00:30"], [25, "01:00"]);
-const full = t => clock(t) + ", " + date(t), ink = "var(--ink)";
+const full = t => date(t) + ", " + clock(t), ink = "var(--ink)";
 const logged = D.checks.map(c => ({x: c.t, lo: c.lo, hi: c.hi, label: c.lo === c.hi ? String(c.lo) : "6 to 8"}));
 
 core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
@@ -298,7 +298,7 @@ const heroDraw = f => {
     : q < 4.6 ? "The water below the displacers is gone, and graphite is in its place. The power is climbing at the bottom of the core, and the hot water in the fuel channels there begins to boil."
     : q < 6.85 ? "Steam adds more reactivity, so the power climbs faster, and the added power makes more steam. The shutdown has not shut the reactor down."
     : "The reactor passes prompt criticality. The power is more than three times full power and still climbing. Soon afterward the fuel breaks apart.")
-    : `<b>${clock(t)}, ${date(t)}</b>${a[1]}`;
+    : `<b>${date(t)}, ${clock(t)}</b>${a[1]}`;
   const P = q ? pw * 3200 : at(T, d.P, t), rho = at(RHO[0], RHO[1], q);
   $("#gP").textContent = q ? MW + " MW" : Math.round(P).toLocaleString("en") + " MW"; $("#gX").textContent = Math.round(X * 100) + "%";
   $("#gMn").textContent = q ? "Reactivity" : "Margin"; $("#gM").textContent = q ? (rho > 0 ? "+" : "") + minus(rho.toFixed(1)) + " beta" : (t >= END - .01 ? "6 to 8" : Math.round(m)) + " rods";
@@ -421,7 +421,7 @@ const draws = [
 function set(x, z) {
   t = Math.max(0, Math.min(END, x)); if (z != null) night = z; else if (night && t < 21.85) night = false;
   const m = at(T, d.m, t), p = partway(m);
-  $("#now").innerHTML = `${clock(t)} <small>${date(t)}</small>`; $("#time").value = t;
+  $("#now").innerHTML = `<small>${date(t)}</small> ${clock(t)}`; $("#time").value = t;
   $("#zday").setAttribute("aria-pressed", !night); $("#znight").setAttribute("aria-pressed", night);
   core($("#iC"), m, 150); draws.forEach(f => f());
   $("#count").textContent = `About ${Math.round(p / 5) * 5} of 211 rods at least partly inserted. The rest are fully withdrawn.`;
