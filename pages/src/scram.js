@@ -15,7 +15,8 @@ const FLUX = [[0, [0,15,37,88,130,172,210,257,310,350,400,440,493,545,590,625,66
  [7, [0,65,160,235,293,353,400,430,470,495,540,583,610,635,655,666,680,700], [.02,.04,.05,.1,.2,.53,1.06,1.45,1.95,2.17,2.57,2.81,2.72,2.54,2.25,2.13,1.65,1]]];
 // Annex II, Fig. II-11, p. 124 (Model 1), read by eye: reactivity in beta, and power as a multiple of full power
 const RHO = [[0,.55,1,2,2.37,2.77,3.5,4.55,5.2,5.55,6.6,7.1], [0,-.14,-.12,.09,.3,.52,.72,.89,.88,.9,.98,1]];
-const POW = [[0,1.45,2.7,3.65,4.6,5.5,6.05,6.55,6.7,6.83,7], [.0625,.1,.17,.29,.49,.8,1.23,1.78,2.22,2.9,3.54]];
+// The first second can't be read closely from the figure; the small dip is the one the plant's recorder showed (Annex I, p. 66).
+const POW = [[0,1,1.6,2.7,3.65,4.6,5.5,6.05,6.55,6.7,6.83,7], [.0625,.055,.07,.17,.29,.49,.8,1.23,1.78,2.22,2.9,3.54]];
 const flux = (cm, t) => { let i = 0; while (i < FLUX.length - 2 && t > FLUX[i + 1][0]) i++; const [a, b] = [FLUX[i], FLUX[i + 1]], f = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return at(a[1], a[2], cm) * (1 - f) + at(b[1], b[2], cm) * f; };
 
 // The core from the side: 35 columns, each six of the 211 rods. Two published states fix it: about 100 rods at 1.4 m for a margin
@@ -35,19 +36,26 @@ function rodView(svg, o = {}) {
     make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--d-core)"});
     const haze = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--xenon)", opacity: 0});
     const cols = Array.from({length: COLS}, (_, i) => ["water", "gr", "low", "rod"].map(c => make("rect", {x: i * w + pad, width: w - 2 * pad, y: 0, height: 0, fill: `var(--d-${c})`})));
-    const glow = make("rect", {x: 0, y: top + 5.75 * k, width: cw, height: 1.25 * k, fill: "var(--alarm)", opacity: 0});
+    // after the button: heat where the calculated flux peaks, and steam in the gaps between the rods, which stand for the fuel channels
+    const gid = "heat" + (rodView.n = (rodView.n ?? 0) + 1), def = make("linearGradient", {id: gid, x1: 0, x2: 0, y1: 0, y2: 1}, make("defs", {}));
+    for (const [o2, a] of [[0, 0], [.45, 0], [.62, .45], [.82, 1], [1, .75]]) make("stop", {offset: o2, style: `stop-color:var(--d-heat);stop-opacity:${a}`}, def);
+    const heat = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: `url(#${gid})`, opacity: 0});
+    const steam = o.labels ? Array.from({length: 190}, (_, i) => { const z = 1 - .55 * ((i * .7548777) % 1) ** 1.3, c = i % (COLS - 1); return make("circle", {cx: (c + 1) * w + ((i * .5698403) % 1 - .5) * w * .2, cy: top + z * 7 * k - 3, r: Math.max(1, w * (.07 + .09 * ((i * .618034) % 1))), fill: "#fff", class: "bub", opacity: 0}); }) : [];
     make("line", {x1: 0, x2: cw, y1: top, y2: top, stroke: "var(--ink)", "stroke-width": 1.5});
-    if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
-      const yy = y ? top + y * k : top * .45; make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"});
-      const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}); u.textContent = b; }
+    const tags = []; if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
+      const yy = y ? top + y * k : top * .45, g = make("g", {}); tags.push(g); make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"}, g);
+      const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}, g); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}, g); u.textContent = b; }
     }
-    parts = {top, k, cols, haze, glow}; if (last) set(...last);
+    parts = {top, k, cols, haze, heat, steam, tags}; if (last) set(...last);
   }
   function set(d, x = {}) {
     last = [d, x]; if (!parts) return; const {top, k, cols} = parts;
     const put = (e, a, b) => { a = Math.max(a, -top / k); b = Math.min(b, 7); e.setAttribute("y", top + a * k); e.setAttribute("height", Math.max(0, (b - a) * k)); };
     cols.forEach(([w, g, l, r], i) => { const v = d[i]; put(r, -2, v); put(w, Math.max(0, v), v + 1.25); put(g, v + 1.25, v + 5.75); put(l, v + 5.75, 7); });
-    parts.haze.setAttribute("opacity", x.haze ?? 0); parts.glow.setAttribute("opacity", x.glow ?? 0);
+    // the labels of the moving parts move with a rod that began fully withdrawn; the last one says what is at the bottom now
+    const z = x.down ?? 0, g = parts.tags; if (g.length) { for (const i of [1, 2]) g[i].setAttribute("transform", `translate(0 ${Math.min(z, i === 1 ? 2.8 : 1.6) * k})`);
+      const [a, b] = z >= 1.25 ? ["The power peaks here", "where the water was"] : ["Water below the displacer", z > 0 ? "being pushed out" : "pushed out by a shutdown"], t = g[3].querySelectorAll("text"); t[0].textContent = a; t[1].textContent = b; }
+    parts.haze.setAttribute("opacity", x.haze ?? 0); parts.heat.setAttribute("opacity", x.heat ?? 0); parts.steam.forEach((b, i) => b.setAttribute("opacity", i < (x.steam ?? 0) * parts.steam.length ? .9 : 0));
   }
   svg.setAttribute("role", "img"); new ResizeObserver(build).observe(svg); build();
   return {set, label: s => svg.setAttribute("aria-label", s)};

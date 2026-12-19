@@ -4,7 +4,7 @@
  --line:light-dark(#d9dddf,#343a3f);--wash:light-dark(#f1f3f3,#1d2125);--link:light-dark(#0a5fb0,#79b8f2);
  --hero:light-dark(#262b2e,#0e1012);--mark:light-dark(#d5ebfa,#1d3f58);--alarm:light-dark(#c8321f,#f0745f);
  --xenon:light-dark(#6a4ce2,#9887ef);--steam:light-dark(#257de0,#338ced);--graphite:light-dark(#00b894,#00a888);--fuel:light-dark(#f47230,#e76624);
- --d-rod:light-dark(#b3261e,#e0604f);--d-water:light-dark(#b5d5e6,#35586b);--d-low:light-dark(#0090e6,#2fb4ff);--d-gr:light-dark(#8b9296,#70777b);--d-core:light-dark(#e3e6e7,#262b2f)}
+ --d-rod:light-dark(#b3261e,#e0604f);--d-water:light-dark(#b5d5e6,#35586b);--d-low:light-dark(#0090e6,#2fb4ff);--d-heat:light-dark(#ff9d00,#ffb21f);--d-gr:light-dark(#8b9296,#70777b);--d-core:light-dark(#e3e6e7,#262b2f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}

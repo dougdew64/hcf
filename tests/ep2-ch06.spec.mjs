@@ -62,7 +62,10 @@ test("the opening film ends with the water pushed out, and passes through the re
   const low = () => page.locator('#hcore rect[fill="var(--d-low)"]').evaluateAll(r => r.reduce((a, b) => a + +b.getAttribute("height"), 0));
   await scrub(page, "#hfilm", 0); const full = await low(); await expect(page.locator("#gM")).toHaveText("31 rods");
   await scrub(page, "#hfilm", 31); const out = await low(); await expect(page.locator("#hsay")).toContainText("164 are not inserted"); expect(out).toBeGreaterThan(full * 1.3);
-  await scrub(page, "#hfilm", 42); expect(await low()).toBe(0); await expect(page.locator("#hsay")).toContainText("added positive reactivity at the bottom of the core"); expect(errors).toEqual([]);
+  await expect(page.locator("#gP")).toHaveText("200 MW"); const mw = async () => +(await page.locator("#gP").textContent()).replace(/[^\d]/g, ""), at = {};
+  for (const q of [1, 2.5, 4, 6, 7]) { await scrub(page, "#hfilm", 33 + q / .55); at[q] = await mw(); }
+  expect(at[1]).toBeLessThan(200); expect(at[2.5]).toBeGreaterThan(350); expect(at[4]).toBeGreaterThan(at[2.5]); expect(at[6]).toBeGreaterThan(3200); expect(at[7]).toBe(11330);
+  expect(await low()).toBe(0); await expect(page.locator("#hsay")).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(errors).toEqual([]);
 });
 test("the channel and the excursion follow their clocks", async ({page}) => {
   const errors = await open(page);

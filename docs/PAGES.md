@@ -13,7 +13,8 @@ first and sets the standard, so change this file when an iteration changes the s
    finding. An explorable one only where moving it teaches something.
    **Motion where the subject moves** (`film()` in `pages/src/scram.js`): it plays once when first seen, can be paused
    and scrubbed, stops out of sight, and stands still for a reader who prefers reduced motion. Say on the page which
-   parts are recorded, which calculated, and which only illustrate.
+   parts are recorded, which calculated, and which only illustrate. Show the effect as well as the cause: every
+   gauge beside a film must follow what the film does (Doug, 2026-12-19).
 5. **The model itself, to run** where there is one: sliders in the figures that ask a "what if", and a section
    with every input. A changed run is drawn over the recorded one, with a sentence saying what changed.
 6. **"Can you trust the calculation?"** wherever there's a model: where it agrees with the record, where it
