@@ -37,7 +37,7 @@ test("dragging fast ends on the last value", async ({page}) => {
 test("the uncertain constants reach the model, and keep the record on the plot", async ({page}) => {
   await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   await page.click("#more summary"); await drag(page, "c_void", 3e-4);
-  await expect(page.locator("#res")).toContainText("worst miss"); expect(await margin(page)).toBe(1);  // 0.9 in Node and in tools/day.py
+  await expect(page.locator("#res")).toContainText("largest error"); expect(await margin(page)).toBe(1);  // 0.9 in Node and in tools/day.py
   await expect(page.locator("#dotkey")).toBeVisible(); await drag(page, "P_low", 300); await expect(page.locator("#dotkey")).toBeHidden();
 });
 test("the figures in the narration run too, by keyboard", async ({page}) => {

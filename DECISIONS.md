@@ -60,7 +60,10 @@ Doug can overrule.
 - **Titles: "How Chernobyl Failed. Episode X. Chapter Y. Name"** (Doug, 2026-12-18); the
   introduction is "How Chernobyl Failed. Episode one. Introduction". `tools/render.sh` adds the
   voice name to the title tag.
-- **Chapter 19, "No safe way out", is over the 1,800-word limit (about 2,000)** (Doug, 2026-12-18):
+- **No length limit on chapters** (Doug, 2026-12-19). The 1,500 to 1,800 words in `docs/STYLE.md` was never Doug's
+  rule. What chapter 6 lost to it was restored the same day; chapter 7's cuts of 2026-12-19 were not yet.
+- **Chapter 19, "No safe way out", is over the 1,800-word limit (about 2,000)** (Doug, 2026-12-18;
+  *the limit is gone, see above*):
   it carries the most lessons for a safety engineer. The old chapter 19 became chapter 20.
 - **"Margin" means only the operational reactivity margin** (Claude, approved by Doug, 2026-12-18).
   Defined in chapter 3 as the negative reactivity all the rods in the core put in, counted in rods'

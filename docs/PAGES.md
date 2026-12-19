@@ -18,6 +18,8 @@ first and sets the standard, so change this file when an iteration changes the s
 7. **Sources:** every claim (from the chapter's sources table) and every figure, with each image's origin.
 
 ## Rules
+- A page's own words follow `docs/STYLE.md` too: say who acted, no vague pronouns, engineering precision, and
+  mechanism rather than analogy. (Digits, symbols and punctuation are free on a page: those limits are for the voice.)
 - Results of our own models are labeled "the series' own calculation" beside the result.
 - State a result only as strongly as the uncertainty runs allow. A difference is often firm when the level isn't.
 - The record is red, our model is ink, and a cause keeps its color on every page (`pages/src/hcf.css`:

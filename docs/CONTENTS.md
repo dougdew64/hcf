@@ -1,6 +1,6 @@
 # How Chernobyl Failed — contents
 
-Four episodes, about an hour each; about twelve minutes per chapter.
+Four episodes. Chapters run as long as their content needs.
 
 ## Episode 1. The machine
 - 0. Introduction (`ep1-intro.txt`)

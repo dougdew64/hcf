@@ -31,7 +31,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 
 ## The series
 - **Writing rules:** `docs/STYLE.md` (no colons, semicolons, dashes or parentheses; numbers spoken;
-  acronyms without periods; 1,500 to 1,800 words; title line, recap, one-line pointer).
+  acronyms without periods; no length limit; say who acted; no vague pronouns; engineering precision; title line, recap, one-line pointer).
 - **After editing a script:** `python3 tools/check.py chapters/<file>.txt` (hyphenated ordinals
   like twenty-fifth are flagged but acceptable), then add a dated "Revised" note to the chapter's
   sources table, then re-render. If the chapter has a page, run `tools/align.py` and `tools/page.py` too.

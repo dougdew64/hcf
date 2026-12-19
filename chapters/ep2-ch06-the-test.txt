@@ -2,96 +2,114 @@ How Chernobyl Failed. Episode two. Chapter six. The test.
 
 In episode one, we built the machine. A graphite core, with water boiling in more than a thousand pressure tubes. A void coefficient that turned steam into added reactivity. An operational reactivity margin that the control room could not see directly. And control rods with graphite displacers hanging below them, which could add reactivity in the first seconds of a scram.
 
-In this episode, we spend one night with that machine. We start with the reason anyone was doing anything unusual. A test.
+In this episode, we spend one night with that machine. We start with the reason the operators were doing anything unusual at all. A test.
 
 The plant and the day.
 
 Unit Four at Chernobyl went into operation in December, nineteen eighty-three. Its reactor was rated at three thousand two hundred megawatts of heat. In April, nineteen eighty-six, it was due to be shut down for scheduled maintenance, on the twenty-fifth of April.
 
-A test was planned for that shutdown. The times in this chapter come from the main source, the International Nuclear Safety Advisory Group's report of nineteen ninety-two, called INSAG seven, and from two Soviet reports that it reprints.
+The age of the fuel matters to this story. About three quarters of the fuel assemblies were still from the first load the reactor had ever received, and they were well used. A new core of this kind starts with about two hundred and forty extra absorbers, to hold down the reactivity of the fresh fuel. As the fuel is used up, the absorbers are taken out. By April, Unit Four had one left. INSAG seven says that removing those absorbers made the void coefficient much more positive. It also made the void coefficient depend strongly on how far the control rods were inserted.
+
+A test was planned for the shutdown. All the times in this chapter, and up to the explosion, come from the main source, the International Nuclear Safety Advisory Group's report of nineteen ninety-two, called INSAG seven, and from the reports of two Soviet expert groups that it reprints as its annexes.
 
 What the test was for.
 
-Imagine the plant loses all its electrical power for its own needs, during the most serious accident it was designed for. The pumps that drive water through the core run on electricity. So do the emergency pumps. The plant has diesel generators for this case, but they need a short time to take over.
+Imagine the plant loses all its electrical power for its own needs, during the most serious accident it was designed for. The pumps that drive water through the core run on electricity. So do the pumps that feed water into the core for emergency cooling. The plant has diesel generators for exactly this case, but there is a short period before the diesel generators can supply the power.
 
-The designers' answer was the turbine. A large steam turbine and its generator are heavy and spinning fast. When the steam is cut off, they keep turning for a while, slowing down. That is called the rundown. While it lasts, the generator still produces electricity. The idea was to use it to keep the essential pumps running until the diesels took over.
+The designers' answer was the turbine. A large steam turbine and its generator are heavy and spinning fast. When the steam is cut off, the turbine and generator keep turning for a while, slowing down. That slowing down is called the rundown. During the rundown, the generator still produces electricity. The idea was to use that electricity to keep the essential pumps running until the diesel generators could take over.
 
-The design required it. The Soviet commission whose report forms the first annex of INSAG seven says that, for a total loss of power during that accident, part of the emergency core cooling system had to be fed by pumps powered from the turbine's rundown. So it was part of the safety case.
+The Soviet commission whose report forms the first annex of INSAG seven explains why this mattered. The design required it. For a total loss of power during the largest accident the plant was designed for, part of the emergency core cooling system had to be fed by pumps powered from the turbine's rundown. So the rundown was part of the safety case.
 
-And it had never been shown to work at Unit Four. The commission says the unit was commissioned without having been tested under these conditions, and that such tests should have been done before the plant went into service.
+And it had never been shown to work at Unit Four. The commission says plainly that Unit Four was commissioned without having been tested under these conditions. It adds that such tests should have been part of the testing done before the plant went into service.
 
 The earlier attempts.
 
-This was not the first try. In nineteen eighty-two, a test at Unit Three showed that the current from the rundown could not be held at the required level for long enough. More tests followed in nineteen eighty-four and nineteen eighty-five.
+This was not the first try. In nineteen eighty-two, the test was carried out at Chernobyl Unit Three. It showed that the electrical current from the turbine's rundown could not be held at the required level for long enough. The system that regulated the generator's excitation, which sets how much voltage the generator produces, had to be improved.
+
+More tests followed in nineteen eighty-four and nineteen eighty-five, with a modernized rundown unit. The programmes grew over the years. In nineteen eighty-two and nineteen eighty-four, the turbine was to power one main circulating pump on each side of the reactor. In nineteen eighty-five and nineteen eighty-six, it was to power two on each side. That is half of the reactor's eight main pumps, all slowing down together. And from nineteen eighty-four on, the programmes called for the emergency core cooling system to be disconnected by closing manual valves.
 
 How the test was classified.
 
-The test was treated as an electrical test. The commission says that was wrong. The test changed how the plant's essential systems got their electricity, and it interfered with the reactor's protection systems. Such tests, it says, should be approved by the reactor's general designer, its chief design engineer, its scientific manager and the regulator.
+Here the commission makes a point that matters for the rest of this series. The test was treated as an electrical test. A test of a generator and its controls. The commission says that was wrong. The test changed how the plant's essential systems got their electricity, and it required interfering with the reactor's protection and blocking systems. In the commission's words, such tests should be classified as complex unit tests, and approved by the reactor's general designer, its chief design engineer, its scientific manager and the regulator.
 
-But the regulations in force did not require that. So the people who knew the reactor best were not required to review a test that would take the reactor somewhere unusual.
+But the regulations in force at the time did not require the plant's managers to get approval for such a test from any of those organizations. So the organizations that knew the reactor best were not required to review a test that would take the reactor into unusual conditions.
 
-The commission found nothing wrong with the programme as such, although its safety measures were not entirely satisfactory. The causes of the accident, it says, lay not in the programme, but in the ignorance of its developers about how this reactor would behave under the planned conditions.
+The commission does not condemn the test programme itself. It says that the main idea, to test the design's accident conditions as realistically as possible, was sound, and that there was nothing wrong with the programme as such, although its safety measures were not entirely satisfactory. The commission's conclusion is sharper than that. The causes of the accident, it says, lay not in the programme, but in the ignorance of the programme's developers about how this reactor would behave under the planned conditions.
+
+Hold on to that. The people who wrote the test programme did not know how the reactor would behave. And the organizations that designed the reactor were not required to review the programme.
 
 The plan.
 
-The test plan had a few basic steps. INSAG's first report, written in nineteen eighty-six, lists them. Reduce the reactor's power to between seven hundred and one thousand megawatts of heat. Block the emergency core cooling system, so that it would not start by mistake. Arrange the eight main circulating pumps so that four were fed from the station's electrical supply and four from the turbine being tested. And then cut the steam to the turbine, and watch the rundown.
+The test plan had a few basic steps. INSAG's first report, written in nineteen eighty-six, lists them. Reduce the reactor's power to between seven hundred and one thousand megawatts of heat. Block the emergency core cooling system, so that it would not start by mistake during the test. Arrange the eight main circulating pumps so that four were fed from the station's electrical supply and four from the turbine being tested. And then cut the steam to the turbine, and watch the rundown.
 
-INSAG seven's annex puts the planned test power at seven hundred megawatts. Either way, between about a fifth and a third of full power.
+INSAG seven's annex puts the planned test power at seven hundred megawatts. Either way, the plan was to test at between about a fifth and a third of full power.
 
 The power reduction begins.
 
-Before the test could be run, and before the reactor could be shut down for maintenance, the operators had to bring it down from full power. At six minutes past one in the morning, on the twenty-fifth of April, they began. The operational reactivity margin was thirty-one manual control rods. That is the margin from episode one, the negative reactivity that all the rods in the core are putting in, added up and counted in rods' worth. A large margin means many rods partly in. A small one means nearly every rod pulled out to the top. The operating procedures asked for twenty-six to thirty rods at full power, so thirty-one was comfortable.
+Before the operators could run the test, or shut the reactor down for maintenance, they had to bring it down from full power. They began at six minutes past one in the morning, on the twenty-fifth of April. At that moment, the operational reactivity margin was thirty-one manual control rods. That is the margin from episode one. The negative reactivity that all the rods in the core are putting in, added up and counted in rods' worth. A large margin means many rods partly inserted. A small margin means nearly every rod fully withdrawn. The operating procedures asked for twenty-six to thirty rods at full power, so the operators began with slightly more than the procedures asked for.
 
-By thirteen minutes to four, they had the reactor at one thousand six hundred megawatts. Half of full power. They held it near there for the rest of the day.
+By thirteen minutes to four in the morning, the operators had reduced the power to one thousand six hundred megawatts. Half of full power. From about a quarter past four until after half past twelve in the afternoon, they held the reactor at a steady fifteen hundred megawatts, while the staff measured the control systems and the vibration of the plant's two turbines, numbers seven and eight.
 
-To hold the power, the operators had to pull control rods out. So the margin fell. The commission says it dropped below twenty-six rods at around three in the morning. At ten minutes past seven, the plant's log records thirteen point two.
+Lowering the power cost the reactor reactivity, for reasons we come to in a moment. To keep the power steady, the operators made up the loss by withdrawing control rods, and every withdrawal reduced the margin. The commission says the margin fell below twenty-six rods at around three in the morning. At ten minutes past seven, the plant's log records thirteen point two.
 
-The procedures said that at fifteen rods, the reactor should be shut down immediately. The staff kept it running. The commission finds that it ran at or below fifteen rods from about seven in the morning until about half past one in the afternoon. It assumes the staff broke this rule deliberately. It also notes that the program that calculated the margin was unreliable at the time. And it judges that this violation did not cause the accident.
+The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately. The staff kept the reactor running. The commission finds that the margin was at or below fifteen rods from about seven in the morning until about half past one in the afternoon. It assumes the staff broke this rule deliberately. It also notes that the computer program that calculated the margin was unreliable at the time, because the program left out the positions of the twelve automatic control rods, and that the procedures said nothing about what to do when the calculation was unreliable. And the commission judges that this violation did not cause the accident.
 
 Where the rods went.
 
-Why would lowering the power mean pulling rods out? Because at steady power, reactivity has to balance. When something takes reactivity away, the operators have to put it back, and they do that by withdrawing rods.
+Why would lowering the power require the operators to withdraw rods? A reactor holds a steady power only when its total reactivity is zero. If something in the core makes the reactivity negative, the power falls, unless the operators add the same amount of positive reactivity. The operators added it by withdrawing rods.
 
 A German safety report names xenon as the cause of the morning's low margin. The series' own calculation, from the reactor's published characteristics, finds three causes.
 
-The first is xenon. Xenon one thirty-five absorbs neutrons very strongly. Most of it comes from the decay of iodine one thirty-five, which fission makes. When the power drops, iodine made at the old, higher power goes on turning into xenon for hours, while fewer neutrons are there to burn the xenon away. So the xenon rises first, and falls later.
+The first is xenon. Xenon one thirty-five absorbs neutrons very strongly, so more xenon means more negative reactivity. Most of the xenon comes from the decay of iodine one thirty-five, which fission makes. When the power drops, fewer neutrons are there to destroy xenon, and that change is immediate. But the iodine made at the old, higher power goes on decaying into xenon for hours. So after a power reduction, the amount of xenon rises for several hours. It falls only after the iodine has run down.
 
-The second is steam. In this reactor, steam adds reactivity. Less power makes less steam, and that takes reactivity away.
+The second is steam. In this reactor, the void coefficient is positive, so steam adds reactivity. At lower power, less water boils. Less steam means less reactivity.
 
-The third is the graphite. Hot graphite adds reactivity in this reactor. As it cools, over hours, it takes reactivity away.
+The third is the graphite. The graphite's temperature coefficient is positive too, so hotter graphite adds reactivity. At lower power, the graphite cools over several hours, and the reactivity falls with its temperature.
 
-The fuel cools too, and that gives some reactivity back. But not enough. The operators made up the rest by pulling rods out, and the margin shrank.
+The fuel works the other way. Its temperature coefficient is negative, so cooler fuel adds reactivity. But in this calculation, the fuel gave back only about a quarter of what the xenon, the steam and the graphite took away. The operators made up the difference by withdrawing rods, and the margin fell.
 
 The postponement.
 
-At two in the afternoon, the staff closed the manual valves of the emergency core cooling system, as the test programme said. INSAG seven says that this was allowed, with the chief engineer's authorization, which was given. The Soviet commission calls it a violation of the operating procedures. Both agree that it did not affect how the accident began or developed.
+At five minutes past one in the afternoon, the staff disconnected turbine number seven. Turbine number eight, the one to be tested, now carried the load.
 
-Also at two in the afternoon, the power grid controller in Kiev asked the plant to postpone the test.
+At two in the afternoon, the staff closed the manual valves of the emergency core cooling system, disconnecting it from the reactor's cooling circuit, as the test programme said. INSAG seven says that this was allowed at Chernobyl, with the chief engineer's authorization, and that the authorization was given. The Soviet commission disagrees. It calls disconnecting the emergency cooling a violation of the operating procedures. Both agree that the disconnection did not affect how the accident began or developed.
 
-The Nuclear Energy Agency's account gives the reason. The power was needed for the grid.
+And then, also at two in the afternoon, the power grid controller in Kiev asked the plant to postpone the test.
 
-So the operators held the reactor at half power, with its emergency cooling disconnected, until ten minutes past eleven that night. More than nine hours. INSAG seven says that operating that long with a vital safety system unavailable showed an absence of safety culture.
+INSAG seven's chronology records the request and nothing more about it. The Nuclear Energy Agency's account of the accident gives the reason. The electrical load dispatcher refused to allow further shutdown, because the power was needed for the grid.
+
+So the operators held the reactor at half power, with the emergency core cooling system already disconnected. They did not resume the power reduction until ten minutes past eleven that night. That is more than nine hours.
+
+INSAG seven is critical of those hours. It says the reactor was run at half power for about eleven hours before the accident with its emergency cooling system blocked. In its judgement, operating that long with a vital safety system unavailable showed an absence of safety culture.
 
 What the delay did.
 
-You might expect that those hours filled the core with xenon. The margin says the opposite. The operators were already putting rods back in. The log has sixteen point eight rods at twenty past three in the afternoon, and twenty-six at ten minutes past eleven. One of the Soviet groups calculated the whole day, and found the margin almost back to its starting value by ten that night. The series' own calculation says why. The xenon had peaked in the morning, and was decaying away. As it did, reactivity came back, and the operators balanced it by inserting rods.
+You might expect that xenon built up in the core during those nine hours. The margin shows the opposite. The xenon had reached its peak in the morning, and through the afternoon and evening it was decaying. As the xenon decayed, the reactivity rose, and the operators balanced the rise by inserting rods. The log records sixteen point eight rods at twenty past three in the afternoon, and twenty-six rods at ten minutes past eleven that night. One of the Soviet expert groups calculated the whole day, and found the margin almost back to its starting value by ten that night. The series' own calculation finds the same recovery, and it comes from the xenon.
 
-So the delay did not leave the operators short of rods. It gave them time to put rods back. But it also moved the test into the middle of the night, with the emergency cooling still disconnected.
+So the delay did not leave the operators short of rods. It gave them time to insert rods again.
+
+But the delay changed other things. It moved the test into the middle of the night. It left the emergency cooling system disconnected for the rest of the day and the evening. And it led to a change in the test itself. INSAG seven says that when the operators later could not reach the planned test power, they did not stop and think. They changed the test conditions on the spot. We will hear how that happened in the next chapter.
 
 Setting the stage.
 
-Then the operators began the second reduction. This time the power went much further down, further than they intended. Xenon began to build again. The steam almost vanished. The graphite cooled again. To raise the power and hold it, the operators pulled more rods out. In a little over two hours, they took the margin from twenty-six rods to between six and eight.
+At ten minutes past eleven, the operators began the second reduction. This time the power went much lower than the programme called for. At twenty-eight minutes past midnight it fell to about thirty megawatts, and the operators were able to raise it only to two hundred. The reactor lost reactivity again, and for the same three reasons. Xenon began to build up. At such low power, the core held almost no steam. And the graphite cooled. To raise the power to two hundred megawatts and hold it there, the operators withdrew more rods. In a little over two hours, the margin fell from twenty-six rods to between six and eight.
 
-And they did not wait. The xenon was still building. It would be many hours before it decayed and let them put rods back in. They went ahead with the test.
+During the day, the xenon had decayed, and the operators had been able to insert rods again. Waiting for the xenon to decay a second time would have taken many hours. The operators did not wait. They began the test while the xenon was still building up, and while almost every rod was fully withdrawn.
 
-Now picture what that number means. The commission describes a margin of about thirty rods as roughly one hundred rods, each lowered one point four meters into the core. At six to eight, almost every rod is at the top. And a rod at the top has that column of water under its graphite displacer, at the bottom of the core.
+What does a margin of six to eight rods look like in the core? The commission describes a margin of about thirty rods as roughly one hundred rods, each inserted one point four meters from the top. At six to eight, almost every rod is fully withdrawn.
 
-The commission cites what happens next, if someone presses the emergency button. At about thirty rods, the rods put in strong negative reactivity. At about fifteen, less than one beta in the first six seconds. At seven, for the first eight seconds, they add reactivity.
+Recall from chapter four where the parts of a fully withdrawn rod are. The absorber is above the core. The graphite displacer is in the middle of the core. And below the displacer, at the bottom of the core, is a column of water one and a quarter meters long. When the operator presses the emergency button, the rods start down, and each displacer pushes that water out of the bottom of its channel. Graphite absorbs fewer neutrons than water. So reactivity rises at the bottom of the core, until enough absorber has entered at the top to outweigh the rise.
 
-So that was the stage. Each rod the operators withdrew to hold the power was a rod moved to the place where a shutdown would first push the wrong way. The commission says the power reduction did not play an initiating role in the accident. But by the time of the test, what the operators had spent was the reactor's ability to stop. And the commission says that the designers, who understood the danger, had not told them.
+The commission cites research, done after the accident, on the total effect. With a margin of about thirty rods, the emergency shutdown adds strong negative reactivity. With about fifteen, it adds less than one beta of negative reactivity in the first six seconds. With seven, the reactivity added during the first eight seconds is positive. For those eight seconds, the emergency shutdown speeds up the chain reaction that it is meant to stop.
+
+A low margin also changes the void coefficient. INSAG seven says that under the conditions of the accident, with so few rods inserted, the void coefficient became large enough to make the reactor's overall power coefficient positive. With a positive power coefficient, a rise in power adds reactivity, and the added reactivity raises the power further.
+
+That is how the stage was set. The commission says that the power reduction did not play an initiating role in the accident. But the reduction, and the rods the operators withdrew to compensate for it, left the reactor in a state with two properties. An increase in power would feed itself. And for about the first eight seconds of an emergency shutdown, the rods would make the reactivity higher, not lower. The commission says that the designers had realized how a low margin weakened the emergency protection, and had not informed the operating staff.
 
 Recap.
 
-So, to recap. The test was meant to show that a turbine slowing down could keep essential pumps turning. To prepare for it, the operators lowered the power in two steps. After the first, they pulled rods out until the margin was below the limit. Then the xenon decayed, and they could put rods back in. After the second, they pulled rods out again, and ran the test while the xenon was still building. The rods they had withdrawn were no longer where they could stop the reactor.
+So, to recap. The test was meant to show that a turbine slowing down could keep the essential pumps running until the diesel generators took over. The design depended on it, and Unit Four had gone into service without it being shown. The test was treated as an electrical test, and nobody who designed or regulated the reactor had to approve it.
 
-In the next chapter, we follow that second reduction. The power falls much further than anyone intended, and the operators fight to bring it back.
+To prepare for the test, the operators lowered the power in two steps. After the first step, they withdrew rods until the margin was below the limit of fifteen. Then, through a long delay that the grid controller had asked for, the xenon decayed, and the operators inserted rods again. After the second step, they withdrew rods again, and began the test while xenon was still building up. The margin was six to eight rods. At that margin, an emergency shutdown would make the reactivity higher, not lower, for about its first eight seconds.
+
+In the next chapter, we follow that second reduction. The power falls much further than anyone intended, and the operators struggle to bring it back.

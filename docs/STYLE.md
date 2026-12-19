@@ -29,10 +29,17 @@ night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
 - Each chapter opens with its title line, like `How Chernobyl Failed. Episode one. Chapter one. Why it was built that way.`,
   then a sentence or two linking to what came before; it closes with a short recap and a one-line
   pointer to the next chapter.
-- About 1,500 to 1,800 words (eleven to thirteen minutes at the voice's pace).
+- **No length limit** (Doug, 2026-12-19). A chapter is as long as its content needs. Cut what is dull or repeated,
+  never something essential to make a number.
 - **Say who acted.** Operators withdraw rods and lower the power; rods don't "come out" and power doesn't "come
   down" on their own. Give the purpose (what it prepared for) and the order of events, and don't write that someone
   had to do a thing the sources say they chose (Doug, 2026-12-19).
+- **Make every pronoun's noun unmistakable.** If "they" or "it" could mean two things, or its noun is a sentence
+  back, repeat the noun: the operators, the rods, the xenon (Doug, 2026-12-19).
+- **Engineering precision.** Say what quantity changes, in which direction, by how much and for how long, and by
+  what mechanism. Not "a shutdown would first push the wrong way" but "an emergency shutdown would make the
+  reactivity higher, not lower, for about its first eight seconds" (Doug, 2026-12-19). Then check the precise
+  sentence against the source again: precision makes a small error plain.
 - No analogies unless labeled as one. Mechanism, plainly.
 - Name no employer of Doug's and say nothing about his career. The series is about Chernobyl.
 

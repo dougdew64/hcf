@@ -6,13 +6,13 @@
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode two, chapter six.</p>
 <h1>The test</h1>
-<p class="lead">Before the test could begin, the operators had to bring the reactor down to low power. They did it in two steps. After each one the core lost reactivity, to building xenon and to its own cooling, and they pulled control rods out to hold the power. After the first step, the reactor spent most of a day at half power. The xenon decayed, and they could put rods back in. After the second, they went ahead with the test in a little over two hours, with xenon still building and almost every rod at the top. From there, a shutdown would first push the wrong way.</p>
+<p class="lead">Before the test could begin, the operators had to lower the reactor’s power, and they did it in two steps. Each step cost the reactor reactivity, as xenon built up and the core cooled. To hold the power, the operators withdrew control rods. After the first step, the reactor ran at half power for most of a day. The xenon decayed, and the operators inserted rods again. After the second step, the operators began the test in a little over two hours, while xenon was still building up and almost every rod was fully withdrawn. With the rods in that position, an emergency shutdown would make the reactivity higher, not lower, for about its first eight seconds.</p>
 <div class="pair">
 <div><h2><b>31 rods</b>01:06, 25 April. The operators begin to lower the power.</h2><svg id="h1"></svg></div>
-<div><h2><b>6 to 8 rods</b>01:22, 26 April. They are about to start the test.</h2><svg id="h2"></svg></div>
+<div><h2><b>6 to 8 rods</b>01:22, 26 April. The operators are about to start the test.</h2><svg id="h2"></svg></div>
 </div>
 <ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber, stops neutrons</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water</li></ul>
-<p class="small">The core from the side, 7 meters tall. Each column stands for five of the 175 rods that enter from the top and carry graphite. A schematic, not a map: it scales one published example, that a margin of 30 rods is about 100 rods lowered 1.4 meters. The margin counts rods’ worth, not rods.</p>
+<p class="small">The core from the side, 7 meters tall. Each column stands for five of the 175 rods that enter from the top and carry graphite. A schematic, not a map: it scales one published example, that a margin of 30 rods is about 100 rods lowered 1.4 meters. The margin is a reactivity, counted in units of one fully inserted rod. It is not a count of rods.</p>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
 <a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
@@ -36,7 +36,7 @@
 <g fill="var(--steam)"><circle cx="310" cy="172" r="13"/><circle cx="356" cy="172" r="13"/><circle cx="402" cy="172" r="13"/><circle cx="448" cy="172" r="13"/><circle cx="310" cy="218" r="13"/><circle cx="356" cy="218" r="13"/><circle cx="402" cy="218" r="13"/><circle cx="448" cy="218" r="13"/></g>
 <text x="379" y="148" text-anchor="middle">four pumps that slow with the turbine</text><text x="379" y="252" text-anchor="middle">four pumps that keep running</text><text x="196" y="212">water</text><text x="526" y="130">electricity</text>
 </svg></div>
-<figcaption>When the stop valves close, the generator lives on the turbine’s stored motion. The test asked how long that could feed the pumps. Seen as a question about electricity it is harmless. Seen from the reactor, half the pumps slow down together, and less flow means more steam.</figcaption>
+<figcaption>When the stop valves close, only the stored rotation of the turbine drives the generator. The test was to show how long the generator could then power four pumps. But those four pumps are half of the reactor’s main pumps. As the turbine slows, all four slow with it, the flow through the core falls, more of the water boils, and in this reactor more steam means more reactivity.</figcaption>
 </figure></div></aside>
 <div>
 <!--prose from="" to="The power reduction begins."-->
@@ -50,7 +50,7 @@
 <input type="range" id="time" min="0" max="24.28" step="0.02" value="0" aria-label="Time, from 01:06 on 25 April to 01:23 on 26 April">
 <svg id="iC" style="margin-top:8px"></svg>
 <p class="small" id="count" style="margin:8px 0 0"></p>
-<figcaption>Drag across the plots, or read on and they follow. Xenon and the margin line are the series’ own calculation from the recorded power, and the margin runs low before 07:00. <b style="color:var(--alarm)">Red</b> marks the record.</figcaption>
+<figcaption>Drag across the plots, or let the plots follow the text. The xenon and margin lines are the series’ own calculation; its margin is too low before 07:00. <b style="color:var(--alarm)">Red</b> marks the record.</figcaption>
 </figure></div></aside>
 <div>
 <!--prose from="The power reduction begins." to="Setting the stage."-->
@@ -61,9 +61,9 @@
 </div></div>
 </main>
 
-<!--cue "Before the test could be run" 0 "01:06"-->
+<!--cue "Before the operators could run" 0 "01:06"-->
 <!--cue "By thirteen minutes to four" 2.68 "03:47"-->
-<!--cue "To hold the power, the operators" 6.07 "07:10"-->
+<!--cue "Lowering the power cost" 6.07 "07:10"-->
 <!--cue "The procedures said" 12.4 "13:30"-->
 <!--cue "At two in the afternoon" 12.9 "14:00"-->
 <!--cue "So the operators held" 22.06 "23:10"-->
@@ -75,42 +75,43 @@
 <svg id="fX"></svg>
 <ul class="key"><li><i class="l" style="background:var(--ink)"></i>Iodine</li><li><i class="l" style="background:var(--xenon)"></i>Xenon</li><li><i class="l ghost"></i>As it happened, once you change the run</li></ul>
 <div id="cX"></div><p class="status" id="sX"></p>
-<p>Move the power, and the model runs again. The less the power falls in the morning, the smaller the rise.</p>
-<p style="margin-top:14px">Think of two tanks in a row. Fission fills the first with iodine. Iodine drains into the second, where it is xenon. The second has two drains. One is slow: xenon decays by half in about nine hours. The other is fast, and it is the power itself, because neutrons destroy xenon.</p>
-<p>Cut the power by half, and the second drain narrows at once. The first tank is still nearly full, and it empties only by half every six and a half hours. So xenon climbs. It stops climbing when the iodine has run down enough, and then it falls to a new, lower level.</p>
-<p>That is the morning of 25 April. In the calculation xenon peaks about 28 percent above its starting level around 08:00, and is back near the start by 23:10. At the second cut it starts up again, but the test comes less than an hour after the fall to 30 megawatts. It has had time to rise only a little.</p>
-<figcaption>Both lines are the series’ own calculation, relative to 01:06 on 25 April. The tanks are an analogy; the equations are below, under the check on the calculation.</figcaption>
+<p>Move the slider to change the power the operators held through the day, and the model runs again. The smaller the reduction, the less the xenon rises.</p>
+<p style="margin-top:14px">The amount of xenon depends on four rates. Two add xenon: the decay of iodine, which supplies about 95 percent of it, and fission directly. Two remove xenon: its own decay, with a half-life of about nine hours, and the capture of neutrons, which turns xenon into a form that hardly absorbs them.</p>
+<p>At full power, in this model, neutron capture removes xenon more than three times as fast as decay does. Halving the power halves that capture rate at once. But the supply from iodine hardly changes at first, because the iodine was made at full power and has a half-life of six and a half hours. Xenon is then being added faster than it is removed, so its amount rises. It peaks when the iodine has fallen far enough for the rates to balance, and then it declines toward a lower steady level.</p>
+<p>On the morning of 25 April, the calculated xenon peaks about 28 percent above its starting level at around 08:00. By 23:10 it is back near the starting level. After the second reduction it begins to rise again, but the test starts less than an hour after the power falls to 30 megawatts, and by then the xenon has risen only about 9 percent.</p>
+<figcaption>Both lines are the series’ own calculation, relative to 01:06 on 25 April. The equations are below, under the check on the calculation.</figcaption>
 </figure></template>
 
-<template data-after="The fuel cools too"><figure id="ledger">
-<h3>What the operators had to make up for</h3>
+<template data-after="The fuel works the other way"><figure id="ledger">
+<h3>What the rods had to compensate for</h3>
 <svg id="fL"></svg>
-<figcaption>Each line is what one cause gave or took since 01:06, in rods’ worth. Where the lines add up to a loss, the operators had to make it up by pulling rods out. Where a line rises, they could put rods back in. Add the four lines to 31 and you get the margin. The graphite line turns upward after 03:45 because the crew began replacing the gas around the graphite with nitrogen, which insulates it, so the graphite warmed again. The series’ own calculation.</figcaption>
+<figcaption>Each line is the change in reactivity from one cause since 01:06, in units of one rod’s worth. When the sum of the four lines falls, the operators must withdraw rods to hold the power. When the sum rises, they must insert rods. The margin is 31 plus that sum. The graphite line turns upward after 03:45 because the crew began replacing the gas around the graphite with nitrogen, which insulates it, so the graphite became hotter again. The series’ own calculation.</figcaption>
 </figure></template>
 
 <template data-after="So the delay did not leave"><figure id="hold">
 <h3>Without the delay, the margin would have been lower still</h3>
 <svg id="fH"></svg>
 <div id="cH"></div><p class="status" id="sH"></p>
-<figcaption>The same reduction, resumed at 23:10 as it happened, or at a time you choose. The red line starts at 14:00, with no delay. At 14:00 the morning’s xenon was still high, so more rods were already out, and the margin starts lower and ends lower. In this run the delay gave back about 8 rods, and between 7 and 12 in nine uncertainty runs of ten. At 14:00 the red line happens to end near zero, where no rods would be left to pull. Don’t read much into that: either line could sit ten rods higher or lower. The gap between them is the result, and it is the series’ own. INSAG’s 1986 report agrees on the direction: the long hold “would further reduce the buildup rate of xenon at test power level”.</figcaption>
+<figcaption>The black line is the second reduction as it happened, from 23:10. The red line is the same reduction started at the time you choose. It opens at 14:00, with no delay. At 14:00 the xenon from the first reduction was still high, so the operators had more rods withdrawn, and the margin starts lower and ends lower. In this run the delay raised the final margin by about 8 rods. Across the uncertainty runs, nine of ten give between 7 and 12. Started at 14:00, the red line ends near zero, where every rod would be fully withdrawn. That end point is not a firm result, because either line could be wrong by ten rods. The difference between the two lines is much better known. Both are the series’ own calculation. INSAG’s 1986 report agrees on the sign of the effect: the long hold “would further reduce the buildup rate of xenon at test power level”.</figcaption>
 </figure></template>
 
-<template data-after="Then the operators began the second"><figure id="twice">
-<h3>The second time, xenon was the smallest cost</h3>
+<template data-after="At ten minutes past eleven, the operators"><figure id="twice">
+<h3>In the second reduction, xenon took the least reactivity</h3>
 <div class="two"><div><h3>First: 01:06 to 07:10</h3><svg id="b1"></svg></div><div><h3>Second: 23:10 to 01:22</h3><svg id="b2"></svg></div></div>
-<figcaption>Change in the margin, in rods’ worth, by cause. Thin lines cover nine runs of ten when every uncertain input is varied. The sources name xenon, the collapse of the steam and the cooling of the core as causes that night, and none of them says which was largest. This ranking is the series’ own calculation, and xenon comes last in nearly every run. It treats the core as one point, so it can’t show what the Soviet commission stresses: that xenon lay heaviest in the middle of the core, and split it into two halves.</figcaption>
+<figcaption>Change in reactivity during each reduction, in units of one rod’s worth, by cause. The thin lines show the range that covers nine runs of ten when every uncertain input is varied. The sources name xenon, the collapse of the steam and the cooling of the core as causes that night, and none of them says which was largest. This ranking is the series’ own calculation, and xenon comes last in nearly every run. The model treats the core as one point, so the model can’t show an effect the Soviet commission describes: xenon was most concentrated in the middle of the core, which left the upper and lower halves only weakly coupled.</figcaption>
 </figure></template>
 
-<template data-after="The commission cites what happens next"><figure id="scram">
-<h3>The same button, at three margins</h3>
+<template data-after="The commission cites research"><figure id="scram">
+<h3>What an emergency shutdown adds, at three margins</h3>
 <div class="cores">
-<div><b>30 rods</b><svg id="c30"></svg><p>The emergency rods put in <strong>strong negative reactivity</strong>. The rules asked for 26 to 30 at full power.</p></div>
-<div><b>15 rods</b><svg id="c15"></svg><p><strong>Less than one beta</strong> of negative reactivity in the first six seconds. The limit in the rules.</p></div>
-<div><b>7 rods</b><svg id="c7"></svg><p>For the first eight seconds, <strong>positive</strong>. “The chain reaction is being accelerated rather than terminated.”</p></div>
+<div><b>30 rods</b><svg id="c30"></svg><p>The shutdown adds <strong>strong negative reactivity</strong>. The procedures asked for 26 to 30 rods at full power.</p></div>
+<div><b>15 rods</b><svg id="c15"></svg><p>The shutdown adds <strong>less than one beta</strong> of negative reactivity in its first six seconds. At this margin the procedures required a shutdown.</p></div>
+<div><b>7 rods</b><svg id="c7"></svg><p>The reactivity added is <strong>positive</strong> for the first eight seconds. “The chain reaction is being accelerated rather than terminated.”</p></div>
 </div>
-<p style="margin-top:16px">Look at the bottom of each core. A rod already lowered 1.4 meters has pushed its water out, so moving it further only removes reactivity. A rod at the top has 1.25 meters of water below its graphite. Pressing the button drives that water out of every such channel at once and puts graphite, which absorbs less, in its place. A low margin means more of those channels, and fewer absorbers already where neutrons are.</p>
-<p>It also makes steam more dangerous. INSAG says that with few rods in the core the void coefficient grows, until more power makes still more power. Both effects waited on the same number, and no instrument in the control room showed it.</p>
-<figcaption>Results: the Soviet commission, in INSAG-7, p. 39. Drawings: the schematic at the top of the page. The shutdown and the steam belong to <i>chapter 9, The last minute</i>.</figcaption>
+<p style="margin-top:16px">Compare the bottom 1.25 meters of the three cores. Below each fully withdrawn rod, that length of the channel is filled with water. When the rod starts down, its graphite displacer replaces that water. Graphite absorbs fewer neutrons than water, so each of those channels adds reactivity at the bottom of the core during the rod’s first 1.25 meters of travel, which takes about three seconds at 0.4 meters per second. A rod already inserted 1.4 meters has no water left below its displacer, so moving it further only removes reactivity.</p>
+<p>The lower the margin, the more channels add reactivity at the start of a shutdown, and the fewer absorbers are already inside the core to remove it. The commission’s eight seconds is the time for which the total, over the whole core, stays positive at a margin of 7. A curve GRS published in 1996 shows that total rising for about five seconds, then falling, and passing below zero at about nine.</p>
+<p>A low margin also increases the void coefficient, the reactivity added by each percent of steam. INSAG-7 says that in the conditions of the accident the void coefficient outweighed the other feedbacks, so that the power coefficient became positive: a rise in power added reactivity, which raised the power further. No instrument in the control room displayed the margin.</p>
+<figcaption>Results: the Soviet commission, in INSAG-7, p. 39. Drawings: the schematic at the top of the page. GRS’s curve: GRS-121, Fig. 7-4, read by eye. Rod speed: INSAG-7, p. 103. What these two effects did on the night is in <i>chapter 9, The last minute</i>.</figcaption>
 </figure></template>
 
 <section class="lab" id="lab"><div class="in">
@@ -128,7 +129,7 @@
 <ul class="key"><li><i class="l" style="background:var(--ink)"></i>Your run</li><li><i class="l ghost"></i>As it happened, by this model</li><li id="dotkey"><i style="background:var(--alarm);border-radius:50%"></i>The record</li></ul>
 <h3>The core when the test begins</h3><svg id="lR"></svg><p class="small" id="lRt" style="margin:8px 0 0"></p>
 </div></div>
-<p class="small prose">The red mark on each slider is the recorded or best value. Changed runs are the series’ own reasoning, not history. Any single margin could be wrong by ten rods, so trust the difference between two runs more than either run. The model takes the power as given: it will hold a power that the real rods could not.</p>
+<p class="small prose">The red mark on each slider is the recorded or best value. Changed runs are the series’ own reasoning, not history. Any single margin could be wrong by ten rods, so trust the difference between two runs more than either run. The model takes the power as an input, so it will show a negative margin, which means a power the operators could not have held.</p>
 </div></section>
 
 <section class="trust" id="trust"><div class="in">
@@ -137,9 +138,9 @@
 <p>For the shape of the day, yes. For any single margin, only to within about ten rods.</p>
 <p>The model takes the recorded power, works out xenon, steam, fuel and graphite temperature from published constants, and converts the total to rods. Only the starting margin, 31 rods, comes from the log. <strong>Nothing was adjusted to fit the later readings</strong>, so each one is a test.</p>
 <h3>Where it agrees</h3>
-<p>It finds the morning low, the recovery and the night’s fall, and its central line is within about two and a half rods of every logged reading from 07:10 on.</p>
+<p>The model reproduces the low margin in the morning, the recovery through the delay and the fall at night. Its central line is within about two and a half rods of every logged reading from 07:10 on.</p>
 <h3>Where it doesn’t</h3>
-<p>It loses margin too fast in the first hours. The commission says the margin only fell below 26 rods at around 03:00; the model says 21, and even its full range stops at 24. A second check leans the same way. INSAG-7 (p. 77) says that a fast cut from full power, starting at 26 rods, could bring the margin below 15 in about an hour. The model takes 25 minutes. Something that slows the early loss is missing, or the graphite’s effect is too strong.</p>
+<p>The model’s margin falls too fast in the first hours. The commission says the margin only fell below 26 rods at around 03:00; the model says 21, and even its full range stops at 24. A second check shows the same error. INSAG-7 (p. 77) says that a fast cut from full power, starting at 26 rods, could bring the margin below 15 in about an hour. The model takes 25 minutes. Either the model leaves out something that slows the early loss of reactivity, or it overstates the effect of the graphite.</p>
 </div><div>
 <figure style="margin-top:8px"><h3>The model against the record</h3><svg id="fV"></svg>
 <ul class="key"><li><i class="l" style="background:var(--ink)"></i>This model</li><li><i style="background:var(--steam);opacity:.3"></i>Nine runs of ten</li><li><i class="l" style="background:repeating-linear-gradient(90deg,var(--muted) 0 3px,transparent 3px 7px)"></i>INSAG-7’s own calculation</li><li><i style="background:var(--alarm);border-radius:50%"></i>The record</li></ul>
@@ -149,12 +150,12 @@
 <h3>Verified</h3>
 <p>The Modelica model, run with Rumoca, and a second solver written separately agree to within 0.01 rod. So does the copy of Rumoca in this page, in 14 test runs with up to 17 inputs changed. That says the equations are solved correctly, not that they are the right equations.</p>
 <h3>Uncertain</h3>
-<p>The range is wide because the margin is what remains when large effects pull in opposite directions, so a modest error in one moves it a lot. Some of the close agreement may be luck. What holds in every one of 2,000 runs is narrower: xenon cost fewer rods at night than in the morning, and fewer at night than the cooling graphite did.</p>
+<p>The range is wide because the margin is a small difference between large positive and negative reactivities, so a modest error in one of them changes the margin a lot. Some of the close agreement may be luck. What holds in every one of 2,000 runs is narrower: xenon took less reactivity in the second reduction than in the first, and in the second reduction it took less than the cooling graphite did.</p>
 </div><div>
 <h3>Left out</h3>
 <p>The core is one point, so nothing here shows the shape of the flux or which half of the core was poisoned. The coefficients are held constant, though the void coefficient grew as the operators withdrew rods. Steam pressure, feedwater swings and throttled flow are missing.</p>
 <h3>Use it for</h3>
-<p>Why the margin moved, and roughly how much. Don’t use it for the accident itself, for a rod’s position, or for a margin to the nearest rod.</p>
+<p>Why the margin changed, and roughly how much. Don’t use it for the accident itself, for a rod’s position, or for a margin to the nearest rod.</p>
 </div></div>
 <details><summary>The equations</summary>
 <p>Iodine <i>I</i> and xenon <i>X</i>, with <i>n</i> the power as a fraction of full power and <i>b</i> how fast full-power neutrons destroy xenon compared with its decay (about 3.6, worked out from the power and the fuel):</p>
@@ -182,7 +183,7 @@
 <tr><td>Power</td><td>Annex I, Table I-I, p. 53, and 1-4.7.1, p. 71; between 01:06 and 03:47, read by eye from Annex II, Fig. II-3, p. 117.</td></tr>
 <tr><td>Margins in the record</td><td>Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113, calculated after the accident.</td></tr>
 <tr><td>Xenon, the causes, the delay, the bars</td><td>The series’ own calculation: <code>models/Day.mo</code> and <code>tools/day.py</code>. Constants from DOE-HDBK-1019/2-93, INSAG-7 Table II-I, NUREG-1250, DOE/NE-0076 and GRS-121. Xenon at test power after a hold: INSAG-1, Table I.</td></tr>
-<tr><td>Steam and a low margin</td><td>INSAG-7, 4.2, p. 14.</td></tr>
+<tr><td>The void coefficient at a low margin</td><td>INSAG-7, 4.2, p. 14. The margin had no display: Annex I, 1-4.7.1, p. 72.</td></tr>
 </table></div><p class="small">Images: every drawing and plot on this page was made for it. None is copied from a source.</p></details>
 </section>
 
@@ -270,7 +271,7 @@ const dX = chart($("#fX"), () => ({...end, h: 250, top: 12, y: [0, 1.7], yt: [0,
 controls($("#cX"), PAR, ["P_half"], {show, snap, change: s => sim.run("xenon", s, 24.3, r => { xr = Object.keys(s).length ? series(r) : null; dX(); }, e => why("#sX", e))});
 const t0 = D.nohold, from = (q, a) => q.t.map((x, i) => [x - a, q.m[i]]).filter(p => p[0] >= -.02 && p[0] <= 2.24), really = from(past, 22.067);
 let hold2 = {at: 12.9, pts: from(t0, 12.9)};
-const dH = chart($("#fH"), () => ({x: [0, 2.2], xt: [[0, "start"], [.5, "30 min"], [1, "1 h"], [1.5, "1 h 30"], [2, "2 h"]], h: 270, top: 12, y: [-4, 30], yt: [0, 10, 20, 30], refs: [{y: 15, label: "15, shut down"}, {y: 0, label: "0, no rods left to pull", left: true}], fx: x => Math.round(x * 60) + " minutes after the reduction resumes", fv: v => v.toFixed(0) + " rods",
+const dH = chart($("#fH"), () => ({x: [0, 2.2], xt: [[0, "start"], [.5, "30 min"], [1, "1 h"], [1.5, "1 h 30"], [2, "2 h"]], h: 270, top: 12, y: [-4, 30], yt: [0, 10, 20, 30], refs: [{y: 15, label: "15, shut down"}, {y: 0, label: "0, every rod withdrawn", left: true}], fx: x => Math.round(x * 60) + " minutes after the reduction resumes", fv: v => v.toFixed(0) + " rods",
   series: [{name: "As it happened, from 23:10", c: ink, xs: really.map(q => q[0]), ys: really.map(q => q[1]), ...(hold2.at < 21 ? {label: [.62, -9]} : {label: [.05, 46]})},
     {name: "From " + clock(hold2.at), c: "var(--alarm)", xs: hold2.pts.map(q => q[0]), ys: hold2.pts.map(q => q[1]), label: hold2.at < 21 ? [.08, 34] : [.62, -9]}]}));
 const cH = controls($("#cH"), PAR, ["t_resume"], {show, snap, change: s => { const a = s["core.t_resume"] ?? 22.067; sim.run("hold", s, a + 2.24, r => { hold2 = {at: a, pts: from(series(r), a)}; dH(); }, e => why("#sH", e)); }});
@@ -289,7 +290,7 @@ const lab = [
   chart($("#lP"), () => ({...base(), h: 104, bottom: 8, y: [0, 3300], yt: [0, 1600, 3200], title: "Power, megawatts", value: "at the test: " + Math.round(last("P")).toLocaleString("en"), fv: v => Math.round(v).toLocaleString("en"), series: [...was("P", "As it happened"), {name: "Power", c: ink, xs: R.t, ys: R.P}]})),
   chart($("#lX"), () => ({...base(), h: 104, bottom: 8, y: [.5, 1.6], yt: [.5, 1, 1.5], fy: v => v * 100 + "%", title: "Xenon, against its level at 01:06", value: "at the test: " + Math.round(last("X") * 100) + "%", fv: v => Math.round(v * 100) + "%", series: [...was("X", "As it happened"), {name: "Xenon", c: "var(--xenon)", xs: R.t, ys: R.X}]})),
   chart($("#lM"), () => ({...base(), h: 190, bottom: 8, y: [-10, 36], yt: [0, 10, 20, 30], title: "Margin, rods", value: "at the test: " + minus(Math.round(last("m"))), refs: [{y: 15, label: "15, shut down", x: 6.5}], dots: moved() ? [] : [{x: 1.9, lo: 26, hi: 26}, ...logged.map(q => ({...q, label: ""}))], series: [...was("m", "As it happened"), {name: "Margin", c: ink, xs: R.t, ys: R.m}]})),
-  chart($("#lC"), () => ({...base(), h: 250, y: [-32, 18], yt: [-30, -20, -10, 0, 10], title: "What the operators had to make up for, in rods\u2019 worth", fv: v => (v > 0 ? "+" : "") + v.toFixed(1), series: [["Fuel", "fuel", "fu"], ["Xenon", "xenon", "xe"], ["Steam", "steam", "vo"], ["Graphite", "graphite", "gr"]].map(([name, c, k]) => ({name, c: `var(--${c})`, xs: R.t, ys: R[k]}))}))];
+  chart($("#lC"), () => ({...base(), h: 250, y: [-32, 18], yt: [-30, -20, -10, 0, 10], title: "What the rods had to compensate for, in rods\u2019 worth", fv: v => (v > 0 ? "+" : "") + v.toFixed(1), series: [["Fuel", "fuel", "fu"], ["Xenon", "xenon", "xe"], ["Steam", "steam", "vo"], ["Graphite", "graphite", "gr"]].map(([name, c, k]) => ({name, c: `var(--${c})`, xs: R.t, ys: R[k]}))}))];
 const legend = document.createElement("ul"); legend.className = "key"; legend.innerHTML = [["fuel", "Cooler fuel"], ["xenon", "Xenon"], ["steam", "Less steam"], ["graphite", "Cooler graphite"]].map(([c, n]) => `<li><i class="l" style="background:var(--${c})"></i>${n}</li>`).join(""); $("#lC").after(legend);
 function say() {
   const m = last("m"), m0 = at(T, d.m, END), low = R.t.map((x, i) => [R.m[i], x]).filter(q => q[1] <= ended), z = low.find(q => q[0] < 0);
@@ -297,9 +298,9 @@ function say() {
   const about = h => h < .08 ? "no time" : h < 1 ? "about " + Math.round(h * 6) * 10 + " minutes" : "about " + Math.round(h) + (Math.round(h) === 1 ? " hour" : " hours");
   const diff = Math.round(m) - Math.round(m0), n = k => `<b>${minus(k)}</b>`;
   let s = changed() ? `At the test the margin is about ${n(Math.round(m))} rods, ${diff ? `${Math.abs(diff)} ${diff > 0 ? "more" : "fewer"} than` : "the same as"} in the run as it happened.` : `This is the day as it happened. At the test the margin is about ${n(Math.round(m))} rods.`;
-  s += ` It spends ${about(under)} below the limit of 15.`;
-  if (z) s += ` Around ${full(Math.round((z[1] + 1.1) * 6) / 6 - 1.1)} it passes zero: no rods are left to pull, and this power could not have been held.`;
-  if (changed() && !moved()) { const e = D.checks.map(c => { const v = at(R.t, R.m, c.t); return [c, v < c.lo ? c.lo - v : v > c.hi ? v - c.hi : 0]; }).sort((a, b) => b[1] - a[1])[0]; s += ` Against the record from 07:10 on, its worst miss is ${n(e[1].toFixed(1))} rods, at ${e[0].clock}. The best values miss by at most 2.4.`; }
+  s += ` The margin is below the limit of 15 for ${about(under)}.`;
+  if (z) s += ` Around ${full(Math.round((z[1] + 1.1) * 6) / 6 - 1.1)} the margin reaches zero: every rod is fully withdrawn, and the operators could not have held this power.`;
+  if (changed() && !moved()) { const e = D.checks.map(c => { const v = at(R.t, R.m, c.t); return [c, v < c.lo ? c.lo - v : v > c.hi ? v - c.hi : 0]; }).sort((a, b) => b[1] - a[1])[0]; s += ` Against the record from 07:10 on, this run’s largest error is ${n(e[1].toFixed(1))} rods, at ${e[0].clock}. With the best values the largest error is 2.4.`; }
   $("#res").innerHTML = s; core($("#lR"), m, 150); $("#lRt").textContent = `About ${Math.round(partway(m) / 5) * 5} of 175 rods partway in, ${175 - Math.round(partway(m) / 5) * 5} at the top with water below.`;
   $("#dotkey").hidden = moved();
 }
