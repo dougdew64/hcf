@@ -13,7 +13,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
-    "@cognipilot/rumoca": "0.10.4"
+    "@cognipilot/rumoca": "0.11.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1"

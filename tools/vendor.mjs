@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Pack Rumoca for the pages, and read a model's parameters for their controls.
 //
-//   npm run vendor        -> pages/vendor/rumoca.js      (about 16 MB, not in git)
+//   npm run vendor        -> pages/vendor/rumoca.js      (about 21 MB, not in git)
 //                         -> pages/data/Day.params.json  (names, defaults, ranges, descriptions)
 //
 // A page opened from disk may not fetch a .wasm file or start a module worker, so the compiler is packed as an ordinary
