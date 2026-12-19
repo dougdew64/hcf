@@ -143,3 +143,17 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | "The accident ended with a prompt neutron runaway" | INSAG-7, Annex I, 1-4.5, p. 63 (quoting its Ref. [36]), which names the low margin, the slightly subcooled inlet water, the void coefficient and the rod design as the conditions |
 | Not known for certain what started the excursion; the rod insertion "probably a decisive contributory factor" | INSAG-7, section 6 (4), p. 23 |
 | In the Soviet experts' calculation the reactivity reaches one beta at about 7 s (on the page) | Annex II, Fig. II-11, p. 124 |
+
+## Added 2026-12-19: the cooled graphite, and many failures at once
+| Claim | Source |
+|---|---|
+| Steam and hotter graphite add reactivity; the fuel temperature coefficient is the only negative one | INSAG-7, Annex II, Table II-I, p. 105; NUREG-1250, 2.3.2.3 ("the only coefficient that is negative") |
+| A smaller margin shifts all the coefficients in the positive direction except the fuel's | Annex I, 1-3.12, p. 48 (the 1980 study) |
+| The graphite acts over hours | **The series' own calculation**: time constant about 1.6 h, longer in nitrogen (`models/Day.mo`) |
+| The conditions of the final excursion, and "All of these conditions prevailed at the same time" | INSAG-7, 5.1, p. 16 |
+| Rods 18 s; no display or trip on the margin | INSAG-7, 2.3, p. 4; Annex I, 1-3.3, p. 38 |
+| Rod effect found in 1983, not corrected, its significance not passed on | INSAG-7, section 6 (4), p. 23; Annex I, 1-3.8, pp. 43-44; 1-4.8, p. 81 |
+| No rule against low power; designers not required to review the test | INSAG-7, 5.2.1, p. 18; Annex I, 1-4.1, p. 52 |
+| One failure fewer: without steam's reactivity the peak is 0.6 beta and the power about three times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
+| Factors "in the safety features of the design, the actions of the operators, and the general safety and regulatory framework" | INSAG-7, 5.8, p. 22 |
+| The clearest case of a whole system failing | **The series' own view**, labeled so |

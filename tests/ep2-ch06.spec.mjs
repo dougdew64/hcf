@@ -83,3 +83,9 @@ test("low power: the balance turns over as the power falls, and the four runs ar
   // the page's steam is the model's: Day.mo at 1,500 MW
   await scrub(page, "#pfilm", 1700); await expect(page.locator("#pchan")).toHaveAttribute("aria-label", new RegExp(`1500 megawatts, ${Math.round(D.day.v[D.t.indexOf(12)])} percent steam`)); expect(errors).toEqual([]);
 });
+test("one failure fewer: only the two together pass prompt criticality", async ({page}) => {
+  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))).less;
+  expect(L.night.peak).toBeGreaterThan(1); expect(L.no_steam.peak).toBeLessThan(.9); expect(L.good_rods.peak).toBeLessThanOrEqual(0); expect(L.no_steam.peakP).toBeLessThan(700);
+  await page.locator("#oneless").scrollIntoViewIfNeeded(); await expect(page.locator("#fO path")).toHaveCount(3); await expect(page.locator("#oneless .lanes li")).toHaveCount(11);
+  await page.click(".close a"); await expect(page.locator("#many-failures-at-once")).toBeInViewport(); expect(errors).toEqual([]);
+});

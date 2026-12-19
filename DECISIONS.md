@@ -61,6 +61,8 @@ Doug can overrule.
   the bottom of the core, which raises the power there, which boils water there, which adds more reactivity. The
   narration says it and chapter 6's page animates it, from INSAG-7's own calculations (Annex II, Figs. II-6, II-9 to
   II-11); chapter 7's page should do the same.
+- **Chernobyl is told as many failures meeting at once, not one cause** (Doug, 2026-12-19): design, operation, and the
+  organizations and rules. Chapter 6 says so and shows it by taking one failure away at a time.
 - **The accident had two halves, the withdrawn rods and the low power** (Doug, 2026-12-19): chapters 6 and 7 account for
   both. Our model doesn't show that 700 MW would have been safe, and the page must not suggest it
   (`models/NightPowers.mo`, Claude).

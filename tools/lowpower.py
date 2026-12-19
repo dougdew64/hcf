@@ -22,12 +22,12 @@ def cross(p):
     if sum(step(hi, p)) > 0: return 3200
     for _ in range(40): mid = (lo+hi)/2; lo, hi = (mid, hi) if sum(step(mid, p)) > 0 else (lo, mid)
     return lo
-def run(**k):
+def run(model="NightPowers", **k):
     with tempfile.TemporaryDirectory() as d:
         text = open(os.path.join(ROOT, "models/Night.mo")).read()+open(os.path.join(ROOT, "models/NightPowers.mo")).read()
         for n, v in k.items(): text, c = re.subn(rf"(parameter \w+ {n}(?:\(unit = \"s\"\))? = )[\d.]+( \"(?:steam response time|void coefficient|3: GRS))", rf"\g<1>{v}\2", text); assert c == 1, n
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(text)
-        subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", "NightPowers", "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
+        subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", model, "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
         s = open(f).read(); j = json.JSONDecoder().raw_decode(s[s.rindex('payload: {"version"')+9:])[0]; r = dict(zip(j["names"], j["allData"][1:])); r["t"] = j["allData"][0]; return r
 P4 = (200, 700, 1600, 3200)
 def summary(r): i = next(i for i, t in enumerate(r["t"]) if t >= 40); return {p: (max(r[f"p{p}.rho_dollars"][i:]), max(r[f"p{p}.h_fuel"][i:])-r[f"p{p}.h_fuel"][i]) for p in P4}   # peak reactivity; energy added to the fuel, J/g
@@ -43,8 +43,11 @@ def main():
     for v, r in zip(V, R):
         s = summary(r); e = [s[p][1] for p in P4]; rho = [s[p][0] for p in P4]; ok.append((all(a >= b-1 for a, b in zip(e, e[1:])), all(a >= b-.01 for a, b in zip(rho, rho[1:]))))
         print(v or "nominal", "energy added to the fuel, J/g", [round(x) for x in e], "peak reactivity, beta", [round(x, 2) for x in rho], "in order" if all(ok[-1]) else "ORDER DIFFERS")
+    L = run("OneLess"); i = next(i for i, t in enumerate(L["t"]) if t >= 40); less = {}
+    for n in ("night", "no_steam", "good_rods"):
+        less[n] = dict(rho=[round(at(L["t"], L[n+".rho_dollars"], 40+.1*j), 3) for j in range(71)], peakP=round(max(L[n+".P_MW"][i:])), peak=round(max(L[n+".rho_dollars"][i:]), 2)); print("one less:", n, less[n]["peak"], "beta,", less[n]["peakP"], "MW")
     r, s = R[0], summary(R[0]); grid = list(range(50, 3201, 50))
     json.dump(dict(P=grid, void=[round(void(p, NOM["slip"]), 2) for p in grid], steam=[round(step(p, NOM)[0], 4) for p in grid], fuel=round(step(200, NOM)[1], 4), cross=round(cross(NOM)), crossBand=[round(q(X, .05)), round(q(X, .95))], crossNight=round(night),
         ratio=[round(q(ratio, f), 1) for f in (.05, .5, .95)], runs=[dict(P=p, rho=round(s[p][0], 2), h=round(s[p][1]), frac=round(100*at(r["t"], r[f"p{p}.a"], 39.9), 1)) for p in P4],
-        order=[all(o[0] for o in ok), all(o[1] for o in ok)], spread=[[round(summary(x)[p][1]) for x in R] for p in P4], spreadRho=[[round(summary(x)[p][0], 2) for x in R] for p in P4]), open(os.path.join(ROOT, "pages/data/lowpower.json"), "w"), separators=(",", ":"))
+        less=less, order=[all(o[0] for o in ok), all(o[1] for o in ok)], spread=[[round(summary(x)[p][1]) for x in R] for p in P4], spreadRho=[[round(summary(x)[p][0], 2) for x in R] for p in P4]), open(os.path.join(ROOT, "pages/data/lowpower.json"), "w"), separators=(",", ":"))
 main()

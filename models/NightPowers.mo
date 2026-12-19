@@ -22,3 +22,14 @@ model NightPowers "The shutdown of 01:23:40 from 200, 700, 1600 and 3200 MW, the
   RbmkNightCore p3200(scram = scram, tau_v = tau_v, c_void = c_void, P0 = 3200e6, dT_sub = 12.2);
   annotation(experiment(StartTime = 0, StopTime = 50));
 end NightPowers;
+
+// One failure taken away at a time. The excursion needed both the rods that added reactivity and the steam that added more.
+// scram = 4 stands for rods with no water below their displacers: the shutdown only removes reactivity, half a beta in
+// the first 6 s. That number is ASSUMED, and modest: the Soviet commission gives "less than beta" in 6 s for the real
+// rods at a margin of 15 (INSAG-7, Annex I, p. 39). Counterfactuals, like everything in this file.
+model OneLess "The shutdown as that night, without the steam's reactivity, and with rods that only remove reactivity"
+  RbmkNightCore night(scram = 3);
+  RbmkNightCore no_steam(scram = 3, c_void = 0);
+  RbmkNightCore good_rods(scram = 4);
+  annotation(experiment(StartTime = 0, StopTime = 50));
+end OneLess;

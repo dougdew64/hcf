@@ -160,7 +160,7 @@ algorithm
 end grsScram;
 
 model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam and fuel feedback"
-  parameter Integer scram = 1 "1: Soviet curve as the DOE read it; 2: DOE team; 3: GRS";
+  parameter Integer scram = 1 "1: Soviet curve as the DOE read it; 2: DOE team; 3: GRS; 4: not that night, see NightPowers.mo";
   parameter Real P_nom(unit = "W") = 3200e6 "rated thermal power";
   parameter Real P0(unit = "W") = 200e6 "power at 01:23";
   parameter Real beta = 0.0048 "delayed neutron fraction";
@@ -221,6 +221,7 @@ equation
   flow_frac = if time < 4 then 1.0 else if time < 22 then 1.0 - 0.020 * (time - 4) / 18 else 0.980 - 0.105 * (time - 22) / 17;
   rho_rods = if scram == 1 then (if time < 40.25 then 0 else if time < 43.25 then 1.5e-3 * (time - 40.25) else 4.5e-3)
     else if scram == 2 then (if time < 40.25 then 0 else if time < 43.25 then 0.5e-3 * (time - 40.25) / 3 else 0.5e-3)
+    else if scram == 4 then (if time < t_button then 0 else if time < t_button + 6 then -0.5 * beta * (time - t_button) / 6 else -0.5 * beta - beta * (time - t_button - 6) / 6)
     else beta * grsScram(time - t_button);
   rho_rods_dollars = rho_rods / beta;
   x_eq = max(0, (n * P_nom - flow_frac * mdot0 * cp_l * dT_sub) / (flow_frac * mdot0 * h_fg)) / 2;
