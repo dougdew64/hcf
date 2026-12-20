@@ -35,7 +35,7 @@ Source key: **INSAG-7** main text (printed pages; PDF page = printed + 10), **An
 | 29 | Fixes: new rods without lower water columns, longer absorbers; 18 → 12 s; fast acting system of 24 rods, more than 2β in under 2.5 s | INSAG-7 Appendix, pp. 27–28; Annex II §II-3 |
 
 ## Left out for lack of a source / deliberately held
-- The details of the Ignalina warning, the Chief Design Engineer's 150-rod recommendation and its fate: sourced (Annex I §I-3.8, §I-4.8; INSAG-7 §4.2) but held for episode 3, chapter 13.
+- The details of the Ignalina warning, the Chief Design Engineer's 150-rod recommendation and its fate: sourced (Annex I §I-3.8, §I-4.8; INSAG-7 §4.2) but held for episode 3, chapter 16.
 - The rod configuration and ORM on the night: held for episode 2.
 
 ## Less than fully confident
@@ -62,4 +62,6 @@ Revised 2026-12-17 after a fact-check: shortened rods now given as disputed, 24 
 
 ## Revised 2026-12-20: what the margin says about a shutdown
 
-The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 6, "Which rods, not how many", and `ep2-ch06-sources.md`.
+The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 5, "Which rods, not how many", and `ep1-ch05-sources.md`.
+
+Revised 2026-12-20: the pointer "Chapter six comes back to this" now names the next chapter, and the last line points to chapter 5.

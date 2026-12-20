@@ -1,69 +1,63 @@
-# Episode 2, chapter 10 (The first hours): sources
+# Episode 2, chapter 10 (The last hour): sources
 
-INSAG-7 says almost nothing about the hours after the explosion, so this chapter rests on the sources below, all read 2026-12-17.
+Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
-- **INSAG-1**: IAEA Safety Series No. 75-INSAG-1, *Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident* (1986), PDF from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). Printed page numbers. It records what Soviet experts reported in August 1986; INSAG-7 superseded its account of the causes, not of the emergency response.
-- **Ilyin 1987**: L.A. Ilyin and O.A. Pavlovskij (Institute of Biophysics, USSR Ministry of Public Health), "Radiological consequences of the Chernobyl accident in the Soviet Union and measures taken to mitigate their impact", *IAEA Bulletin* 4/1987, pp. 17-19, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf. A Soviet-authored account.
-- **Salo 1986**: Anneli Salo, "Information exchange after Chernobyl", *IAEA Bulletin*, Autumn 1986, p. 18, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf
-- **NEA 2002 ch. I / ch. III / ch. IV**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002 update), chapter pages https://oecd-nea.org/jcms/pl_28271 (I, site and accident sequence), https://oecd-nea.org/jcms/pl_28303 (III, reactions of national authorities), https://oecd-nea.org/jcms/pl_28312 (IV, dose estimates). The NEA site refused direct download; these were read through a fetch tool that returns short quotations, so the wording below is as quoted by that tool, not checked against the PDF.
-- **Legacy**: The Chernobyl Forum, *Chernobyl's Legacy: Health, Environmental and Socio-Economic Impacts*, second revised version (IAEA, 2006), https://www.iaea.org/sites/default/files/chernobyl.pdf (printed pages 14, 17, 35; it summarizes UNSCEAR 2000).
+Abbreviations as in `ep2-ch08-sources.md`. Page numbers are printed page numbers (INSAG-7 and INSAG-1 put them at the page foot).
 
 | # | Claim | Source |
 |---|---|---|
-| 1 | Accident at 01:23 on Saturday, 26 April 1986 | NEA 2002 ch. I ("01:23 hr on Saturday, 26 April 1986") |
-| 2 | Explosions produced "a shower of hot and highly radioactive debris, including fuel, core components, structural items and graphite" | NEA 2002 ch. I |
-| 3 | Hot graphite and fuel blown onto roofs of nearby buildings; fires in the hall of Unit 4, on the roof of Unit 3, and on the roof of the machine room housing both units' turbogenerators | INSAG-1, Section 6, p. 4 |
-| 4 | Fire units from Pripyat and Chernobyl "responded promptly and heroically fought the fire, which for a time threatened Unit 3" | INSAG-1, Section 6, p. 4 |
-| 5 | Three fire-fighting teams left Pripyat and Chernobyl to add to the teams at the site | INSAG-1, "1. Fire-fighting", p. 44 |
-| 6 | Main challenges: prevent spread to Unit 3; localize on the common machine hall roof; protect undamaged parts of Unit 4 (control room, pump compartments, cable trays); protect stored diesel oil, gas, chemicals | INSAG-1, "Fire-fighting", p. 44 |
-| 7 | Lack of hydraulic lifters to put firefighters on roofs | INSAG-1, "Fire-fighting", p. 44 |
-| 8 | Water and foam used; graphite blocks isolated and water quenched | INSAG-1, "Fire-fighting", pp. 44-45 |
-| 9 | Roof fires on Units 3 and 4 localized at 02:10 and 02:20; quenched at 05:00, about 3.5 hours after starting | INSAG-1, p. 44; Section 6, p. 4 |
-| 10 | Unit 3 shut down at the same time (05:00); Units 1 and 2 early on 27 April | INSAG-1, Section 6, p. 4 |
-| 11 | "These fires were put out by 05:00 hr of the same day, but by then the graphite fire had started" | NEA 2002 ch. I |
-| 12 | Water from emergency feedwater pumps went to other parts of the damaged circuit because channels and pipework were destroyed and the upper plate lifted and twisted; steam and white smoke on the first day, none on the second; water stopped when contaminated water flowed toward Units 1 and 2 | INSAG-1, "Accident management", p. 45 |
-| 13 | About 400 workers on site the night of 26 April | NEA 2002 ch. IV, "The liquidators" |
-| 14 | "The regular installed measurement system had completely broken down"; "the majority of the dosimetric instrumentation did not function properly in the high radiation fields and in many cases provided erroneous or very inaccurate data" | INSAG-1, "Diagnostic instrumentation", p. 49 |
-| 15 | "All of the dosimeters worn by the workers were over-exposed and did not allow an estimate of the doses received"; dosimetric service "inadequate until the middle of June of 1986"; biological dosimetry used for hospitalized patients | NEA 2002 ch. IV, "The liquidators" |
-| 16 | Need for personal integrating alarm dosimeters for emergency and fire-fighting teams; high airborne beta contamination caused severe beta skin burns | INSAG-1, p. 53 |
-| 17 | Some personnel accounts of the sequence "highly inaccurate" | INSAG-7, Annex II, II-2.3.4, pp. 115-116 |
-| 18 | Moscow alerted on 26 April; specialist team dispatched immediately; "Initially there were some problems in accurately reporting the severity of the accident situation at the plant and off-site" | INSAG-1, "Off-site emergency response", p. 54 |
-| 19 | Elevated radiation announced from Sweden and Finland on 28 April; first rumours pointed to Forsmark (Sweden); meteorology pointed to the USSR; composition suggested a reactor accident, and certain substances indicated high temperatures and graphite; USSR confirmed a severe accident on the evening of 28 April | Salo 1986, p. 18 |
-| 20 | "more than two and a half days" (01:23 on 26 April to the evening of 28 April) | Arithmetic |
-| 21 | Pripyat about 3 km from the reactor, 49 000 inhabitants | NEA 2002 ch. I |
-| 22 | Morning of 26 April: people told to stay indoors, windows and doors shut; schools and kindergartens closed | INSAG-1, p. 54 |
-| 23 | Outdoor activities at children's institutions forbidden on 26 April | Ilyin 1987, p. 18 |
-| 24 | Potassium iodide tablets distributed to the population of the surrounding zone, door to door by volunteers, from the morning of 26 April | INSAG-1, pp. 54-55 |
-| 25 | Cloud at first bypassed Pripyat; later, as release height fell and ground-level wind changed, the plume enveloped the town | Ilyin 1987, pp. 17-18 |
-| 26 | Up to 21:00 on 26 April, 14-140 mR/h in some streets; by 07:00 on 27 April, 180-600 mR/h in the area closest to the plant (Kurchatov Street), 180-300 on other streets | Ilyin 1987, p. 17 |
-| 27 | Soviet criteria: lower level (A) triggers consideration of emergency measures, upper level (B) where measures must be taken; forecast that public exposure might exceed the criterion | Ilyin 1987, pp. 17, 19 (table) |
-| 28 | Lower intervention level for evacuation (250 mSv) could be exceeded and eventually the upper (750 mSv) if people stayed | INSAG-1, p. 55 |
-| 29 | "once the graphite fire started, it soon became obvious that contamination would make the town uninhabitable" | NEA 2002 ch. III |
-| 30 | Announcement at 11:00 on 27 April; began 14:00; Pripyat evacuated in about two and a half hours | NEA 2002 ch. III |
-| 31 | Began 2:00 p.m., completed by 5:00 p.m. on 27 April | Ilyin 1987, p. 17 |
-| 32 | INSAG-1: started on the morning of 27 April, after evacuation routes set from first monitoring results and transport, escorts and relocation centres ready | INSAG-1, p. 55. **Conflicts** with claims 30-31 on the start time; the narration states all three. |
-| 33 | By the end of the evacuation, 0.36-0.54 R/h in the town, 0.72-1.0 R/h at Kurchatov Street | Ilyin 1987, p. 17 |
-| 34 | About 50 000 Pripyat residents evacuated within 40 hours | Legacy, p. 17 |
-| 35 | Same measures applied in following days to other population centres within about 30 km; tens of thousands of cattle evacuated | INSAG-1, p. 55 |
-| 36 | Total evacuees: 115 000 (Ilyin 1987, p. 18); about 135 000 (NEA 2002 ch. III; INSAG-1, p. 6); Legacy gives 116 000 "evacuated immediately after the accident" (p. 35) | as listed. The narration says estimates range from about 115 000 to about 135 000. |
-| 37 | People mostly indoors on 26 and 27 April received gamma doses two to five times lower than outdoor levels | Ilyin 1987, p. 18 |
-| 38 | About 300 hospitalized, 203 with acute radiation syndrome | INSAG-1, Section 9, p. 6 |
-| 39 | 237 persons hospitalized and diagnosed with ARS | NEA 2002 ch. IV |
-| 40 | ARS diagnosed (confirmed) in 134 emergency workers per UNSCEAR 2000; 28 died in 1986 of ARS; two more died at Unit 4 from injuries unrelated to radiation | Legacy, p. 14 |
-| 41 | No clinical ARS among the 135 000 evacuated from the 30 km zone | INSAG-1, Section 9, p. 6 |
-| 42 | Helicopter drops: INSAG-1 says the operation began 28 April; NEA says 150 t on 27 April and 300 t on 28 April | INSAG-1, p. 45; NEA 2002 ch. I |
-| 43 | Materials and purposes: boron carbide (recriticality), dolomite (CO2 gas blanket), clay and sand (filtration, quench), lead (absorb heat, seal and shield) | INSAG-1, pp. 45-46 |
-| 44 | INSAG-1 amounts: B4C 40 t, dolomite 800 t, clay/sand 1800 t, lead 2400 t (about 5000 t); NEA: about 5000 t, and much may not have reached the target | INSAG-1, p. 46; NEA 2002 ch. I |
-| 45 | Substantial release until after 5 May, about nine days | INSAG-1, Section 6, p. 4 |
-| 46 | Graphite fire extinguished by 9 May | NEA 2002 ch. I. **Note:** the fetch tool reported that the same NEA page elsewhere says the fire was out "after the tenth day"; and that emissions continued "about twenty days". The narration uses only "by the ninth of May". |
-
-## Left out for lack of a source
-- Any specific dosimeter scale limits (for example the often quoted maximum readings of the instruments on site), the names and actions of individual firefighters and operators, and what people in the control room said or believed: none of these appear in the sources above. The chapter says so explicitly.
-- The number of buses used for the evacuation, and what residents were told about returning: not in the sources read.
+| 1 | 00:28 drop to about 30 MW; 01:03 stabilized at 200 MW | Annex I, Table I-I, pp. 53-54 |
+| 2 | 200 MW is about six percent of 3200 MW | Arithmetic (6.25%) |
+| 3 | Too few rods (ORM below minimum) by 01:00 | INSAG-7, Section 3 item (5), p. 11 |
+| 4 | 00:36:24: trip point on steam drum pressure changed from 55 to 50 kgf/cm2; protection was designed to stop the turbine; personnel entitled to select it; not to be blamed | Annex I, Table I-I, p. 54; 1-4.7.4, pp. 75-76 |
+| 5 | Two-turbine trip blocked at about 00:43; reports differ by seconds | INSAG-7, Section 3 item (4), p. 11 (00:43:27); Annex II, Table II-III, p. 113 (00:43:37); Annex I, Table I-I, p. 54 (blocked during 00:39:32 to 00:43:35, while DREG was down) |
+| 6 | INSAG-1 had placed it at 01:23:04 and said "This trip would have saved the reactor"; INSAG-7: blocked in accordance with operational and test procedures; claim "seems not to be valid" | INSAG-7, Section 3 item (4), p. 11; INSAG-1, Table I, entry 01:23:04 |
+| 7 | Disabling the two-turbine trip was allowed and "required by normal procedures at low power levels"; the trip "might well have caused the destruction of the reactor at the time of turbine trip rather than shortly afterwards" | INSAG-7, 5.2.1, p. 18 |
+| 8 | Six recorded emergency fluctuations of drum level (00:34:03, 00:43:37, 00:52:27, 01:00:04, 01:09:45, 01:18:52), beyond the -600 mm set point | Annex I, Table I-I, p. 54; Annex II, Table II-III, p. 112 |
+| 9 | Two level settings (600 mm and normally 1100 mm, depending on power); operators did not switch; technically a violation; lower-level protection remained effective; would not have affected the accident | INSAG-7, Section 3 item (6), p. 12; 5.2.1, p. 18; Annex I, 1-4.7.4, pp. 74-75 |
+| 10 | Disabling of reactor protection "regarded rather lightly both in the operating procedures and by the operators" | INSAG-7, 5.2.1, p. 18 |
+| 11 | Operators could disable safety systems, bypass trips, by jumper wires to accessible terminals; procedures permitted it in some circumstances | INSAG-7, 2.7, p. 6 |
+| 12 | 00:41 to 01:16: TG 8 disconnected to measure vibration during rundown; not in the rundown programme; part of a different programme; with TG 7 stopped, the two-turbine protection had to be disabled | Annex I, 1-4.7.5, p. 76; Table I-I, p. 54 |
+| 13 | 01:03 and 01:07: seventh and eighth MCPs (Nos 12 and 22), one per side | Annex I, Table I-I, p. 54; 1-4.7.7, p. 77 |
+| 14 | Two loops, four pumps each, three in normal use, one standby | INSAG-7, 2.9, pp. 7-8 |
+| 15 | Four pumps on the turbine, four from external supply | INSAG-7, 2.9, pp. 7-8 |
+| 16 | Programme Section 2.12: pumps "to cool down the reactor during the test"; no document prohibited all eight | Annex I, 1-4.7.7, p. 77 |
+| 17 | Normal flow 8000 m3/h per pump; at low power (feedwater below 500 t/h) limit 6500-7000 m3/h to prevent cavitation; some reached 7500 m3/h (violation of Section 5.8); no cavitation | INSAG-7, 2.9, pp. 7-8; Annex I, 1-4.7.7, p. 77; 1-4.7.8, p. 78 |
+| 18 | Eight pumps raised flow above nominal full-power flow, reducing already low steam content; inlet only slightly subcooled, "may not have been subcooled at all" | INSAG-7, 2.9, pp. 7-8 |
+| 19 | Normal inlet 270 C, outlet 284 C; feedwater as cooler component; at low power, less feedwater, hotter pump and core inlet | INSAG-7, 2.9, pp. 7-8 |
+| 20 | Subcooling about 3 C before the test; a small power increase "for whatever reason" could raise steam quality much more in the lower part of the core | Annex I, 1-4.6.1, p. 64 |
+| 21 | Below about 700 MW(th), steam volume versus mass highly non-linear; small power changes lead to large void changes | INSAG-1, p. 23 |
+| 22 | Core "in a condition of enhanced susceptibility to divergent positive feedback of void reactivity if an increase in power were to occur"; margin to cavitation reduced | INSAG-7, 2.9, pp. 7-8 |
+| 23 | Situation caused "not only" by higher flow "but primarily" by low power; could occur during any power reduction | Annex I, 1-4.6.1, p. 64 |
+| 24 | Increased flow led to problems with the drum level; operator compensated with feedwater | INSAG-1, p. 24 |
+| 25 | 01:06 feedwater raised to 1200-1400 t/h to restore drum level; 01:09 sudden reduction to 90 t/h right, 180 t/h left; MCP inlet 280.8 C left, 283.2 C right | Annex II, Table II-III, p. 113 |
+| 26 | Initial conditions before the test: 200 MW, ORM 8, coolant flow 56 000 m3/h, feedwater 200 t/h, parameters close to stable | Annex I, 1-4.6.1, p. 65 |
+| 27 | ORM not on any instrument; computer about 50 m from console; 10-15 min cycle | INSAG-7, 2.5, p. 6 |
+| 28 | No device in the design to measure ORM; operator computed from rod positions or asked the computer and waited a few minutes | Annex I, 1-4.7.1 notes, p. 72 |
+| 29 | 01:22:30 parameters recorded on magnetic tape; ORM not calculated then; calculated after the accident at Smolensk: 8 rods | Annex I, Table I-I, p. 54; 1-4.6.1, p. 64 |
+| 30 | Working group: standard axial curve gives 1.9 rods; real axial distribution gives 6-8 | Annex II, Table II-III, p. 113 |
+| 31 | Control room personnel did not have the calculation results or know the ORM at this time | Annex I, 1-4.6.1, p. 64 |
+| 32 | INSAG-1: operator obtained a printout showing too many rods out; should have shut down | INSAG-1, p. 24; Table I, entry 01:22:30 |
+| 33 | INSAG-7: "likely that the operator did not know the value of the ORM during the critical part of the test"; probably aware xenon was reducing it; saw ORM limit as for power distribution control, not aware of safety significance via void coefficient; not "sensitized to the need to retain a suitable number of control or safety rods in a partially inserted position" | INSAG-7, Section 3 item (5), pp. 11-12 |
+| 34 | Three DREG interruptions in the last hour (SKALA restarts); positions of only nine of 211 rods recorded | Annex I, 1-4.3.2, p. 56; Annex II, II-2.3.2, p. 115 |
+| 35 | Recap: set point changes and deactivations "were not the causes of the accident" | Annex I, 1-4.7.9, p. 78 |
 
 ## Less than fully confident
-- All NEA 2002 wording came through a fetch tool limited to short quotations; the NEA PDF could not be downloaded to check it directly. Claim 44's "much of it may not have reached its target" is the tool's paraphrase of NEA's text.
-- UNSCEAR 2000 Annex J and UNSCEAR 2008 Annex D were not reachable (the UNSCEAR site returned an error page); UNSCEAR figures are cited through Legacy.
+- Claim 5: three slightly different times are given across INSAG-7's main text and annexes; the narration says "about forty-three minutes past midnight" and notes the difference.
+- Claim 28 says "a few minutes"; INSAG-7's main text (claim 27) says 10-15 minutes for the full cycle. Both are in the narration, in different words ("minutes").
+- Claim 24 comes from INSAG-1, which INSAG-7 superseded in its interpretation of the last minutes; the drum-level difficulty itself is consistent with the six recorded level fluctuations (claim 8).
 
 
-Revised 2026-12-17 after a fact-check: evacuation timing no longer said to be agreed (INSAG-1 p. 55: morning of 27 April); INSAG-1 p. 49 placed in its context (surveys of the damaged unit); beta burns per INSAG-1 pp. 6, 53; INSAG-1 p. 6 count of 29 deaths added beside Legacy p. 14's 28; Ilyin p. 17 "0.36-0.54 R/h" and the single criterion level; NEA "not actually dropped on the target"; the unsourced "popular retellings" removed; both Bulletin articles named. Not adopted: NUREG-1250's noon announcement and 45,000 residents (optional). Note: NEA gives both "the ninth of May" and "after the tenth day" for the graphite fire. Note: the UNSCEAR files in sources/ are HTML error pages, not PDFs; UNSCEAR figures are checked only through Chernobyl's Legacy.
+Revised 2026-12-17 after a fact-check: "three questions" (the drum level change was not made: INSAG-7 p. 18; Annex I p. 75); INSAG-7 p. 18 quoted exactly ("at the time of turbine trip"); GRS-121 p. 41 gives the older reason for the trip block (to repeat the test); mixing placed before the pumps (INSAG-7 p. 7).
+
+## Revised 2026-12-18
+"With so little margin" (the subcooling) reworded as "With the water so close to boiling", so that "margin" means only the operational reactivity margin in this series. Same source as before.
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
+
+| Claim | Source |
+|---|---|
+| The operator brought the feedwater back to about 120 t/h on each side, the average for 200 MW | Annex I §1-4.5, p. 61 (note by the Commission) |
+| DREG: no power, reactivity or channel flow; nine of 211 rods; one of the lowest priorities; three interruptions from SKALA restarts | Annex I §1-4.3.2, p. 56 |
+| Reactivity lost to xenon, steam and cooling | Chapter 9, claims 33 to 35 |

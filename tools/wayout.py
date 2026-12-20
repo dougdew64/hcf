@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Was there a safe way out? Runs models/WayOut.mo, checks it, and varies its uncertain inputs. For chapter 19.
+"""Was there a safe way out? Runs models/WayOut.mo, checks it, and varies its uncertain inputs. For chapter 22.
 
   python3 tools/wayout.py        (needs Rumoca's release binary; set RUMOCA to use another)
 

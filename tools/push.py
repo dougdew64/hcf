@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The same push at 200 MW and at full power: models/Push.mo, run with Rumoca -> pages/data/push.json, for the page Why low power was dangerous.
+"""The same push at 200 MW and at full power: models/Push.mo, run with Rumoca -> pages/data/push.json, for chapter 6.
 
 Checks each run against a second solver written separately (implicit steps for the neutrons, below), then repeats the
 0.1 beta push with the uncertain inputs drawn at random, to see how often one settles and the other runs away.

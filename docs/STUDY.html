@@ -64,7 +64,7 @@ and why it converges slowly when the second eigenvalue is close to the first.</t
 <code>models/Night.mo</code> already solves this system.</td>
 <td>Stiff systems, time scales, why the solver's step size matters.</td></tr>
 <tr><td>Coupled decay chains</td>
-<td>Hanford's B Reactor in September 1944 [1–3]; Chernobyl's xenon (episode 2, chapter 7).</td>
+<td>Hanford's B Reactor in September 1944 [1–3]; Chernobyl's xenon (episode 2, chapter 9).</td>
 <td>Bateman equations; equilibrium versus transient xenon; why xenon peaks hours after power drops.</td></tr>
 <tr><td>PDEs and spatial models</td>
 <td>Chernobyl's positive scram (episode 1, chapter 4). It happens in the bottom 1.25 m of the core, so a
@@ -76,7 +76,7 @@ Von Neumann laid out a neutron diffusion calculation for Richtmyer in March 1947
 The first runs were on ENIAC in 1948 [4].</td>
 <td>Random sampling as a solver; today the core tool of uncertainty quantification.</td></tr>
 <tr><td>Control and safety</td>
-<td>Chernobyl, episode 4, chapter 19: safe sets, reachability, a safety action that makes things worse.</td>
+<td>Chernobyl, episode 4, chapter 22: safe sets, reachability, a safety action that makes things worse.</td>
 <td>Invariant sets and reachability, with a real case; the HCSF material.</td></tr>
 <tr><td>Separation and cascades</td>
 <td>Oak Ridge. With no one sure which method could be built, three were pursued at once: electromagnetic
@@ -103,10 +103,10 @@ full-scale test of the plutonium implosion design, because doubt remained about 
 in the uranium gun design was high, and it was never tested before it was used [6]. That's the basic validation
 decision: test where the model can't be trusted.</li>
 <li><strong>Chernobyl is a story of validation failures.</strong> The positive scram was found during the startup of
-Ignalina Unit 1 in 1983, and the design wasn't corrected (INSAG-7; episode 3, chapter 13). The official account
-was itself revised: INSAG-7 in 1992 replaced INSAG-1's 1986 account (episode 3, chapter 12).</li>
+Ignalina Unit 1 in 1983, and the design wasn't corrected (INSAG-7; episode 3, chapter 16). The official account
+was itself revised: INSAG-7 in 1992 replaced INSAG-1's 1986 account (episode 3, chapter 15).</li>
 <li><strong>Uncertainty quantification has a real target.</strong> The sources disagree on the power history of the
-last minute (episode 2, chapter 9). Reconstructing it, with stated uncertainty, from the recorded data is a UQ
+last minute (episode 2, chapter 11). Reconstructing it, with stated uncertainty, from the recorded data is a UQ
 problem on real data.</li>
 </ul>
 
@@ -120,7 +120,7 @@ to the positive eigenvector, and the convergence slow as the slab grows.</li>
 <li><strong>Monte Carlo against diffusion:</strong> neutrons random-walking through a slab, compared with the diffusion
 equation's answer; where they disagree, and why.</li>
 <li><strong>The positive scram:</strong> a two-axial-zone Chernobyl model with each rod's water column tracked, so that
-chapter 19's question (was there a safe way out?) becomes computable.</li>
+chapter 22's question (was there a safe way out?) becomes computable.</li>
 <li><strong>K-25's cascade:</strong> the number of stages from natural to weapons-grade enrichment, ideal and real.</li>
 </ul>
 
@@ -201,7 +201,7 @@ export from it.</li>
 and its water column takes judgment and drawing. Find out early how much a tool can generate and how much must be
 drawn by hand.</p>
 <p><strong>How to start:</strong> one chapter by hand before designing the tool. A chapter whose model already exists:
-<code>models/Night.mo</code> covers the last minute, so chapter 9. Narration, two or three plots, one diagram, one walk.
+<code>models/Night.mo</code> covers the last minute, so chapter 11. Narration, two or three plots, one diagram, one walk.
 What has to be done by hand shows what the tool must do. Chapter 4, the positive scram, would be the strongest
 demonstration, but needs the two-zone model first.</p>
 <p><strong>How the projects fit:</strong> How Chernobyl Failed supplies the story, HRW the machinery, How Controlled
@@ -241,9 +241,9 @@ Roger Boisjoly testified that "we should not fly outside of our data base, which
 calling the data "admittedly inconclusive", reversed and recommended launch, which the commission found was "at the
 urging of Marshall and contrary to the views of its engineers in order to accommodate a major customer" [20].</td></tr>
 <tr><td>Chernobyl, 1986</td><td>The positive scram was found at Ignalina in 1983 and not corrected (INSAG-7; episode 3,
-chapter 13). The reactor was then run at low power with a margin of about 7 rods, where the scram added
+chapter 16). The reactor was then run at low power with a margin of about 7 rods, where the scram added
 reactivity, and the Soviet commission found grounds to think the designers had not assessed the scram from such
-states (episode 4, chapter 19).</td></tr>
+states (episode 4, chapter 22).</td></tr>
 </table></div>
 
 <h3>2. The evidence is the judgment, not the tool's output</h3>
@@ -257,7 +257,7 @@ author contributed:</p>
 <li>where the sources, or Claude, were corrected.</li>
 </ul>
 <p>Examples from this series' first week: the displacer reasoning (partly right, and it led to the 1.25 m figure in
-chapter 4), and the question whether any safe way out existed, which became chapter 19.</p>
+chapter 4), and the question whether any safe way out existed, which became chapter 22.</p>
 
 <h3>Depth before speed</h3>
 <p>One report with a real validated model is worth more than ten summaries. Speed comes later, because the tool and

@@ -1,62 +1,64 @@
-# Chapter 20, Why this is the theme: sources
+# Chapter 20, The contrasts side by side: sources
+
+Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
 Sources used (all checked 2026-12-17):
 
-- **INSAG-7**: `sources/insag7.txt`, printed page numbers. Annex I is the Soviet commission's report.
-- **Leveson**: *Engineering a Safer World* (MIT Press, 2011), open-access text, https://archive.org/details/oapen-20.500.12657-26043. Printed page numbers.
-- **Kemeny**: *Report of the President's Commission on the Accident at Three Mile Island* (1979), https://www.ans.org/file/6651/1/Kemeny%20Commission%20Report.pdf. Printed page numbers.
+- **Kemeny**: *Report of the President's Commission on the Accident at Three Mile Island* (1979), PDF hosted by the American Nuclear Society, https://www.ans.org/file/6651/1/Kemeny%20Commission%20Report.pdf. Page numbers are the report's printed page numbers.
+- **NRC backgrounder**: US NRC, "Backgrounder on the Three Mile Island Accident", https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html
+- **Rogers**: *Report of the Presidential Commission on the Space Shuttle Challenger Accident* (1986), Volume 1, NASA History Office copy: Chapter III, https://www.nasa.gov/history/rogersrep/v1ch3.htm ; Chapter V, https://www.nasa.gov/history/rogersrep/v1ch5.htm ; Chapter VI, https://www.nasa.gov/history/rogersrep/v1ch6.htm
+- **GAO**: US General Accounting Office, *Nuclear Energy: Comparison of DOE's Hanford N-Reactor With the Chernobyl Reactor*, GAO/RCED-86-213BR, August 1986, https://www.gao.gov/assets/rced-86-213br.pdf. Page numbers are the briefing report's printed page numbers.
+- **Granz**: R. P. Granz (Atomic Energy of Canada Ltd.), "On-power refueling for the CANDU reactor", *Transactions of the American Nuclear Society* vol. 66 (1992), abstract at https://www.osti.gov/biblio/6672299
+- **CNSC**: Canadian Nuclear Safety Commission, "Nuclear power plant safety systems", https://www.cnsc-ccsn.gc.ca/eng/reactors/power-plants/nuclear-power-plant-safety-systems/
+- **Leveson**: *Engineering a Safer World* (MIT Press, 2011), open-access text, https://archive.org/details/oapen-20.500.12657-26043
+- **INSAG-7**: `sources/insag7.txt`.
 
 | # | Claim in the script | Source |
 |---|---|---|
-| 1 | Recap of chapters 16 to 18 | See those chapters' sources. |
-| 2 | "The plant did not fail because a part broke ... four kinds of controller each acted on a wrong model" | The series' thesis, stated as "the claim". Supported by the rows below; not a sentence from any source. |
-| 3 | STPA is "System-Theoretic Process Analysis", a hazard analysis method | Leveson ch. 7 to 8, p. 209 ("STPA (System-Theoretic Process Analysis)"). |
-| 4 | Four ways a control action can be hazardous: required action not provided or not followed; unsafe action provided; safe action too late, too early, out of sequence; safe action stopped too soon or applied too long | Leveson §8.3, p. 217; also §4.3, p. 88. |
-| 5 | STPA meant for finding hazards in a design; applied here after an accident | Leveson §8.3, p. 217 ("assess the safety controls provided in the system design"); the after-the-fact use is the script's, stated as such. |
-| 6 | Operators regarded the ORM limit as necessary for control of the spatial power distribution, not aware of its safety significance via the increase in positive void coefficient as ORM fell; not sensitized to keeping rods partly inserted; likely did not know the ORM value during the critical part of the test | INSAG-7 §3 (5), p. 11. |
-| 7 | Positive scram effect found 1983; did not reach the operators in a form that changed what they did | INSAG-7 §4.1, p. 14 (Chief Design Engineer promulgated information, recommended procedural measures "were not adopted"); §6 (4), p. 23 (dissemination "not followed up"). The phrase "in a form that changed what they did" is the script's summary. |
-| 8 | "Avoiding hindsight bias requires changing our emphasis in analyzing the role of humans in accidents from what they did wrong to why it made sense for them to act the way they did" | Leveson §2.4.2, p. 39. |
-| 9 | "Critical actions of the operators were most ill judged"; "Most reprehensibly, unapproved changes in the test procedure were deliberately made on the spot, although the plant was known to be in a condition very different from that intended for the test" | INSAG-7 §6 (6), p. 24. |
-| 10 | In Leveson's drawing, written and trained procedures are an input to the human controller | Leveson figure 8.8, p. 228 (also figures in ch. 9, pp. 265 to 266). |
-| 11 | "A procedure is a model of the plant, written by someone else ... steers the operator wrongly, with full authority" | The script's interpretation, building on row 10. |
-| 12 | Procedures not founded satisfactorily in safety analysis; poor quality and conflicting character put a heavy burden on the crew | INSAG-7 §6 (8) and §6 (6), p. 24. |
-| 13 | Sustained operation below 700 MW(th) not proscribed in design, regulatory limitations or operating instructions; after the fact such a proscription should have applied | INSAG-7 §3 (2), p. 11. |
-| 14 | Violations largely the result of poor quality and contradictory operating documentation caused by poor quality of the design | INSAG-7 Annex I §1-5.2, p. 86. |
-| 15 | Scientific management, four and a half years after: "deep rooted philosophy that one only has to write correct reactor operating instructions to guarantee safety"; "the safety of nuclear power plants cannot be based on instructions" | INSAG-7 Annex I §1-4.8, Note, p. 82. |
-| 16 | Displacers forced water from the lower channel, positive reactivity in the lower core | INSAG-7 Annex I §1-3.8, p. 43; §4.1, p. 14. |
-| 17 | Rod insertion "probably a decisive contributory factor" | INSAG-7 §6 (4), p. 23. |
-| 18 | Insertion time 18 to 21 s for all RCPS rods; "not fast enough for a reactor with a large positive reactivity feedback" | INSAG-7 Annex I §1-3.5, p. 40. |
-| 19 | No provision for ORM to trigger the alarm system or the EPS | INSAG-7 Annex I §1-3.3, p. 38. |
-| 20 | The fourth kind of unsafe control action is not forced onto the record | The script's judgment. |
-| 21 | EPS functions transferred to personnel "with a deep faith in the personnel's absolute reliability" | INSAG-7 Annex I §1-4.8, Note, p. 82. |
-| 22 | Parameter beyond limits must shut the reactor down automatically without the operator; must exclude possibility of automatic protection being deliberately switched off | INSAG-7 Annex I §1-4.8, Note, p. 82. |
-| 23 | Positive scram "a result of faulty design of the rods" | INSAG-7 §6 (4), p. 23. |
-| 24 | Humans supervising automation need a model of the automated controller and of the controlled process | Leveson §8.5, p. 228. |
-| 25 | Design documentation stated the void coefficient negative | INSAG-7 §2.1, p. 3. |
-| 26 | "A widespread view that the conditions under which the positive scram effect would be important would never occur. However, they did appear in almost every detail" | INSAG-7 §4.1, p. 14. |
-| 27 | Designers at the highest level kept asserting RBMK extremely safe, causing complacency among personnel | INSAG-7 Annex I §1-5.1, p. 85. |
-| 28 | Incentives and penalties based on economic priority; in conflict, encourage choosing production; played a role on 26 April 1986 | INSAG-7 Annex I §1-5.2, p. 86. |
-| 29 | "An insufficiently effective regulatory regime that was unable to counter pressures for production" | INSAG-7 §6 (8), p. 25. |
-| 30 | Ignalina, Leningrad, the computer fifty meters away | See chapter 16 sources, rows 34 to 40. |
-| 31 | INSAG-1 (1986) rested on a view laying blame almost entirely on operators; INSAG-7 (1992) shifted emphasis to design and the framework | INSAG-7 §6 (2), (6), p. 23 to 24; §5.8, p. 22. |
-| 32 | "No control system will perform better than its measuring channel" | Leveson §4.5.1, p. 96. |
-| 33 | TMI 1979, seven years before | NRC backgrounder (28 March 1979). |
-| 34 | Mattson (NRC): mindset that "the operator was a force for good"; they "concentrated on equipment, assuming that the presence of operators could only improve the situation" | Kemeny, Overview, pp. 8 to 9. |
-| 35 | Soviet commission quotes TMI operator E. R. Frederick: "An operator must never be placed in a situation which an engineer has not previously analysed. An engineer must never analyse a situation without observing an operator's reaction to it." | INSAG-7 Annex I §1-5.2, p. 86 (its Ref. [49], p. 647). The original publication of Ref. [49] was not checked. |
-| 36 | "It is not known for certain what started the power excursion" | INSAG-7 §6 (4), p. 23. |
+| 1 | TMI Unit 2, near Middletown, Pa.; partially melted down; began about 4 a.m., 28 March 1979 | NRC backgrounder. |
+| 2 | Plant very extensively damaged | Kemeny, Overview, p. 13 ("There was very extensive damage to the plant"). |
+| 3 | Commission known by its chairman's name, Kemeny | Kemeny report, title page ("John G. Kemeny, Chairman"). |
+| 4 | Almost all radioactive iodine released from the fuel retained in the primary system, containment and auxiliary building | Kemeny, Findings A.13.a, p. 31. |
+| 5 | About 2 million people nearby, average dose about 1 millirem above background | NRC backgrounder. |
+| 6 | PORV at top of pressurizer opened as expected, failed to close; indicator light showed only that the signal to close had been sent; operators believed it closed; LOCA continued over 2 hours | Kemeny, Findings A.3, p. 28. |
+| 7 | Operators cut HPI from 1,000 gpm to less than 100 gpm; "conditioned to maintain the specified water level in the pressurizer" and concerned about "going solid"; if HPI not throttled, core damage would have been prevented in spite of a stuck-open PORV | Kemeny, Findings A.4, p. 28. |
+| 8 | Operators' training deficient | Kemeny, Findings A.2, p. 27. |
+| 9 | Leveson: "One of the major mistakes made by the operators at Three Mile Island was following the procedures provided to them by the utility"; instrumentation did not provide the information they needed | Leveson §2.4.3, p. 39. |
+| 10 | "Except for human failures, the major accident at Three Mile Island would have been a minor incident"; problems with operators, the management of the key organization, and the agency charged with safety; "fundamental problems are people-related"; the "system" that manufactures, operates, and regulates | Kemeny, Overview, p. 8. |
+| 11 | Challenger launched 28 January 1986; structural breakup began at about 73 seconds | Rogers, Chapter III ("Structural breakup of the vehicle began at approximately 73 seconds"). |
+| 12 | "The Space Shuttle's Solid Rocket Booster problem began with the faulty design of its joint"; NASA and contractor management first failed to recognize it, then failed to fix it, finally treated it as an acceptable flight risk | Rogers, Chapter VI, opening paragraph. Read through a fetch tool that paraphrased the second half; the script's wording is a paraphrase. |
+| 13 | Those who made the decision were unaware of the recent history of problems concerning the O-rings and the joint | Rogers, Chapter V, opening paragraph. |
+| 14 | Morton Thiokol engineers would not recommend launch below 53 °F | Rogers, Chapter V (McDonald testimony: "the engineering people would not recommend a launch below 53 degrees Fahrenheit"). |
+| 15 | Senior vice president (Jerald Mason) asked the vice president of engineering (Robert Lund) to "take off his engineering hat and put on his management hat" | Rogers, Chapter V, from Roger Boisjoly's testimony. |
+| 16 | Thiokol management reversed its position and recommended launch at the urging of Marshall | Rogers, Chapter V, Finding 4. |
+| 17 | Decision makers did not know of the contractor's written recommendation against launch below 53 °F or of the engineers' continued opposition | Rogers, Chapter V, opening paragraph. Read through a fetch tool's summary; consistent with hcf.html §8. |
+| 18 | Marshall Space Flight Center is NASA's | Rogers, Chapter V (Lucas testimony, "Marshall Space Flight Center in Huntsville"). |
+| 19 | GAO compared N Reactor with Chernobyl, August 1986; N Reactor near Richland, Washington; graphite moderated; produces plutonium for nuclear weapons and steam sold to the local utility for electricity | GAO, pp. 1 to 2. |
+| 20 | At Chernobyl, a rise in coolant temperature raises power; at N Reactor, it reduces the fission rate | GAO, p. 2 and pp. 21 to 22. |
+| 21 | Table: water temperature (void) coefficient positive "in most operating regimes" at Chernobyl, negative at N Reactor | GAO, p. 20, "Reactor control data". |
+| 22 | N Reactor safety analysis: chain reaction tends to shut itself down when any event causes temperatures to rise | GAO, p. 22. |
+| 23 | N Reactor rods: 75 percent of movement and nearly full shutdown within 1.5 seconds; Chernobyl same degree "about 10 seconds" | GAO, p. 22; table p. 20. |
+| 24 | RBMK rods: 18 to 21 seconds for insertion into the core | INSAG-7 Annex I §1-3.5, p. 40. **The two sources measure different things (75 percent travel versus full insertion) and come from different dates; the script states both and attributes each.** |
+| 25 | N Reactor secondary system: boron balls gravity-fed into vertical channels, independent and diverse, no dependence on positive action of any mechanical component; literature does not indicate Chernobyl had a secondary system | GAO, p. 22; table p. 20. |
+| 26 | N Reactor's safety relies heavily on a reactor confinement system venting steam pressure and filtering airborne radioactive materials | GAO, p. 3. |
+| 27 | Metal fuel creates more potentially explosive hydrogen than oxide fuel; operator analyzing scenarios not previously considered credible | GAO, p. 3. |
+| 28 | CANDU: refueling at full power is a routine daily operation | Granz 1992, abstract. |
+| 29 | RBMK refueled on line at rated power | INSAG-7 Annex II, p. 106 ("normal on-line refuelling at rated power"). |
+| 30 | All power reactors in Canada have two independent, fast acting, equally effective shutdown systems; the fourth barrier is the containment building that houses and protects the reactor | CNSC "Nuclear power plant safety systems". This is a present-day statement; the script says "states today". |
+| 31 | Under the prevailing conditions the void coefficient was strongly positive | INSAG-7 §2.9, p. 8. |
+| 32 | Rods' graphite displacers forced water out of the lower channel, local positive reactivity in the lower core | INSAG-7 Annex I §1-3.8, p. 43. |
+| 33 | Core cavity withstands two simultaneous channel ruptures | INSAG-7 §2.10, p. 9. |
+| 34 | Regulator not independent | INSAG-7 §5.6.1, p. 21; Annex I §1-5.3, p. 88. |
+| 35 | Positive scram found 1983; dissemination of information to operating organizations not followed up | INSAG-7 §6 (4), p. 23. |
+| 36 | Personnel unaware of some dangerous features, did not realize consequences of violations | INSAG-7 Annex I §1-5.2, p. 86. |
+| 37 | After TMI the designers did not seek to blame the personnel; engineers may analyse the first minute for hours or weeks, operator deals with hundreds of thoughts, decisions and actions in a transient; offered as "another approach" to the role of personnel | INSAG-7 Annex I §1-5.2, p. 86 (quoting its Ref. [49], pp. 644 to 645). |
+| 38 | Concurrence of major factors: physical characteristics, design features of control elements, reactor brought to a state not specified by procedures or investigated by an independent safety body | INSAG-7 §6 (2), p. 23. |
 
 Notes:
-- The mapping of the four kinds of unsafe control action onto the RBMK protection system (rows 16 to 20) is the series' application; Leveson does not analyze Chernobyl.
-- Bainbridge's "Ironies of Automation" (named in hcf.html §7) was **left out**: not read for this chapter.
+- The three-line summary ("design held and control failed" and so on) follows hcf.html §8, and is the series' characterization, supported by the rows above.
+- "In a free society" (Challenger) is the series' characterization, not a sourced fact.
+- Proliferation concerns about online refueling (mentioned in hcf.html §8) were **left out**: no adequate primary source was found.
+- N Reactor's 1987 shutdown was left out: hcf.html cites only Wikipedia for it.
 
 
-Revised 2026-12-17 after a fact-check: "deep rooted philosophy ... correct reactor operating instructions" quoted exactly (Annex I p. 82); "deliberately made on the spot" (INSAG-7 §6(6), p. 24); the deep faith scoped to RBMK plants (Annex I p. 82); STPA described as mainly for hazard analysis, with CAST as Leveson's accident method (§8.2); containment reason quoted from INSAG-10 ¶30; procedures as an input in Leveson's Fig. 8.8, counted as a controller by the series.
-
-## Revised 2026-12-18
-Renumbered from chapter 19 to chapter 20 when "No safe way out" was inserted as chapter 19. One sentence added to the opening recap, pointing back to chapter 19; no new facts.
-
-## Revised 2026-12-18
-Margin wording: "reserve" replaced by the total negative reactivity (worth) of the rods in the core, as chapter 3 (GRS-121, p. 28). Chapter 11 keeps INSAG-1's word "reserve", attributed (INSAG-1, p. 13 area, line 969 of the text).
-
-## Restored 2026-12-19
-Material cut earlier only to meet a word limit that no longer exists. Wording only; no new claims.
+Revised 2026-12-17 after a fact-check: the RBMK is no longer called dual purpose: GAO p. 9 lists Chernobyl's use as "Electricity generation" and the N Reactor's as plutonium and steam (ep1-ch01-sources.md had already declined the claim); Kemeny A.4 gives no order for the HPI cutback; "kept from knowing" replaced (INSAG-7 §4.1, §6(4): information was promulgated but not followed up); "in a free society" replaced with a neutral contrast.

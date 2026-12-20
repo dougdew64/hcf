@@ -3,7 +3,7 @@
 **Purpose:** how Claude works in this repository, and where things are. **Status:** procedure,
 read at the start of every session. **Read when:** always, first.
 
-How Chernobyl Failed (HCF) is an audio account of the Chernobyl accident in twenty chapters, built
+How Chernobyl Failed (HCF) is an audio account of the Chernobyl accident in twenty-three chapters, built
 from public sources, with Modelica models of the night. It's becoming a set of web pages, one per
 narration, and the first of a series of accident reports. Doug's decisions, and Claude's, are in
 **[DECISIONS.md](DECISIONS.md): read it before changing anything.**
@@ -51,20 +51,20 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   branch `hrw-rebase-0.11.0`; Doug edits it in parallel, so don't build or change it without asking.
 
 ## State (2026-12-20)
-- **All 23 recordings are current** (the introduction, chapters 1 to 20, and two explanations).
-- **Chapter 6 was split on 2026-12-20** into the story (`pages/ep2-ch06-the-test.html`) and two unnumbered explanations,
-  `ep2-ch07a-rods-and-margin` and `ep2-ch09a-low-power`. The three pages set the standard for the rest
-  ([docs/PAGES.md](docs/PAGES.md)). The first explanation carries Rumoca and the day's model. Doug is reading the result.
+- **All 24 recordings are current** (the introduction and chapters 1 to 23).
+- **Reorganized on 2026-12-20:** the old chapter 6 became chapter 8 (the story up to midnight), chapter 5 (the rods and the
+  margin) and chapter 6 (why low power is dangerous) in episode one, and chapter 12 (why the shutdown destroyed the reactor).
+  Every later chapter moved up. Pages: chapters 5, 6, 8, 9 (carries Rumoca and the day's model) and 12, with the standard in
+  [docs/PAGES.md](docs/PAGES.md). Old addresses forward. Doug is reading the result.
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
-- **`models/WayOut.mo`** (2026-12-19) is chapter 19's way out, one-point: no button, let xenon and cooling graphite shut the
+- **`models/WayOut.mo`** (2026-12-19) is chapter 22's way out, one-point: no button, let xenon and cooling graphite shut the
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
-  delayed-neutron groups. The low-power explanation and chapter 12 use it; `tools/night.py` runs and checks it.
-- **Next pages, when Doug chooses:** chapter 7 (same model; what its page should show is in
-  [docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)), chapter 9 (has `Night.mo`), chapter 4 (the positive scram; needs a
-  two-axial-zone model with each rod's water column tracked, which would also make chapter 19's question
+  delayed-neutron groups. Chapters 12 and 15 use it; `tools/night.py` runs and checks it.
+- **Next pages, when Doug chooses:** chapter 11 (has `Night.mo`), chapter 4 (the positive scram; needs a
+  two-axial-zone model with each rod's water column tracked, which would also make chapter 22's question
   computable). Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
   *VVUQ in Context*, the narrated accident-report tool (learning first from the US Chemical Safety

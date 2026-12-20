@@ -52,7 +52,7 @@ The core was different too. The Commission describes about one hundred tons of u
 
 And in a pressurized water reactor, the same water does both jobs. The American comparison of nineteen eighty-six puts it in one sentence. Most commercial reactors in the United States use water as the moderator as well as the coolant. That single fact changes how the reactor responds to steam. The World Nuclear Association states the result. In a reactor where the water is also the moderator, excess steam reduces the slowing of neutrons that the chain reaction needs. So power falls. It calls this a basic safety feature of most Western reactors.
 
-Finally, what surrounds it. The Commission describes three barriers. The fuel rods themselves. The reactor vessel and its closed coolant loop. And the containment building, which at Three Mile Island was a reinforced concrete structure one hundred and ninety-three feet high, with walls four feet thick. Chapter five returns to what the RBMK had instead.
+Finally, what surrounds it. The Commission describes three barriers. The fuel rods themselves. The reactor vessel and its closed coolant loop. And the containment building, which at Three Mile Island was a reinforced concrete structure one hundred and ninety-three feet high, with walls four feet thick. Chapter seven returns to what the RBMK had instead.
 
 So here are the two machines side by side. The RBMK. Graphite to slow neutrons, water to cool them, two separate materials. About sixteen hundred and sixty pressure tubes instead of one vessel. Water that boils in the core as a matter of course, at about seventy atmospheres. One circuit, so reactor water becomes turbine steam. And a core inlet that creeps toward boiling at low power.
 

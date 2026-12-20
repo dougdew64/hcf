@@ -31,9 +31,9 @@ night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
   pointer to the next chapter.
 - **No length limit** (Doug, 2026-12-19). A chapter is as long as its content needs. Cut what is dull or repeated,
   never something essential to make a number.
-- **A chapter tells the story, in order of time** (Doug, 2026-12-20). When an event needs a reason, give a sentence or two
-  and name the explanation that has the rest. A long explanation is its own unnumbered piece, placed after the chapter
-  whose events it explains (`epN-chNNa-short-name.txt`). It opens by saying that the listener can skip it.
+- **Episode one explains the machine; the later episodes tell the night** (Doug, 2026-12-20). What the machine does
+  at any time belongs in episode one, even when the night is what makes it matter. A chapter of the night moves forward in
+  time; when an event needs a reason, it gives a sentence or two and names the chapter of episode one that has the rest.
 - **Say who acted.** Operators withdraw rods and lower the power; rods don't "come out" and power doesn't "come
   down" on their own. Give the purpose (what it prepared for) and the order of events, and don't write that someone
   had to do a thing the sources say they chose (Doug, 2026-12-19).

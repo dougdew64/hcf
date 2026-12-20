@@ -1,72 +1,65 @@
-# Chapter 19, No safe way out: sources
+# Chapter 19, The control structure: sources
 
-Written 2026-12-18. Page numbers in INSAG-7 are printed page numbers in `sources/insag7.txt` (a bare number in the OCR text is the footer of the page before it). Annex I is the Soviet commission (SCSSINP, 1991).
+Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
-- **INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`.
-- **NUREG-1251**: US NRC, *Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States*, Vol. 1, April 1989, `sources/us/nureg-1251-vol1.txt`.
-- **Leveson**: *Engineering a Safer World*, MIT Press 2011, open-access text at https://archive.org/details/oapen-20.500.12657-26043 (read 2026-12-18; quotations checked against the OCR text, pages from its running heads).
-- **Ames et al.**: A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath, P. Tabuada, "Control Barrier Functions: Theory and Applications", arXiv:1903.11199 (submitted 27 March 2019; venue not stated on the arXiv record), read 2026-12-18.
-- **Bansal et al.**: S. Bansal, M. Chen, S. Herbert, C. Tomlin, "Hamilton-Jacobi Reachability: A Brief Overview and Recent Advances", arXiv:1709.07523, "presented in the proceedings of CDC 2017" (arXiv comments), read 2026-12-18.
+Sources used (all checked 2026-12-17):
 
-| # | Claim | Source |
+- **INSAG-7**: IAEA Safety Series No. 75-INSAG-7, *The Chernobyl Accident: Updating of INSAG-1* (1992), `sources/insag7.txt`. Page numbers are the printed page numbers in the text file. Annex I is the report of the Commission of the USSR State Committee for the Supervision of Safety in Industry and Nuclear Power (the "Soviet commission" in the script).
+- **Leveson**: Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety*, MIT Press, 2011 (copyright page). Read in the open-access text from the OAPEN collection as mirrored by the Internet Archive, https://archive.org/details/oapen-20.500.12657-26043 (file `1004042_djvu.txt`). Page numbers are the book's printed page numbers.
+
+| # | Claim in the script | Source |
 |---|---|---|
-| 1 | Margin reminder (partly inserted rods summed, counted in rods' worth) | INSAG-7 §2.5, p. 6; §4.2, p. 14 (as chapter 3) |
-| 2 | 01:22:30 record; margin from it computed after the accident; 8 rods or fewer | Annex I chronology; Annex II §II-2.5 (as chapter 8) |
-| 3 | Xenon in the middle of the core; inlet about 3 °C below boiling; rods at the top with displacers mid-core | INSAG-7 §2.6, p. 6; Annex I (as chapters 4, 7, 8) |
-| 4 | At 15 rods, shut down immediately | Annex II §II-1, pp. 105–106 (Operating Procedures, Units 3 and 4), as chapter 3 |
-| 5 | Margin ~30: strong negative; ~15: under one beta negative in 6 s; 7: positive for 8 s | Annex I §I-3.4, p. 39 (research ref. [20]) |
-| 6 | "could no longer guarantee the termination of the nuclear reaction" | Annex I §I-4.6.1, p. 64 |
-| 7 | "not only did not function, but itself initiated a reactor runaway" (for a number of operating modes) | Annex I §I-3.4, p. 39 |
-| 8 | No report analyzes a safe shutdown path from that state; the path is the series' own reasoning and calculation, labeled so in the narration (revised 2026-12-19, below) | Search of INSAG-7, INSAG-1, NUREG-1250/1251, GRS-121 texts for shutdown-path analysis: none found |
-| 9 | A rod already partly in has no water column below the displacer; the positive effect comes from rods leaving the top stop | INSAG-7 §2.2, p. 4; §2.6, p. 6 (as chapter 4); the post-accident 1.2 m stop and the 1983 recommendation are the designers' own use of this |
-| 10 | 1983: no more than 150 rods fully withdrawn, the rest at least 0.5 m in | Annex I §I-3.8, p. 44 (ref. [22]) |
-| 11 | After the accident: all rods except the shortened ones inserted 1.2 m (upper stop readjusted); minimum ORM 15 → 30; extra absorbers (30, later 80); ORM recalculated every 5 min instead of 15 | Annex I §I-3.12, p. 49 |
-| 12 | Steam reactivity during the rundown negligible; could be offset by EPS rods up to 1.4 m | Annex I §I-4.6.2, p. 65 |
-| 13 | ORM computer about 50 m from the console; 10–15 min cycle | INSAG-7 §2.5, p. 6 |
-| 14 | ORM not conveniently available to the operator, not incorporated into the protection system | INSAG-7 §4.2, p. 14 |
-| 15 | No alarm or trip on the ORM | Annex I §I-3.3, p. 38 (as chapter 3) |
-| 16 | Low-power detectors all at mid height; core divided into upper and lower halves | INSAG-7 Annex I (as chapter 7); INSAG-7 §2.6, p. 6 |
-| 17 | Positive scram found at Ignalina 1983, never reached operators in a form that changed practice | INSAG-7 §4.1, p. 13; Annex I §I-3.8 (as chapters 4, 13) |
-| 18 | Most of a day at half power, more than nine hours waiting at the grid controller's request; rods withdrawn for xenon; eight pumps per the test program | Chapters 6, 7, 8 and their sources (Annex I §1-4; INSAG-7 §4) |
-| 19 | Test attempted since 1982 | Chapter 6 (Annex I) |
-| 20 | "Systems will tend to migrate toward states of higher risk. Such migration is predictable and can be prevented by appropriate system design" | Leveson §2.6, p. 52 (New Assumption 6) |
-| 21 | Rasmussen: "a systematic migration of organizational behavior to the boundaries of safe behavior under pressure toward cost-effectiveness" | Leveson §2.6, p. 52, citing Rasmussen |
-| 22 | "safety can be framed in the context of enforcing invariance of a set, i.e., not leaving a safe set" | Ames et al., §II-B; Definition 1 (forward invariance) |
-| 23 | "A state is safe only if some available control can keep the system from leaving the safe set": plain restatement of controlled invariance, the series' explanation | Ames et al. §II-B (framing); series' wording |
-| 24 | Backward reachable set: "the set of states ... from which the system can be driven into some set"; used for safety against unsafe states | Bansal et al. §II; §V-B (backward reachable tube for safety) |
-| 25 | "an important formal verification method"; main challenge exponential complexity in the number of state variables | Bansal et al., abstract |
-| 26 | NRC 1989: accident sequences beginning at low power and under shutdown conditions should be reviewed | NUREG-1251 Vol. 1, summary item (3), p. 4 |
-| 27 | No calculations or measurements of the void coefficient below 50% power | Annex I (as chapter 3, item 17 there) |
-| 28 | "grounds to think that the reactor designers did not assess the effectiveness of the EPS in the possible operating modes" | Annex I §I-3.4, p. 39 |
-| 29 | Numerical display of the margin in the control room after the accident | As chapter 15 (INSAG-7 measures at all RBMKs) |
-| 30 | INSAG-1: automatic safety systems must act as soon as safety is seriously threatened; fast positive power coefficient depended on quick operator action, "in unacceptable conflict with this fundamental design tenet" | INSAG-7 §5.1, p. 16 |
+| 1 | Recap of episodes 1 to 3 (positive void coefficient, rods adding reactivity on entry, postponed test, first account blamed operators, corrected account shifted to design and organizations) | INSAG-7 §2.9, §4.1, §6 (2), (4), (6); Annex I §1-4 ("postponed by request of the grid controller"). Retold briefly from earlier chapters. |
+| 2 | Leveson, *Engineering a Safer World*, MIT Press, 2011 | Book copyright page: "© 2011 Massachusetts Institute of Technology", The MIT Press. |
+| 3 | Leveson's book does not analyze Chernobyl | Full-text search of the OAPEN text for "Chernobyl": no occurrence. (OCR text; a missed hit is possible but unlikely.) |
+| 4 | "Instead of defining safety management in terms of preventing component failures, it is defined as creating a safety control structure that will enforce the behavioral safety constraints" | Leveson §4.4, p. 90. |
+| 5 | "In this conception of safety, there is no 'root cause.'" | Leveson §4.6, p. 100. |
+| 6 | STAMP stands for Systems-Theoretic Accident Model and Process; built on safety constraints, hierarchical safety control structure, process models | Leveson §4.4, p. 89; §4.3, p. 87. |
+| 7 | "The most basic concept in STAMP is not an event, but a constraint." "Events leading to losses occur only because safety constraints were not successfully enforced." | Leveson §4.1, p. 76. |
+| 8 | The example constraint ("must never be in a state from which the emergency protection cannot shut it down quickly") | The script's own wording, labeled as such. |
+| 9 | Rods "placed in a configuration that would have compromised the emergency protection of the reactor even had the rod design not been faulty" | INSAG-7 §6 (6), p. 24. |
+| 10 | The rod design was faulty (positive scram) | INSAG-7 §6 (4), p. 23: "This latter effect was a result of faulty design of the rods." |
+| 11 | Leveson's generic hierarchy: legislature at top, regulators, company management, operations management, operators, automated controllers, physical process | Leveson §4.2, pp. 82 to 84 and figure 4.4. |
+| 12 | Her example is the United States; "Obvious changes are required in the model for countries other than the United States" | Leveson p. 83, footnote 4. |
+| 13 | Downward reference channel, upward measuring channel (feedback) | Leveson §4.2, pp. 81 and 83, figure 4.5. |
+| 14 | Feedback includes reports, risk assessments, incident reports, audits, and at the top "of course, accidents" | Leveson pp. 83 to 84; figure 4.4 ("Performance Audits", "Incidents"). |
+| 15 | Four conditions to control a process: goal, action, model, observability | Leveson §3, p. 65 (citing Ashby); restated §4.3, p. 87. |
+| 16 | "Any controller, human or automated, needs a model of the process being controlled to control it effectively" | Leveson §4.3, p. 87. |
+| 17 | Thermostat example; human operators also require accurate process or mental models | Leveson §4.3, pp. 87 to 88. |
+| 18 | Accidents often occur when the process model used by the controller does not match the process | Leveson §4.3, p. 88; figure 4.6 caption. |
+| 19 | "The controller may act correctly for the process it believes it has" | The script's paraphrase of the figure 4.6 caption ("the controller issues unsafe commands"); interpretive. |
+| 20 | Ways a process model becomes inconsistent: wrong from the beginning (designed or from training), missing or incorrect feedback, incorrect update (algorithm error), time lags | Leveson §4.5.1, p. 96. |
+| 21 | "A basic principle of system theory is that no control system will perform better than its measuring channel" | Leveson §4.5.1, p. 96. |
+| 22 | Ministries made the most important general decisions about a plant; "the decision making is separated from the responsibility for the decisions" | INSAG-7 Annex I §1-5.3, p. 87. |
+| 23 | Soviet commission's report is printed as an annex to INSAG-7 | INSAG-7 §3 and Annex I heading. |
+| 24 | State Committee for the Supervision of Nuclear Power Safety established only three years before the accident; not independent, part of the same state authorities responsible for construction of plants and electricity generation | INSAG-7 Annex I §1-5.3, p. 88. |
+| 25 | "It did not function as an independent component in ensuring safety" | INSAG-7 §5.6.1, p. 21. |
+| 26 | RBMK design approved despite lack of conformity to many of the USSR's design requirements | INSAG-7 §5.6.2, p. 21. |
+| 27 | Chief Design Engineer and Scientific Manager as the designers | INSAG-7 Annex I §1-3.8, p. 43; §1-5.3, p. 87. |
+| 28 | Design documentation stated the void coefficient to be negative | INSAG-7 §2.1, p. 3: "In the design documentation for the RBMK reactor the void coefficient of reactivity was stated to be negative for initial and steady state conditions." |
+| 29 | Post-accident calculation: negative for fresh fuel load, positive for the steady state refuelling regime | Same passage, INSAG-7 §2.1, p. 3. |
+| 30 | Designers aware of the dangerous property, failed to estimate its consequences quantitatively, protected themselves with operating limitations that "provided extremely poor protection" | INSAG-7 Annex I §1-5.1, p. 85. |
+| 31 | Chief Engineer authorized ECCS blocking; permissible and an approved step in the test procedure | INSAG-7 §3 (1), p. 10. |
+| 32 | Half power for about eleven hours with ECCS blocked, "which it clearly was not" part of the planned test | INSAG-7 §3 (1), p. 10. |
+| 33 | Computer calculated the operating reactivity margin (ORM) | INSAG-7 §2.5, p. 6. |
+| 34 | Late 1983, positive scram effect found experimentally during physical startup of Ignalina Unit 1 and of Chernobyl Unit 4 | INSAG-7 Annex I §1-3.8, p. 43 ("November/December 1983"). |
+| 35 | Ignalina is in Lithuania | INSAG-7 §4.1 ("Ignalina RBMK plant in the Lithuanian Republic"), p. 14. |
+| 36 | Chief Design Engineer and Scientific Manager knew; proposed measures not implemented before the accident | INSAG-7 Annex I §1-3.8, pp. 43 to 44. |
+| 37 | No correction, no compensatory measures, dissemination "not followed up" | INSAG-7 §6 (4), p. 23. |
+| 38 | Leningrad Unit 1, 1975; Chernobyl staff not aware of its nature and causes, because of lack of communication between operating organizations | INSAG-7 §6 (3), p. 23. |
+| 39 | ORM computer about 50 m from the console; 10 to 15 minutes to cycle and calculate | INSAG-7 §2.5, p. 6. |
+| 40 | Design made no provision for ORM to trigger the alarm system or the EPS | INSAG-7 Annex I §1-3.3, p. 38. |
+| 41 | At 01:22:30 control room personnel did not have the calculated ORM | INSAG-7 Annex I §1-4.6.2, p. 64. |
+| 42 | "About a minute before the end": the button was pressed at 01:23:40 | INSAG-7 Annex I chronology; hcf.html §9 table. Approximate, the script says "about". |
+| 43 | Poor quality and conflicting character of procedures put a heavy burden on the crew, including the Chief Engineer | INSAG-7 §6 (6), p. 24. |
+| 44 | "Operating procedures not founded satisfactorily in safety analysis" | INSAG-7 §6 (8), p. 24. |
 
-## Less than fully confident
-- Item 8 and the "a path probably existed" passage: inference and our own calculation, said so in the narration.
-- Item 23 restates controlled invariance in plain words; Ames et al.'s definition is forward invariance of the closed-loop system.
-- Item 2: the margin figures differ by source (1.9 rods with an assumed power shape, 6–8 or 8 with the measured one); "eight rods or fewer" follows chapter 8.
-- Length about 2,000 words, above the style guide's 1,800: kept, at Doug's direction that this chapter carries the most lessons.
+Notes:
+- The mapping of Chernobyl's organizations onto Leveson's structure is this series' application, stated as such in the script. Leveson does not analyze Chernobyl.
+- "Unit Four" and "Unit One" are used for the reactor units as INSAG-7 names them.
 
-## Revised 2026-12-19: the way out, worked through
-The sequence is Doug's: don't press the button, let the reactor shut itself down, insert the rods, then press the button. The old text had rods inserted slowly while the reactor was still running, and said a rod's push would be taken away once it was past its first meter. The GRS curve says otherwise (claim 40), so each group now goes all the way in. Also corrected: the rods were withdrawn for the xenon, the lost steam and the cooling graphite, not for the xenon alone (chapter 6).
 
-| # | Claim | Source |
-|---|---|---|
-| 31 | From 00:30 "it would have been impossible to use the emergency protection system ... either in response to emergency signals or manually after completion of the tests, without damaging the core. This will have to be confirmed by further studies" | INSAG-7, Annex I, 1-4.6.1, p. 65 |
-| 32 | At 00:28 the regulators dropped out and, the commission presumes, "as a result of the continued 'poisoning', the reactor power started to fall"; 30 MW; zero neutron power for about 5 min | Annex I, 1-4.7.3, pp. 73-74 |
-| 33 | The operators withdrew rods to bring the power back | Chapter 7 and its sources |
-| 34 | Twelve automatic rods have no displacers | INSAG-7, 2.2, p. 4 |
-| 35 | The "fast power reduction" button lowers the regulators' set points | Annex I, 1-4.7.3, p. 73 |
-| 36 | Waiting at 200 MW: a steady push of about 0.001 to 0.003 beta sends the power up | **The series' own calculation**, `models/WayOut.mo`, Drift, with no regulator. The size depends heavily on the inlet water: with 4 degrees of subcooling instead of 3 it takes about 0.05 beta. The narration says "most of our runs". |
-| 37 | Xenon and graphite after the power goes to zero at 01:23: net -0.8 beta at 1 h (90% of runs -0.6 to -1.0), -2.1 at 4 h (-1.4 to -2.5), given back after about 18 to 26 h; graphite takes more than xenon at 1 h in every run | **The series' own calculation**, `models/WayOut.mo`, Quiet; `tools/wayout.py`, 1,000 runs, agrees with a separate solver to 0.0001 beta. Net includes the fuel's +0.09. Steam lost is counted as nothing, which understates the effect. |
-| 38 | Power at zero from 00:28 instead: net about -1.2 beta at 1 h (-0.9 to -1.3) | The same (not in the narration) |
-| 39 | Cooler graphite means less reactivity | Annex II, Table II-I, p. 105 (as chapter 6) |
-| 40 | All rods together: still rising at 1.25 m (+0.35 beta), highest near 2 m (+0.63), zero at about 3.6 m | GRS-121, Fig. 7-4, margin 7, read by eye (`models/Night.mo`, grsScram), with rods at 0.4 m/s (Annex II, II-1, p. 103). The Soviet curve as the US Department of Energy read it is higher, 0.94 beta. |
-| 41 | Groups of four, all the way in: largest push 0.015 beta, about 12 min. Stopped at 1.25 m: the pushes add to 0.35 beta | **The series' own calculation**, `models/WayOut.mo`, RodsIn. Assumes each rod has an equal share; that four rods can move together is assumed too. |
-| 42 | 164 rods fully withdrawn | Annex II, Fig. II-6, p. 119 (as chapter 6) |
-| 43 | A part of the core 0.7 to 2.0 m tall could be critical | Annex I, 1-3.8, p. 43 |
-| 44 | "The experiment should have been terminated under these conditions" | INSAG-1, p. 29, on the power falling below 700 MW. The same page says the disabled trips would have shut the reactor down "regardless of all other circumstances"; INSAG-7 no longer holds that, and claim 31 contradicts it. |
-| 45 | Operating "blindly", relying "more on experience and intuition"; "risk of large field distortions" when a non-uniformly poisoned reactor is being shut down | Annex I, 1-3.4, p. 40 |
-| 46 | The procedures allowed power to be restored after a partial reduction; no clear definitions of "minimum controllable power level" and "shutdown reactor" | Annex I, 1-4.7.3, p. 74 |
+Revised 2026-12-17 after a fact-check: the SKALA cycle given as disputed (INSAG-7 §2.5, 10–15 min; Annex I p. 56, 5 min); the designers "failed to estimate quantitatively ... attempted to protect themselves" (Annex I §I-5.1, p. 85) followed more closely; the process-model sentence labeled as the series' own wording (Leveson's Fig. 4.6 caption, p. 88, is the source idea).
 
-Left out now: the commission's statement that the steam's reactivity in the test could have been offset by emergency rods inserted up to 1.4 m (claim 12). It answers a different question, and doesn't fit the GRS curve, on which rods starting from the top are still adding reactivity at 1.4 m.
+## Revised 2026-12-18
+Margin wording: "reserve" replaced by the total negative reactivity (worth) of the rods in the core, as chapter 3 (GRS-121, p. 28). Chapter 14 keeps INSAG-1's word "reserve", attributed (INSAG-1, p. 13 area, line 969 of the text).

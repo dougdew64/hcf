@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Time every sentence of a recording, so a page can follow the voice.
 
-  python3 tools/align.py chapters/ep2-ch06-the-test.txt   -> pages/data/ep2-ch06-the-test.times.json
+  python3 tools/align.py chapters/ep2-ch08-the-test.txt   -> pages/data/ep2-ch08-the-test.times.json
 
 Piper puts a silence of 0.45 s after each sentence. This finds the silences and matches them to the
 script's sentences; it stops if the counts differ, or if the lengths don't follow the text.

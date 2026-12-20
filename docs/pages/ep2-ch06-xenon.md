@@ -3,6 +3,7 @@
 **Purpose:** the thread on how chapters 6 and 7 treat xenon, and what chapter 6's web page should add.
 **Status:** acted on 2026-12-19: the model, the narration changes and the first page exist. Kept for the reasoning
 and for chapter 7's page. Sections below "What was found" are as first written.
+**Renumbered 2026-12-20:** chapters 6 and 7 here are now 8 and 9; xenon's explanation is chapter 5, and the day's model is on chapter 9's page.
 **Read when:** resuming this thread, or designing the chapter 6 or 7 page.
 
 ## What was found (2026-12-19)

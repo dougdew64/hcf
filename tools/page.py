@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build a chapter's web page: one self-contained file, with the prose taken from the narration script.
 
-  python3 tools/page.py ep2-ch06-the-test      pages/src/<name>.html -> pages/<name>.html
+  python3 tools/page.py ep2-ch08-the-test      pages/src/<name>.html -> pages/<name>.html
 
 The source file is plain HTML with these marks:
   <!--css--> <!--js--> <!--live--> <!--sources-->  shared style and code, simulator, sources table
   <!--code name-->                              pages/src/name.js: scram (moving rods), day (the day's record), rodfilm (the day's film)
-  <!--documents INSAG-7, INSAG-1-->             links to those documents, from pages/data/documents.json
+  <!--documents INSAG-7, INSAG-1-->             links to those documents, from pages/data/documents.json; auto: every one the page cites
+  <!--contents-->                               a list item linking to each heading of the prose
   <!--cite--> ... <!--/cite-->                  a table whose cited pages become links, as they do in the sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
   <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
@@ -109,9 +110,15 @@ def main(name):
     src = re.sub(r"<!--params (\w+)=(\w+)-->", params, src)
     src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
-    src = re.sub(r"<!--documents (.+?)-->", lambda m: documents(m[1].split(", ")), src)
-    src = re.sub(r"<!--cite-->(.*?)<!--/cite-->", lambda m: re.sub(r"<td>.*?</td>", lambda c: link(c[0]), m[1], flags=re.S), src, flags=re.S)
+    heads = re.findall(r'<h2 id="([^"]+)" data-h="[^"]+"><span class="s" data-t="[^"]+">(.*?)</span></h2>', src)
+    src = src.replace("<!--contents-->", "\n".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in heads))
     md = R("chapters", re.match(r"ep\d-ch\d\d[a-z]?|ep1-intro", name)[0]+"-sources.md")
+    def docs(m):
+        if m[1] != "auto": return documents(m[1].split(", "))
+        cited = md + "".join(re.findall(r"<!--cite-->.*?<!--/cite-->", src, re.S))
+        return documents(list(dict.fromkeys(d["names"][0] for d in DOCS if any(re.search(re.escape(n)+r"(?![\w-])", cited) for n in d["names"]))))
+    src = re.sub(r"<!--documents (.+?)-->", docs, src)
+    src = re.sub(r"<!--cite-->(.*?)<!--/cite-->", lambda m: re.sub(r"<td>.*?</td>", lambda c: link(c[0]), m[1], flags=re.S), src, flags=re.S)
     for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
     if "<!--" in src: sys.exit("unknown mark: "+src[src.index("<!--"):][:80])
     open(os.path.join(root, "pages", name+".html"), "w").write(src)

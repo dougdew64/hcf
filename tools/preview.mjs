@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The picture a link to a page shows (1200 by 630): the page's opening film, stopped at a moment.
-//   node tools/preview.mjs ep2-ch06-the-test 40.3      -> pages/<name>.png
+//   node tools/preview.mjs ep2-ch08-the-test 40.3      -> pages/<name>.png
 import {firefox} from "@playwright/test";
 const [name, at] = process.argv.slice(2), file = p => new URL(`../pages/${p}`, import.meta.url);
 const b = await firefox.launch(), p = await b.newPage({viewport: {width: 1200, height: 630}, colorScheme: "dark", reducedMotion: "reduce"});

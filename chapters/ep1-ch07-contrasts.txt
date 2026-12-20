@@ -1,0 +1,61 @@
+How Chernobyl Failed. Episode one. Chapter seven. Contrasts, and containment.
+
+In the last six chapters, we built the RBMK piece by piece. Boiling water in pressure tubes through graphite. Refueled while running. A positive void coefficient, strongest at low power. And rods whose first motion could add reactivity, with nothing to stop them all being withdrawn. In this chapter, we set it beside three other reactors. Each shared something with the RBMK. None of them suffered an accident like Chernobyl's. Then we look at what surrounded the RBMK's core, and why it was not more.
+
+First, Three Mile Island. The United States Nuclear Regulatory Commission says the accident at Unit Two began at about four in the morning on the twenty-eighth of March, nineteen seventy-nine, and that the reactor partially melted down.
+
+The President's Commission on the accident, the Kemeny Commission, describes what happened. A relief valve at the top of the pressurizer opened, as expected, when pressure rose. When the pressure fell, it failed to close. That left an opening in the reactor's coolant system. A small loss of coolant accident.
+
+Then the key fact. The indicator light for that valve, in the control room, showed only that the signal had been sent to close it. It did not show that the valve had stayed open. The operators relied on the light, believed the valve had closed, and did not heed other indications. The leak went on for more than two hours.
+
+Meanwhile, the high pressure emergency injection came on automatically. But the operators were worried that the plant was filling solid with water. So they cut that injection back, from one thousand gallons a minute to less than one hundred. Much of the core was uncovered for long periods, and badly damaged. The Commission says that if the injection had not been throttled, core damage would have been prevented, even with the valve stuck open.
+
+What held? The Commission found that the release of radioactivity would have a negligible effect on the physical health of individuals. And one of its members, in his supplemental views, wrote that the containment and its equipment did indeed function to protect the public. The Commission's calculations showed that even if a meltdown had occurred, there was a high probability that the containment building would have prevented the escape of a large amount of radioactivity. It added that it could not be absolutely certain.
+
+So here is the first contrast. At Three Mile Island, a valve stuck and an indicator misled the operators, but the safety equipment and the containment held. The operators acted on a wrong picture of their plant, built from an indicator that told them about a command, not about the valve. At Chernobyl, the operators also had a wrong picture. But there, the physics and the protection system were flawed as well.
+
+The Soviet commission in our main source turned to Three Mile Island too, to ask who should carry the blame. It quotes one of the Three Mile Island operators. In his words. An operator must never be placed in a situation which an engineer has not previously analysed. An engineer must never analyse a situation without observing an operator's reaction to it. We heard in chapter three that nobody had analyzed the RBMK below half power.
+
+Second, Hanford's N Reactor, in Washington State. Of the three, it is the one most like the RBMK. The United States General Accounting Office compared it with Chernobyl in nineteen eighty-six, months after the accident. Both reactors were moderated by graphite. Both were cooled by ordinary water in more than one thousand pressure tubes.
+
+And the N Reactor had two purposes. The report says it produced plutonium, used in making nuclear weapons, and steam, which was sold to the local utility to make electricity. The Hanford site calls it a dual purpose reactor, the last of Hanford's nine plutonium production reactors to be built. It operated from nineteen sixty-three. Electricity generation began in nineteen sixty-six.
+
+The same family, and a military purpose besides. What was different?
+
+The physics, first. The N Reactor ran at a higher pressure, and the report says that higher pressure prevented boiling in the core under normal operation. And its response to hotter coolant was the opposite of Chernobyl's. The report says that at the N Reactor, an increase in coolant temperature made the fission rate decrease. An important part of its design effort, its operating contractor told the investigators, was to ensure an overall negative coefficient of reactivity. At Chernobyl, the same report says, an increase in coolant temperature made the power increase.
+
+Then the shutdown systems. The N Reactor's main safety rods moved in horizontally. The report says three quarters of their travel, and nearly full shutdown, happened within one and a half seconds. For Chernobyl, it estimated in nineteen eighty-six that the same insertion took about ten seconds. The later reports, as we heard in chapter four, give eighteen seconds for a full insertion.
+
+And the N Reactor had a second, completely independent and diverse shutdown system. Boron balls, which absorb neutrons, would drop into vertical channels throughout the reactor. In the report's words, with no dependence on positive action from any mechanical component. The report adds that the literature did not indicate that Chernobyl had any such secondary system.
+
+The N Reactor was also shut down for refueling, the way commercial American plants are. And for an accident it relied, the report says, on a different kind of system from a containment. A confinement system, which vented steam pressure and filtered airborne radioactive material. A review of the N Reactor written in nineteen eighty-seven, in the light of Chernobyl, lists among the features that preclude such an accident its negative coolant void and power coefficients, and its two separate, fast acting scram systems.
+
+In nineteen eighty-seven, the Hanford site says, the N Reactor was shut down for maintenance, refueling and safety upgrades. It was placed in standby, and never restarted.
+
+So the second contrast. Graphite, pressure tubes, and a weapons purpose were not, by themselves, the problem. The N Reactor had all three, and it had negative feedback and two fast, independent ways to shut down.
+
+Third, Canada's CANDU reactors. They share a different feature with the RBMK. A report by the International Atomic Energy Agency on heavy water reactors, published in two thousand and two, describes the type, with CANDU as its main example. Fuel sits in pressure tubes. Around the tubes is heavy water, which is the moderator, at low pressure and low temperature. And they are refueled while running. The report speaks of on power fueling, with an on load refueling facility that allows any defective fuel to be replaced at any time.
+
+The same report admits something else. Its coolant, too, adds reactivity as it turns to steam. In normal running, the report says, the control devices take care of that. In accidents, such as a loss of coolant, it matters, and it sets how fast the shutdown systems must act. So CANDU, too, can gain reactivity from steam. What did its designers do about it?
+
+They designed the shutdown for it. The report says current heavy water reactors have two independent, fast acting shutdown systems of diverse design. Each one alone can end any reactivity transient from any operating state, including a large loss of coolant, which gives the fastest reactivity rise. The first system drops absorber rods into the core by gravity, helped at first by a spring. The second injects a neutron absorbing liquid into the moderator, driven by high pressure helium.
+
+And the report makes one more point that answers chapter four directly. The roomy spacing of the core, it says, allows complete separation between the devices that regulate the reactor and the devices that protect it. At Chernobyl, the Soviet commission called the line between control rods and emergency rods notional.
+
+Canada's regulator, the Canadian Nuclear Safety Commission, says all power reactors in Canada have two independent, fast acting and equally effective shutdown systems. And it says the walls of the reactor building are at least one meter of reinforced concrete.
+
+So the third contrast. Refueling while running, and even positive void reactivity in an accident, did not doom a reactor. CANDU's designers assumed the bad case and built protection to beat it, twice over, inside a building with walls a meter thick.
+
+Now, what surrounded the RBMK? The main report says RBMK reactors had localized containments. Separate parts of the reactor and its coolant circuit were enclosed in separate spaces. The core sat in an enclosure whose side walls also served as shielding. The bottom was the heavy plate the core stood on. The top was a heavy cover plate. The main report puts it at two thousand tonnes. Other sources give one thousand. The fuel channels passed through both plates and were welded to each. The spaces vented through pipes to pools below, which served to suppress the pressure.
+
+That space around the core was designed to withstand the steam from two fuel channels rupturing at the same time. The limit was set by the size of the relief pipes. The main report says that if more channels failed at once, the pressure would lift the cover plate, severing the rest of the fuel channels. And the Soviet commission adds that lifting the cover and the structure above it could wreck the rod drive system, and even pull rods out of the core.
+
+Why was there no full containment? The Soviet commission answers. Unit Four was designed under the General Safety Provisions of nineteen seventy-three. Those rules allowed part of the main coolant circuit to sit outside leaktight buildings, if a release could be localized or, under certain conditions, directed. At Chernobyl, some coolant pipes did sit outside. Their buildings had plates to direct a steam release into the atmosphere if those pipes broke. The designers estimated the consequence of such a break as a thyroid dose to a child of two point one rem. That, the commission says, was the justification for not having a proper accident localization system.
+
+And then, in its words. The possibility of more serious initial events was disregarded, including accidents in which multiple fuel channels rupture and lift the reactor cover. As happened, it says, on the twenty-sixth of April nineteen eighty-six.
+
+Would a full containment shell have helped? The commission is careful. It says there are not sufficient grounds to discuss whether the consequences would have been markedly reduced, since no serious research had been done. But it says the lack of a proper localization system shows that defense in depth, in which the containment is the fourth barrier, was ignored. That principle, it says, was already widely developed and applied abroad in the nineteen sixties and seventies.
+
+So here is the episode's last lesson. Each of the RBMK's features existed somewhere else without a disaster. Graphite, pressure tubes and a military purpose at Hanford. Refueling while running, and positive void reactivity in an accident, in Canada. A misled control room at Three Mile Island. What was unique to the RBMK was the combination. A positive void coefficient, strongest where no one had analyzed it. Rods that added reactivity on the way in. Control and protection in the same slow rods. A containment sized for two broken channels. And around it, an organization that knew of the flaws and did not fix them.
+
+That is the machine. In episode two, the night. A test that was postponed, a reactor drawn down to low power, and the last minute, second by second.

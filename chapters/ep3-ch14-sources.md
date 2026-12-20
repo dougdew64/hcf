@@ -1,61 +1,58 @@
-# Episode 3, chapter 14, "Challenger": sources
+# Episode 3, chapter 14, "The first account": sources
 
-Main source: *Report of the Presidential Commission on the Space Shuttle Challenger Accident* (the Rogers Commission), 6 June 1986, on NASA's history site, https://history.nasa.gov/rogersrep/genindex.htm, fetched 2026-12-17. Chapters cited by URL: Ch. III https://history.nasa.gov/rogersrep/v1ch3.htm; Ch. IV .../v1ch4.htm; Ch. V .../v1ch5.htm; Ch. VI .../v1ch6.htm; the Commission .../v1comm.htm; Appendix F (Feynman) .../v2appf.htm. Bracketed numbers are the report's printed page numbers as marked on the web pages.
+Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
+
+Sources, abbreviated below:
+- **INSAG-1**: IAEA Safety Series No. 75-INSAG-1, *Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident*, IAEA, Vienna, September 1986 (STI/PUB/740). PDF from the IAEA's INIS record, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf), fetched 2026-12-17. Page numbers are the printed ones.
+- **INSAG-7**: IAEA Safety Series No. 75-INSAG-7, *The Chernobyl Accident: Updating of INSAG-1*, 1992; `sources/insag7.txt`. Annex I is the report of the Shteynberg commission (Moscow, 1991).
+- **Bulletin**: IAEA Bulletin, Autumn 1986 (vol. 28 no. 3), photo caption, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302793839.pdf, fetched 2026-12-17.
 
 | # | Claim | Source |
 |---|---|---|
-| 1 | Chernobyl warnings and the margin (recap) | Chapter 13 sources |
-| 2 | Launch 11:38 a.m. EST, 28 January 1986, mission 51-L; ended 73 seconds later; all seven crew died | Ch. III [19] (v1ch3) |
-| 3 | Launched from Kennedy Space Center | Ch. V (Pad B, Kennedy; v1ch5 [86]) |
-| 4 | "Three months before Chernobyl" (28 January to 26 April 1986) | Arithmetic on the two dates |
-| 5 | Chairman William P. Rogers, former Secretary of State; Richard P. Feynman, physicist, a member | The Commission page [202-203] (v1comm) |
-| 6 | Report to the President dated 6 June 1986 | Report title page (genindex). "About six weeks after Chernobyl" and "more than two months before Vienna" are arithmetic. |
-| 7 | "the cause of the Challenger accident was the failure of the pressure seal in the aft field joint of the right Solid Rocket Motor"; "faulty design unacceptably sensitive to a number of factors", first named "the effects of temperature" | Ch. IV, Conclusion [72] (v1ch4) |
-| 8 | Boosters built in sections, joints sealed by rubber O rings | Ch. VI [120] ("rubber O-rings sealing the joints"); Ch. IV opening (the failed joint was "between the two lower segments of the right Solid Rocket Motor"). |
-| 9 | Chapter title "An Accident Rooted in History"; problem "began with the faulty design of its joint and increased as both NASA and contractor management first failed to recognize it as a problem, then failed to fix it and finally treated it as an acceptable flight risk" | Ch. VI [120] (v1ch6) |
-| 10 | Neither expected the O rings to be touched by hot gas; damage considered "acceptable" increased | Ch. VI [120] |
-| 11 | Criticality 1 since December 1982: "a failure point, without back-up, that could cause a loss of life or vehicle" | Ch. V [84] |
-| 12 | July 1985, after erosion of a secondary O ring on 51-B, a launch constraint; regularly waived by Mulloy; six consecutive waivers before 51-L; unknown to Moore (Level I), Aldrich (Level II) and Thomas | Ch. V [84]; Ch. VI Findings, item 4 [148] |
-| 13 | 27 January forecast: temperatures in the low twenties for about 11 hours | Ch. V [85] |
-| 14 | Robert Ebeling, Thiokol, convened a meeting with Boisjoly and other engineers about 2:30 p.m. EST; "we were way below our data base and we were way below what we qualified for" (post-accident interview) | Ch. V [85-86]. Ebeling's title (manager of ignition system and final assembly) from McDonald's testimony, Ch. V [86]. |
-| 15 | Teleconference linking Thiokol (Wasatch, Utah), Marshall (Huntsville) and Kennedy; two phases; second began about 8:45 p.m. EST | Ch. V [86-88] |
-| 16 | Marshall's Solid Rocket Booster Project Manager, Lawrence B. Mulloy | Ch. V [84] |
-| 17 | Boisjoly: harder O ring (Shore hardness), longer actuation time; January 1985 flight (51-C) with black grease over 80 and 110 degree arcs; "when I say black, I mean black just like coal"; asked to quantify, "I couldn't"; asked again for data, had none other than what was presented | Ch. V [88-89] |
-| 18 | January 1985 flight had the lowest previous O ring temperature (53 °F) | Ch. V [90-91], Mulloy's and Lund's testimony |
-| 19 | Lund, Vice President of Engineering, presented conclusions: do not fly below 53 °F, the data base; "we were quite pleased" | Ch. V [89-90], Boisjoly's testimony; [91], Mulloy's testimony |
-| 20 | Mulloy did not accept the rationale; Hardy, Deputy Director of Science and Engineering at Marshall, "appalled"; Hardy would not recommend launching if Thiokol did not | Ch. V [90], [92], [94] (Lund's and Boisjoly's testimony; Hardy's position as reported in the telecon account) |
-| 21 | Kilminster, Thiokol program manager for the boosters, could not recommend launch on the engineering recommendation | Ch. V [90], [91] |
-| 22 | Mulloy: "My God, Thiokol, when do you want me to launch, next April?" as the quote he had seen; "out of context"; no LCC for joint temperature; a new LCC "on the eve of launch, after we have successfully flown with the existing Launch Commit Criteria 24 previous times"; might not launch "until next April" | Ch. V [96] |
-| 23 | Kilminster requested a five-minute off-net caucus; it lasted about 30 minutes; recessed about 10:30 p.m. EST | Ch. V [92] |
-| 24 | Mason, Senior Vice President for Wasatch Operations, stated a management decision was necessary; Boisjoly and Arnold Thompson vigorously opposed; Thompson sketched the joint on a pad before the managers; Boisjoly went through the photos again; "I also stopped when it was apparent that I couldn't get anybody to listen" | Ch. V [92-93], Boisjoly's testimony |
-| 25 | **Exact wording:** Boisjoly: "Mr. Mason said we have to make a management decision. He turned to Bob Lund and asked him to take off his engineering hat and put on his management hat." The Commission's narrative: Lund "was asked by Mr. Mason 'To take off his engineering hat and put on his management hat'". Neither is a first-person direct quotation of Mason. | Ch. V [93], [94]. Script drops "Mr." (style rule). |
-| 26 | Lund: always before had to defend readiness; "We had to prove to them that we weren't ready"; "We couldn't prove absolutely that that motor wouldn't work" | Ch. V [94], Lund before the Commission, 25 February 1986 |
-| 27 | Boisjoly: colleague's summary, "the determination was to launch, and it was up to us to prove beyond a shadow of a doubt that it was not safe to do so"; "total reverse" of the usual position in a flight readiness review | Ch. V [93] |
-| 28 | Resumed about 11 p.m. EST; Kilminster read the rationale recommending launch; temperature effects a concern but data "admittedly inconclusive"; Hardy asked for it by telefax; sent | Ch. V [96-97] |
-| 29 | Boisjoly "never asked nor polled"; "not even asked to participate in giving any input to the final decision charts" | Ch. V [93] |
-| 30 | Decision makers unaware of O ring history, of the initial written recommendation against launch below 53 °F, and of engineers' continuing opposition; "highly unlikely that they would have decided to launch" had they known | Ch. V [82] |
-| 31 | "Thiokol Management reversed its position and recommended the launch of 51-L, at the urging of Marshall and contrary to the views of its engineers in order to accommodate a major customer" | Ch. V, Findings, item 4 [104] |
-| 32 | Feynman: estimates from roughly 1 in 100 (working engineers) to 1 in 100,000 (management) | Appendix F [F1] (v2appf) |
-| 33 | Russian roulette comparison; success "taken as evidence of safety" | Appendix F (v2appf); also quoted in Ch. VI Findings, item 3 [148] |
-| 34 | "For a successful technology, reality must take precedence over public relations, for nature cannot be fooled." | Appendix F, last sentence (v2appf) |
-| 35 | Chernobyl: designers knew of the positive scram from 1983; operators not told what the margin protected | INSAG-7 §4.1, §6(4); Annex I §I-4.8 (see chapter 13 sources) |
-| 36 | "widespread view that the conditions under which the positive scram effect would be important would never occur" | INSAG-7 §4.1 (p. 13) |
-| 37 | Plant "unduly reliant on sound operator action" | INSAG-7 §5.1 (p. 17) |
-| 38 | Challenger engineers' testimony heard within months (February 1986 sessions) | Ch. V (Lund 25 February; McDonald 27 February) |
-| 39 | Chernobyl design faults known in Moscow not put before the IAEA in 1986; full account years later | INSAG-7 Annex I §I-1 (p. 31); INSAG-7 (1992) |
+| 1 | Episode 2 ended with the first hours (fire, instruments, disbelief) | CONTENTS.md, chapter 13 (internal cross-reference) |
+| 2 | Post-Accident Review Meeting, Vienna, 25 to 29 August 1986; agreed between the IAEA and the Soviet Union | INSAG-1, Executive Summary §2 (p. 1); Introduction §1 (p. 13) |
+| 3 | More than 500 experts from 62 countries and 21 international organizations | INSAG-1, Introduction §1 (p. 13). **Note:** the IAEA Bulletin caption says "about 600 experts participated"; the script uses INSAG-1's figure and its wording "more than five hundred". |
+| 4 | Professor Legasov headed the Soviet delegation | Bulletin, Autumn 1986, photo caption ("Prof. V. Legasov, head of the Soviet delegation to the meeting"). First name not given in this source, so not used. |
+| 5 | Soviet report in two parts; contents (technical information, account of causes, sequence, consequences, countermeasures) | INSAG-1, Executive Summary §2 (p. 1); Section VI opening (p. 75) |
+| 6 | Hundreds of written questions | INSAG-1, Section VI (p. 75) |
+| 7 | "thorough and professional"; "frank and open presentation ... well received"; "results of the Meeting exceeded expectations" | INSAG-1, Section VI (p. 75); Executive Summary §2 (p. 1) |
+| 8 | Director General asked INSAG for a summary report, for the Board of Governors before its September meeting | INSAG-1, Executive Summary §3 (p. 2); Introduction §1 (p. 13) |
+| 9 | Written in the week after the meeting, with Soviet experts made available | INSAG-1, Foreword by the Director General |
+| 10 | Published September 1986 | INSAG-1, imprint ("Printed by the IAEA in Austria, September 1986"); INSAG-7 Foreword |
+| 11 | The test: turbine generator rundown to supply power during station blackout | INSAG-1, Executive Summary §5 (p. 3); Section I §1 (p. 15) |
+| 12 | Thought to have no effect on nuclear safety; left to electrical experts; little emphasis on nuclear safety; proper authorizations not obtained | INSAG-1, Section I §2 (p. 17) ("The test was intended as a purely electrotechnical one which was thought to have no impact on nuclear safety. As a result, the initiative and direction of the test were left to electrical experts. Little emphasis was put on nuclear safety, and proper authorizations were not obtained.") |
+| 13 | "Improper written test procedures ... serious violations of basic operating rules"; operators "deliberately and in violation of rules withdrew most control and safety rods ... and switched off some important safety systems" | INSAG-1, Executive Summary §5 (p. 3), quoted exactly (the script drops the parenthetical "(200 MW(th))") |
+| 14 | Main contributing factors list, beginning with disabling of automatic trips, operation at unacceptably low power, the decision to proceed | INSAG-1, Section I §4 (pp. 28-29). A fourth heading, "Interaction with plant design", follows; the script mentions the design points separately. |
+| 15 | "Had these trips not been disabled, the insertion of the emergency rods would have terminated the transient regardless of all other circumstances" | INSAG-1, Section I §4 (p. 29) |
+| 16 | Table entry "This trip would have saved the reactor" at the closing of the turbine emergency stop valve | INSAG-1, Section I §3, Table I, entry 01:23:04; also quoted in INSAG-7 §3(4) |
+| 17 | Continuous operation below 700 MW(th) "forbidden by normal safety procedures" | INSAG-1, Section I §1 (p. 15); Section I §4 (p. 29) |
+| 18 | Decision to proceed under different conditions despite evidence the plant was difficult to control | INSAG-1, Section I §4 (p. 29) |
+| 19 | Computer printout of rod positions just before the test showed the reserve gone; reactor should have been shut down at once | INSAG-1, Section I §1 (p. 16); Table I, entry 01:22:30 |
+| 20 | Operational reactivity margin counted as equivalent rods | INSAG-7 §4.2 (p. 14); explained in Episode 1 |
+| 21 | "series of wilful violations of procedure, extraordinary as they were, in combination with specific characteristics of the RBMK reactor design at low power, led to the disaster" | INSAG-1, Section I §1 (p. 17). Script says "the reactor design" for "the RBMK reactor design". |
+| 22 | "The root cause of the Chernobyl accident, it is concluded, is to be found in the so-called human element" | INSAG-1, Section VI A.2 (p. 76) |
+| 23 | Soviet assertion: "low probability coincidence of a number of violations of rules and procedures by the operating staff and those responsible for authorizing the test" | INSAG-7 §1 (p. 1) |
+| 24 | Power coefficient negative at full power, positive below about 20% of full power | INSAG-1, Executive Summary §4 (p. 3); Section VI A.3 (p. 77) |
+| 25 | Protection designed when "more confidence was placed ... in proper operator action than in automatic safety circuits"; "heavy reliance on proper operator action still remained" | INSAG-1, Executive Summary §11(3) (pp. 8-9) |
+| 26 | First lesson: "Nuclear plant designs must be as far as possible invulnerable to operator error and to deliberate violation of safety procedure" | INSAG-1, Section I §6(a) (p. 31); quoted in INSAG-7 §5.1 (p. 17) |
+| 27 | Called for a "nuclear safety culture"; INSAG says it coined the term in its Chernobyl report | INSAG-1, Section VI A.2 (p. 76); INSAG-7 §5.7 (p. 21) |
+| 28 | "It would be surprising indeed if the report, issued after a short period of preparation ... were found to be correct in every detail" | INSAG-1, Executive Summary §3 (p. 2); quoted in INSAG-7 §1 (pp. 1-2) |
+| 29 | INSAG-1 does not mention the graphite displacers or the positive scram | Text search of INSAG-1 (no occurrence of "displacer" or "positive scram"; the rods are described only as absorbing rods, Executive Summary §4, p. 3); confirmed by INSAG-7 §5.1 (claim 31) |
+| 30 | The positive scram mechanism (displacers push water out of the bottom first) | Episode 1, chapter 4; INSAG-7 Annex I §I-3.8 (p. 43) |
+| 31 | "not pointed out in the initial Soviet account"; "Certainly the account in INSAG-1 would have been different had the features of the control and safety rods been revealed at the Post-Accident Review Meeting in 1986" | INSAG-7 §5.1 (pp. 16-17), quoted exactly |
+| 32 | Shteynberg commission set up in 1990 by the USSR State Committee for the Supervision of Safety in Industry and Nuclear Power; report reprinted as Annex I | INSAG-7 Annex I, preface (Order No. 11 of 27 February 1990; chairman N.A. Shteynberg); INSAG-7 §1 (p. 2) |
+| 33 | Defects realized by end of May or beginning of June 1986; in reports to the Government Commission; "also not included in the papers presented to the IAEA" | INSAG-7 Annex I §I-1 (p. 31), quoted exactly |
+| 34 | Kurchatov Institute report, approved after the presentation to the IAEA: "it is fairly obvious that the only version that does not contradict the available data is the version that deals with the effect of the control rod displacers" | INSAG-7 Annex I §I-1 (p. 30), citing Ref. [3], I.V. Kurchatov Institute of Atomic Energy, *An Investigation of the Causes of the Chernobyl Accident*, Rep. 34/716186 (1986) |
+| 35 | Not known who decided what to present, or what each delegate knew | Stated as an absence: none of the sources read (INSAG-1, INSAG-7 and its annexes) says. |
+| 36 | Soviet model "normalized" to "sparse and inaccurate plant data"; INSAG "found this explanation ... plausible and made no attempt to generate alternative scenarios, although it was recognized that there were other possible explanations" | INSAG-7 §1 (p. 1), quoted exactly |
+| 37 | INSAG-1 on itself: "we have a plausible explanation ... and no attempt has been made to find alternative explanations" | INSAG-1, Section I §4 (p. 28) |
 
 Less than fully confident:
-- The phrase "take off your engineering hat" in its second-person form does not appear in the report; the script says the report gives it only as reported speech, through Boisjoly's testimony and the Commission's narrative.
-- Hardy's "would not recommend launching if Thiokol did not" comes from the telecon account in Ch. V (Boisjoly's and the narrative's versions agree in substance).
-- The side-by-side comparison (knowledge failing upward at Challenger, downward at Chernobyl; burden in the wrong place) is the script's own analysis built on the sourced facts above, not a finding of either report.
+- The attendance figure: INSAG-1 (more than 500) and the IAEA Bulletin (about 600) differ; the script follows INSAG-1.
+- "harden around whatever the people with the data choose to show" is the script's own reading, offered as reasoning, not as a finding of any report.
 
 
-Revised 2026-12-17 after a fact-check: "never told" narrowed: dissemination "was not followed up" (INSAG-7 §6(4), p. 23); operators "had no idea" what the margin governed (Annex I p. 82). Mulloy could not remember whether his remark came "during the caucus or subsequent to" (Rogers Report, Ch. V).
+Revised 2026-12-17 after a fact-check: attendance given as disputed: INSAG-1 p. 73, more than 500 experts; IAEA Bulletin 28/3 caption, "About 600 experts".
 
-## Restored 2026-12-19
-Material cut earlier only to meet a word limit that no longer exists.
-
-| Claim | Source |
-|---|---|
-| Neil Armstrong, vice chairman; former astronaut | Rogers Commission report, Vol. I, The Commission, https://www.nasa.gov/history/rogersrep/v1comm.htm (read 2026-12-19) |
-| No launch rule for joint temperature | Claim 22, above |
+## Revised 2026-12-18
+Margin wording: "reserve" replaced by the total negative reactivity (worth) of the rods in the core, as chapter 3 (GRS-121, p. 28). Chapter 14 keeps INSAG-1's word "reserve", attributed (INSAG-1, p. 13 area, line 969 of the text).

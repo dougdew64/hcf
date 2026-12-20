@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why low power was dangerous, in numbers: pages/data/lowpower.json, for the page Why low power was dangerous.
+"""Why low power was dangerous, in numbers: pages/data/lowpower.json, for chapters 6 and 12.
 
 1. The steam in the core against power, and what 1% more of full power adds: steam's reactivity against the fuel's. The
    steam formula and constants are models/Day.mo's. Steady state: power, flow and inlet water settled.

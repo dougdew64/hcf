@@ -1,0 +1,115 @@
+How Chernobyl Failed. Episode two. Chapter eight. The test.
+
+In episode one, we built the machine. A graphite core, with water boiling in more than a thousand pressure tubes. A void coefficient that turned steam into added reactivity. An operational reactivity margin that the control room could not see directly. And control rods with graphite displacers hanging below them, which could add reactivity in the first seconds of a scram.
+
+In this episode, we spend one night with that machine. We start with the reason the operators were doing anything unusual at all. A test. This chapter tells the story of that test, from the plan to midnight, an hour and twenty-three minutes before the test began.
+
+The plant and the day.
+
+Unit Four at Chernobyl went into operation in December, nineteen eighty-three. Its reactor was rated at three thousand two hundred megawatts of heat. In April, nineteen eighty-six, Unit Four was due to be shut down for scheduled maintenance, on the twenty-fifth of April.
+
+A planned shutdown is a convenient time for a test, because the operators have to lower the reactor's power anyway. So a test was planned for the April shutdown. All the times in this chapter, and up to the explosion, come from the main source, the International Nuclear Safety Advisory Group's report of nineteen ninety-two, called INSAG seven, and from the reports of two Soviet expert groups, which INSAG seven reprints as annexes.
+
+What the test was for.
+
+Imagine the plant loses all its electrical power for its own needs, during the most serious accident the plant was designed for. The pumps that drive water through the core run on electricity. So do the pumps that feed water into the core for emergency cooling. The plant has diesel generators for exactly this case, but there is a short period before the diesel generators can supply the power.
+
+The designers' answer was the turbine. A large steam turbine and its generator are heavy and spinning fast. When the steam is cut off, the turbine and generator keep turning for a while, slowing down. That slowing down is called the rundown. During the rundown, the generator still produces electricity. The idea was to use that electricity to keep the essential pumps running until the diesel generators could take over.
+
+The Soviet commission whose report forms the first annex of INSAG seven explains why the rundown mattered. The design depended on the rundown. For a total loss of power during the largest accident the plant was designed for, part of the emergency core cooling system had to be fed by pumps powered from the turbine's rundown. So the rundown was part of the safety case.
+
+And the rundown had never been shown to work at Unit Four. The commission says plainly that Unit Four was commissioned without having been tested under the conditions of that accident. The commission adds that such tests should have been part of the testing done before the plant went into service.
+
+The earlier attempts.
+
+The test of nineteen eighty-six was not the first try. In nineteen eighty-two, a rundown test was carried out at Chernobyl Unit Three. That test showed that the electrical current from the turbine's rundown could not be held at the required level for long enough. The system that regulated the generator's excitation, which sets how much voltage the generator produces, had to be improved.
+
+More tests followed in nineteen eighty-four and nineteen eighty-five, with a modernized rundown unit. The programmes grew over the years. In nineteen eighty-two and nineteen eighty-four, the turbine was to power one main circulating pump on each side of the reactor. In nineteen eighty-five and nineteen eighty-six, the turbine was to power two pumps on each side. Four pumps are half of the reactor's eight main pumps, and all four would slow down together. And from nineteen eighty-four on, the programmes called for the emergency core cooling system to be disconnected by closing manual valves.
+
+So by April, nineteen eighty-six, the rundown test had a history. Engineers had tried the rundown, had seen it fall short, and had tried again.
+
+How the test was classified.
+
+Here the commission makes a point that matters for the rest of this series. The test was treated as an electrical test. A test of a generator and its controls. The commission says that treating the test as electrical was wrong. The test changed how the plant's essential systems got their electricity, and the test required interfering with the reactor's protection and blocking systems. In the commission's words, such tests should be classified as complex unit tests, and approved by the reactor's general designer, its chief design engineer, its scientific manager and the regulator.
+
+But the regulations in force at the time did not require the plant's managers to get approval for such a test from any of those organizations. So the organizations that knew the reactor best were not required to review a test that would take the reactor into unusual conditions.
+
+The commission does not condemn the test programme itself. The commission says that the main idea, to test the design's accident conditions as realistically as possible, was sound, and that there was nothing wrong with the programme as such, although its safety measures were not entirely satisfactory. But the commission's conclusion is sharp. The causes of the accident, the commission says, lay not in the programme, but in the ignorance of the programme's developers about how this reactor would behave under the planned conditions.
+
+Hold on to two facts. The people who wrote the test programme did not know how the reactor would behave. And the organizations that designed the reactor were not required to review the programme.
+
+The plan.
+
+The test plan had a few basic steps. INSAG's first report, written in nineteen eighty-six, lists the steps. Reduce the reactor's power to between seven hundred and one thousand megawatts of heat. Block the emergency core cooling system, so that emergency cooling would not start by mistake during the test. Arrange the eight main circulating pumps so that four were fed from the station's electrical supply and four from the turbine being tested. And then cut the steam to the turbine, and watch the rundown.
+
+INSAG seven's annex puts the planned test power at seven hundred megawatts. Either way, the plan was to test at between about a fifth and a third of full power.
+
+Why was the test to be run at low power? None of the sources we have read gives a reason. The sources do explain part of it. INSAG's first report says the level was chosen to be above the lowest power at which the reactor was allowed to run, about seven hundred megawatts. INSAG seven later found that no such limit had been written down. So we have a reason for not going lower, and not a reason for going so low.
+
+The rest is the series' own inference. Low power was convenient. The reactor was coming down for maintenance anyway. And the test needed very little from the reactor. The American Department of Energy's analysts wrote that the reactor's power was needed only to provide steam for the turbine at the start. One turbine was to be tested, and the German safety report says that in this range of power, one turbine runs and the other is switched off. The people who planned the test thought of it as an electrical test, so it is unlikely that anyone asked what low power would do to the reactor. Low power was this reactor's most dangerous condition. Chapter six explained why.
+
+The first reduction.
+
+Before the operators could run the test, or shut the reactor down for maintenance, the operators had to bring the reactor down from full power. The operators began at six minutes past one in the morning, on the twenty-fifth of April. At that moment, the operational reactivity margin was thirty-one manual control rods. That is the margin from episode one, the worth of all the rods in the core, added up and counted in rods. A large margin means many rods partly inserted. A small margin means nearly every rod fully withdrawn. The operating procedures asked for twenty-six to thirty rods at full power, so the operators began with slightly more than the procedures asked for.
+
+To lower the power, the operators set a lower target for the reactor's automatic regulators, and the regulators inserted control rods until the power reached the target. By thirteen minutes to four in the morning, the operators had reduced the power to one thousand six hundred megawatts. Half of full power. From about a quarter past four until after half past twelve in the afternoon, the operators held the reactor at a steady fifteen hundred megawatts, while the staff measured the control systems and the vibration of the plant's two turbines, numbers seven and eight.
+
+Why stop at half power, instead of going straight down to the power for the test? Because the staff had two programmes to carry out, not one. The Soviet commission says that the vibration measurements belonged to a different programme from the rundown test. They were to be made on both turbines, at different loads, and the staff made these measurements by shifting the load back and forth between the turbines while the reactor's power stayed constant. So the reduction was always going to have at least two steps. Down to half power for the measurements, and then down again for the rundown test.
+
+Keep the vibration programme in mind. The vibration programme comes back after midnight, less than an hour before the accident.
+
+As the power came down, and for hours afterward, the reactor was losing reactivity. Xenon, which absorbs neutrons, was building up in the fuel, and the core held less steam and cooler graphite than at full power. To keep the power from falling further, the operators withdrew control rods, many rods' worth, and every withdrawal reduced the margin. The commission says the margin fell below twenty-six rods at around three in the morning. At ten minutes past seven, the plant's log records thirteen point two.
+
+The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately. The staff kept the reactor running. The commission finds that the margin was at or below fifteen rods from about seven in the morning until about half past one in the afternoon, and assumes that the staff broke this rule deliberately. The commission also notes that the computer program that calculated the margin was unreliable at the time, because the program left out the positions of the twelve automatic control rods, and that the procedures said nothing about what to do when the calculation was unreliable. And the commission judges that this violation did not cause the accident. Chapter five explained why the rule existed, and what the rule left out.
+
+The postponement.
+
+At five minutes past one in the afternoon, the staff disconnected turbine number seven. The rundown test called for one of the two turbines to be out of service. Turbine number eight, the one to be tested, now carried the load.
+
+At two in the afternoon, the staff closed the manual valves of the emergency core cooling system, as the test programme said. The closed valves cut off the emergency cooling from the reactor's cooling circuit. INSAG seven says that closing the valves was allowed at Chernobyl, with the chief engineer's authorization, and that the authorization was given. The Soviet commission disagrees. The commission calls disconnecting the emergency cooling a violation of the operating procedures. Both agree that the disconnection did not affect how the accident began or developed.
+
+And then, also at two in the afternoon, the power grid controller in Kiev asked the plant to postpone the test.
+
+INSAG seven's chronology records the request and nothing more about it. The Nuclear Energy Agency's account of the accident gives the reason. The electrical load dispatcher refused to allow further shutdown, because the power was needed for the grid.
+
+So the stop at half power had two parts. The first part was planned, for the measurements. The second part was not. The operators went on holding the reactor at half power, with the emergency core cooling system already disconnected. The operators did not resume the power reduction until ten minutes past eleven that night, more than nine hours after the controller's request.
+
+INSAG seven is critical of those hours. INSAG seven says the reactor was run at half power for about eleven hours before the accident with the emergency cooling system blocked. In INSAG's judgement, operating that long with a vital safety system unavailable showed an absence of safety culture.
+
+The delay did one thing in the operators' favor. In those nine hours, the reactor burned away most of the extra xenon, the reactivity rose, and the operators could insert rods again. By ten minutes past eleven that night, the margin was back to twenty-six rods.
+
+But the delay had other effects. The delay moved the test into the middle of the night. The emergency cooling system stayed disconnected for the rest of the day and the evening. And INSAG seven says that the long operation at half power was one reason why the operators later could not reach the planned test power. We will hear how that happened in the next chapter.
+
+The second programme, and the blocked shutdown.
+
+Once begun, the test had no more use for the reactor. The test began by cutting off the steam to the turbine, and from that moment the turbine ran on its own stored rotation. The American Department of Energy's analysts say that neither the reactor's power nor its steam should have played any further part. They add that, as they understood it, earlier tests of this kind had been done with the reactor shut down during the rundown.
+
+The reactor even had a protection that would have shut it down. If both turbines stopped, an automatic signal would shut the reactor down. With turbine seven already off, cutting the steam to turbine eight would have set off that signal. On the night, the signal was blocked. To hear who blocked it, and why, we have to look ahead for a moment, to the first hour after midnight.
+
+The staff had gone back to the vibration programme. At forty-one minutes past midnight, the staff disconnected turbine eight from the grid, to measure its vibration as it ran without a load. The commission says that this was not part of the rundown test programme. The measurements went on until sixteen minutes past one, seven minutes before the test began.
+
+Turbine seven had been off since the afternoon. Now turbine eight was disconnected too, and the staff did not want the reactor to shut down. So at about forty-three minutes past midnight, the staff blocked the signal that shuts the reactor down when both turbines stop. The commission is explicit. Disconnecting the second turbine without shutting down the reactor meant that this protection had to be disabled.
+
+The earlier accounts give a different reason. In nineteen eighty-six, the Soviet experts said that the signal was blocked so that the test could be repeated if the first attempt failed. Once the reactor has shut down, xenon keeps it down for many hours, and there is no second attempt that night. The German safety report of nineteen ninety-six still gives that reason. The two reasons do not exclude each other, and we cannot say how much each one counted.
+
+Was blocking the signal a violation? INSAG's first report called it one, and a crucial one. INSAG seven took that back. The operating procedures allowed the staff to block the signal, and at so low a power the procedures required it. The commission says the staff cannot be blamed for it.
+
+Was the reactor supposed to shut down when the test began? Here too the sources disagree. INSAG's first report says that was the intent of the test procedure. The German safety report says the programme had no explicit requirement to shut the reactor down.
+
+Whatever the programme intended, look at what the blocked signal meant. At the start of the test, the reactor had nothing left to do, and it went on running. Four of its pumps were slowing down, the flow of water through the core was falling, and the core was still making heat. A test of a generator had become a test of the reactor, and nobody had planned that test.
+
+It would be easy to conclude that the blocked signal was what doomed the reactor. INSAG's first report said that this shutdown would have saved it. INSAG seven says that statement seems not to be valid. An automatic shutdown sends in the same rods as the emergency button, and INSAG seven says that with the rods where they were by then, it might well have destroyed the reactor at the start of the test, instead of shortly afterwards. The time to shut the reactor down safely was earlier, while enough rods were still in the core. That last sentence is the series' own judgment.
+
+Midnight.
+
+Now we go back to where the story stood. At ten minutes past eleven on the night of the twenty-fifth of April, the operators began the second reduction, again by lowering the target of the automatic regulators. By five minutes past midnight, the reactor was at seven hundred and twenty megawatts, close to the power planned for the test.
+
+Look at the plant as the twenty-sixth of April begins. Turbine seven is off. Turbine eight carries what load is left. The emergency cooling system has been disconnected for ten hours. Xenon is building up again, and the operators are withdrawing rods again to make up for the lost reactivity. The test should have been run in the afternoon. The test is still to come, and so are the last of the vibration measurements. And nobody has told the operators what this reactor does at low power, with most of its rods withdrawn.
+
+Recap.
+
+So, to recap. The test was meant to show that a turbine slowing down could keep the essential pumps running until the diesel generators took over. The design depended on the rundown, and Unit Four had gone into service before anyone had shown that the rundown worked. The test was treated as an electrical test, and nobody who designed or regulated the reactor had to approve it.
+
+To prepare for the test, the operators lowered the power in two steps, because a separate programme of vibration measurements had to be done at half power first. At half power, the operators withdrew rods until the margin was below the limit of fifteen, and kept the reactor running. Then the grid controller asked for a delay, more than nine hours long, and the operators could insert rods again. The delay also moved the test into the night. After midnight, the staff blocked the signal that would have shut the reactor down when the test began, so the reactor would keep running.
+
+In the next chapter, we follow the second reduction past midnight. The power falls much further than anyone intended, and the operators struggle to raise the power again.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List every sentence with a pronoun, so that each pronoun's noun can be checked (docs/STYLE.md).
 
-  python3 tools/pronouns.py chapters/ep2-ch06-the-test.txt pages/src/ep2-ch06-the-test.html
+  python3 tools/pronouns.py chapters/ep2-ch08-the-test.txt pages/src/ep2-ch08-the-test.html
 
 It prints the end of the sentence before, then the sentence. It judges nothing: "the rod and its absorber" is
 clear, "Water below it" on a drawing is not. For a page it reads the text, the captions and the strings in the code.

@@ -102,8 +102,12 @@ Doug can overrule.
 - **Every page, chapter or explanation, begins with a picture worth a thousand words: its argument in one picture** (Doug,
   2026-12-20). The thousand words follow it. So Why low power was dangerous opens with the same push at two powers, and the
   film of the rods is only on The rods and the margin.
-- **Run the day yourself is on the page for The rods and the margin** (Claude, 2026-12-20), because the model is about xenon
-  and the margin, and chapter 7 has no page yet.
+- **Episode one explains the machine; every page is a chapter** (Doug, 2026-12-20). The explanations described the machine,
+  which would be true with no test and no accident, so they moved to episode one as chapters 5 and 6; what was the night's
+  became chapter 12 and parts of chapters 8, 9 and 11. Every later chapter moved up. *Supersedes the unnumbered
+  explanations above.* Episode two's films repeat episode one's graphics on the night's timeline, as reminders (Doug).
+- **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
+  is the day's xenon and margin.
 
 ## The repository
 

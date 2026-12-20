@@ -110,3 +110,4 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .lanes{display:grid;gap:6px 30px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}.lanes ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.45}.lanes li{margin:0 0 .5em}.lanes h3{margin:.6em 0 .4em}
 .say,.say b,.result,.tip{font-variant-numeric:tabular-nums}
 .next{max-width:38em;border-top:3px solid var(--ink);margin:40px 0}.next h2{margin-top:.8em}.next b{display:block}
+#sources p,#sources td,#sources a{overflow-wrap:anywhere}
