@@ -10,7 +10,6 @@
 <style><!--css--></style></head><body>
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode one, chapter five.</p>
-<nav class="pages" aria-label="Pages"><b aria-current="page">5. The rods and the margin</b><a href="ep1-ch06-low-power.html">6. Why low power is dangerous</a><a href="ep2-ch08-the-test.html">8. The test</a><a href="ep2-ch09-xenon.html">9. Xenon</a><a href="ep2-ch12-why-the-shutdown.html">12. Why the shutdown destroyed the reactor</a></nav>
 <h1>The rods and the margin</h1>
 <div id="hero">
 <div class="scene"><p class="say" id="hsay"></p>
@@ -95,19 +94,17 @@
 <script><!--js-->
 <!--code scram--></script>
 <script>{
-// the opening film: the machine at any time. The operators withdraw rods as the margin falls; then an emergency shutdown.
-const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true}), BTN = 18, SL = .55, LEN = BTN + 3.4 / SL + 1.5;
+// the opening film: the machine at any time, with no clock. The margin falls as the operators withdraw rods to hold a lower power.
+const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true}), LEN = 16;
 const mAt = f => f < 2 ? 31 : f < 14 ? 31 - 24 * (f - 2) / 12 : 7;
-const SAY = [[0, "At full power the margin is about 31 rods. About 100 of the 211 rods are partly inserted, and many of them reach the bottom of the core."], [2, "The power is lowered. Xenon builds up, the steam collapses and the graphite cools, and the operators withdraw rods to hold the power. The margin falls."],
-  [14, "At a margin of about 7, most rods are fully withdrawn. Under each one, 1.25 meters of water stand at the bottom of the core. The margin is still a number above zero, and no rule limits how many rods are fully withdrawn."]];
-const draw = f => { const m = mAt(f), q = Math.max(0, (f - BTN) * SL), dz = Math.min(3.4, q) * .4, d = depths(m), cols = d.map(v => v + dz), wet = Math.round(6 * cols.filter(v => v < 1.25).length / 5) * 5, out = 211 - Math.round(partway(m));
-  hv.set(cols, {down: dz});
-  $("#hsay").innerHTML = q > 0 ? `<b>${q.toFixed(1)} seconds after the emergency button</b>` + (dz < 1.25 ? `The rods start down together. The displacers have pushed ${Math.round(dz * 100)} of the 125 centimeters of water out of the bottom of the core. Where water is replaced by graphite, fewer neutrons are absorbed, and reactivity is added.` : "The water below the displacers is gone, and graphite is in its place. For these first seconds, the shutdown has added reactivity at the bottom of the core, while the absorbers have only begun to enter at the top.")
-    : `<b>Margin ${Math.round(m)} rods</b>${SAY.filter(s => s[0] <= f).at(-1)[1]}`;
+const SAY = [[0, "At full power the margin is about 31 rods. About 100 of the 211 rods are partly inserted, and many of them reach the bottom of the core."], [2, "When the power is lowered, xenon builds up, the steam collapses and the graphite cools. The operators withdraw rods to hold the power, and the margin falls."],
+  [14, "At a margin of about 7, most rods are fully withdrawn. Under each one, 1.25 meters of water stand at the bottom of the core, and an emergency shutdown would push that water out first. The margin is still above zero, and no rule limits how many rods are fully withdrawn."]];
+const draw = f => { const m = mAt(f), d = depths(m), wet = Math.round(6 * d.filter(v => v < 1.25).length / 5) * 5, out = 211 - Math.round(partway(m));
+  hv.set(d); $("#hsay").innerHTML = `<b>Margin ${Math.round(m)} rods</b>${SAY.filter(s => s[0] <= f).at(-1)[1]}`;
   $("#gM").textContent = Math.round(m) + " rods"; $("#gW").textContent = out; $("#gL").textContent = wet;
   $("#bM").style.setProperty("--v", m / 31); $("#bW").style.setProperty("--v", out / 211); $("#bL").style.setProperty("--v", wet / 211); };
-hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls, and an emergency shutdown push the water out of the bottom of the core.");
-film($("#hfilm"), {name: "The margin falls, then an emergency shutdown", length: LEN, draw, auto: true, still: 16, watch: $("#hcore"), say: f => f > BTN ? "After the emergency button" : "Margin " + Math.round(mAt(f))});
+hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls from 31 to 7, and the water collect below the withdrawn rods.");
+film($("#hfilm"), {name: "The margin falls from 31 to 7", length: LEN, draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
 
 for (const [id, m, d] of [["#a1", "about 100 of 211 rods are 1.4 meters in, and the rest are fully withdrawn", c => colOrder.indexOf(c) < 17 ? 1.4 : 0], ["#a2", "30 rods are fully inserted, and 181 are fully withdrawn, with water below their graphite", c => colOrder.indexOf(c) < 5 ? 7 : 0]]) { const v = rodView($(id), {h: 220}); v.set(Array.from({length: COLS}, (_, c) => d(c))); v.label("Schematic of the core from the side at a margin of 30: " + m); }
 core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);

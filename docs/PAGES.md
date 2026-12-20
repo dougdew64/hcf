@@ -70,5 +70,5 @@ recordings from the `recordings` release, and publishes what `tools/site.sh` ass
 - **After rendering a chapter that has a page:** `tools/recordings.sh --upload`, then commit `audio/SHA256SUMS` with the page.
 - **The picture a shared link shows:** `node tools/preview.mjs <name> <seconds into the opening film>`.
 - **An address that moves** keeps a forwarding page in `pages/` (see `pages/ep2-ch06-the-test.html`), so links still work.
-- **A new page** needs its own `og:` tags, its picture, a place in `pages/index.html`, a link in the other pages'
-  `nav.pages`, and its name in `PAGES` in `tests/pages.spec.mjs`.
+- **A new page** needs its own `og:` tags, its picture, a place in `pages/index.html`, and its name in `PAGES` in
+  `tests/pages.spec.mjs`. Pages carry no row of links to other chapters (Doug, 2026-12-20); the front page lists them.

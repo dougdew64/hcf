@@ -153,10 +153,10 @@ test("the story's film names each event, stops at midnight, and never shows the 
   await scrub(page, "#hfilm", 22); await expect(say).toContainText("23:10"); await scrub(page, "#hfilm", 31); await expect(say).toContainText("26 April, 00:00");
   const mw = +(await page.locator("#gP").textContent()).replace(/[^\d]/g, ""); expect(mw).toBeGreaterThan(690); expect(mw).toBeLessThan(1000); expect(errors).toEqual([]);
 });
-test("the pages link to each other, and every link inside the site leads somewhere", async ({page}) => {
+test("no row of chapter links at the top, and every link inside the site leads somewhere", async ({page}) => {
   const ids = {}; for (const n of PAGES) { await open(page, n); ids[n] = await page.evaluate(() => [...document.querySelectorAll("[id]")].map(e => e.id)); }
   for (const n of PAGES) { await open(page, n); const own = await page.locator('a:not([target="_blank"])').evaluateAll(a => a.map(x => x.getAttribute("href")));
-    for (const m of PAGES) if (m !== n) expect(own.some(h => h.startsWith(m))).toBe(true);
+    expect(await page.locator("nav.pages").count()).toBe(0);
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
@@ -168,12 +168,13 @@ test("the contents are a vertical list with nothing to scroll sideways", async (
     r.slice(1).forEach(([x, y], i) => { expect(x).toBe(r[i][0]); expect(y).toBeGreaterThan(r[i][1]); });
     expect(await page.locator("nav.toc .in").evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0); }
 });
-test("chapter 5's film is the machine at any time: the margin falls, then a shutdown pushes the water out", async ({page}) => {
+test("chapter 5's film is the machine at any time: no clock and no button, only the margin falling", async ({page}) => {
   const errors = await open(page, RODS), say = page.locator("#hsay");
-  await scrub(page, "#hfilm", 0); await expect(page.locator("#gM")).toHaveText("31 rods"); await expect(say).not.toContainText("April");
-  await scrub(page, "#hfilm", 16); await expect(page.locator("#gM")).toHaveText("7 rods"); await expect(page.locator("#gW")).toHaveText("164"); await expect(say).not.toContainText("April");
-  const wet = async () => +(await page.locator("#gL").textContent()).replace(/[^\d]/g, ""); expect(await wet()).toBeGreaterThan(150);
-  await scrub(page, "#hfilm", 999); await expect(say).toContainText("The water below the displacers is gone"); expect(await wet()).toBe(0); expect(errors).toEqual([]);
+  await scrub(page, "#hfilm", 0); await expect(page.locator("#gM")).toHaveText("31 rods");
+  await scrub(page, "#hfilm", 999); await expect(page.locator("#gM")).toHaveText("7 rods"); await expect(page.locator("#gW")).toHaveText("164");
+  const wet = +(await page.locator("#gL").textContent()); expect(wet).toBeGreaterThan(150);
+  for (const f of [0, 5, 10, 16]) { await scrub(page, "#hfilm", f); await expect(say).not.toContainText(/April|seconds|after the/); }
+  expect(await page.locator("#hfilm input").getAttribute("max")).toBe("16"); expect(errors).toEqual([]);
 });
 test("chapter 12's film goes past the button, and passes prompt criticality", async ({page}) => {
   const errors = await open(page, SHUT); await scrub(page, "#hfilm", 999); await expect(page.locator("#hsay")).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(errors).toEqual([]);
