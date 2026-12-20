@@ -24,7 +24,7 @@ R = lambda *p: open(os.path.join(root, *p)).read()
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 DOCS = json.loads(R("pages/data/documents.json")); BY = {n: d for d in DOCS for n in d["names"]}
-PAGES = r"\bpp?\. (?P<list>\d+(?:-\d+)?(?:(?:, | and )\d+(?:-\d+)?(?![\d-]*\.?\d))*)"
+PAGES = r"\bpp?\. (?P<list>(?:[A-Z]-)?\d+(?:-\d+)?(?:(?:, | and )\d+(?:-\d+)?(?![\d-]*\.?\d))*)"
 MARK = re.compile(r"(?P<skip><(a|code)\b.*?</\2>|<[^>]+>)|(?P<url>https?://[^\s<>)]*[^\s<>).,;])|(?P<doc>"+"|".join(re.escape(n)+r"(?![\w-])" for n in sorted(BY, key=len, reverse=True))+r")|(?P<pages>"+PAGES+r")|(?P<sec>\bsection (?P<num>\d+(?:\.\d+)*))", re.S)
 def link(x):
     """Link citations in HTML: a page to that page of the document last named, and a document with no page to its start."""
@@ -43,7 +43,7 @@ def link(x):
         elif m["doc"]:
             if BY[t] is not doc: end(); doc = BY[t]; named = len(out)
         elif m["pages"] and doc:
-            new = t[:m.start("list")-m.start()]+re.sub(r"\d+(?:-\d+)?", page, m["list"])
+            new = t[:m.start("list")-m.start()]+re.sub(r"(?:[A-Z]-)?\d+(?:-\d+)?", page, m["list"])
             if new != t: t = new; named = None
         elif m["sec"] and doc and m["num"] in doc.get("sections", {}): t = A(f'{doc["url"]}#page={doc["sections"][m["num"]]}', t); named = None
         out.append(t)

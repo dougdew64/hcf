@@ -68,3 +68,21 @@ Material cut earlier only to meet a word limit that no longer exists.
 | Claim | Source |
 |---|---|
 | The Japanese test fuel was "not entirely identical"; the critical enthalpies may differ, the mechanism does not | Annex I §1-4.6.3, p. 67 (Note) |
+
+## Added 2026-12-20: prompt criticality, and why low power made it worse
+| Claim | Source |
+|---|---|
+| Delayed neutrons come from the decay of fission fragments; half-lives from 0.23 to 55.6 seconds | DOE-HDBK-1019/2-93, module 4, Table 1, p. 12 |
+| Beta about half of one percent (0.0048); a neutron generation in 0.77 thousandths of a second | DOE/NE-0076, Appendix F, p. F-3 (PDF page 165) |
+| Below one beta growth can be controlled; above one beta it "cannot be controlled by active countermeasures, like the insertion of control rods"; the size depends on the reactivity and on the fast-acting feedback | GRS-121, section 1.4, pp. 24-25 |
+| Tenfold growth in 15, 1.9, 0.63 and 0.35 seconds at 0.5, 1, 1.5 and 2 beta | **The series' own calculation**, `tools/push.py`: constant reactivity, no feedback, the six delayed groups of DOE/NE-0076, Table 8, p. 6-39 (PDF page 82) |
+| Rods at 0.4 meters per second | INSAG-7, Annex I, 1-3.6, p. 41. The distances are arithmetic: 0.4 times 15 and 0.63 seconds |
+| Faster instruments would not have helped | **The series' own reasoning** from those distances |
+| The rods added about 0.6 beta at most on that night | GRS-121, Fig. 7-4, the curve for 26.4.1986, read by eye (0.63; also in `models/Night.mo`). Other estimates differ: the Soviet curve reaches about 0.9 beta, the DOE team's 0.1 |
+| "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
+| Already prompt critical at 01:23:43 | DOE/NE-0076, Appendix C, p. C-4 (PDF page 126) |
+| One beta about seven seconds after the button | INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye; that no model reproduced the early signals, p. 121 |
+| The same push at 200 megawatts and at full power | **The series' own calculation**, `models/Push.mo` and `tools/push.py`, checked against a second solver (within 0.2% in power). 240 random draws of the uncertain inputs: 200 MW passed full power within a minute in 199, and 3,200 MW settled in 204; the power grew by the larger factor at 200 MW in all 240 |
+| One rod's worth is about a tenth of a beta | INSAG-7, Annex II, Table II-I, p. 105: all the rods, 10.5 percent, over 211 rods, divided by beta |
+
+Revised 2026-12-20: the two sections above ("Prompt criticality" and "Why low power made the danger greater"), and a sentence in the recap.

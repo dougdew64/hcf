@@ -9,7 +9,7 @@
   "title": "GRS-121, The Accident and the Safety of RBMK-Reactors", "by": "Gesellschaft für Anlagen- und Reaktorsicherheit, 1996"},
  {"names": ["NUREG-1250"], "url": "https://www.nrc.gov/docs/ML0716/ML071690245.pdf", "sections": {"2.3.2.3": 41, "2.4": 42, "5": 145},
   "title": "NUREG-1250, Report on the Accident at the Chernobyl Nuclear Power Station", "by": "US Nuclear Regulatory Commission, 1987"},
- {"names": ["DOE/NE-0076"], "url": "https://www.osti.gov/servlets/purl/7037704", "pages": {"3-2": 16},
+ {"names": ["DOE/NE-0076"], "url": "https://www.osti.gov/servlets/purl/7037704", "pages": {"3-2": 16, "6-39": 82, "C-9": 131, "F-3": 165},
   "title": "DOE/NE-0076, Report of the US Department of Energy’s Team Analyses of the Chernobyl-4 Atomic Energy Station Accident Sequence", "by": "US Department of Energy, 1986"},
  {"names": ["DOE-HDBK-1019/2-93"], "url": "https://www.osti.gov/servlets/purl/10144945", "offset": 21,
   "title": "DOE-HDBK-1019/2-93, Nuclear Physics and Reactor Theory, volume 2", "by": "US Department of Energy, 1993", "note": "Pages are those of module 3."},

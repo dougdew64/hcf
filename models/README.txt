@@ -55,6 +55,16 @@ GRS-S-40) and ../sources/iaea (IAEA-TECDOC-1496).
 retired/VoidFeedback.mo: the earlier teaching model, a hypothetical push and regulator rather than
 an account. Kept for reference only.
 
+Push.mo: the same small push of reactivity at 200 MW and at full power, the rods held still. Full power settles; 200 MW
+runs away. Here the steam follows the heat leaving the fuel, and there are six groups of delayed neutrons. Night.mo has the
+steam following the chain reaction directly, and one group: see the known weakness below. Run and vary it with:
+python3 tools/push.py
+
+Known weakness of Night.mo (found 2026-12-20, not yet changed): all the heat reaches the steam about 1 s after it is made,
+though most of it must first pass through the fuel, which takes about 12 s. So its steam acts too soon and its peaks are too
+high. A trial with the heat path and six groups kept the order of NightPowers.mo's results (in all six of its variations)
+and the conclusion of OneLess, but changed the sizes.
+
 Day.mo: the model Day is the account; DayWhatIf holds counterfactuals. Plot core.margin, core.X_rel, and the four
 core.rods_ terms (what each cause gave or took, in rods). The inputs and their sources are at the top of the
 file. Nothing is fitted to the margin after 01:06. Run, verify and vary it with: python3 tools/day.py

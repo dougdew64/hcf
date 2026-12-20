@@ -107,3 +107,22 @@ test("every source is linked, and cited pages open at the right page", async ({p
   // Table I-I is on the report's page 53, the PDF's page 63
   expect(hrefs.some(([t, h]) => t === "53" && h.endsWith("Pub913e_web.pdf#page=63"))).toBe(true);
 });
+test("prompt criticality: the page's times match tools/push.py, and the rod stops mattering past one beta", async ({page}) => {
+  const errors = await open(page), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
+  await page.locator("#prompt").scrollIntoViewIfNeeded();
+  const set = v => page.locator("#nset").evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input")); }, v);
+  await set(.5); await expect(page.locator("#nsay")).toContainText("every 15 seconds"); await expect(page.locator("#nsay")).toContainText("6.0 meters"); await expect(page.locator("#nsay")).toContainText("still waits");
+  await set(1.5); await expect(page.locator("#nsay")).toContainText("every 0.63 seconds"); await expect(page.locator("#nsay")).toContainText("25 centimeters"); await expect(page.locator("#nsay")).toContainText("no longer waits"); await expect(page.locator("#nsay")).toContainText("100 times full power");
+  const rows = await page.locator("#nT tr").evaluateAll(r => r.slice(1).map(x => [...x.children].map(c => c.textContent)));
+  expect(rows.length).toBe(Object.keys(P.tenfold).length);
+  for (const [b, s] of rows) expect(Math.abs(+s / P.tenfold[b] - 1)).toBeLessThan(.006);
+  expect(errors).toEqual([]);
+});
+test("the same push: full power settles and 200 megawatts runs away, at every size offered", async ({page}) => {
+  const errors = await open(page), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
+  for (const r of P.runs) { expect(r.full.off).toBe(false); expect(r.full.P.at(-1)).toBeLessThan(5500); expect(r.low.P.at(-1) / 200).toBeGreaterThan(r.full.P.at(-1) / 3200); }
+  await page.locator("#push").scrollIntoViewIfNeeded(); await scrub(page, "#ufilm", 60);
+  await expect(page.locator("#usay")).toContainText("From 200 MW: past twice full power after 47 seconds"); await expect(page.locator("#usay")).toContainText("From 3,200 MW: 4,270 megawatts, 1.3 times the start");
+  await page.locator("#uset button").last().click(); await expect(page.locator("#usay")).toContainText("after 17 seconds"); await expect(page.locator("#uset button").last()).toHaveAttribute("aria-pressed", "true");
+  expect(errors).toEqual([]);
+});

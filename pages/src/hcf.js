@@ -59,7 +59,7 @@ function chart(svg, get) {
     if (o.value) s += `<text class="strong" x="${W - r}" y="13" text-anchor="end">${o.value}</text>`;
     if (o.cursor != null && inX(o.cursor)) {
       s += `<line x1="${X(o.cursor)}" x2="${X(o.cursor)}" y1="${t - 3}" y2="${H - b}" stroke="var(--ink)" stroke-width="1.5"/>`;
-      for (const q of o.series) if (!q.dash) s += `<circle cx="${X(o.cursor)}" cy="${Y(at(q.xs, q.ys, o.cursor))}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`;
+      for (const q of o.series) if (!q.dash && o.cursor <= q.xs.at(-1) + 1e-6) s += `<circle cx="${X(o.cursor)}" cy="${Y(at(q.xs, q.ys, o.cursor))}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`;
     }
     svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
     svg._x = e => { const q = svg.getBoundingClientRect(); return Math.max(o.x[0], Math.min(o.x[1], o.x[0] + (e.clientX - q.left - l) / (W - l - r) * (o.x[1] - o.x[0]))); };

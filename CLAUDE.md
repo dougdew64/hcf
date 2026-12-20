@@ -60,6 +60,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
 - **`models/WayOut.mo`** (2026-12-19) is chapter 19's way out, one-point: no button, let xenon and cooling graphite shut the
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
+- **`Night.mo` has a known weakness** (found 2026-12-20, in `models/README.txt`): its steam acts too soon, and it has one
+  delayed-neutron group. Chapter 6's conclusions survive a trial fix, but their sizes change. Not yet changed: ask Doug.
 - **Next pages, when Doug chooses:** chapter 7 (same model; what its page should show is in
   [docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)), chapter 9 (has `Night.mo`), chapter 4 (the positive scram; needs a
   two-axial-zone model with each rod's water column tracked, which would also make chapter 19's question

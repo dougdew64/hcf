@@ -60,6 +60,38 @@ Two calculations the commission cites have the power rising several tens of time
 
 So the shape is agreed, and the size is not.
 
+Prompt criticality.
+
+In those seconds, the reactor passed a point called prompt criticality. The recordings do not show the moment. But once a reactor passes that point, nothing the operators can do will act in time, so the idea deserves a careful explanation.
+
+Start with what makes any reactor controllable. Nearly all the neutrons from a fission appear at once. These are the prompt neutrons. A small share, about half of one percent in this reactor, appear late, when fragments of the split atoms decay. Some appear after a fraction of a second, and some after most of a minute. Those are the delayed neutrons, and their share is called beta.
+
+When a reactor runs at steady power, the prompt neutrons alone cannot keep the chain reaction going. They fall short by one beta, and the delayed neutrons make up the difference. So when the operators add less than one beta of reactivity, the chain reaction still has to wait for delayed neutrons, and the power rises more slowly. Well below one beta, the power rises slowly enough for rods to stop the rise.
+
+At one beta of added reactivity, the waiting ends. The prompt neutrons alone now keep the chain reaction going. And prompt neutrons are fast. In this reactor, the American analysts calculated, one generation of neutrons follows another in less than one thousandth of a second.
+
+Here is what that does to the power. These times are the series' own calculation. They assume that the reactivity stays constant, and that nothing in the reactor pushes back. With half a beta added, the power takes about fifteen seconds to grow tenfold. With one beta, about two seconds. With one and a half beta, about six tenths of a second. With two beta, about a third of a second.
+
+Now compare the rods. The rods moved at four tenths of a meter per second. With half a beta added, a rod has time to travel six meters, most of the height of the core, while the power grows tenfold. With one and a half beta added, a rod travels about twenty-five centimeters. And on this night, the first part of each withdrawn rod's travel pushed water out of the bottom of the core, and added reactivity there. Faster instruments would not have helped. The instruments could show that the power was rising. The rods could not move far enough to matter.
+
+The German report of nineteen ninety-six says the same in general terms. Below one beta, growth can be controlled. Above one beta, inserting control rods cannot control the growth. What happens then depends on how much reactivity was added, and on how strongly and how quickly the reactor's own feedback, such as the heating of the fuel, takes reactivity away.
+
+What carried the reactor past one beta? In the German report's estimate, the rods of that night added about six tenths of a beta at most. That is less than one beta. The steam added the rest. INSAG's first report says that the continuous addition of reactivity by the formation of steam led to a super prompt critical excursion.
+
+When did the reactor pass one beta? The sources differ. The American Department of Energy's team wrote in nineteen eighty-six that the excursion was already prompt critical at forty-three seconds past, when the protection signals began. In one of the Soviet working group's calculations, the reactivity reaches one beta about seven seconds after the button, at about forty-seven seconds past. And that calculation, as you have heard, did not reproduce the early signals. So the order of events is clearer than the times.
+
+Why low power made the danger greater.
+
+A given amount of reactivity makes the power grow at the same rate whether the reactor starts at two hundred megawatts or at full power. So why was two hundred megawatts more dangerous? Because of what the reactor does next.
+
+The series' own model can show the difference. Take two copies of the same reactor, one at full power and one at two hundred megawatts. Add the same small amount of reactivity to each, a tenth of one beta, about the worth of a single rod. Then let no rod move.
+
+At full power, the power rises, and the fuel gets hotter by almost two hundred degrees. The hotter fuel takes away as much reactivity as the push and the new steam have added. The power stops rising at about one third above where it started.
+
+At two hundred megawatts, the same rise in percent is a very small rise in megawatts, so at first the fuel hardly gets hotter. But each added megawatt makes much more new steam than at full power. So the steam adds reactivity faster than the fuel takes reactivity away, and the rise feeds itself. In about forty-five seconds, the power passes the reactor's full rated power, sixteen times where the power started, and is still climbing.
+
+The model is simple, and several of its numbers are uncertain. When those numbers were varied at random, the reactor at two hundred megawatts did not pass full power within a minute every time. But in every trial, the power grew by a larger factor at two hundred megawatts than at full power. And on the night itself, the reactivity that the rods added was not a tenth of a beta. In the German report's estimate, the rods added about six times as much.
+
 The fuel.
 
 The commission explains how the fuel failed, using Japanese experiments. Fuel begins to break up when its stored energy reaches about two hundred and twenty calories per gram. It ruptures at about two hundred and eighty-five. At about three hundred and twenty, it explodes into small pieces. The commission notes that the fuel in those experiments was not identical to the reactor's, so the exact energies may differ, but holds that the mechanism is the same. In some channels in the lower part of the core, the fuel reached those levels.
@@ -94,6 +126,6 @@ Not every Soviet institute agreed. One institute's calculation confirmed the shi
 
 Recap.
 
-So, to recap. At twenty-three minutes and four seconds past one, the turbine's valves closed and the test began. For thirty-six seconds, the flow fell slowly, and the reports disagree on whether the power rose. At twenty-three minutes and forty seconds past one, for reasons never established, the emergency button was pressed. The rods began to fall, the displacers pushed water out of the bottom of the core, and power surged in the lower part. Three seconds later, the protection signals came. Nine seconds after the button, the recordings show a fuel channel rupturing. The rods jammed part way down, and the reactor was destroyed.
+So, to recap. At twenty-three minutes and four seconds past one, the turbine's valves closed and the test began. For thirty-six seconds, the flow fell slowly, and the reports disagree on whether the power rose. At twenty-three minutes and forty seconds past one, for reasons never established, the emergency button was pressed. The rods began to fall, the displacers pushed water out of the bottom of the core, and power surged in the lower part. Three seconds later, the protection signals came. Within seconds of the button, steam carried the reactor past prompt criticality, where the power multiplies faster than any rod could stop. Nine seconds after the button, the recordings show a fuel channel rupturing. The rods jammed part way down, and the reactor was destroyed.
 
 In the next chapter, the first hours after the explosions. The fire, the instruments that could not measure, and the evacuation of Pripyat.
