@@ -160,3 +160,11 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 
 ## Corrected 2026-12-19
 The GRS-121 passage on reactor states and prompt criticality is in section 1.4, pp. 23-25; this file had said section 2.
+
+## Revised 2026-12-19: how strong the evidence about the rods is
+| Claim | Source |
+|---|---|
+| "The most likely final event now seems to have been the insertion of safety rods at a vital moment in the test" | INSAG-7, 5.1, p. 16. The same page adds that whether this version is right "may never be known for certain" |
+| The Kurchatov Institute compared 13 proposed scenarios with the recorded data in 1986; all but the rod displacers contradicted it | INSAG-7, Annex I, 1-4.5, pp. 61-62 |
+| The Scientific Research and Design Institute for Power Technology confirmed the downward shift, found the local surges too small to damage the fuel, and concluded that other factors were needed | INSAG-7, Annex I, 1-4.6.3, pp. 69-70 |
+| The commission could not accept that conclusion; no organization had published proof of the other factors in four years | INSAG-7, Annex I, 1-4.6.3, p. 70 |
