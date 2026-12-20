@@ -80,3 +80,7 @@ Revised 2026-12-17 after a fact-check: the fast power coefficient is now given a
 | ORM of about 30 effective rods ≈ about 100 rods each lowered to the 1.4 m level | Annex I §I-3.4, p. 39 (research ref. [20]) |
 | "Margin below boiling" reworded as "barely below boiling" so that "margin" means only the ORM in this series | wording only |
 | Margin as the negative reactivity the rods put in, cancelling the rest of the core in a steady reactor; GRS: "the reactivity equivalent of all control rods (completely or partially) inserted into the core" | GRS-121 (1996), p. 28, `sources/us/grs-121-eng.txt`; replaces "holds back" (2026-12-18, later the same day) |
+
+## Revised 2026-12-20: what the margin says about a shutdown
+
+The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 6, "Which rods, not how many", and `ep2-ch06-sources.md`.

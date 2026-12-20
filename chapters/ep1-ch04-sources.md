@@ -59,3 +59,7 @@ Revised 2026-12-17 after a fact-check: shortened rods now given as disputed, 24 
 | After 1.25 m, no water below the displacer in the core; further travel only removes reactivity (absorber replaces water at the top, telescope water replaces graphite behind the displacer) | Geometry of Fig. 1(a) and Annex II Fig. II-13(a); the commission's mechanism (displacer absorbs less than water) applied in reverse. Series' own reasoning from the drawings |
 | Old-design rod held 1.2 m in "to avoid the insertion of positive reactivity"; after the accident, all rods except the shortened ones inserted 1.2 m | Annex II Fig. II-13(b), p. 128; INSAG-7 Fig. 1(b), p. 5; Annex I §I-3.12, p. 49 |
 | Opening recap: margin now "the total worth of the rods in the core" (was "the count of rods still in the core") | GRS-121, p. 28 (as chapter 3) |
+
+## Revised 2026-12-20: what the margin says about a shutdown
+
+The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 6, "Which rods, not how many", and `ep2-ch06-sources.md`.
