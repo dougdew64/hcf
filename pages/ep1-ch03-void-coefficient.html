@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RBMK: the void coefficient</title>
+<meta name="description" content="When the water in Chernobyl’s reactor turned to steam, the reactor lost an absorber, not a moderator, and the power could rise. Why that was strongest at low power, and why the control room could not see the margin that governed it. Narrated, from public sources.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the void coefficient"><meta property="og:description" content="When the water in Chernobyl’s reactor turned to steam, the reactor lost an absorber, not a moderator, and the power could rise. Why that was strongest at low power, and why the control room could not see the margin that governed it. Narrated, from public sources.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-ch03-void-coefficient.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-ch03-void-coefficient.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>/* Shared by every chapter page. tools/page.py puts it inside each page. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#15181b);--ink:light-dark(#1b1f22,#eceeee);--muted:light-dark(#596167,#a3abb0);
+ --line:light-dark(#d9dddf,#343a3f);--wash:light-dark(#f1f3f3,#1d2125);--link:light-dark(#0a5fb0,#79b8f2);
+ --hero:light-dark(#262b2e,#0e1012);--mark:light-dark(#d5ebfa,#1d3f58);--alarm:light-dark(#c8321f,#f0745f);
+ --xenon:light-dark(#6a4ce2,#9887ef);--steam:light-dark(#257de0,#338ced);--graphite:light-dark(#00b894,#00a888);--fuel:light-dark(#f47230,#e76624);
+ --d-rod:light-dark(#b3261e,#e0604f);--d-water:light-dark(#b5d5e6,#35586b);--d-low:light-dark(#0090e6,#2fb4ff);--d-heat:light-dark(#ff9d00,#ffb21f);--d-gr:light-dark(#8b9296,#70777b);--d-core:light-dark(#e3e6e7,#262b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--steam);outline-offset:2px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:.1em 0 .3em;font-weight:700}
+h2{font-size:27px;line-height:1.2;margin:1.9em 0 .5em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:1.6em 0 .3em}
+p{margin:0 0 1em}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:13px}svg .strong{fill:var(--ink);font-weight:600}
+
+/* opening */
+header{background:var(--hero);color:#f2f4f4;color-scheme:dark;padding:26px 0 34px}
+header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
+#hero h2{margin:.4em 0 .3em;font-size:26px}
+header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
+
+.film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}
+@media(min-width:980px){.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-bottom:.6em}.leads.three{grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
+header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px;align-items:end;margin:0 0 12px}
+.scene .say{font-size:18px;line-height:1.45;min-height:7.7em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}
+.gauges{display:flex;align-items:end;gap:22px;margin:0}.gauges div{width:116px}.gauges dt{font-size:14px;color:var(--muted)}.gauges dd{margin:0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauges i{display:block;height:6px;border-radius:3px;background:#454c50;margin-top:4px;overflow:hidden}.gauges i::before{content:"";display:block;height:100%;width:calc(var(--v)*100%);background:var(--c)}
+@media(max-width:820px){.scene{grid-template-columns:minmax(0,1fr)}.scene .say{min-height:7.4em}.gauges div{flex:1;width:auto}}
+.zoom{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:26px;align-items:start}.zoom canvas{display:block;width:100%;border-radius:4px}
+@media(max-width:620px){.zoom{grid-template-columns:118px minmax(0,1fr);gap:14px}}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px 20px;grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}
+.steps li{border-top:3px solid var(--line);padding-top:8px;font-size:16px;line-height:1.45;color:var(--muted)}.steps li.on{border-color:var(--alarm);color:var(--ink)}.steps b{display:block}
+.trio{display:grid;gap:18px 30px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.key i{display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.key i.l{height:3px;width:18px;vertical-align:4px}
+.small{font-size:15px;line-height:1.5;color:var(--muted)}header .small{color:#b9c0c4;max-width:52em;margin:12px 0 0}
+
+/* contents */
+nav.toc{border-bottom:1px solid var(--line);padding:22px 0 24px}nav.toc h2{margin:0 0 .4em;font-size:21px}
+main{padding-top:24px}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc a{display:inline-block;text-decoration:none;padding:4px 0}nav.toc a:hover{text-decoration:underline}
+
+/* narration */
+.prose{max-width:38em}
+.s{border-radius:3px;cursor:pointer}.s:hover{background:var(--wash)}.s.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px}
+@media(min-width:1020px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}.split>aside{order:2}
+ .stick{position:sticky;top:14px;max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:thin}.stick figure{margin-top:18px}}
+.split>aside.after{order:2}.wide>p{max-width:38em}.wide figure{max-width:1000px}.wide figure>p,.wide figcaption{max-width:44em}
+p .at{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin:0 8px 0 0;cursor:pointer;vertical-align:1px}
+p .at:hover{background:var(--wash)}
+
+/* figures */
+figure{margin:30px 0 36px;padding:20px 0 0;border-top:3px solid var(--ink)}
+figure.hit{animation:hit 2.2s}@keyframes hit{0%,60%{box-shadow:0 0 0 8px var(--mark);background:var(--mark)}}
+figure>h3{margin:0 0 6px;font-size:21px;line-height:1.25;text-wrap:balance}
+figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.cores b{display:block;font-size:20px}.cores p{font-size:15.5px;line-height:1.45;margin:8px 0 0}
+@media(max-width:620px){.cores{grid-template-columns:1fr}.cores>div{display:grid;grid-template-columns:150px 1fr;gap:4px 14px}.cores b{grid-column:1/3}.cores p{margin:0}h2{font-size:24px}}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+button,input[type=range]{font:inherit}input[type=range]{width:100%;height:30px;accent-color:var(--steam);margin:0}
+.btn{min-height:38px;padding:4px 13px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.now small{font-size:15px;font-weight:400;color:var(--muted)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:7px 10px;border-radius:5px;max-width:270px;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:4px}
+ul.docs{margin:14px 0;padding-left:20px;font-size:15.5px;line-height:1.5;max-width:82ch}ul.docs li{margin:6px 0;overflow-wrap:anywhere}
+details{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--link);font-size:15.5px;padding:5px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,"Noto Serif",serif;font-size:17px;margin:.5em 0 .9em;overflow-x:auto;white-space:nowrap}
+.trust{background:var(--wash);padding:8px 0 40px;margin-top:48px}
+.two{display:grid;gap:0 56px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+
+/* listening bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--hero);color:#f2f4f4;color-scheme:dark;border-top:1px solid #454c50}
+.bar .in{display:flex;align-items:center;gap:8px 16px;padding-block:9px}
+.bar button{min-width:46px;height:46px;border:0;border-radius:5px;background:#f2f4f4;color:#1b1f22;font-weight:700;font-size:15px;cursor:pointer;padding:0 14px}
+.bar button.q{background:none;color:#f2f4f4;border:1px solid #626a6e;font-weight:400}
+.bar .mid{flex:1}.bar .sec{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .sec span{color:#b9c0c4}
+.bar input[type=range]{height:22px}.bar label{font-size:15px;display:flex;gap:7px;align-items:center;white-space:nowrap}.bar input[type=checkbox]{width:19px;height:19px}
+.bar .none{padding:10px 0;font-size:15px}
+@media(max-width:700px){.bar .q{display:none}.bar label{font-size:14px;white-space:normal;width:84px;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{.bar,nav.toc{display:none}}
+
+/* live figures: controls that re-run the model */
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:5px 0}
+.ctl label{font-size:16px;line-height:1.35}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl.moved output{color:var(--live)}
+.ctl .track{grid-column:1/3;position:relative}.ctl .track::before{content:"";position:absolute;left:calc(10px + (100% - 20px)*var(--d));top:3px;width:2px;height:26px;margin-left:-1px;background:var(--alarm)}
+.ctl input{position:relative}
+:root{--live:light-dark(#0a5fb0,#79b8f2)}
+.lab{border-top:1px solid var(--line);margin-top:40px;padding-bottom:20px}.lab .split{align-items:start}@media(min-width:1020px){.lab .split>div{position:sticky;top:14px}.lab .result{min-height:9em}}
+.lab .asks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.lab .result{font-size:18px;line-height:1.5}.lab .result b{font-variant-numeric:tabular-nums}
+.status{font-size:15px;color:var(--muted);min-height:1.5em;margin:4px 0 0}
+.ghost{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)!important}
+.three{margin-top:24px}
+.close{margin-top:10px!important;font-size:19px!important;max-width:52em!important}
+.push .up{color:var(--alarm);font-weight:600}.push .down{font-weight:600}.push td:first-child{font-weight:600}
+.lanes{display:grid;gap:6px 30px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}.lanes ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.45}.lanes li{margin:0 0 .5em}.lanes h3{margin:.6em 0 .4em}
+.say,.say b,.result,.tip{font-variant-numeric:tabular-nums}
+.next{max-width:38em;border-top:3px solid var(--ink);margin:40px 0}.next h2{margin-top:.8em}.next b{display:block}
+#sources p,#sources td,#sources a{overflow-wrap:anywhere}
+.code{font:13px/1.5 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:var(--wash);border-radius:4px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre}.code .c{color:var(--muted)}
+.lines{list-style:none;margin:14px 0 0;padding:0;max-width:44em}.lines li{margin:0 0 12px}.lines code{display:block;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;color:var(--xenon);overflow-x:auto;white-space:pre;margin-bottom:2px}
+.lanes2{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:16px;line-height:1.4}.lanes2 th{text-align:left;font-size:15px;color:#b9c0c4;font-weight:600;padding:0 10px 8px}.lanes2 td{padding:8px 10px;vertical-align:top;border-top:1px solid #343a3f}.lanes2 td.yr{font-weight:700;font-variant-numeric:tabular-nums;width:3.2em}.lanes2 td.rf{background:color-mix(in srgb,var(--fuel) 22%,transparent)}.lanes2 td.ri{background:color-mix(in srgb,var(--xenon) 30%,transparent)}
+</style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, chapter three.</p>
+<h1>The void coefficient</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Steam in the channels</dt><dd id="gV"></dd><i id="gVb" style="--c:#f2f4f4"></i></div><div><dt>Steady refueling</dt><dd id="gR"></dd><i id="gRb" style="--c:var(--alarm)"></i></div><div><dt>Fresh fuel</dt><dd id="gF"></dd><i id="gFb" style="--c:var(--steam)"></i></div></dl></div>
+<div class="trio"><div><svg id="hchan"></svg></div><div><svg id="hvoid"></svg></div></div>
+<div class="film" id="hfilm"></div></div>
+<p class="small">Left, an illustration: one fuel channel in the graphite, filling with steam. Right, the reactivity that the steam adds, in beta, for the RBMK’s core with fresh fuel and in steady refueling. The end points, all the water turned to steam, are INSAG-7’s; the lines are drawn straight between them, and the real curves are not straight.</p><div class="leads" style="margin-top:26px"><p class="lead">In the RBMK, graphite slows the neutrons and the water mostly absorbs them. When the water boils, the core loses an absorber, so the steam adds reactivity, and the power can rise and make more steam. In a reactor whose water also slows the neutrons, losing water loses the slowing, and the power falls.</p>
+<p class="lead">How strongly steam adds reactivity depended on the core. With fresh fuel, the void coefficient was slightly negative. In a core settled into steady refueling, with its extra absorbers removed and with few rods inserted, losing all the water added four to five beta. The effect was strongest at low power, where nobody had measured it, and the margin that governed it was minutes old and fifty meters from the control console.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<p><span class="s" data-t="9.01">In the last chapter, we followed the water through the RBMK.</span> <span class="s" data-t="13.77"> The water enters each channel from below and boils as it rises past the fuel.</span> <span class="s" data-t="19.94"> Graphite slows the neutrons.</span> <span class="s" data-t="22.59"> Water only cools.</span> <span class="s" data-t="25.22"> This chapter asks what happens to the chain reaction when that water turns to steam.</span> <span class="s" data-t="31.34"> Then why low power was the dangerous place.</span> <span class="s" data-t="35.02"> And then a number the operators were supposed to watch, which the control room could not show them.</span></p>
+<p><span class="s" data-t="40.93">Start with the words, as the main report defines them.</span> <span class="s" data-t="45.48"> A reactor cooled by boiling water has some steam in its core.</span> <span class="s" data-t="49.92"> The steam bubbles are called voids.</span> <span class="s" data-t="53.32"> The fraction of the coolant volume that is steam is called the void fraction.</span> <span class="s" data-t="58.86"> When the void fraction changes, the reactivity changes.</span> <span class="s" data-t="63.46"> The ratio of those two changes is the void coefficient of reactivity.</span> <span class="s" data-t="69.27"> The void coefficient can be positive or negative, depending on the design.</span></p>
+<p><span class="s" data-t="74.78">A second term goes with the void coefficient.</span> <span class="s" data-t="78.92"> When the power changes, the void fraction changes, and so do other things, like fuel temperature.</span> <span class="s" data-t="86.58"> The total change in reactivity, divided by the change in power that caused it, is the power coefficient.</span> <span class="s" data-t="94.15"> The power coefficient too can be positive or negative.</span></p>
+<p><span class="s" data-t="98.62">The report then says the sentence this chapter is built on.</span> <span class="s" data-t="103.24"> The void coefficient of reactivity is the dominant component of the power coefficient of reactivity of RBMK type reactors.</span></p>
+<p><span class="s" data-t="112.43">Why would steam add reactivity?</span> <span class="s" data-t="115.04"> The World Nuclear Association gives the mechanism.</span> <span class="s" data-t="118.85"> Water is a more effective neutron absorber than steam.</span> <span class="s" data-t="123.13"> In the RBMK, the neutron absorbing properties of the cooling water are a significant factor.</span> <span class="s" data-t="129.65"> When water becomes steam, fewer neutrons are absorbed by the coolant.</span> <span class="s" data-t="135.06"> More neutrons are left to cause fission.</span> <span class="s" data-t="138.77"> The chain reaction speeds up.</span></p>
+<p><span class="s" data-t="141.66">In a pressurized water reactor, as we heard in the last chapter, the water is also the moderator.</span> <span class="s" data-t="148.76"> Lose water, and you lose moderation, and the power falls.</span> <span class="s" data-t="153.51"> In the RBMK, the graphite still does the moderating when the water boils.</span> <span class="s" data-t="159.1"> Lose water, and mostly you lose an absorber.</span> <span class="s" data-t="162.94"> So the power can rise.</span> <span class="s" data-t="165.3"> And more power makes more steam.</span></p>
+<p><span class="s" data-t="168.29">Now, how strong was the effect?</span> <span class="s" data-t="171.23"> The answer depended on what was in the core.</span> <span class="s" data-t="174.64"> The main report lists what the void coefficient depended on.</span> <span class="s" data-t="179.25"> The spacing of the channels.</span> <span class="s" data-t="181.96"> How many control rods were inserted.</span> <span class="s" data-t="185.24"> How many extra absorbers were installed.</span> <span class="s" data-t="188.8"> The enrichment of the fuel.</span> <span class="s" data-t="191.45"> And how long the fuel had burned.</span></p>
+<p><span class="s" data-t="194.32">The numbers, calculated after the accident, show the range.</span> <span class="s" data-t="199.28"> For a fresh fuel load, the void coefficient was slightly negative.</span> <span class="s" data-t="204.46"> For a core in steady refueling, the void coefficient was positive.</span> <span class="s" data-t="209.38"> The report also gives the effect of losing all the coolant.</span> <span class="s" data-t="214.04"> For a fresh load, minus two beta.</span> <span class="s" data-t="217.25"> For a core in steady refueling, plus four to five beta.</span> <span class="s" data-t="221.98"> Beta here is the delayed neutron fraction, which the report uses as its unit of reactivity.</span></p>
+<p><span class="s" data-t="228.36">How did the core get from negative to positive?</span> <span class="s" data-t="231.85"> We heard part of the answer in chapter one.</span> <span class="s" data-t="235.2"> A fresh RBMK core held extra fixed absorbers.</span> <span class="s" data-t="239.5"> As the fuel burned, the designers allowed those absorbers to be removed.</span> <span class="s" data-t="244.93"> The main report says removing the absorbers shifted the void coefficient significantly in the positive direction.</span> <span class="s" data-t="253.0"> And removing the absorbers made the void coefficient crucially sensitive to how far the control rods were inserted.</span></p>
+<p><span class="s" data-t="261.2">The Soviet commission gives measurements.</span> <span class="s" data-t="264.58"> At Leningrad Unit One and at Chernobyl Units One and Two, the void coefficient started slightly negative, with about two hundred extra absorbers in the core.</span> <span class="s" data-t="275.9"> As absorbers were removed and the fuel burned, the void coefficient rose to about plus five beta, with only thirty to forty extra absorbers left.</span> <span class="s" data-t="286.77"> When the void coefficient reached about plus five beta, the commission says, the reactor became unstable and difficult to control.</span> <span class="s" data-t="295.77"> In nineteen seventy-six, to improve stability, it was decided to raise the fuel enrichment to two percent.</span> <span class="s" data-t="303.8"> Even so, as the fuel burned, the void coefficient again approached plus five beta.</span> <span class="s" data-t="310.27"> The commission says the fuel in Chernobyl Unit Four was at a similar burnup before the accident.</span></p>
+<p><span class="s" data-t="317.4">What did the design documents say?</span> <span class="s" data-t="319.97"> Here the two Soviet reports in the main source do not agree.</span> <span class="s" data-t="324.56"> The main report says the design documentation stated the void coefficient to be negative.</span> <span class="s" data-t="331.29"> The Soviet commission says a high positive value was originally foreseen in the design.</span> <span class="s" data-t="337.17"> On one point the commission is clear.</span> <span class="s" data-t="340.55"> The commission found no safety analysis of the void coefficient in the design documentation at all.</span> <span class="s" data-t="348.04"> The plants, the commission says, operated with the values found in practice, not with values established in the design.</span></p>
+<p><span class="s" data-t="356.3">The commission found one more calculation worth hearing.</span> <span class="s" data-t="360.48"> For the design basis accident, the designers calculated what happens as all the water in the core turns to steam.</span> <span class="s" data-t="368.44"> The designers’ curve showed reactivity first rising, to about plus two beta, and then falling and becoming negative as the core emptied.</span> <span class="s" data-t="378.0"> The reactor would shut itself down.</span> <span class="s" data-t="380.94"> That expected self shutdown is why, the commission says, the problem of shutting the reactor down after a coolant leak was not considered.</span> <span class="s" data-t="390.26"> But calculations in nineteen eighty, nineteen eighty-five and nineteen eighty-seven showed something different.</span> <span class="s" data-t="398.06"> Replacing the water with steam added about plus five beta.</span> <span class="s" data-t="402.48"> Not self shutdown.</span> <span class="s" data-t="405.0"> Runaway.</span></p>
+<p><span class="s" data-t="406.69">Now, a point in the reactor’s defense, though the sources do not agree on it.</span> <span class="s" data-t="412.26"> The main report says that, in spite of the positive void coefficient, the fast power coefficient remained negative under normal operating conditions.</span> <span class="s" data-t="422.89"> The Soviet design table gives a negative value at the normal working point.</span> <span class="s" data-t="428.31"> But the Soviet commission reports measurements that say otherwise.</span> <span class="s" data-t="432.84"> As the void coefficient rose toward plus five beta, the commission says, the fast power coefficient turned slightly positive, even above half power.</span></p>
+<p><span class="s" data-t="443.82">So where was the danger greatest?</span> <span class="s" data-t="446.5"> Here is the part of the story that surprises people.</span> <span class="s" data-t="450.44"> At low power.</span></p>
+<p><span class="s" data-t="452.35">The Soviet commission says plainly that all the measured data on these coefficients came from power levels above fifty percent of nominal.</span> <span class="s" data-t="461.22"> There were no calculations, and no experimental data, for the void coefficient below fifty percent.</span> <span class="s" data-t="468.62"> The commission concludes that the designers evidently did not expect any dangerous behavior at low power, and imposed no restrictions on operating there.</span> <span class="s" data-t="479.05"> The main report agrees.</span> <span class="s" data-t="481.94"> A ban on continuous operation below seven hundred thermal megawatts was claimed in nineteen eighty-six.</span> <span class="s" data-t="489.99"> The report says there should have been a ban, but there was none at the time.</span></p>
+<p><span class="s" data-t="494.81">Why is low power worse?</span> <span class="s" data-t="497.12"> Go back to the inlet water from chapter two.</span> <span class="s" data-t="500.96"> At low power, there is little feedwater returning from the turbines, so the water entering the core is close to boiling.</span> <span class="s" data-t="508.84"> The main report says that when the water comes in barely below boiling, boiling begins almost at the core inlet.</span> <span class="s" data-t="516.8"> And because of the void coefficient, reactivity becomes very sensitive to the inlet temperature.</span> <span class="s" data-t="523.69"> A small change at the bottom of the core makes a large change in steam, and so in reactivity.</span></p>
+<p><span class="s" data-t="530.8">There is more.</span> <span class="s" data-t="532.64"> A Soviet design institute study from nineteen eighty, quoted by the commission, lists what makes the reactor’s behavior worse.</span> <span class="s" data-t="541.69"> An increase in coolant flow through a channel impairs the reactor’s dynamic properties.</span> <span class="s" data-t="547.75"> A decrease in the reactivity margin, a measure of how much the control rods have in the core that we come to later in this chapter, shifts all the coefficients of reactivity in the positive direction, except the fuel temperature coefficient.</span> <span class="s" data-t="563.63"> And at low power, the power distribution can become very uneven, with local peaks more than ten times the average.</span></p>
+<p><span class="s" data-t="572.03">The main report puts the result in one line.</span> <span class="s" data-t="575.75"> Under the circumstances of the accident, the void coefficient increased so much that it overwhelmed the other parts of the power coefficient, and the power coefficient itself became positive.</span> <span class="s" data-t="588.18"> A rise in power made more power.</span></p>
+<p><span class="s" data-t="591.14">The Soviet commission puts the point more bluntly.</span> <span class="s" data-t="594.91"> No matter how paradoxical it may seem, low power levels proved to be the most dangerous ones, and the safety of the reactor at these levels had not been studied or analyzed in the design documentation.</span></p>
+<p><span class="s" data-t="608.41">Paradoxical, perhaps, to the RBMK’s designers.</span> <span class="s" data-t="612.67"> But low power was not unknown ground in reactor safety.</span> <span class="s" data-t="617.01"> The United States Nuclear Regulatory Commission studied what Chernobyl meant for American plants, in a report of nineteen eighty-nine.</span> <span class="s" data-t="626.22"> The report notes that low power is generally considered safer than full power.</span> <span class="s" data-t="631.63"> And yet the accidents that add reactivity, such as control rods withdrawn by mistake or a sudden increase in feedwater flow, are analyzed starting from zero power.</span> <span class="s" data-t="643.17"> Here is the danger being looked for.</span> <span class="s" data-t="645.97"> Rods come out while the power is low.</span> <span class="s" data-t="649.5"> The brake on the power is the fuel heating up, and the fuel heats only after the power has risen.</span> <span class="s" data-t="656.18"> So reactivity goes in with nothing yet pushing back.</span> <span class="s" data-t="660.42"> Later in this chapter, we will hear how long that brake takes.</span></p>
+<p><span class="s" data-t="665.35">In American reactors, the report says, those standard accidents do not feed themselves, because positive coefficients there are not significant.</span> <span class="s" data-t="675.53"> A scram ends every one of them.</span> <span class="s" data-t="678.28"> And where steam could add reactivity, the report says, the fuel heating would in most cases make up for the added reactivity.</span></p>
+<p><span class="s" data-t="686.91">The RBMK at low power lost both protections.</span> <span class="s" data-t="691.1"> The RBMK’s steam added reactivity, so once the power began to rise, the rise fed itself, with no rod needing to move.</span> <span class="s" data-t="700.43"> And the RBMK’s scram, as the next chapter shows, was slow, and could add reactivity before it took any away.</span> <span class="s" data-t="708.56"> Losing both protections left the fuel heating to fight alone.</span></p>
+<p><span class="s" data-t="713.56">Here a question is worth asking directly.</span> <span class="s" data-t="717.23"> If the power coefficient was most positive at low power, why did a rising power not carry the reactor out of danger?</span> <span class="s" data-t="725.32"> Once the power had climbed, it was no longer low.</span> <span class="s" data-t="729.11"> The fuel temperature effect, which is negative, should have taken over.</span></p>
+<p><span class="s" data-t="734.61">The answer is in what a core actually keeps.</span> <span class="s" data-t="738.36"> There is no stock of reactivity inside a reactor.</span> <span class="s" data-t="742.21"> Reactivity is a number calculated from the condition of the core.</span> <span class="s" data-t="747.21"> How much steam is in the channels.</span> <span class="s" data-t="750.13"> How hot the fuel is.</span> <span class="s" data-t="752.54"> Where the rods are.</span> <span class="s" data-t="754.34"> What builds up is the condition.</span> <span class="s" data-t="757.26"> Steam made while the power was low is still in the channels when the power is higher, and so is its effect on the neutrons.</span> <span class="s" data-t="765.9"> The fuel temperature effect has to cancel all of that effect, not only the steam being added at that moment.</span></p>
+<p><span class="s" data-t="773.56">And the fuel temperature effect grows slowly.</span> <span class="s" data-t="777.19"> Fuel temperature follows the energy the fuel has absorbed, not the power at that instant.</span> <span class="s" data-t="783.89"> The Soviet design table gives the fuel temperature coefficient as minus one point two times ten to the minus five, per degree.</span> <span class="s" data-t="793.01"> The American government’s analysts in nineteen eighty-six put beta at zero point zero zero four eight.</span> <span class="s" data-t="800.61"> Divide one by the other.</span> <span class="s" data-t="803.1"> To take away one beta of reactivity, the fuel must become about four hundred degrees hotter.</span></p>
+<p><span class="s" data-t="809.67">Heating the fuel four hundred degrees takes a great deal of energy.</span> <span class="s" data-t="814.92"> The American analysts give the fuel in the core as two hundred and fifteen metric tons of uranium dioxide.</span> <span class="s" data-t="822.82"> The International Atomic Energy Agency’s recommended data put the heat capacity of uranium dioxide at about three hundred and ten joules per kilogram per degree, at around seven hundred degrees Celsius.</span> <span class="s" data-t="836.91"> So four hundred degrees means about twenty-seven billion joules.</span> <span class="s" data-t="842.15"> At full rated power, that energy is about eight seconds of the reactor’s entire output.</span></p>
+<p><span class="s" data-t="849.0">Now add the speed.</span> <span class="s" data-t="851.31"> Past prompt critical, the power multiplies by a fixed factor in every short interval.</span> <span class="s" data-t="857.65"> When power grows that way, the energy already delivered at any moment is only about one interval’s worth of the present power.</span> <span class="s" data-t="866.38"> The fuel’s temperature always trails the power.</span> <span class="s" data-t="869.95"> For the fuel to absorb eight full power seconds of energy, the power must first climb far above full power.</span></p>
+<p><span class="s" data-t="877.26">And the damage does not wait for the average.</span> <span class="s" data-t="880.95"> The power was never even across the core.</span> <span class="s" data-t="884.32"> Calculations quoted by the Soviet commission give the most intense part of the core almost six times the average power density during the excursion.</span> <span class="s" data-t="894.6"> The commission cites Japanese experiments in which fuel begins to break apart at two hundred and twenty calories per gram.</span> <span class="s" data-t="903.26"> The hottest fuel crosses that line while the fuel on average is still far short of the temperature that would stop the rise.</span> <span class="s" data-t="911.23"> So the fuel temperature effect does arrive.</span> <span class="s" data-t="915.25"> The fuel temperature effect arrives too late, measured where the fuel is hottest.</span></p>
+<p><span class="s" data-t="921.24">Low power was also where the operators could see least.</span> <span class="s" data-t="925.48"> The reactor’s in core monitoring and local automatic control worked above about ten percent of nominal power.</span> <span class="s" data-t="932.95"> Below that, the operators relied on detectors outside the core, all at the core’s mid height.</span> <span class="s" data-t="939.97"> Those detectors could not show how power was distributed inside, from top to bottom.</span> <span class="s" data-t="946.11"> The commission’s word for controlling the reactor that way is blindly.</span></p>
+<p><span class="s" data-t="951.15">Now the number the operators were meant to watch.</span> <span class="s" data-t="954.56"> The operational reactivity margin.</span> <span class="s" data-t="958.04"> Whenever this series says the margin, the operational reactivity margin is what the series means.</span> <span class="s" data-t="964.99"> At any moment, many of the RBMK’s rods sit partly in the core, some a little way, some deep.</span> <span class="s" data-t="971.57"> Each one absorbs neutrons, and so puts negative reactivity into the core.</span> <span class="s" data-t="977.74"> In a steady reactor, the rods’ total exactly cancels the positive reactivity of everything else in the core.</span> <span class="s" data-t="985.57"> The margin is that total.</span> <span class="s" data-t="988.1"> A German reactor safety report puts the margin simply.</span> <span class="s" data-t="992.64"> The margin is the reactivity equivalent of all the control rods inserted into the core, completely or partially.</span> <span class="s" data-t="1000.46"> The main report defines the margin as the extra reactivity that would appear if all the control and safety rods were withdrawn.</span> <span class="s" data-t="1009.17"> The margin is counted in rods.</span> <span class="s" data-t="1012.23"> One rod’s worth is the reactivity that one standard rod controls over its full travel.</span> <span class="s" data-t="1018.49"> So a margin of thirty rods does not mean thirty rods in the core.</span> <span class="s" data-t="1023.63"> The Soviet commission gives an example.</span> <span class="s" data-t="1027.03"> A margin of about thirty rods could be about a hundred rods, each lowered one point four meters into the core.</span> <span class="s" data-t="1034.66"> The main report admits that the definition is not precise.</span> <span class="s" data-t="1039.02"> But the idea is plain.</span> <span class="s" data-t="1041.34"> The margin is how much absorber the rods have in the core.</span> <span class="s" data-t="1045.63"> A large margin means many rods partly in.</span> <span class="s" data-t="1049.29"> A small margin means nearly every rod pulled out to the top.</span></p>
+<p><span class="s" data-t="1053.87">The plant’s operating procedures set limits.</span> <span class="s" data-t="1057.51"> At full steady power, the margin should be twenty-six to thirty rods.</span> <span class="s" data-t="1062.93"> Below twenty-six, only with the chief engineer’s authorization.</span> <span class="s" data-t="1068.14"> At fifteen rods, the reactor should be shut down immediately.</span></p>
+<p><span class="s" data-t="1073.07">Here is the trap.</span> <span class="s" data-t="1075.29"> The operators understood the margin as a matter of control.</span> <span class="s" data-t="1079.82"> Enough rods in the core to keep the power distribution balanced.</span> <span class="s" data-t="1084.66"> The main report says the operators seemed not to know the margin’s other importance.</span> <span class="s" data-t="1090.44"> A small margin meant a larger positive void coefficient.</span> <span class="s" data-t="1094.94"> And, as we will hear in chapter four, a small margin could leave the rods in positions from which an emergency shutdown would first speed the reactor up.</span></p>
+<p><span class="s" data-t="1105.29">And the operators could not see the margin.</span> <span class="s" data-t="1108.81"> There was no instrument for the margin.</span> <span class="s" data-t="1111.89"> The computer that calculated the margin was about fifty meters from the control console, the main report says.</span> <span class="s" data-t="1119.7"> The calculation drew on about four thousand data points, and took about ten to fifteen minutes per cycle.</span> <span class="s" data-t="1127.28"> The Soviet commission gives other figures.</span> <span class="s" data-t="1130.58"> The commission says the computer’s basic cycle was five minutes, and that after the accident, the margin was to be recalculated every five minutes instead of every fifteen.</span> <span class="s" data-t="1142.23"> Either way, the answer was minutes old.</span> <span class="s" data-t="1145.73"> An operator who wanted the margin, the commission adds, either summed the rod positions by hand, or asked the computer and waited a few minutes.</span></p>
+<figure id="unseen">
+<h3>What the control room could see of the margin</h3>
+<div class="tw"><table><tr><th>What an operator needs</th><th>The margin, before the accident</th></tr>
+<tr><td>A display</td><td class="up">None. No instrument showed it</td></tr>
+<tr><td>A current value</td><td class="up">Minutes old: a computer cycle of 10 to 15 minutes, INSAG-7 says, or 5 minutes, the commission says</td></tr>
+<tr><td>Within reach</td><td class="up">The computer was about 50 meters from the console. Otherwise, add up the rods by hand</td></tr>
+<tr><td>An alarm</td><td class="up">None</td></tr>
+<tr><td>An automatic shutdown</td><td class="up">None</td></tr>
+<tr><td>Its meaning</td><td class="up">Taught as a matter of control, not of the emergency shutdown or of the void coefficient</td></tr>
+<tr><td>After the accident</td><td class="down">A display in the control room, and a minimum of 30 rods instead of 15</td></tr></table></div>
+<figcaption>INSAG-7, 2.5, p. 6, for the computer, its distance and its cycle; Annex I, 1-3.3, p. 38, for no alarm and no trip, and for the five-minute cycle; INSAG-7, 4.2, p. 14, for what the operators understood; Annex I, 1-3.12, p. 49, for the changes afterward.</figcaption>
+</figure>
+<p><span class="s" data-t="1155.47">The margin was not on an alarm.</span> <span class="s" data-t="1158.57"> The margin was not in the protection system.</span> <span class="s" data-t="1162.15"> The commission found that the design made no provision for a low margin to set off a warning or a trip.</span> <span class="s" data-t="1169.01"> The procedures did not list the margin among the important parameters.</span> <span class="s" data-t="1173.98"> And the main report says the margin was not conveniently available to the operator, nor incorporated into the protection system.</span> <span class="s" data-t="1182.87"> The main report’s judgment is that if there was no effective way in the control room to show the operators this parameter, they were ill served by the plant’s design.</span></p>
+<p><span class="s" data-t="1193.82">After the accident, the changes said the rest.</span> <span class="s" data-t="1197.73"> Additional absorbers.</span> <span class="s" data-t="1200.18"> A minimum margin of thirty rods instead of fifteen.</span> <span class="s" data-t="1204.57"> A margin display in the control room.</span> <span class="s" data-t="1207.91"> And a lower limit of seven hundred thermal megawatts for steady operation.</span></p>
+<p><span class="s" data-t="1212.9">So here is the void coefficient.</span> <span class="s" data-t="1216.37"> Steam took away an absorber, so steam added reactivity.</span> <span class="s" data-t="1221.25"> The void coefficient’s size grew as the fuel burned and the margin fell.</span> <span class="s" data-t="1226.55"> The void coefficient had been measured only above half power, and was strongest where nobody had looked, at low power, with the inlet water near boiling.</span> <span class="s" data-t="1236.62"> Steam made at low power stayed in the channels as the power rose, and the fuel could only fight that steam by heating, which lagged the power and arrived too late where the fuel was hottest.</span> <span class="s" data-t="1248.46"> And the margin that governed the void coefficient was minutes old, fifty meters away, and missing from every alarm.</span></p>
+<p><span class="s" data-t="1256.8">In the next chapter, the control rods.</span> <span class="s" data-t="1260.73"> The graphite displacers hanging below them, the water beneath, and how pressing the emergency button could add reactivity before it took any away.</span></p>
+</div></div>
+</main>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<ul class=docs><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7, The Chernobyl Accident: Updating of INSAG-1</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-7, 1992. Reprints the two Soviet reports of 1991: Annex I, by the commission to the State Committee for the Supervision of Safety in Industry and Nuclear Power, and Annex II, by a working group of Soviet experts.</li><li><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1, Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-1, 1986. The link opens the report’s record, where the PDF can be downloaded. Page 1 is the PDF’s page 13. INSAG-7 corrected parts of it.</li><li><a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf" target="_blank" rel="noopener">GRS-121, The Accident and the Safety of RBMK-Reactors</a>. Gesellschaft für Anlagen- und Reaktorsicherheit, 1996.</li><li><a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250, Report on the Accident at the Chernobyl Nuclear Power Station</a>. US Nuclear Regulatory Commission, 1987.</li><li><a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener">NUREG-1251, Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States, volume I</a>. US Nuclear Regulatory Commission, 1989. Page 2-2 opens at that page; other cited pages open the report, with the page named.</li><li><a href="https://www.osti.gov/servlets/purl/7037704" target="_blank" rel="noopener">DOE/NE-0076, Report of the US Department of Energy’s Team Analyses of the Chernobyl-4 Atomic Energy Station Accident Sequence</a>. US Department of Energy, 1986.</li><li><a href="https://www.gao.gov/assets/rced-86-213br.pdf" target="_blank" rel="noopener">GAO/RCED-86-213BR, Nuclear Safety: Comparison of DOE’s Hanford N-Reactor With the Chernobyl Reactor</a>. US General Accounting Office, 1986. Printed page N is page N + 2 of the PDF. GAO’s site may ask a browser to confirm before opening it.</li><li><a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">RBMK Reactors, Appendix to Nuclear Power Reactors</a>. World Nuclear Association, an industry body, updated 2026.</li><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/te_1496_web.pdf" target="_blank" rel="noopener">IAEA-TECDOC-1496, Thermophysical properties database of materials for light water reactors and heavy water reactors</a>. International Atomic Energy Agency, 2006.</li></ul>
+<details><summary>Every claim in the narration</summary><p>Source key: <b><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a></b> main text (printed pages; PDF page = printed + 10), <b>Annex I</b> (SCSSINP commission, 1991), <b>Annex II</b> (USSR experts' working group, 1991), all in <code>sources/insag7.txt</code>; <b><a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">WNA</a></b> RBMK appendix, <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors</a> (read 2026-12-17).</p>
+<div class="tw"><table><tr><th>#</th><th>Claim in the script</th><th>Source</th></tr><tr><td>1</td><td>Definitions: voids, void fraction, void coefficient (ratio of reactivity change to void change), may be positive or negative</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a></td></tr><tr><td>2</td><td>Power coefficient: total reactivity change from a power change, divided by the power change; positive or negative</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a></td></tr><tr><td>3</td><td>"The void coefficient of reactivity is the dominant component of the power coefficient of reactivity of RBMK type reactors"</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a> (verbatim)</td></tr><tr><td>4</td><td>Water a more effective absorber than steam; in the RBMK the absorbing properties of the cooling water are significant; steam → fewer absorbed → reactivity up</td><td><a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">WNA</a> ("water is both a more efficient coolant and a more effective neutron absorber than steam"; "the neutron absorbing properties of the cooling water are a significant factor in the operating characteristics")</td></tr><tr><td>5</td><td>In a PWR losing water loses moderation, power falls; in the RBMK graphite still moderates</td><td><a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">WNA</a> (contrast with Western reactors); chapter 2 sources for PWR water as moderator (GAO p. <a href="https://www.gao.gov/assets/rced-86-213br.pdf#page=13" target="_blank" rel="noopener">11</a>). "Mostly you lose an absorber" is the <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">WNA</a> mechanism restated.</td></tr><tr><td>6</td><td>Void coefficient depends on lattice pitch, rods inserted, additional absorbers, enrichment, burnup</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a></td></tr><tr><td>7</td><td>Post-accident calculations: −1.3×10⁻⁴ per % void (fresh load) to +(2.0–2.5)×10⁻⁴ (steady refuelling); total loss of coolant −2β (fresh) and +(4–5)β (steady refuelling); β the delayed neutron fraction</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a> (checked against the PDF page image, since the OCR text renders −2β as "-2/3")</td></tr><tr><td>8</td><td>Removal of fixed additional absorbers as fuel burned shifted void coefficient significantly positive and made it "crucially sensitive" to rod insertion</td><td>INSAG-7 §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a></td></tr><tr><td>9</td><td>Measurements: Leningrad 1 −0.22β (211 AA) to +5.1β (32 AA); Chernobyl 1 −0.16β (215 AA) to +4.9β (39 AA); Chernobyl 2 −0.38β (179 AA) to +5.3β (40 AA). Script: "slightly negative with about two hundred absorbers, rising to about plus five beta with only thirty to forty left"</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a></td></tr><tr><td>10</td><td>At about +5β the reactor became "unstable and difficult to control" (first azimuthal harmonic time fell to 3 min)</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a></td></tr><tr><td>11</td><td>1976 decision to go to 2% enrichment to improve stability; even so the void coefficient approached +5β with burnup; similar burnups at Chernobyl 4 before the accident</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a></td></tr><tr><td>12</td><td>Main report: design documentation stated the void coefficient negative</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a> (citing Annex II §II-3)</td></tr><tr><td>13</td><td>Commission: high positive value "originally foreseen in the design"</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=45" target="_blank" rel="noopener">35</a></td></tr><tr><td>14</td><td>No safety analysis of the void coefficient in the design documentation; plants operated with values obtained in practice</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=47" target="_blank" rel="noopener">37</a></td></tr><tr><td>15</td><td>Designers' DBA curve: reactivity rises to +2β, then falls and becomes negative, reactor shuts itself down; so shutdown after coolant leaks "not considered"; calculations of 1980, 1985, 1987 show +5β and runaway</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=47" target="_blank" rel="noopener">37</a></td></tr><tr><td>16</td><td>Fast power coefficient remained negative under normal operating conditions</td><td>INSAG-7 §2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a>; Annex II Table II-I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a> (−0.5×10⁻⁴ /MW at the working point)</td></tr><tr><td>17</td><td>All data on the coefficients were for power above 50% of nominal; no calculations or data below 50%; designers did not expect dangerous behaviour at low power and imposed no restrictions</td><td>Annex I §I-3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a></td></tr><tr><td>18</td><td><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a>'s claimed proscription below 700 MW(th) was based on incorrect information; there should have been one, but there was none</td><td>INSAG-7 §5.2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=28" target="_blank" rel="noopener">18</a></td></tr><tr><td>19</td><td>Low power → hotter inlet (little feedwater)</td><td>INSAG-7 §2.9, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=18" target="_blank" rel="noopener">8</a></td></tr><tr><td>20</td><td>Subcooling near zero → boiling almost at the core inlet; reactivity very sensitive to inlet temperature</td><td>INSAG-7 §2.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=17" target="_blank" rel="noopener">7</a></td></tr><tr><td>21</td><td>1980 study (Scientific Research and Design Institute for Power Technology): higher channel flow impairs dynamics; lower ORM shifts all coefficients positive except fuel temperature; at low power, power peaking factor above 10</td><td>Annex I §I-3.12, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=58" target="_blank" rel="noopener">48</a>–49</td></tr><tr><td>22</td><td>Under the circumstances of the accident the void coefficient overwhelmed the other components; the power coefficient became positive</td><td>INSAG-7 §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a></td></tr><tr><td>23</td><td>"No matter how paradoxical it may seem, low power levels proved to be the most dangerous ones and the safety of the reactor at these levels had not been studied or analysed in the design documentation"</td><td>Annex I §I-4.7.9, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=89" target="_blank" rel="noopener">79</a> (verbatim)</td></tr><tr><td>24</td><td>In-core distribution control 10–120% (total power 5–120%); local automatic control and protection above 10%; below that only ex-core detectors, all at the core mid-plane, unable to show axial distribution; operation "blindly"</td><td>INSAG-7 §2.4, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a>–5; Annex I §I-3.4, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=50" target="_blank" rel="noopener">40</a> ('blindly'). Script simplifies to "above about ten percent".</td></tr><tr><td>25</td><td>ORM definition: extra reactivity if all control and safety rods withdrawn, as a multiple of a standard rod</td><td>INSAG-7 §2.5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=16" target="_blank" rel="noopener">6</a>; §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a> ("equivalent" control rods)</td></tr><tr><td>26</td><td>Procedures: 26–30 rods at rated steady power; below 26 with Chief Engineer's authorization; at 15 shut down immediately</td><td>Annex II §II-1, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a>–106; Annex I §I-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=89" target="_blank" rel="noopener">79</a></td></tr><tr><td>27</td><td>Operators saw the ORM as for power distribution control; seemed unaware of its effect on void and power coefficients</td><td>INSAG-7 §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a></td></tr><tr><td>28</td><td>ORM determined EPS effectiveness (forward reference to chapter 4)</td><td>Annex I §I-3.4, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=49" target="_blank" rel="noopener">39</a>–40; §I-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=92" target="_blank" rel="noopener">82</a></td></tr><tr><td>29</td><td>Computer about 50 m from the console; about 4,000 input points; 10–15 min per cycle</td><td>INSAG-7 §2.5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=16" target="_blank" rel="noopener">6</a></td></tr><tr><td>30</td><td>Commission: SKALA basic cycle 5 min; after the accident ORM recalculated every 5 min "rather than every 15 min"</td><td>Annex I §I-4.3.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=66" target="_blank" rel="noopener">56</a> area; §I-3.12, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=59" target="_blank" rel="noopener">49</a>. <b>Sources differ</b> (10–15 vs 5 vs 15 min); stated in narration as "other figures".</td></tr><tr><td>31</td><td>No device to measure ORM; operator summed rod positions or asked the computer and waited a few minutes</td><td>Annex I §I-4.7.1, Notes, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=81" target="_blank" rel="noopener">71</a>–72</td></tr><tr><td>32</td><td>No alarm or trip on ORM in the design</td><td>Annex I §I-3.3, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=48" target="_blank" rel="noopener">38</a></td></tr><tr><td>33</td><td>ORM not among the important parameters in the procedures</td><td>Annex I §I-4.7.1, Notes, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=82" target="_blank" rel="noopener">72</a></td></tr><tr><td>34</td><td>ORM "not conveniently available to the operator, nor was it incorporated into the reactor's protection system"</td><td>INSAG-7 §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a> (verbatim)</td></tr><tr><td>35</td><td>If no effective facility in the control room, operators "ill served by the plant's design"</td><td>INSAG-7 §5.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=27" target="_blank" rel="noopener">17</a></td></tr><tr><td>36</td><td>After the accident: additional absorbers (30, later 80; Appendix says up to 90); minimum ORM 30 instead of 15; ORM numeric indication in the control room; lower limit 700 MW(th) for steady operation</td><td>Annex I §I-3.12, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=59" target="_blank" rel="noopener">49</a>; INSAG-7 Appendix, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=37" target="_blank" rel="noopener">27</a>–28</td></tr><tr><td>37</td><td>Reactivity is calculated from the core's condition (steam, fuel temperature, rods); the condition is what builds up</td><td>Series' own explanation of point kinetics with feedback; no source quoted. Added 2026-12-17.</td></tr><tr><td>38</td><td>Fuel temperature coefficient −1.2×10⁻⁵ per degree</td><td>INSAG-7 Annex II, Table II-I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a></td></tr><tr><td>39</td><td>β = 0.0048 (American analysts, 1986)</td><td><a href="https://www.osti.gov/servlets/purl/7037704" target="_blank" rel="noopener">DOE/NE-0076</a> Appendix F, PDF page 165 ("0.0048 and 0.77 milliseconds"); <a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250</a> gives the same</td></tr><tr><td>40</td><td>One β needs about 400 degrees</td><td>Arithmetic: 0.0048 / 1.2×10⁻⁵ = 400</td></tr><tr><td>41</td><td>215 metric tons of uranium dioxide in the core</td><td><a href="https://www.osti.gov/servlets/purl/7037704" target="_blank" rel="noopener">DOE/NE-0076</a> Table 3, PDF page 46</td></tr><tr><td>42</td><td>UO₂ heat capacity about 310 J/(kg·K) near 700 °C</td><td>IAEA-TECDOC-1496 (2006), p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/te_1496_web.pdf#page=32" target="_blank" rel="noopener">25</a>, eq. 2: 84.2 J/(mol·K) at 1000 K ÷ 0.27003 kg/mol = 312</td></tr><tr><td>43</td><td>About 27 billion joules; about 8 seconds of full output</td><td>Arithmetic: 215,000 × 310 × 400 = 2.7×10¹⁰ J; ÷ 3.2×10⁹ W (<a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> Annex II Table II-I) = 8.3 s</td></tr><tr><td>44</td><td>With exponential growth, energy delivered ≈ one e-folding interval × present power</td><td>Mathematics of the exponential (∫ P₀e^(t/τ) dt = τP); series' own explanation</td></tr><tr><td>45</td><td>Most intense part of the core almost six times the average power density during the excursion</td><td>INSAG-7 Annex I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=76" target="_blank" rel="noopener">66</a>: "the volumetric peaking factor was Kv = 5.8" (Ref. [28])</td></tr><tr><td>46</td><td>Fuel begins to break apart at 220 cal/g (Japanese experiments, cited by the commission)</td><td>INSAG-7 Annex I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=76" target="_blank" rel="noopener">66</a></td></tr></table></div>
+<h3>Left out for lack of a source</h3>
+<p>An explanation of what one beta of reactivity means physically (prompt criticality). No public source fetched; the script only names beta as the delayed neutron fraction and the report's unit, as <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> does.</p>
+<p>The ORM at the moment of the accident (6–8 rods by post-accident calculation, <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">Annex II</a> §II-2.5 and Annex I chronology) is held for episode 2, not used here.</p>
+<h3>Less than fully confident</h3>
+<p>Item 30: the sources disagree on the ORM computation cycle; narration says so.</p>
+<p>Item 5: "mostly you lose an absorber" is a plain-language restatement of <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors" target="_blank" rel="noopener">WNA</a>'s mechanism, not a quotation from <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> (which does not explain the mechanism).</p>
+<p>Revised 2026-12-17 after a fact-check: the fast power coefficient is now given as disputed. INSAG-7 p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a> and Annex II Table II-I give it negative at normal operation; Annex I p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a> reports measurements in which it rose from −4×10⁻⁴ to +0.6×10⁻⁴ β per MW(th) as the void coefficient rose to +5 β (valid above 50% power), at burnups similar to Unit 4's. "No safety analysis" attributed to the commission alone (Annex I p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=47" target="_blank" rel="noopener">37</a>). 1976: a decision to move to 2% enrichment (Annex I p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=46" target="_blank" rel="noopener">36</a>).</p>
+<h3>Revised 2026-12-18: the low-power reactivity accident class (three paragraphs after the commission's "paradoxical" quote)</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>US NRC 1989 report on Chernobyl's implications for US plants</td><td><a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener">NUREG-1251</a> Vol. 1, <i>Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States</i>, April 1989 (<code>sources/us/nureg-1251-vol1.txt</code>)</td></tr><tr><td>Low power generally considered safer than full power</td><td>NUREG-1251 §2.2, p. <a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener" title="Opens the document: go to page 2-9">2-9</a>: "low-power operation is generally considered to be a safer condition than high- or full-power operation"</td></tr><tr><td>Reactivity accidents (feedwater increase, control assembly withdrawals, ...) analyzed starting from zero power</td><td>NUREG-1251 §2.2.1(3), p. <a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener" title="Opens the document: go to page 2-10">2-10</a>: "Increase in feedwater flow, control assembly withdrawals, boron dilution, pressurized-water-reactor rod ejection, and boiling-water-reactor rod drop are all analyzed at zero power"</td></tr><tr><td>The brake is fuel heating, which follows the power</td><td>The series' own mechanism, quantified later in this chapter (items 41–46)</td></tr><tr><td>Standard events not self-feeding; every one ended by a scram</td><td>NUREG-1251 §2.1.1, p. <a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener" title="Opens the document: go to page 2-3">2-3</a>: "None of these standard events are significantly autocatalytic in nature (because positive coefficients are not significant) and control rod response is sufficiently rapid [except for ATWS analyses] so that all of these events are satisfactorily terminated by a scram"</td></tr><tr><td>Where steam could add reactivity, fuel heating would in most cases make up for it</td><td>NUREG-1251 §2.1.3, p. <a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener" title="Opens the document: go to page 2-8">2-8</a>, on the closest US analogy to Chernobyl: "In most cases, positive moderator void effects will be compensated by fuel heatup effects"</td></tr><tr><td>Slow scram that could first add reactivity</td><td>Chapter 4 (<a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> Annex I)</td></tr></table></div>
+<h3>Revised 2026-12-18: the margin defined more fully</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>ORM definition: extra reactivity if all control and safety rods withdrawn, as a multiple of the reactivity controlled by a standard rod</td><td>INSAG-7 §2.5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=16" target="_blank" rel="noopener">6</a></td></tr><tr><td>"The definition is not precise"</td><td>INSAG-7 §4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a></td></tr><tr><td>ORM of about 30 effective rods ≈ about 100 rods each lowered to the 1.4 m level</td><td>Annex I §I-3.4, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=49" target="_blank" rel="noopener">39</a> (research ref. [20])</td></tr><tr><td>"Margin below boiling" reworded as "barely below boiling" so that "margin" means only the ORM in this series</td><td>wording only</td></tr><tr><td>Margin as the negative reactivity the rods put in, cancelling the rest of the core in a steady reactor; GRS: "the reactivity equivalent of all control rods (completely or partially) inserted into the core"</td><td>GRS-121 (1996), p. <a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf#page=41" target="_blank" rel="noopener">28</a>, <code>sources/us/grs-121-eng.txt</code>; replaces "holds back" (2026-12-18, later the same day)</td></tr></table></div>
+<h3>Revised 2026-12-20: what the margin says about a shutdown</h3>
+<p>The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14-15</a> (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=27" target="_blank" rel="noopener">17</a>; Annex I, 1-3.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=53" target="_blank" rel="noopener">43</a> (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 5, "Which rods, not how many", and <code>ep1-ch05-sources.md</code>.</p>
+<p>Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.</p></details>
+<details open><summary>What the figures rest on</summary><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>The void coefficient’s range, −1.3 × 10⁻⁴ per percent of steam with fresh fuel to +2.0 to 2.5 × 10⁻⁴ in steady refueling, and the total for losing all the water, −2 beta and +4 to 5 beta: INSAG-7, 2.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=13" target="_blank" rel="noopener">3</a>. Why steam adds reactivity in the RBMK: the World Nuclear Association. The channel is an illustration.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-ch03-void-coefficient-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script>// Shared by every chapter page: charts, the drawing of the core, and the listening bar.
+// tools/page.py puts it inside each page. No libraries.
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const minus = s => String(s).replace(/(^|[\s>e+])-(?=\d)/g, "$1\u2212");  // a minus before a number, not a hyphen
+
+// value of a series at x, by straight line between its points
+function at(xs, ys, x) {
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs.at(-1)) return ys.at(-1);
+  let a = 0, b = xs.length - 1;
+  while (b - a > 1) { const m = (a + b) >> 1; if (xs[m] <= x) a = m; else b = m; }
+  return ys[a] + (ys[b] - ys[a]) * (x - xs[a]) / (xs[b] - xs[a] || 1);
+}
+
+const tip = document.body.appendChild(Object.assign(document.createElement("div"), {className: "tip", hidden: true}));
+function showTip(html, e) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, e.clientX + 14)) + "px";
+  tip.style.top = Math.max(8, e.clientY - r.height - 14) + "px";
+}
+
+// A line chart drawn at its real width. o: {x:[lo,hi], y:[lo,hi], xt:[[x,label]], yt:[values], h, series, band, dots,
+// refs:[{y,label}], title, fx, fy, cursor, pick(x)}; a series is {name, c, xs, ys, dash, label:[x,dy,anchor]}
+function chart(svg, get) {
+  let o, X, W;
+  const draw = () => {
+    o = get(); W = svg.clientWidth; if (!W) return;
+    const H = o.h, l = o.left ?? 40, r = o.right ?? 8, t = o.top ?? 24, b = o.bottom ?? 24;
+    X = x => l + (x - o.x[0]) / (o.x[1] - o.x[0]) * (W - l - r);
+    const Y = y => t + (o.y[1] - y) / (o.y[1] - o.y[0]) * (H - t - b);
+    const inX = x => x >= o.x[0] - 1e-9 && x <= o.x[1] + 1e-9;
+    const path = (xs, ys) => {
+      const p = []; if (xs[0] < o.x[0]) p.push([o.x[0], at(xs, ys, o.x[0])]);
+      xs.forEach((x, i) => inX(x) && p.push([x, ys[i]]));
+      if (xs.at(-1) > o.x[1]) p.push([o.x[1], at(xs, ys, o.x[1])]);
+      return p.map(([x, y], i) => (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], y))).toFixed(1)).join("");
+    };
+    let s = "";
+    for (const v of o.yt) s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end">${minus((o.fy || String)(v))}</text>`;
+    if (b > 10) for (const [x, n] of o.xt) if (inX(x)) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${H - b}" y2="${H - b + 5}" stroke="var(--muted)"/><text x="${X(x)}" y="${H - b + 18}" text-anchor="middle">${n}</text>`;
+    for (const z of o.spans || []) { const a = Math.max(o.x[0], z.x[0]), c = Math.min(o.x[1], z.x[1]); if (c > a) s += `<rect x="${X(a)}" y="${t}" width="${X(c) - X(a)}" height="${H - t - b}" fill="var(--wash)"/>` + (z.label && X(c) - X(a) > 90 ? `<text x="${(X(a) + X(c)) / 2}" y="${t + 14}" text-anchor="middle">${z.label}</text>` : ""); }
+    if (o.band) {
+      const k = o.band.filter(d => inX(d[0]));
+      s += `<path d="${k.map((d, i) => (i ? "L" : "M") + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], d[3]))).toFixed(1)).join("")}${k.slice().reverse().map(d => "L" + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], d[1])).toFixed(1)).join("")}Z" fill="${o.bandc || "var(--steam)"}" opacity=".16"/>`;
+    }
+    for (const f of o.refs || []) s += `<line x1="${l}" x2="${W - r}" y1="${Y(f.y)}" y2="${Y(f.y)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${f.x != null ? X(f.x) : f.left ? l + 5 : W - r}" y="${Y(f.y) + (f.dy || -6)}" text-anchor="${f.left || f.x != null ? "start" : "end"}">${f.label}</text>`;
+    for (const q of o.series) {
+      s += `<path d="${path(q.xs, q.ys)}" fill="none" stroke="${q.c}" stroke-width="${q.w || 2.2}" stroke-linejoin="round" stroke-linecap="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ""}/>`;
+      if (q.label && inX(q.label[0])) s += `<text class="strong" x="${X(q.label[0])}" y="${Y(at(q.xs, q.ys, q.label[0])) + q.label[1]}" text-anchor="${q.label[2] || "start"}">${q.name}</text>`;
+    }
+    for (const d of o.dots || []) if (inX(d.x)) {
+      if (d.lo !== d.hi) s += `<line x1="${X(d.x)}" x2="${X(d.x)}" y1="${Y(d.lo)}" y2="${Y(d.hi)}" stroke="var(--alarm)" stroke-width="5" stroke-linecap="round"/>`;
+      else s += `<circle cx="${X(d.x)}" cy="${Y(d.lo)}" r="5" fill="var(--alarm)" stroke="var(--bg)" stroke-width="2"/>`;
+      if (d.label) s += `<text class="strong" x="${X(d.x) + (d.dx ?? 9)}" y="${Y(d.lo) + (d.dy ?? 4)}" text-anchor="${d.a || "start"}">${d.label}</text>`;
+    }
+    if (o.title) s += `<text class="strong" x="0" y="13">${o.title}</text>`;
+    if (o.value) s += `<text class="strong" x="${W - r}" y="13" text-anchor="end">${o.value}</text>`;
+    if (o.cursor != null && inX(o.cursor)) {
+      s += `<line x1="${X(o.cursor)}" x2="${X(o.cursor)}" y1="${t - 3}" y2="${H - b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      for (const q of o.series) if (!q.dash && o.cursor <= q.xs.at(-1) + 1e-6) s += `<circle cx="${X(o.cursor)}" cy="${Y(at(q.xs, q.ys, o.cursor))}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`;
+    }
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+    svg._x = e => { const q = svg.getBoundingClientRect(); return Math.max(o.x[0], Math.min(o.x[1], o.x[0] + (e.clientX - q.left - l) / (W - l - r) * (o.x[1] - o.x[0]))); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  const move = e => {
+    if (!svg._x) return; const x = svg._x(e);
+    if (o.pick && (e.buttons || e.type === "pointerdown")) { o.pick(x); tip.hidden = true; return; }
+    showTip(`<b>${o.fx(x)}</b>` + o.series.map(q => x < q.xs[0] - .05 || x > q.xs.at(-1) + .05 ? "" : `<br><i style="background:${q.c}"></i>${q.name}: ${minus((q.f || o.fv || (v => v.toFixed(1)))(at(q.xs, q.ys, x)))}`).join("")
+      + (o.refs || []).map(f => `<br>${f.label}`).join(""), e);
+  };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+  if (get().pick) svg.style.cssText = "cursor:ew-resize;touch-action:pan-y";
+  return draw;
+}
+
+// Horizontal bars about zero, with a range. rows: [{name, c, v:[lo, mid, hi]}]
+function bars(svg, rows, [lo, hi], ticks, o = {f: 0, unit: "rods", of: "90% of runs", sign: "+"}) {
+  const draw = () => {
+    const W = svg.clientWidth, l = 78, r = 12, rh = 38, H = rows.length * rh + 26, X = v => l + (v - lo) / (hi - lo) * (W - l - r);
+    let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? (o.sign ?? "") + v.toLocaleString("en") : minus(v)}</text>`).join("");
+    if (o.ref) s += `<line x1="${X(o.ref.x)}" x2="${X(o.ref.x)}" y1="0" y2="${H - 24}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="strong" x="${X(o.ref.x)}" y="-8" text-anchor="middle">${o.ref.label}</text>`;
+    rows.forEach((q, i) => {
+      const y = i * rh + 9, [a, m, b] = q.v, x0 = X(Math.min(0, m));
+      s += `<text class="strong" x="0" y="${y + 14}">${q.name}</text><rect x="${x0}" y="${y}" width="${Math.abs(X(m) - X(0))}" height="20" rx="3" fill="${q.c}"/><line x1="${X(a)}" x2="${X(b)}" y1="${y + 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="1.5"/>`
+        + [a, b].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${y + 5}" y2="${y + 15}" stroke="var(--ink)" stroke-width="1.5"/>`).join("")
+        + `<text class="strong" x="${m < 0 ? X(0) + 7 : X(0) - 7}" y="${y + 14}" text-anchor="${m < 0 ? "start" : "end"}">${m > 0 ? o.sign ?? "" : ""}${minus(m.toFixed(o.f))}</text>`;
+    });
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  svg.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - svg.getBoundingClientRect().top) / 38), q = rows[i]; if (q) showTip(`<b>${q.name}</b><br>${minus(q.v[1].toFixed(1))} ${o.unit}<br>${o.of}: ${minus(q.v[0].toFixed(1))} to ${minus(q.v[2].toFixed(1))}`, e); else tip.hidden = true; });
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+}
+
+// Listening: the sentence being spoken is marked, a click on a sentence plays from it, and the voice can stop at each figure.
+// onCue(paragraph) runs when the voice or the reader reaches a paragraph that has a moment attached (data-cue).
+function listen(total, onCue) {
+  const a = $("audio"), S = $$(".s"), T = S.map(s => +s.dataset.t), play = $("#play"), pos = $("#pos"), sec = $("#sec"), stop = $("#stopfig");
+  const heads = $$("[data-h]"), mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  let cur = -1, wait = null;
+  try { stop.checked = localStorage.hcfStop !== "0"; } catch {}
+  stop.onchange = () => { try { localStorage.hcfStop = stop.checked ? "1" : "0"; } catch {} };
+  a.addEventListener("error", () => { $(".bar .in").innerHTML = '<p class="none" style="margin:0">The recording can\u2019t be played here. If its file is missing, tools/render.sh rebuilds it. The text and figures work without it.</p>'; document.body.dataset.silent = 1; }, true);
+  const idx = t => { let i = T.length - 1; while (i > 0 && T[i] > t + .05) i--; return i; };
+  const label = t => { const h = heads.filter(h => +h.dataset.h <= t + .05).at(-1); sec.innerHTML = `${h ? esc(h.textContent) : "Opening"} <span>${mmss(t)} of ${mmss(total)}</span>`; };
+  const seek = (t, go) => { a.currentTime = t + .01; cur = -1; tick(); if (go) a.play().catch(() => {}); };
+  function tick() {
+    const t = a.currentTime, i = idx(t); pos.value = t; label(t);
+    if (i === cur) return;
+    const was = cur; cur = i;
+    S.forEach((s, k) => s.classList.toggle("on", k === i && (t > 0 || !a.paused)));
+    const p = S[i].closest("p,h2"), before = was >= 0 && S[was].closest("p,h2");
+    if (!a.paused && before && before !== p && i === was + 1 && stop.checked) {
+      const f = before.nextElementSibling;
+      if (f && f.matches("figure")) { a.pause(); cur = was; wait = T[i]; a.currentTime = T[i] - .2; f.scrollIntoView({behavior: "smooth", block: "center"}); f.classList.remove("hit"); void f.offsetWidth; f.classList.add("hit"); sec.innerHTML = "Stopped at a figure. <span>Press Play to go on.</span>"; return; }
+    }
+    if (!a.paused && before !== p) { const r = p.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 100) p.scrollIntoView({behavior: "smooth", block: "center"}); }
+    if (p.dataset.cue) onCue(p);
+  }
+  a.addEventListener("timeupdate", () => { if (wait == null) tick(); });
+  a.addEventListener("play", () => { if (wait != null) { const w = wait; wait = null; a.currentTime = w + .01; cur = -1; } play.textContent = "Pause"; });
+  a.addEventListener("pause", () => play.textContent = "Play");
+  play.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause();
+  $("#back").onclick = () => { wait = null; seek(Math.max(0, a.currentTime - 15)); };
+  pos.max = total; pos.oninput = () => { wait = null; seek(+pos.value); };
+  S.forEach((s, i) => s.addEventListener("click", () => { if (document.body.dataset.silent || String(getSelection())) return; wait = null; seek(T[i], true); }));
+  label(0);
+  // reading without listening: the paragraph nearest the middle of the window sets the moment
+  const cues = $$("p[data-cue]"); let last = null, q = 0;
+  addEventListener("scroll", () => { if (!a.paused || q) return; q = requestAnimationFrame(() => { q = 0; const mid = innerHeight * .48; let best = null, d = 1e9;
+    for (const p of cues) { const r = p.getBoundingClientRect(), e = Math.abs((r.top + r.bottom) / 2 - mid); if (e < d) { d = e; best = p; } }
+    if (best && best !== last && d < innerHeight * .4) { last = best; onCue(best); } }); }, {passive: true});
+}
+
+// Shared: the control rods, drawn and moving. Used by chapters 5, 8, 9 and 12; meant for 4 and 11 too.
+// Geometry: INSAG-7, 2.2, p. 4 and Fig. 1: core 7 m; fully withdrawn, a rod leaves 1.25 m of water, a 4.5 m graphite
+// displacer and 1.25 m of water in the core. Speed 0.4 m/s: Annex II, p. 103.
+
+// INSAG-7 Annex II, Fig. II-6, p. 119: insertion of each of the 211 rods at 01:22:30, cm, row by row. A check: 211 entries.
+const DEPTHS = [[0,0,0,0],[0,0,86,0,20,0,0],[0,0,240,0,0,0,0,0],[0,0,0,110,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,30,0,140,0,0,0,0,0],[0,0,0,0,0,0,120,0,0,0],
+ [0,70,160,0,0,160,30,0],[0,0,120,0,0,100,0,30,0,20,140,0],[0,0,0,0,0,20,0,80,120,0,190],[0,0,0,0,20,0,0,0,140,0,0,180],[0,0,140,20,0,20,140,0,0],[0,0,0,0,0,0,90,0,0,0,0,0],
+ [180,0,0,0,0,20,20,0,100,170,0],[20,120,0,0,20,260,0,0,40,0,20,0],[0,0,160,0,0,160,0,0],[0,0,0,0,0,0,0,0,30,0,0],[0,20,0,0,0,140,0,0,0,0,0],[0,0,0,0,0,0,0,80,0,0],
+ [0,0,0,20,0,0,0],[0,0,0,0,0,30,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0]].flat();
+if (DEPTHS.length !== 211) throw new Error("Fig. II-6 should have 211 rods");
+// Annex II, Fig. II-9, p. 122, read by eye: neutron flux (relative) by distance from the core top, cm, at 0, 4, 6 and 7 s
+const FLUX = [[0, [0,15,37,88,130,172,210,257,310,350,400,440,493,545,590,625,665,685,700], [.45,.62,.8,1.18,1.38,1.47,1.43,1.26,1.07,.97,.92,.91,.95,.96,.9,.8,.58,.4,.28]],
+ [4, [0,50,160,270,335,385,430,473,518,550,575,600,618,648,670,700], [.05,.08,.16,.36,.63,.96,1.42,1.79,2.14,2.38,2.49,2.42,2.28,1.89,1.42,.8]],
+ [6, [0,60,120,185,245,307,358,400,430,470,512,545,576,600,625,648,667,700], [.01,.02,.06,.11,.18,.34,.68,1.1,1.43,1.9,2.24,2.5,2.67,2.6,2.45,2.18,1.79,.95]],
+ [7, [0,65,160,235,293,353,400,430,470,495,540,583,610,635,655,666,680,700], [.02,.04,.05,.1,.2,.53,1.06,1.45,1.95,2.17,2.57,2.81,2.72,2.54,2.25,2.13,1.65,1]]];
+// Annex II, Fig. II-11, p. 124 (Model 1), read by eye: reactivity in beta, and power as a multiple of full power
+const RHO = [[0,.55,1,2,2.37,2.77,3.5,4.55,5.2,5.55,6.6,7.1], [0,-.14,-.12,.09,.3,.52,.72,.89,.88,.9,.98,1]];
+// The first second can't be read closely from the figure; the small dip is the one the plant's recorder showed (Annex I, p. 66).
+const POW = [[0,1,1.6,2.7,3.65,4.6,5.5,6.05,6.55,6.7,6.83,7], [.0625,.055,.07,.17,.29,.49,.8,1.23,1.78,2.22,2.9,3.54]];
+const flux = (cm, t) => { let i = 0; while (i < FLUX.length - 2 && t > FLUX[i + 1][0]) i++; const [a, b] = [FLUX[i], FLUX[i + 1]], f = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return at(a[1], a[2], cm) * (1 - f) + at(b[1], b[2], cm) * f; };
+
+// The core from the side: 35 columns, each six of the 211 rods. Two published states fix it: about 100 rods at 1.4 m for a margin
+// of 30 (Annex I, p. 39), and Fig. II-6 for a margin of about 7. Between and beyond them the drawing interpolates.
+// The rightmost column is last in the order, so it stays fully withdrawn and the labels beside it point at what they name.
+const COLS = 35, colOrder = [...[...Array(COLS - 1).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1), COLS - 1];
+const recorded = (() => { const s = DEPTHS.slice().sort((a, b) => b - a), o = []; for (let i = 0; i < 48; i += 6) o.push(s.slice(i, i + 6).reduce((a, b) => a + b) / 600); return o; })();  // meters
+const partway = m => Math.max(0, m >= 7 ? 47 + (m - 7) * (103 - 47) / 24 : 47 * m / 7);   // rods at least partly inserted
+function depths(m) { const n = partway(m) / 6, d = Array(COLS).fill(0); colOrder.forEach((c, j) => { const k = Math.max(0, Math.min(1, n - j + (m >= 7 ? 1 / 6 : 0))); d[c] = (j < 8 ? recorded[j] : 1.4) * k; }); return d; }
+
+// A drawing that can be redrawn many times a second. o.labels: name the parts at the side when there's room.
+function rodView(svg, o = {}) {
+  const N = "http://www.w3.org/2000/svg", make = (n, a, p = svg) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+  let parts = null, last = null;
+  function build() {
+    const W = svg.clientWidth || 420, H = typeof o.h === "function" ? o.h(W) : o.h ?? 150, gut = o.labels && W > 720 ? 206 : 0, cw = W - gut, top = Math.round(H * .13), k = (H - top) / 7, w = cw / COLS, pad = w * .17;
+    svg.textContent = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--d-core)"});
+    const haze = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--xenon)", opacity: 0});
+    const cols = Array.from({length: COLS}, (_, i) => ["water", "gr", "low", "rod"].map(c => make("rect", {x: i * w + pad, width: w - 2 * pad, y: 0, height: 0, fill: `var(--d-${c})`})));
+    // after the button: heat where the calculated flux peaks, and steam in the gaps between the rods, which stand for the fuel channels
+    const gid = "heat" + (rodView.n = (rodView.n ?? 0) + 1), def = make("linearGradient", {id: gid, x1: 0, x2: 0, y1: 0, y2: 1}, make("defs", {}));
+    for (const [o2, a] of [[0, 0], [.45, 0], [.62, .45], [.82, 1], [1, .75]]) make("stop", {offset: o2, style: `stop-color:var(--d-heat);stop-opacity:${a}`}, def);
+    const heat = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: `url(#${gid})`, opacity: 0});
+    const steam = o.labels ? Array.from({length: 190}, (_, i) => { const z = 1 - .55 * ((i * .7548777) % 1) ** 1.3, c = i % (COLS - 1); return make("circle", {cx: (c + 1) * w + ((i * .5698403) % 1 - .5) * w * .2, cy: top + z * 7 * k - 3, r: Math.max(1, w * (.07 + .09 * ((i * .618034) % 1))), fill: "#fff", class: "bub", opacity: 0}); }) : [];
+    make("line", {x1: 0, x2: cw, y1: top, y2: top, stroke: "var(--ink)", "stroke-width": 1.5});
+    const tags = []; if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
+      const yy = y ? top + y * k : top * .45, g = make("g", {}); tags.push(g); make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"}, g);
+      const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}, g); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}, g); u.textContent = b; }
+    }
+    parts = {top, k, cols, haze, heat, steam, tags}; if (last) set(...last);
+  }
+  function set(d, x = {}) {
+    last = [d, x]; if (!parts) return; const {top, k, cols} = parts;
+    const put = (e, a, b) => { a = Math.max(a, -top / k); b = Math.min(b, 7); e.setAttribute("y", top + a * k); e.setAttribute("height", Math.max(0, (b - a) * k)); };
+    cols.forEach(([w, g, l, r], i) => { const v = d[i]; put(r, -2, v); put(w, Math.max(0, v), v + 1.25); put(g, v + 1.25, v + 5.75); put(l, v + 5.75, 7); });
+    // the labels of the moving parts move with a rod that began fully withdrawn; the last one says what is at the bottom now
+    const z = x.down ?? 0, g = parts.tags; if (g.length) { for (const i of [1, 2]) g[i].setAttribute("transform", `translate(0 ${Math.min(z, i === 1 ? 2.8 : 1.6) * k})`);
+      const [a, b] = z >= 1.25 ? ["The power peaks here", "where the water was"] : ["Water below the displacer", z > 0 ? "being pushed out" : "pushed out by a shutdown"], t = g[3].querySelectorAll("text"); t[0].textContent = a; t[1].textContent = b; }
+    parts.haze.setAttribute("opacity", x.haze ?? 0); parts.heat.setAttribute("opacity", x.heat ?? 0); parts.steam.forEach((b, i) => b.setAttribute("opacity", i < (x.steam ?? 0) * parts.steam.length ? .9 : 0));
+  }
+  svg.setAttribute("role", "img"); new ResizeObserver(build).observe(svg); build();
+  return {set, label: s => svg.setAttribute("aria-label", s)};
+}
+const views = new WeakMap();
+function core(svg, m, H = 150) {   // a still of the core at a margin
+  if (!views.has(svg)) views.set(svg, rodView(svg, {h: H}));
+  const v = views.get(svg), n = Math.round(partway(m)); v.set(depths(m)); v.label(`Schematic of the core from the side at a margin of ${Math.round(m)} rods: about ${n} of 211 rods are at least partly inserted, and the rest are fully withdrawn, with water below their graphite`);
+}
+
+// Play, pause and scrub. el gets a button and a slider; draw(s) paints second s of the film. With auto, it plays once when
+// first seen, unless the reader prefers reduced motion; then it stands at o.still. o.stops are the moments where the film's
+// text moves to a new segment: playing, the film holds there for as long as o.read() takes to read, at about 200 words a
+// minute (Doug, 2026-12-20: "pause to permit reading of a segment's text before moving on").
+function film(el, o) {
+  el.innerHTML = `<button class="btn" type="button">Play</button><input type="range" min="0" max="${o.length}" step="0.01" value="0" aria-label="${o.name}">`;
+  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false, hold = 0;
+  const stops = (o.stops ?? []).slice().sort((a, b) => a - b), words = () => String(o.read?.() ?? "").split(/\s+/).filter(Boolean).length;
+  const wait = now => { hold = now + 1000 * Math.min(14, Math.max(2.5, words() / 3.3)); el.dataset.reading = "yes"; };
+  const show = v => { s = Math.max(0, Math.min(o.length, v)); r.value = s; r.setAttribute("aria-valuetext", o.say?.(s) ?? s.toFixed(1)); o.draw(s); };
+  const step = now => { if (!on) return;
+    if (hold) { if (now < hold) { requestAnimationFrame(step); return; } hold = 0; el.dataset.reading = "no"; t0 = now; }
+    const dt = Math.min(.1, (now - t0) / 1000), next = s + dt * (o.rate ?? 1), at = stops.find(x => x > s + 1e-9 && x <= next); t0 = now;
+    if (at != null) { show(at); wait(now); requestAnimationFrame(step); return; }
+    show(next); if (s >= o.length) stop(); else requestAnimationFrame(step); };
+  const stop = () => { on = false; hold = 0; el.dataset.reading = "no"; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
+  const play = () => { if (s >= o.length) show(0); on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); if (stops.some(x => Math.abs(x - s) < 1e-6)) wait(t0); requestAnimationFrame(step); };
+  b.onclick = () => on ? stop() : play(); r.oninput = () => { stop(); show(+r.value); };
+  show(calm && o.still != null ? o.still : 0); stop();
+  if (o.auto && !calm) new IntersectionObserver((e, w) => { if (e.some(x => x.isIntersecting)) { w.disconnect(); setTimeout(() => { if (s === 0 && !on) play(); }, 900); } }, {threshold: .35}).observe(o.watch ?? el);
+  // out of sight, a film waits
+  new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
+  return {show, play, stop, stops};
+}</script>
+<script>{
+// the opening film: steam fills one channel; the reactivity it adds, fresh fuel and steady refueling
+const SAY = [[0, "No steam", "A fuel channel full of water. Graphite slows the neutrons; the water carries the heat, and absorbs some neutrons."],
+  [15, "Steam forms", "As water turns to steam, fewer neutrons are absorbed in the channel. In a core settled into steady refueling, that adds reactivity: the chain reaction speeds up."],
+  [50, "Half steam", "With fresh fuel and its extra absorbers, the same steam takes a little reactivity away. The difference is what the core holds, not the steam."],
+  [100, "All steam", "All the water turned to steam: about −2 beta with fresh fuel, but +4 to +5 beta in steady refueling. One beta is enough for the power to run away faster than any rod."]];
+const L = 100, ch = $("#hchan"), bub = Array.from({length: 160}, (_, i) => ({x: (i * .618034) % 1, z: (i * .7548777) % 1, s: (i * .5698403) % 1})); let v = 0;
+const drawChan = () => { const W = ch.clientWidth || 300, H = 280, w = Math.min(90, W * .35), x0 = (W - w) / 2;
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--d-gr)" rx="4"/><rect x="${x0}" y="6" width="${w}" height="${H - 12}" fill="var(--d-low)" opacity=".75"/>`;
+  for (const b of bub) if (b.s < v / 100) s += `<circle cx="${x0 + 6 + b.x * (w - 12)}" cy="${12 + b.z * (H - 24)}" r="${3 + 4 * b.s}" fill="#f2f4f4" stroke="var(--muted)"/>`;
+  s += `<text x="8" y="20" style="fill:#fff">graphite</text><text x="${W / 2}" y="${H - 14}" text-anchor="middle" style="fill:#06263a;font-weight:600">${Math.round(v)}% steam</text>`;
+  ch.setAttribute("viewBox", `0 0 ${W} ${H}`); ch.setAttribute("height", H); ch.setAttribute("role", "img"); ch.setAttribute("aria-label", `A fuel channel in the graphite, ${Math.round(v)} percent steam`); ch.innerHTML = s; };
+new ResizeObserver(drawChan).observe(ch);
+const RF = x => 4.5 * x / 100, FR = x => -2 * x / 100;
+const pl = chart($("#hvoid"), () => ({x: [0, 100], xt: [0, 25, 50, 75, 100].map(q => [q, q + "%"]), y: [-3, 5.5], yt: [-2, 0, 2, 4], h: 280, title: "Reactivity the steam adds, beta", cursor: v, pick: q => hf.show(q), fx: q => Math.round(q) + "% steam", fv: q => (q > 0 ? "+" : "") + q.toFixed(1) + " beta",
+  refs: [{y: 1, label: "1 beta", left: true}], band: [[0, 0, 0, 0], [100, 4, 0, 5]], bandc: "var(--alarm)",
+  series: [{name: "Steady refueling", c: "var(--alarm)", xs: [0, 100], ys: [0, 4.5], label: [55, -10]}, {name: "Fresh fuel", c: "var(--steam)", xs: [0, 100], ys: [0, -2], label: [55, 20]}]}));
+const hf = film($("#hfilm"), {name: "Steam in the channels", length: L, rate: 9, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent, auto: true, still: L, watch: $("#hvoid"), say: q => Math.round(q) + "% steam", draw: q => { v = q; drawChan(); pl();
+  const s = SAY.filter(a => a[0] <= q).at(-1); $("#hsay").innerHTML = `<b>${s[1]}</b>${s[2]}`;
+  $("#gV").textContent = Math.round(q) + "%"; $("#gR").textContent = "+" + RF(q).toFixed(1) + " beta"; $("#gF").textContent = (FR(q) < 0 ? "−" : "") + Math.abs(FR(q)).toFixed(1) + " beta";
+  $("#gVb").style.setProperty("--v", q / 100); $("#gRb").style.setProperty("--v", RF(q) / 5); $("#gFb").style.setProperty("--v", -FR(q) / 5); }});
+listen(1269.65, () => {});
+}</script>
+</body></html>

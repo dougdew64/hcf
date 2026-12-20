@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test"; import fs from "node:fs";
 const url = n => new URL(`../pages/${n}.html`, import.meta.url).href;
-const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, RODS, LOWP, STORY, DAY, SHUT];
+const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", HEAT = "ep1-ch02-how-it-makes-heat", VOID = "ep1-ch03-void-coefficient", ROD = "ep1-ch04-control-rods", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, HEAT, VOID, ROD, RODS, LOWP, STORY, DAY, SHUT];
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
 const open = async (page, name, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(url(name)); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
@@ -66,7 +66,7 @@ test("the rods' film passes through the recorded rod positions", async ({page}) 
 });
 test("every page begins with its picture, before any text, and the night repeats chapter 5's film", async ({page}) => {
   const first = []; for (const n of PAGES) { await open(page, n); expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.id)).toBe("hero"); await expect(page.locator("#hero svg, #hero table").first()).toBeVisible(); first.push(await page.evaluate(() => document.querySelector("#hero svg")?.id ?? "")); }
-  expect(first).toEqual(["hpow", undefined, "hcore", "upow", "hday", "hcore", "hcore"].map(x => x ?? ""));
+  expect(first).toEqual(["hpow", undefined, "hloop", "hchan", "hrod", "hcore", "upow", "hday", "hcore", "hcore"].map(x => x ?? ""));
 });
 test("the channel follows its clock", async ({page}) => {
   const errors = await open(page, RODS); await page.locator("#channel").scrollIntoViewIfNeeded();
@@ -160,7 +160,7 @@ test("no row of chapter links at the top, and every link inside the site leads s
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
-  for (const [n, want] of [[INTRO, 0], [WHY, 1], [RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
+  for (const [n, want] of [[INTRO, 0], [WHY, 1], [HEAT, 1], [VOID, 1], [ROD, 0], [RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
 test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
   for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
@@ -212,4 +212,9 @@ test("a film holds at each new segment long enough to read the segment's text, t
   const v1 = await page.locator("#hfilm input").inputValue(); await page.waitForTimeout(1500); expect(await page.locator("#hfilm input").inputValue()).toBe(v1);
   await expect(page.locator("#hfilm")).toHaveAttribute("data-reading", "no", {timeout: 15000}); await page.waitForTimeout(400);
   expect(+(await page.locator("#hfilm input").inputValue())).toBeGreaterThan(+v1); expect(errors).toEqual([]);
+});
+test("chapters 2, 3 and 4 open with their films: the water's circuit, steam in two cores, and one rod's stroke", async ({page}) => {
+  let errors = await open(page, HEAT); await scrub(page, "#hfilm", 2); await expect(page.locator("#hsay")).toContainText("About a third of the way up"); await scrub(page, "#hfilm", 7.5); await expect(page.locator("#hsay")).toContainText("At low power"); expect(errors).toEqual([]);
+  errors = await open(page, VOID); await scrub(page, "#hfilm", 100); await expect(page.locator("#gR")).toHaveText("+4.5 beta"); await expect(page.locator("#gF")).toHaveText("−2.0 beta"); expect(errors).toEqual([]);
+  errors = await open(page, ROD); await scrub(page, "#hfilm", 2); await expect(page.locator("#gBot")).toHaveText("adds"); await scrub(page, "#hfilm", 4); await expect(page.locator("#gBot")).toHaveText("removes"); await scrub(page, "#hfilm", 17.5); await expect(page.locator("#gD")).toHaveText("7.0 of 7 m"); expect(errors).toEqual([]);
 });
