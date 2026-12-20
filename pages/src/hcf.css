@@ -21,6 +21,7 @@ svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-si
 header{background:var(--hero);color:#f2f4f4;color-scheme:dark;padding:26px 0 34px}
 header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
 nav.pages{display:flex;flex-wrap:wrap;gap:2px 22px;margin:6px 0 0;font-size:15px}nav.pages b{font-weight:600}nav.pages a{color:#b9c0c4}
+#hero h2{margin:.4em 0 .3em;font-size:26px}
 header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
 
 .film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}

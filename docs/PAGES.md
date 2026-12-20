@@ -5,7 +5,9 @@ explanations set the standard, so change this file when an iteration changes the
 **Read when:** building or revising a page.
 
 ## What a page has
-1. **One picture that states the chapter's point,** at the top, with a summary that names what to look for in it.
+1. **First, a picture worth a thousand words: the page's argument in one picture** (Doug, 2026-12-20), before any text but the
+   title. The summary follows the picture. Test a candidate by naming the page's argument in a sentence: the picture must
+   show that sentence, and no other page may open with the same picture.
 2. **The narration's prose, word for word,** taken from the script by the builder. Never typed into a page.
 3. **The recording,** with the spoken sentence marked, a click on any sentence to play from it, and a
    stop at each figure, so the listener can read the explanation and go on.
@@ -54,7 +56,7 @@ Run `npm run vendor` again after changing a model; `tools/page.py` stops if it's
 figure comes near, and starts a worker that compiles the model. `run(channel, changes, end, done)` sends a request; on
 each channel only the newest one waits, so dragging never builds a queue. `controls(...)` makes the sliders.
 
-**Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film).
+**Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film, on The rods and the margin).
 
 Edit `pages/src/`, never `pages/*.html`. `tools/page.py` documents the marks a source file uses, and stops if
 a figure's paragraph has changed or the recording is older than the script's wording. Open the page from

@@ -12,14 +12,19 @@
 <p class="where">How Chernobyl Failed. Episode two. An explanation, after chapter nine.</p>
 <nav class="pages" aria-label="Pages"><a href="ep2-ch06-the-test.html">Chapter 6. The test</a><a href="ep2-ch07a-rods-and-margin.html">The rods and the margin</a><b aria-current="page">Why low power was dangerous</b></nav>
 <h1>Why low power was dangerous</h1>
-<p class="lead">The emergency shutdown should have stopped the reactor. Instead, within seconds, the power rose. This explanation follows the chain of causes, and asks why the same shutdown was worse from 200 megawatts than from full power.</p>
 <div id="hero">
-<div class="scene"><p class="say" id="hsay"></p>
-<dl class="gauges"><div><dt>Power</dt><dd id="gP"></dd><i id="bP" style="--c:#f2f4f4"></i></div><div><dt>Xenon</dt><dd id="gX"></dd><i id="bX" style="--c:var(--xenon)"></i></div><div><dt id="gMn">Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div></dl></div>
-<svg id="hcore"></svg>
-<div class="film" id="hfilm"></div></div>
-<ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water above the displacer</li><li><i style="background:var(--d-low)"></i>Water below the displacer</li><li><i style="background:var(--xenon);opacity:.5"></i>More xenon, deeper violet</li><li><i style="background:var(--d-heat)"></i>Rising power</li><li><i style="background:#fff;border-radius:50%"></i>Steam</li></ul>
-<p class="small">The core from the side, 7 meters tall. Each column stands for six of the 211 rods. The last position before the shutdown is the plant’s own recording of every rod at 01:22:30. After the button, the power and the reactivity are the Soviet experts’ calculation; the glow and the steam illustrate the calculation. Earlier positions are estimated from the calculated margin, and which rod moves when is not known. Not every rod had a displacer of this kind: 24 rods entered from below, and 12 had no displacer. The insertion that lowered the power is too small to see: less than a tenth of one rod’s worth, in the series’ own calculation.</p>
+<h2>The same small push: full power settles, 200 megawatts runs away</h2>
+<div class="trio"><div><svg id="upow"></svg></div><div><svg id="urho"></svg></div></div>
+<ul class="key"><li><i class="l" style="background:var(--alarm)"></i>Starting from 200 megawatts</li><li><i class="l" style="background:var(--steam)"></i>Starting from 3,200 megawatts, full power</li></ul>
+<div class="film" id="ufilm"></div>
+<p class="say" id="usay" style="min-height:6.2em;margin:0 0 12px"></p>
+<p>Two copies of one reactor, alike in everything but the starting power. Each gets the same reactivity, added in one second. Then no rod moves. One rod’s worth is about 0.1 beta.</p>
+<div class="row" id="uset" role="group" aria-label="Reactivity added, beta"></div>
+</div>
+<div class="leads" style="margin-top:26px"><p class="lead">The emergency shutdown should have stopped the reactor. Instead, within seconds, the power rose. This explanation follows the chain of causes, and asks why the same shutdown was worse from 200 megawatts than from full power.</p>
+<p class="lead">At first the two reactors respond alike, because the same reactivity makes any power grow at the same rate. Then their own feedback takes over. At full power, a rise of a third is more than a thousand megawatts, which heats the fuel by almost 200 degrees, and the hotter fuel cancels the push. At 200 megawatts, a rise of a third is less than 70 megawatts. The fuel hardly heats, the new steam adds more reactivity than the fuel takes away, and the rise feeds itself.</p></div>
+<p class="small">The series’ own calculation, <code>models/Push.mo</code>. “Settles” means only that the rise stops, not that a third above full power is safe. The lines stop at twice full power. The void coefficient is the design value. On that night, with so few rods inserted, it was larger. With the uncertain inputs of the 0.1 beta run drawn at random <span id="un"></span> times, 200 megawatts passed full power within a minute in <span id="ua"></span>, full power settled in <span id="ub"></span>, and the power grew by the larger factor at 200 megawatts in every one.</p>
+<details><summary>The numbers</summary><div class="tw" id="uT"></div></details>
 <div class="leads three"><p class="lead">Withdrawing the rods exposed a flaw in <a href="ep2-ch07a-rods-and-margin.html#which-rods-not-how-many">the design of the rods</a>. Under each rod’s absorber hangs a graphite displacer that is shorter than the core. When a rod is fully withdrawn, the displacer doesn’t reach the bottom of the core, and cooling water fills the last 1.25 meters of the channel. Water absorbs neutrons, and graphite absorbs fewer. An emergency shutdown drives the rods down together, and the displacers push the water out of the bottom of the core.</p>
 <p class="lead">The low power made the withdrawn rods more dangerous. The steam was gone and the graphite had cooled, and withdrawing rods to make up for the lost reactivity strengthened the effect of any new steam. Steam adds reactivity in this reactor, and with almost no steam in the fuel channels, nearly all the reactivity that steam could add was still to come. Only the heating of the fuel pushed back against a rise in power, and at 200 megawatts the fuel’s push was too weak. And the water entering the bottom of the core was unusually hot, only about 3 degrees below boiling. Normally, steam condensed at the turbines returns as cool feedwater and cools the water entering the core. At 200 megawatts the reactor made little steam, so little feedwater returned.</p>
 <p class="lead">The emergency shutdown then most likely set off the chain of events that destroyed the reactor. The insertion of the rods added positive reactivity at the bottom of the core, and the power at the bottom of the core rose. The added power boiled the hot water there. The new steam added more reactivity, the power rose faster, and the faster rise made more steam. Within seconds the reactor passed prompt criticality, the point beyond which the chain reaction no longer waits for the delayed neutrons that make a reactor controllable. The power surged, the fuel broke apart, and the reactor was destroyed.</p></div>
@@ -76,18 +81,7 @@
 <figcaption>Signs: INSAG-7, Table II-I, p. 105. “The fuel temperature coefficient is the only coefficient that is negative”: NUREG-1250, 2.3.2.3. A smaller margin “causes a positive shift of all the coefficients of reactivity except the fuel temperature coefficient”: the 1980 Soviet study, in INSAG-7, p. 48. The response times of the steam and the graphite are the values in the series’ own models.</figcaption>
 </figure></template>
 
-<template data-after="The model is simple, and several"><figure id="push">
-<h3>The same small push: full power settles, 200 megawatts runs away</h3>
-<p>Two copies of one reactor, alike in everything but the starting power. Each gets the same reactivity, added in one second. Then no rod moves. One rod’s worth is about 0.1 beta.</p>
-<div class="row" id="uset" role="group" aria-label="Reactivity added, beta"></div>
-<div class="film" id="ufilm"></div>
-<p class="say" id="usay" style="min-height:6.2em;margin:0 0 12px"></p>
-<div class="trio"><div><svg id="upow"></svg></div><div><svg id="urho"></svg></div></div>
-<ul class="key"><li><i class="l" style="background:var(--alarm)"></i>Starting from 200 megawatts</li><li><i class="l" style="background:var(--steam)"></i>Starting from 3,200 megawatts, full power</li></ul>
-<p style="margin-top:16px">At first the two reactors respond alike, because the same reactivity makes any power grow at the same rate. Then their own feedback takes over. At full power, a rise of a third is more than a thousand megawatts, which heats the fuel by almost 200 degrees, and the hotter fuel cancels the push. At 200 megawatts, a rise of a third is less than 70 megawatts. The fuel hardly heats, the new steam adds more reactivity than the fuel takes away, and the rise feeds itself.</p>
-<figcaption>The series’ own calculation, <code>models/Push.mo</code>. “Settles” means only that the rise stops, not that a third above full power is safe. The lines stop at twice full power. The void coefficient is the design value. On that night, with so few rods inserted, it was larger. With the uncertain inputs of the 0.1 beta run drawn at random <span id="un"></span> times, 200 megawatts passed full power within a minute in <span id="ua"></span>, full power settled in <span id="ub"></span>, and the power grew by the larger factor at 200 megawatts in every one.</figcaption>
-<details><summary>The numbers</summary><div class="tw" id="uT"></div></details>
-</figure></template>
+<template data-after="The model is simple, and several"><p class="small">The film at <a href="#hero">the top of this page</a> shows both runs, and four other sizes of push.</p></template>
 
 <template data-after="A second model of the series' own"><figure id="build">
 <h3>At low power, the reactivity builds up before the fuel can cancel it</h3>
@@ -131,12 +125,11 @@
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
-<tr><td>The core drawings and the opening film</td><td>Rod dimensions: INSAG-7, 2.2, p. 4. Every rod’s position at 01:22:30: Annex II, Fig. II-6, p. 119 (211 entries, 164 of them zero). A margin of 30 as about 100 rods at 1.4 m: Annex I, 1-3.3, p. 39. Positions between those two states are the series’ own estimate, from the calculated margin.</td></tr>
-<tr><td>The excursion</td><td>Annex II, Fig. II-9, p. 122, and Fig. II-11 (Model 1), p. 124, read by eye, also used in the opening film; the dip in the first second, Annex I, 1-4.6.3, p. 66; the models’ limits, pp. 121-122; subcooling of 3 degrees, Annex I, 1-4.6.1, p. 64; feedwater and the inlet temperature, INSAG-7, 2.9, p. 7; prompt criticality, INSAG-1, p. 3, and GRS-121, section 1.4, pp. 23-25. That the rod insertion was “probably a decisive contributory factor”, and that what started the excursion “is not known for certain”: INSAG-7, section 6 (4), p. 23. That the rod insertion was “the most likely final event”: INSAG-7, 5.1, p. 16. The 13 scenarios: Annex I, 1-4.5, pp. 61-62. The institute that disagreed, and the commission’s answer: Annex I, pp. 69-70.</td></tr>
+<tr><td>The excursion</td><td>Annex II, Fig. II-9, p. 122, and Fig. II-11 (Model 1), p. 124, read by eye; the dip in the first second, Annex I, 1-4.6.3, p. 66; the models’ limits, pp. 121-122; subcooling of 3 degrees, Annex I, 1-4.6.1, p. 64; feedwater and the inlet temperature, INSAG-7, 2.9, p. 7; prompt criticality, INSAG-1, p. 3, and GRS-121, section 1.4, pp. 23-25. That the rod insertion was “probably a decisive contributory factor”, and that what started the excursion “is not known for certain”: INSAG-7, section 6 (4), p. 23. That the rod insertion was “the most likely final event”: INSAG-7, 5.1, p. 16. The 13 scenarios: Annex I, 1-4.5, pp. 61-62. The institute that disagreed, and the commission’s answer: Annex I, pp. 69-70.</td></tr>
 <tr><td>Why the test was at low power</td><td>No source read gives a reason. The level was kept above about 700 MW: INSAG-1, Table I, at 23:10. That this limit wasn’t written down: INSAG-7, section 3, pp. 10-11. Reactor power needed “only to provide steam for initial turbine operation”: DOE/NE-0076, p. C-2. One turbine in that range: GRS-121, p. 39. <strong>That low power was chosen for convenience is the series’ own inference.</strong></td></tr>
 <tr><td>Why low power was dangerous</td><td>INSAG-1 (1986), p. 23, for steam volume below 700 MW; pp. 3 and 23, for the power coefficient turning positive below about 20 percent; INSAG-7, 2.1, p. 3, for +4 to 5 beta on losing all the coolant; Annex I, 1-4.7.9, p. 79, for 700 MW. The rest is the series’ own calculation: <code>tools/lowpower.py</code> and <code>models/NightPowers.mo</code>.</td></tr>
 <tr><td>Past one beta</td><td>The series’ own calculation, with beta and the neutron generation time from DOE/NE-0076, p. F-3, and the six groups of delayed neutrons from its Table 8, p. 6-39. That growth above one beta can’t be controlled by inserting rods: GRS-121, section 1.4, pp. 24-25. Rod speed: INSAG-7, Annex I, p. 41.</td></tr>
-<tr><td>The same small push</td><td>The series’ own calculation: <code>models/Push.mo</code>, checked and varied by <code>tools/push.py</code>. Coefficients: INSAG-7, Table II-I, p. 105. Heat “must be conducted to the coolant from the fuel”: DOE/NE-0076, p. C-9.</td></tr>
+<tr><td>The same small push, the opening film</td><td>The series’ own calculation: <code>models/Push.mo</code>, checked and varied by <code>tools/push.py</code>. Coefficients: INSAG-7, Table II-I, p. 105. Heat “must be conducted to the coolant from the fuel”: DOE/NE-0076, p. C-9.</td></tr>
 <tr><td>How the reactivity builds, and the last seconds</td><td>The series’ own calculation: <code>models/NightPowers.mo</code> and <code>tools/lowpower.py</code>. The rods’ reactivity: GRS-121, Fig. 7-4, p. 107, read by eye. American boiling water reactors: NUREG-1251, p. 2-2.</td></tr>
 <tr><td>The void coefficient at a low margin</td><td>INSAG-7, 4.2, p. 14. The margin had no display: Annex I, 1-4.7.1, p. 72.</td></tr>
 </table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
@@ -152,13 +145,8 @@
 <script><!--js-->
 <!--code scram--></script>
 <script>{
-<!--data D=day.json-->
 <!--data LOW=lowpower.json-->
 <!--data PUSH=push.json-->
-<!--code day-->
-const BUTTON = true;
-<!--code rodfilm-->
-
 // the excursion
 {
   const e = $("#ecore"); let te = 0;
@@ -273,7 +261,7 @@ const BUTTON = true;
   const now = (n, key) => at(PUSH.runs[k][n].t, PUSH.runs[k][n][key], te), draw = () => { pw(); rh();
     $("#usay").innerHTML = `<b>${Math.round(te)} seconds after the push.</b> ` + two.map(([n, name]) => { const q = PUSH.runs[k][n], gone = te >= q.t.at(-1) && q.off, P = now(n, "P"); return `<span style="display:block">From ${name}: ${gone ? `past twice full power after ${Math.round(q.t.at(-1))} seconds` : `${MW(P)} megawatts, ${(P / q.P[0]).toFixed(P / q.P[0] < 10 ? 1 : 0)} times the start`}. ${gone ? "By then, steam" : "Steam"} ${b2(now(n, "steam"))} beta, hotter fuel ${b2(now(n, "fuel"))}.</span>`; }).join(""); };
   $("#uset").innerHTML = PUSH.runs.map((q, i) => `<button class="btn" type="button" aria-pressed="${i === k}">${q.push} beta</button>`).join("");
-  const uf = film($("#ufilm"), {name: "Seconds after the push", length: 60, rate: 6, auto: true, still: 60, watch: $("#push"), say: v => Math.round(v) + " seconds", draw: v => { te = v; draw(); }});
+  const uf = film($("#ufilm"), {name: "Seconds after the push", length: 60, rate: 6, auto: true, still: 60, watch: $("#hero"), say: v => Math.round(v) + " seconds", draw: v => { te = v; draw(); }});
   $$("#uset button").forEach((b, i) => b.onclick = () => { k = i; $$("#uset button").forEach((q, j) => q.setAttribute("aria-pressed", j === i)); uf.stop(); uf.show(60); });
   $("#un").textContent = PUSH.draws[3]; $("#ua").textContent = PUSH.draws[0]; $("#ub").textContent = PUSH.draws[1];
   $("#uT").innerHTML = "<table><tr><th class=n>Push, beta</th><th>Start</th><th class=n>After 5 s, MW</th><th class=n>15 s</th><th class=n>30 s</th><th class=n>60 s</th></tr>" + PUSH.runs.flatMap(q => two.map(([n, name]) => `<tr><td class=n>${q.push}</td><td>${name}</td>${[5, 15, 30, 60].map(t => `<td class=n>${q[n].off && t > q[n].t.at(-1) ? "past 6,400" : MW(at(q[n].t, q[n].P, t))}</td>`).join("")}</tr>`)).join("") + "</table>";

@@ -99,6 +99,9 @@ Doug can overrule.
   midnight; *The rods and the margin*, after chapter 7; *Why low power was dangerous*, after chapter 9. Nothing was cut.
   The explanations are unnumbered, so chapters keep their numbers and file names (Claude). "Why low power made the danger
   greater" moved from chapter 9 into the second one, and the tests of other explanations moved into chapter 9 (Claude).
+- **Every page, chapter or explanation, begins with a picture worth a thousand words: its argument in one picture** (Doug,
+  2026-12-20). The thousand words follow it. So Why low power was dangerous opens with the same push at two powers, and the
+  film of the rods is only on The rods and the margin.
 - **Run the day yourself is on the page for The rods and the margin** (Claude, 2026-12-20), because the model is about xenon
   and the margin, and chapter 7 has no page yet.
 
