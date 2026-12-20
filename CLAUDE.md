@@ -55,6 +55,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **In progress: chapter 6's page** (`pages/ep2-ch06-the-test.html`), which sets the standard for the rest
   ([docs/PAGES.md](docs/PAGES.md)). Doug is iterating on it. Second version, 2026-12-19: it carries Rumoca and the
   model, so the reader changes inputs and runs the day again (two figures, and "Run the day yourself").
+  **Plan (Doug, 2026-12-20):** keep adding to chapter 6 until it explains enough for Doug, and only then split it up.
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).

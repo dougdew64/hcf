@@ -220,3 +220,29 @@ Doug pointed out that a fully withdrawn rod adds reactivity near its own channel
 | At most 150 rods fully withdrawn, the rest at least 0.5 m in; the commission's objection; a margin of 3 to 5 would have been possible | Annex I, 1-3.8, p. 44; also 1-4.8, p. 81 |
 | 164 rods at zero at 01:22:30 | Annex II, Fig. II-6, p. 119 |
 | Afterward: minimum margin 30, and all rods but the shortened ones at least 1.2 m in | Annex I, 1-3.12, p. 49 |
+
+## Revised 2026-12-20: why low power, why two reductions, the second programme, and the blocked shutdown
+
+| Claim | Source |
+|---|---|
+| No source read gives a reason for choosing 700-1000 MW | **Not found** in INSAG-1, INSAG-7, GRS-121, GRS-S-40, NUREG-1250 or DOE/NE-0076 |
+| The level was chosen to be above the minimum allowable power, about 700 MW | INSAG-1, Table I, entry for 23:10:00 |
+| No such minimum was written down | INSAG-7, section 3 (2), pp. 10-11; Annex I, 1-4.7.6, pp. 76-77 |
+| "The reactor power operation was needed only to provide steam for initial turbine operation" | DOE/NE-0076, p. C-2 |
+| In the planned range one turbine runs and the other is off | GRS-121, 2.1, p. 39 |
+| Low power was chosen for convenience; nobody asked what it would do to the reactor | **The series' own inference** |
+| Neither reactor power nor steam "should have played any further role" | DOE/NE-0076, p. C-3 |
+| "it is understood that previous similar tests had been done with the reactor shutdown during the rundown" | DOE/NE-0076, p. 3-3 |
+| A shutdown at the start was "the intent of the test procedure" | INSAG-1, p. 29 |
+| The programme had no explicit requirement to shut the reactor down at the start | GRS-121, 2.3.4, p. 46 (but p. 40 lists the automatic shutdown among what the programme provided for) |
+| Vibration measurements of turbines 7 and 8 at different loads "were planned in a different programme", partly carried out on 25 April by redistributing the load at constant power | Annex I, 1-4.7.5, p. 76; times, Table I-I, p. 53 |
+| The reduction would have had two steps without the grid controller | **The series' own reasoning**, from the two programmes |
+| The test called for one turbine to be out of service | DOE/NE-0076, p. C-2 |
+| 00:41 to 01:16, turbine 8 disconnected for vibration measurements, "not envisaged" in the rundown programme | Annex I, 1-4.7.5, p. 76; Table I-I, p. 54; "no load running", Annex II, Table II-III, p. 113 |
+| That made it necessary to disable the two-turbine protection | Annex I, 1-4.7.5, p. 76 |
+| Blocked at 00:43:27 (INSAG-7, p. 11), 00:43:35 (Annex I) or 00:43:37 (Annex II) | "about forty-three minutes past midnight" |
+| Blocked "to have the possibility of repeating the test" | DOE/NE-0076, p. C-3, quoting the Soviet report of 1986; INSAG-1, pp. 16 and 24; GRS-121, p. 41 |
+| INSAG-1: "a key violation of the test programme", "the crucial violation of procedure" | INSAG-1, pp. 16 and 24 |
+| Allowed, "and indeed was required by normal procedures at low power levels"; the trip "might well have caused the destruction of the reactor at the time of turbine trip rather than shortly afterwards"; that it would have saved the reactor "seems not to be valid" | INSAG-7, section 3 (4), p. 11, and section 5, p. 18 |
+| The staff cannot be blamed | Annex I, 1-4.7.5, p. 76 |
+| The safe time to shut down was earlier | **The series' own judgment** |
