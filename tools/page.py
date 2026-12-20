@@ -5,6 +5,8 @@
 
 The source file is plain HTML with these marks:
   <!--css--> <!--js--> <!--live--> <!--scram--> <!--sources-->  shared style and code, simulator, moving rods, sources table
+  <!--documents INSAG-7, INSAG-1-->             links to those documents, from pages/data/documents.json
+  <!--cite--> ... <!--/cite-->                  a table whose cited pages become links, as they do in the sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
   <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
   <!--params name=Day-->                        the model's parameters that have ranges, for its controls (npm run vendor)
@@ -21,19 +23,47 @@ from align import sentences, root
 R = lambda *p: open(os.path.join(root, *p)).read()
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
+DOCS = json.loads(R("pages/data/documents.json")); BY = {n: d for d in DOCS for n in d["names"]}
+PAGES = r"\bpp?\. (?P<list>\d+(?:-\d+)?(?:(?:, | and )\d+(?:-\d+)?(?![\d-]*\.?\d))*)"
+MARK = re.compile(r"(?P<skip><(a|code)\b.*?</\2>|<[^>]+>)|(?P<url>https?://[^\s<>)]*[^\s<>).,;])|(?P<doc>"+"|".join(re.escape(n)+r"(?![\w-])" for n in sorted(BY, key=len, reverse=True))+r")|(?P<pages>"+PAGES+r")|(?P<sec>\bsection (?P<num>\d+(?:\.\d+)*))", re.S)
+def link(x):
+    """Link citations in HTML: a page to that page of the document last named, and a document with no page to its start."""
+    A = lambda u, t, tip="": f'<a href="{u}" target="_blank" rel="noopener"{tip}>{t}</a>'
+    out, at, doc, named = [], 0, None, None      # named: where the current document's name is in `out`, until a page is linked
+    def end():
+        if named is not None: out[named] = A(doc["url"], out[named])
+    def page(m):
+        if "pages" in doc and m[0] in doc["pages"]: return A(f'{doc["url"]}#page={doc["pages"][m[0]]}', m[0])
+        if "offset" not in doc: return m[0]
+        n = int(m[0].split("-")[0])+doc["offset"]
+        return A(doc["url"], m[0], f' title="Page {n} of the PDF"') if doc.get("download") else A(f'{doc["url"]}#page={n}', m[0])
+    for m in MARK.finditer(x):
+        out.append(x[at:m.start()]); at = m.end(); t = m[0]
+        if m["url"]: t = A(t, t)
+        elif m["doc"]:
+            if BY[t] is not doc: end(); doc = BY[t]; named = len(out)
+        elif m["pages"] and doc:
+            new = t[:m.start("list")-m.start()]+re.sub(r"\d+(?:-\d+)?", page, m["list"])
+            if new != t: t = new; named = None
+        elif m["sec"] and doc and m["num"] in doc.get("sections", {}): t = A(f'{doc["url"]}#page={doc["sections"][m["num"]]}', t); named = None
+        out.append(t)
+    end(); return "".join(out)+x[at:]
+def documents(names):
+    return "<ul class=docs>"+"".join(f'<li><a href="{d["url"]}" target="_blank" rel="noopener">{d["title"]}</a>. {d["by"]}.'+(f' {d["note"]}' if "note" in d else "")+"</li>" for d in map(BY.get, names))+"</ul>"
+
 def sources(md):
     out, tab = [], []
     def inline(x):
         x = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"`(.+?)`", r"<code>\1</code>", html.escape(x, quote=False)))
         return re.sub(r"(?<!\w)\*(\S[^*]*?)\*(?!\w)", r"<i>\1</i>", x)
     def flush():
-        if tab: out.append('<div class="tw"><table>'+"".join("<tr>"+"".join(f"<{t}>{inline(c.strip())}</{t}>" for c in r.strip("|").split("|"))+"</tr>" for i, r in enumerate(tab) if i != 1 for t in ["th" if i == 0 else "td"])+"</table></div>"); tab.clear()
+        if tab: out.append('<div class="tw"><table>'+"".join("<tr>"+"".join(f"<{t}>{link(inline(c.strip()))}</{t}>" for c in r.strip("|").split("|"))+"</tr>" for i, r in enumerate(tab) if i != 1 for t in ["th" if i == 0 else "td"])+"</table></div>"); tab.clear()
     for l in md.split("\n")[1:]:
         if l.startswith("|"): tab.append(l); continue
         flush()
         if l.startswith("## "): out.append(f"<h3>{inline(l[3:])}</h3>")
-        elif l.startswith("- "): out.append(f"<p>{inline(l[2:])}</p>")
-        elif l.strip(): out.append(f"<p>{inline(l)}</p>")
+        elif l.startswith("- "): out.append(f"<p>{link(inline(l[2:]))}</p>")
+        elif l.strip(): out.append(f"<p>{link(inline(l))}</p>")
     flush(); return "\n".join(out)
 
 def main(name):
@@ -77,6 +107,8 @@ def main(name):
     src = re.sub(r"<!--params (\w+)=(\w+)-->", params, src)
     src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
+    src = re.sub(r"<!--documents (.+?)-->", lambda m: documents(m[1].split(", ")), src)
+    src = re.sub(r"<!--cite-->(.*?)<!--/cite-->", lambda m: re.sub(r"<td>.*?</td>", lambda c: link(c[0]), m[1], flags=re.S), src, flags=re.S)
     md = R("chapters", re.match(r"ep\d-ch\d\d|ep1-intro", name)[0]+"-sources.md")
     for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--scram-->": R("pages/src/scram.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
     if "<!--" in src: sys.exit("unknown mark: "+src[src.index("<!--"):][:80])

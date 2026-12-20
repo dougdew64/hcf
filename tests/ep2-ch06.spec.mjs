@@ -97,3 +97,13 @@ test("the clock in the film doesn't shift as it runs", async ({page}) => {
   const A = []; for (let f = 2; f < 18.8; f += .37) A.push(await at(f));
   expect(A[0][0]).toMatch(/^25 April, \d\d:\d\d$/); expect(new Set(A.map(a => a[1])).size).toBe(1); expect(new Set(A.map(a => a[2])).size).toBe(1);
 });
+test("every source is linked, and cited pages open at the right page", async ({page}) => {
+  await open(page); const docs = JSON.parse(fs.readFileSync(new URL("../pages/data/documents.json", import.meta.url)));
+  const hrefs = await page.locator("#sources a").evaluateAll(a => a.map(x => [x.textContent, x.getAttribute("href"), x.target]));
+  for (const d of docs) expect(hrefs.some(([t, h]) => t === d.title && h === d.url)).toBe(true);
+  expect(hrefs.every(([, h, t]) => /^https:/.test(h) && t === "_blank")).toBe(true);
+  const unlinked = await page.locator("#sources td").evaluateAll(c => c.flatMap(x => { const y = x.cloneNode(true); y.querySelectorAll("a").forEach(a => a.remove()); return y.textContent.match(/\bpp?\. \d+/g) ?? []; }));
+  expect(unlinked).toEqual([]);
+  // Table I-I is on the report's page 53, the PDF's page 63
+  expect(hrefs.some(([t, h]) => t === "53" && h.endsWith("Pub913e_web.pdf#page=63"))).toBe(true);
+});

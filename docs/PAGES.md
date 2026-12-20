@@ -20,6 +20,8 @@ first and sets the standard, so change this file when an iteration changes the s
 6. **"Can you trust the calculation?"** wherever there's a model: where it agrees with the record, where it
    doesn't, how it was verified, how uncertain it is, what it leaves out, what to use it for.
 7. **Sources:** every claim (from the chapter's sources table) and every figure, with each image's origin.
+   Link every document, and every cited page to that page. The builder does it from `pages/data/documents.json`: add a
+   new document there with its public address and the difference between its printed and PDF page numbers.
 
 ## Rules
 - A page's own words follow `docs/STYLE.md` too: say who acted, no vague pronouns, engineering precision, and

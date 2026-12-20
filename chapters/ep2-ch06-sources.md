@@ -138,7 +138,7 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Claim | Source |
 |---|---|
 | Steam condensed after the turbines returns as cooler feedwater; with less power there is less feedwater and the core inlet is hotter | INSAG-7, 2.9, p. 7 |
-| Delayed neutrons make control possible; above one beta the prompt neutrons alone sustain the chain reaction | GRS-121, section 2 (the table of reactor states, and the text on "prompt-overcritical"); DOE-HDBK-1019/2-93, module 4 |
+| Delayed neutrons make control possible; above one beta the prompt neutrons alone sustain the chain reaction | GRS-121, section 1.4, pp. 23-25 (the table of reactor states, and the text on "prompt-overcritical"); DOE-HDBK-1019/2-93, module 4 |
 | "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
 | "The accident ended with a prompt neutron runaway" | INSAG-7, Annex I, 1-4.5, p. 63 (quoting its Ref. [36]), which names the low margin, the slightly subcooled inlet water, the void coefficient and the rod design as the conditions |
 | Not known for certain what started the excursion; the rod insertion "probably a decisive contributory factor" | INSAG-7, section 6 (4), p. 23 |
@@ -157,3 +157,6 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | One failure fewer: without steam's reactivity the peak is 0.6 beta and the power about three times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
 | Factors "in the safety features of the design, the actions of the operators, and the general safety and regulatory framework" | INSAG-7, 5.8, p. 22 |
 | The clearest case of a whole system failing | **The series' own view**, labeled so |
+
+## Corrected 2026-12-19
+The GRS-121 passage on reactor states and prompt criticality is in section 1.4, pp. 23-25; this file had said section 2.
