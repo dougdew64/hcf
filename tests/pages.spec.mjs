@@ -162,3 +162,9 @@ test("the pages link to each other, and every link inside the site leads somewhe
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
   for (const [n, want] of [[STORY, 1], [RODS, 7], [LOWP, 8]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
+test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
+  for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
+    const r = await page.locator("nav.toc li").evaluateAll(l => l.map(e => { const q = e.getBoundingClientRect(); return [q.left, q.top]; })); expect(await page.locator("nav.toc li a").evaluateAll(a => a.map(e => e.getAttribute("href").slice(1)))).toEqual(await page.evaluate(() => [...document.querySelectorAll("h2[id], section[id]")].map(e => e.id)));
+    r.slice(1).forEach(([x, y], i) => { expect(x).toBe(r[i][0]); expect(y).toBeGreaterThan(r[i][1]); });
+    expect(await page.locator("nav.toc .in").evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0); }
+});

@@ -43,8 +43,9 @@ header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
 .small{font-size:15px;line-height:1.5;color:var(--muted)}header .small{color:#b9c0c4;max-width:52em;margin:12px 0 0}
 
 /* contents */
-nav.toc{border-bottom:1px solid var(--line)}nav.toc .in{display:flex;gap:4px 22px;overflow-x:auto;padding-block:12px;font-size:15px}
-nav.toc a{flex:none;text-decoration:none;padding:4px 0}nav.toc a:hover{text-decoration:underline}
+nav.toc{border-bottom:1px solid var(--line);padding:22px 0 24px}nav.toc h2{margin:0 0 .4em;font-size:21px}
+main{padding-top:24px}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc a{display:inline-block;text-decoration:none;padding:4px 0}nav.toc a:hover{text-decoration:underline}
 
 /* narration */
 .prose{max-width:38em}
