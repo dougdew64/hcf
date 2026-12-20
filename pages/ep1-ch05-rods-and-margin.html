@@ -482,20 +482,28 @@ function core(svg, m, H = 150) {   // a still of the core at a margin
 }
 
 // Play, pause and scrub. el gets a button and a slider; draw(s) paints second s of the film. With auto, it plays once when
-// first seen, unless the reader prefers reduced motion; then it stands at o.still.
+// first seen, unless the reader prefers reduced motion; then it stands at o.still. o.stops are the moments where the film's
+// text moves to a new segment: playing, the film holds there for as long as o.read() takes to read, at about 200 words a
+// minute (Doug, 2026-12-20: "pause to permit reading of a segment's text before moving on").
 function film(el, o) {
   el.innerHTML = `<button class="btn" type="button">Play</button><input type="range" min="0" max="${o.length}" step="0.01" value="0" aria-label="${o.name}">`;
-  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false;
+  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false, hold = 0;
+  const stops = (o.stops ?? []).slice().sort((a, b) => a - b), words = () => String(o.read?.() ?? "").split(/\s+/).filter(Boolean).length;
+  const wait = now => { hold = now + 1000 * Math.min(14, Math.max(2.5, words() / 3.3)); el.dataset.reading = "yes"; };
   const show = v => { s = Math.max(0, Math.min(o.length, v)); r.value = s; r.setAttribute("aria-valuetext", o.say?.(s) ?? s.toFixed(1)); o.draw(s); };
-  const step = now => { if (!on) return; const dt = Math.min(.1, (now - t0) / 1000); t0 = now; show(s + dt * (o.rate ?? 1)); if (s >= o.length) stop(); else requestAnimationFrame(step); };
-  const stop = () => { on = false; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
-  const play = () => { if (s >= o.length) s = 0; on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); requestAnimationFrame(step); };
+  const step = now => { if (!on) return;
+    if (hold) { if (now < hold) { requestAnimationFrame(step); return; } hold = 0; el.dataset.reading = "no"; t0 = now; }
+    const dt = Math.min(.1, (now - t0) / 1000), next = s + dt * (o.rate ?? 1), at = stops.find(x => x > s + 1e-9 && x <= next); t0 = now;
+    if (at != null) { show(at); wait(now); requestAnimationFrame(step); return; }
+    show(next); if (s >= o.length) stop(); else requestAnimationFrame(step); };
+  const stop = () => { on = false; hold = 0; el.dataset.reading = "no"; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
+  const play = () => { if (s >= o.length) show(0); on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); if (stops.some(x => Math.abs(x - s) < 1e-6)) wait(t0); requestAnimationFrame(step); };
   b.onclick = () => on ? stop() : play(); r.oninput = () => { stop(); show(+r.value); };
   show(calm && o.still != null ? o.still : 0); stop();
   if (o.auto && !calm) new IntersectionObserver((e, w) => { if (e.some(x => x.isIntersecting)) { w.disconnect(); setTimeout(() => { if (s === 0 && !on) play(); }, 900); } }, {threshold: .35}).observe(o.watch ?? el);
   // out of sight, a film waits
   new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
-  return {show, play, stop};
+  return {show, play, stop, stops};
 }</script>
 <script>{
 // the opening film: the machine at any time, with no clock. The margin falls as the operators withdraw rods to hold a lower power.
@@ -508,7 +516,7 @@ const draw = f => { const m = mAt(f), d = depths(m), wet = Math.round(6 * d.filt
   $("#gM").textContent = Math.round(m) + " rods"; $("#gW").textContent = out; $("#gL").textContent = wet;
   $("#bM").style.setProperty("--v", m / 30); $("#bW").style.setProperty("--v", out / 211); $("#bL").style.setProperty("--v", wet / 211); };
 hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls from 30 to 7, and the water collect below the withdrawn rods.");
-film($("#hfilm"), {name: "The margin falls from 30 to 7", length: LEN, draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
+film($("#hfilm"), {name: "The margin falls from 30 to 7", length: LEN, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent,  draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
 
 for (const [id, m, d] of [["#a1", "about 100 of 211 rods are 1.4 meters in, and the rest are fully withdrawn", c => colOrder.indexOf(c) < 17 ? 1.4 : 0], ["#a2", "30 rods are fully inserted, and 181 are fully withdrawn, with water below their graphite", c => colOrder.indexOf(c) < 5 ? 7 : 0]]) { const v = rodView($(id), {h: 220}); v.set(Array.from({length: COLS}, (_, c) => d(c))); v.label("Schematic of the core from the side at a margin of 30: " + m); }
 core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
@@ -552,7 +560,7 @@ core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
   const draw = v => { tc = v; drawWhole(); const cm = Math.round(Math.min(125, 40 * v)), left = 125 - cm;
     $("#csay").innerHTML = v === 0 ? "<b>Before the button.</b> The rod is fully withdrawn. At the bottom of its channel, 125 centimeters of water absorb many of the neutrons that cross." : left > 0 ? `<b>${v.toFixed(1)} seconds after the button.</b> The displacer has pushed out ${cm} centimeters of water. ${left} centimeters remain.` : `<b>${v.toFixed(1)} seconds after the button.</b> No water is left under the displacer. Neutrons that the water would have absorbed now cross the channel, and can cause more fissions at the bottom of the core.`;
     $("#clab").textContent = "The bottom 2.1 meters of the channel. Dots are neutrons crossing the channel. A cross marks a neutron that has been absorbed."; };
-  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
+  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, stops: [0, 3.13], read: () => $("#csay").textContent, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
   let seen = false; const still = matchMedia("(prefers-reduced-motion: reduce)").matches, loop = n => { if (!seen) return; lens(n); requestAnimationFrame(loop); };
   if (still) new ResizeObserver(() => { for (let i = 0; i < 60; i++) lens(last + 45); }).observe(c.parentNode);
   else new IntersectionObserver(e => { const was = seen; seen = e.at(-1).isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }, {rootMargin: "100px"}).observe(c);

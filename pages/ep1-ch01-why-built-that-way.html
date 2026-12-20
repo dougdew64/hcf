@@ -434,20 +434,28 @@ function core(svg, m, H = 150) {   // a still of the core at a margin
 }
 
 // Play, pause and scrub. el gets a button and a slider; draw(s) paints second s of the film. With auto, it plays once when
-// first seen, unless the reader prefers reduced motion; then it stands at o.still.
+// first seen, unless the reader prefers reduced motion; then it stands at o.still. o.stops are the moments where the film's
+// text moves to a new segment: playing, the film holds there for as long as o.read() takes to read, at about 200 words a
+// minute (Doug, 2026-12-20: "pause to permit reading of a segment's text before moving on").
 function film(el, o) {
   el.innerHTML = `<button class="btn" type="button">Play</button><input type="range" min="0" max="${o.length}" step="0.01" value="0" aria-label="${o.name}">`;
-  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false;
+  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false, hold = 0;
+  const stops = (o.stops ?? []).slice().sort((a, b) => a - b), words = () => String(o.read?.() ?? "").split(/\s+/).filter(Boolean).length;
+  const wait = now => { hold = now + 1000 * Math.min(14, Math.max(2.5, words() / 3.3)); el.dataset.reading = "yes"; };
   const show = v => { s = Math.max(0, Math.min(o.length, v)); r.value = s; r.setAttribute("aria-valuetext", o.say?.(s) ?? s.toFixed(1)); o.draw(s); };
-  const step = now => { if (!on) return; const dt = Math.min(.1, (now - t0) / 1000); t0 = now; show(s + dt * (o.rate ?? 1)); if (s >= o.length) stop(); else requestAnimationFrame(step); };
-  const stop = () => { on = false; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
-  const play = () => { if (s >= o.length) s = 0; on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); requestAnimationFrame(step); };
+  const step = now => { if (!on) return;
+    if (hold) { if (now < hold) { requestAnimationFrame(step); return; } hold = 0; el.dataset.reading = "no"; t0 = now; }
+    const dt = Math.min(.1, (now - t0) / 1000), next = s + dt * (o.rate ?? 1), at = stops.find(x => x > s + 1e-9 && x <= next); t0 = now;
+    if (at != null) { show(at); wait(now); requestAnimationFrame(step); return; }
+    show(next); if (s >= o.length) stop(); else requestAnimationFrame(step); };
+  const stop = () => { on = false; hold = 0; el.dataset.reading = "no"; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
+  const play = () => { if (s >= o.length) show(0); on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); if (stops.some(x => Math.abs(x - s) < 1e-6)) wait(t0); requestAnimationFrame(step); };
   b.onclick = () => on ? stop() : play(); r.oninput = () => { stop(); show(+r.value); };
   show(calm && o.still != null ? o.still : 0); stop();
   if (o.auto && !calm) new IntersectionObserver((e, w) => { if (e.some(x => x.isIntersecting)) { w.disconnect(); setTimeout(() => { if (s === 0 && !on) play(); }, 900); } }, {threshold: .35}).observe(o.watch ?? el);
   // out of sight, a film waits
   new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
-  return {show, play, stop};
+  return {show, play, stop, stops};
 }</script>
 <script>{
 listen(966.21, () => {});

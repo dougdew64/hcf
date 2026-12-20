@@ -104,7 +104,7 @@ const draw = f => { const m = mAt(f), d = depths(m), wet = Math.round(6 * d.filt
   $("#gM").textContent = Math.round(m) + " rods"; $("#gW").textContent = out; $("#gL").textContent = wet;
   $("#bM").style.setProperty("--v", m / 30); $("#bW").style.setProperty("--v", out / 211); $("#bL").style.setProperty("--v", wet / 211); };
 hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls from 30 to 7, and the water collect below the withdrawn rods.");
-film($("#hfilm"), {name: "The margin falls from 30 to 7", length: LEN, draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
+film($("#hfilm"), {name: "The margin falls from 30 to 7", length: LEN, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent,  draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
 
 for (const [id, m, d] of [["#a1", "about 100 of 211 rods are 1.4 meters in, and the rest are fully withdrawn", c => colOrder.indexOf(c) < 17 ? 1.4 : 0], ["#a2", "30 rods are fully inserted, and 181 are fully withdrawn, with water below their graphite", c => colOrder.indexOf(c) < 5 ? 7 : 0]]) { const v = rodView($(id), {h: 220}); v.set(Array.from({length: COLS}, (_, c) => d(c))); v.label("Schematic of the core from the side at a margin of 30: " + m); }
 core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
@@ -148,7 +148,7 @@ core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
   const draw = v => { tc = v; drawWhole(); const cm = Math.round(Math.min(125, 40 * v)), left = 125 - cm;
     $("#csay").innerHTML = v === 0 ? "<b>Before the button.</b> The rod is fully withdrawn. At the bottom of its channel, 125 centimeters of water absorb many of the neutrons that cross." : left > 0 ? `<b>${v.toFixed(1)} seconds after the button.</b> The displacer has pushed out ${cm} centimeters of water. ${left} centimeters remain.` : `<b>${v.toFixed(1)} seconds after the button.</b> No water is left under the displacer. Neutrons that the water would have absorbed now cross the channel, and can cause more fissions at the bottom of the core.`;
     $("#clab").textContent = "The bottom 2.1 meters of the channel. Dots are neutrons crossing the channel. A cross marks a neutron that has been absorbed."; };
-  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
+  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, stops: [0, 3.13], read: () => $("#csay").textContent, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
   let seen = false; const still = matchMedia("(prefers-reduced-motion: reduce)").matches, loop = n => { if (!seen) return; lens(n); requestAnimationFrame(loop); };
   if (still) new ResizeObserver(() => { for (let i = 0; i < 60; i++) lens(last + 45); }).observe(c.parentNode);
   else new IntersectionObserver(e => { const was = seen; seen = e.at(-1).isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }, {rootMargin: "100px"}).observe(c);

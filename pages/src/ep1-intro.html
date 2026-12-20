@@ -73,7 +73,7 @@ const hp = chart($("#hpow"), () => { const n = POW[0].filter(x => x < ht).length
     series: [{name: "A shutdown that works", c: "#9aa3a8", w: 2.2, dash: "6 5", xs: TS, ys: TS.map(t => lg(meant(t))), label: [2.2, -10]},
       {name: "All of it", c: "var(--muted)", w: 1.2, dash: "3 4", xs: POW[0], ys: calc},
       {name: "Calculated power", c: "var(--alarm)", w: 3, xs: [...POW[0].slice(0, n), x], ys: [...calc.slice(0, n), lg(at(POW[0], POW[1], x) * 3200)]}]}; });
-const hf = film($("#hfilm"), {name: "Seconds after the emergency button", length: LEN, rate: .8, auto: true, still: LEN, watch: $("#hpow"), say: v => v.toFixed(1) + " seconds", draw: v => { ht = v; hp();
+const hf = film($("#hfilm"), {name: "Seconds after the emergency button", length: LEN, stops: ev.map(e => e[0]), read: () => $("#hsay").textContent,  rate: .8, auto: true, still: LEN, watch: $("#hpow"), say: v => v.toFixed(1) + " seconds", draw: v => { ht = v; hp();
   const e = ev.filter(q => q[0] <= v).at(-1), P = v <= 7 ? at(POW[0], POW[1], v) * 3200 : null, rod = Math.min(7, .4 * v);
   $("#hsay").innerHTML = `<b>${e[1]}, ${v.toFixed(1)} seconds after the button</b>${e[2]}`;
   $("#gP").textContent = P == null ? "–" : MW(P) + " MW"; $("#gR").textContent = rod.toFixed(1) + " of 7 m";

@@ -14,7 +14,8 @@ set the standard, so change this file when an iteration changes the standard.
    stop at each figure, so the listener can read the explanation and go on.
 4. **Figures where the narration needs them.** Each explains the mechanism, in a title that states the
    finding. An explorable one only where moving it teaches something.
-   **Motion where the subject moves** (`film()` in `pages/src/scram.js`): it plays once when first seen, can be paused
+   **Motion where the subject moves** (`film()` in `pages/src/scram.js`): it plays once when first seen, holds at each new
+   segment of its text for as long as the text takes to read (Doug, 2026-12-20; `stops` and `read` in `film()`), can be paused
    and scrubbed, stops out of sight, and stands still for a reader who prefers reduced motion. Say on the page which
    parts are recorded, which calculated, and which only illustrate. Show the effect as well as the cause: every
    gauge beside a film must follow what the film does (Doug, 2026-12-19).

@@ -29,4 +29,4 @@ const heroDraw = f => {
   $("#bM").style.setProperty("--v", q ? Math.max(0, rho) : m / 31); $("#bM").style.setProperty("--c", q && rho > 0 ? "var(--alarm)" : "#f2f4f4");
 };
 hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw the rods, insert them, and withdraw them again" + (BUTTON ? ", and what an emergency shutdown does to the water at the bottom." : "."));
-film($("#hfilm"), {name: BUTTON ? "The day, then the emergency button" : "The day, until the test", length: DAYLEN, draw: heroDraw, auto: true, still: 31, watch: $("#hcore"), say: f => f > PRESS ? "After the emergency button" : clock(dayAt(f))});
+film($("#hfilm"), {name: BUTTON ? "The day, then the emergency button" : "The day, until the test", length: DAYLEN, stops: [...ACTS.map(a => a[0]), ...(BUTTON ? [.02, 1.6, 3.1, 4.6, 6.85].map(q => PRESS + q / SLOW) : [])], read: () => $("#hsay").textContent,  draw: heroDraw, auto: true, still: 31, watch: $("#hcore"), say: f => f > PRESS ? "After the emergency button" : clock(dayAt(f))});

@@ -205,3 +205,11 @@ test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", asyn
   const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
   expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
 });
+test("a film holds at each new segment long enough to read the segment's text, then goes on", async ({page}) => {
+  const errors = await open(page, INTRO); await page.locator("#hfilm").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelector("#hfilm button").click());
+  await expect(page.locator("#hfilm")).toHaveAttribute("data-reading", "yes", {timeout: 3000});
+  const v1 = await page.locator("#hfilm input").inputValue(); await page.waitForTimeout(1500); expect(await page.locator("#hfilm input").inputValue()).toBe(v1);
+  await expect(page.locator("#hfilm")).toHaveAttribute("data-reading", "no", {timeout: 15000}); await page.waitForTimeout(400);
+  expect(+(await page.locator("#hfilm input").inputValue())).toBeGreaterThan(+v1); expect(errors).toEqual([]);
+});
