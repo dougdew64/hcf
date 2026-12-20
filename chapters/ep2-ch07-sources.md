@@ -74,4 +74,6 @@ Material cut earlier only to meet a word limit that no longer exists. The text n
 | Slowing the upper half does little, at first, to slow the lower | **The series' own wording** of INSAG-7, 2.6, p. 6 (the halves "proceeding almost independently") |
 
 ## Added 2026-12-19: why 200 MW and 700 MW differ
-Steam content, the water near boiling, and the brake of the fuel: chapter 6's sources, "Why low power was dangerous"; Annex I, 1-4.6.1, p. 64 (3 degrees below boiling). At 700 MW the calculation gives about 11% steam in the settled state.
+Steam content, the water near boiling, and the brake of the fuel: `ep2-ch09a-sources.md`; Annex I, 1-4.6.1, p. 64 (3 degrees below boiling). At 700 MW the calculation gives about 11% steam in the settled state.
+
+Revised 2026-12-20: chapter 6 was split, so the pointers now name the two explanations.

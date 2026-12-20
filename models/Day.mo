@@ -68,7 +68,7 @@
 // Xenon's effect is strongest where the flux is highest, which one average flux misses.
 
 // The power history is given by five parameters whose defaults are the record, so that it can be changed. Any
-// parameter with both a min and a max can be changed on chapter 6's web page, which builds its controls from this
+// parameter with both a min and a max can be changed on the page for The rods and the margin, which builds its controls from this
 // file. A changed run is the series' own reasoning, not an account of what happened.
 
 model Day "The margin, 01:06 on 25 April to the test, driven by the recorded power"

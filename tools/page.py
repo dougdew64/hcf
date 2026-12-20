@@ -4,7 +4,8 @@
   python3 tools/page.py ep2-ch06-the-test      pages/src/<name>.html -> pages/<name>.html
 
 The source file is plain HTML with these marks:
-  <!--css--> <!--js--> <!--live--> <!--scram--> <!--sources-->  shared style and code, simulator, moving rods, sources table
+  <!--css--> <!--js--> <!--live--> <!--sources-->  shared style and code, simulator, sources table
+  <!--code name-->                              pages/src/name.js: scram (moving rods), day (the day's record), rodfilm (the day's film)
   <!--documents INSAG-7, INSAG-1-->             links to those documents, from pages/data/documents.json
   <!--cite--> ... <!--/cite-->                  a table whose cited pages become links, as they do in the sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
@@ -99,6 +100,7 @@ def main(name):
     if after: sys.exit("figures left over: their paragraphs are outside the prose shown")
     missing = [text[i][:60] for i in range(1, len(text)) if i not in used]
     if missing: sys.exit(f"script text missing from the page: {missing}")
+    src = re.sub(r"<!--code (\w+)-->", lambda m: R("pages/src", m[1]+".js").rstrip(), src)
     src = re.sub(r"<!--data (\w+)=(\S+)-->", lambda m: f"const {m[1]} = {R('pages/data', m[2])};", src)
     def params(m):
         j = json.loads(R("pages/data", m[2]+".params.json"))
@@ -109,8 +111,8 @@ def main(name):
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
     src = re.sub(r"<!--documents (.+?)-->", lambda m: documents(m[1].split(", ")), src)
     src = re.sub(r"<!--cite-->(.*?)<!--/cite-->", lambda m: re.sub(r"<td>.*?</td>", lambda c: link(c[0]), m[1], flags=re.S), src, flags=re.S)
-    md = R("chapters", re.match(r"ep\d-ch\d\d|ep1-intro", name)[0]+"-sources.md")
-    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--scram-->": R("pages/src/scram.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
+    md = R("chapters", re.match(r"ep\d-ch\d\d[a-z]?|ep1-intro", name)[0]+"-sources.md")
+    for mark, f in {"<!--css-->": R("pages/src/hcf.css"), "<!--js-->": R("pages/src/hcf.js"), "<!--live-->": R("pages/src/live.js"), "<!--sources-->": sources(md), "<!--total-->": str(times["total"])}.items(): src = src.replace(mark, f)
     if "<!--" in src: sys.exit("unknown mark: "+src[src.index("<!--"):][:80])
     open(os.path.join(root, "pages", name+".html"), "w").write(src)
     print(f"pages/{name}.html  {len(src)//1024} KB")

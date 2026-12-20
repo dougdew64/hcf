@@ -1,14 +1,15 @@
 import {test, expect} from "@playwright/test"; import fs from "node:fs";
-const page6 = new URL("../pages/ep2-ch06-the-test.html", import.meta.url).href;
+const url = n => new URL(`../pages/${n}.html`, import.meta.url).href;
+const STORY = "ep2-ch06-the-test", RODS = "ep2-ch07a-rods-and-margin", LOWP = "ep2-ch09a-low-power", PAGES = [STORY, RODS, LOWP];
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
-const open = async (page, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(page6); return errors; };
+const open = async (page, name, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(url(name)); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
 const idle = page => expect(page.locator("body")).toHaveAttribute("data-running", "no");
 const drag = (page, name, v) => page.evaluate(([n, v]) => { const e = document.getElementById("lab").querySelector(`[id="c-core.${n}"]`); e.value = v; e.dispatchEvent(new Event("input")); }, [name, v]);
 const margin = async page => +(await page.locator("#res b").first().textContent()).replace("\u2212", "-");
 
 test("the compiler loads only when a live figure is near, then the page's run matches the stored one", async ({page}) => {
-  const errors = await open(page);
+  const errors = await open(page, RODS);
   expect(await page.locator("body").getAttribute("data-sim")).toBe("idle");
   await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   await page.click("#reset"); await expect(page.locator("#sL")).toContainText("Simulated in");
@@ -16,7 +17,7 @@ test("the compiler loads only when a live figure is near, then the page's run ma
   expect(errors).toEqual([]);
 });
 test("a question re-runs the model and redraws the plots", async ({page}) => {
-  const errors = await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  const errors = await open(page, RODS); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   const before = await page.locator("#lM").innerHTML();
   await page.click("text=No call from the grid"); await expect(page.locator("#res")).toContainText("fewer than");
   expect(await margin(page)).toBe(Math.round(D.nohold.m.at(-1)));
@@ -26,7 +27,7 @@ test("a question re-runs the model and redraws the plots", async ({page}) => {
   expect(errors).toEqual([]);
 });
 test("dragging fast ends on the last value", async ({page}) => {
-  const errors = await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  const errors = await open(page, RODS); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   for (let i = 0; i < 25; i++) await drag(page, "t_resume", 14 + i * .8);
   await idle(page);
   const fast = await page.locator("#res").innerHTML();
@@ -35,29 +36,29 @@ test("dragging fast ends on the last value", async ({page}) => {
   expect(await page.locator("#res").innerHTML()).toBe(fast); expect(errors).toEqual([]);
 });
 test("the uncertain constants reach the model, and keep the record on the plot", async ({page}) => {
-  await open(page); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
+  await open(page, RODS); await page.locator("#lab").scrollIntoViewIfNeeded(); await ready(page);
   await page.click("#more summary"); await drag(page, "c_void", 3e-4);
   await expect(page.locator("#res")).toContainText("largest error"); expect(await margin(page)).toBe(1);  // 0.9 in Node and in tools/day.py
   await expect(page.locator("#dotkey")).toBeVisible(); await drag(page, "P_low", 300); await expect(page.locator("#dotkey")).toBeHidden();
 });
 test("the figures in the narration run too, by keyboard", async ({page}) => {
-  const errors = await open(page); await page.locator("#hold").scrollIntoViewIfNeeded(); await ready(page);
+  const errors = await open(page, RODS); await page.locator("#hold").scrollIntoViewIfNeeded(); await ready(page);
   const h = page.locator('#cH input'), before = await page.locator("#fH").innerHTML(); await h.focus(); for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
   await expect(page.locator("#fH")).not.toContainText("From 14:00"); expect(await page.locator("#fH").innerHTML()).not.toBe(before);
   const x = page.locator("#cX input"); await x.focus(); await page.keyboard.press("ArrowRight"); await expect(page.locator("#fX path")).toHaveCount(4); expect(errors).toEqual([]);
 });
 test("without the simulator the page still reads, and says so", async ({page}, testInfo) => {
-  const alone = testInfo.outputPath("alone.html"); fs.copyFileSync(new URL(page6), alone);
+  const alone = testInfo.outputPath("alone.html"); fs.copyFileSync(new URL(url(RODS)), alone);
   const errors = []; page.on("pageerror", e => errors.push(String(e))); await page.goto("file://" + alone);
   await page.locator("#lab").scrollIntoViewIfNeeded(); await expect(page.locator("#sL")).toContainText("npm run vendor"); await expect(page.locator("#lM path")).toHaveCount(1); expect(errors).toEqual([]);
 });
-for (const [w, h] of [[390, 800], [820, 1000], [1280, 860]]) test(`nothing widens the page at ${w}`, async ({page}) => {
-  await page.setViewportSize({width: w, height: h}); await open(page); await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
+for (const n of PAGES) for (const [w, h] of [[390, 800], [820, 1000], [1280, 860]]) test(`nothing widens ${n} at ${w}`, async ({page}) => {
+  await page.setViewportSize({width: w, height: h}); await open(page, n); await page.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 const scrub = (page, id, v) => page.evaluate(([id, v]) => { const r = document.querySelector(id + " input"); r.value = v; r.dispatchEvent(new Event("input")); }, [id, v]);
 test("the opening film ends with the water pushed out, and passes through the recorded rod positions", async ({page}) => {
-  const errors = await open(page);
+  const errors = await open(page, LOWP);
   expect(await page.evaluate("[DEPTHS.length, DEPTHS.filter(d => d === 0).length, Math.round(depths(7).reduce((a, b) => a + b) * 600), DEPTHS.reduce((a, b) => a + b)]")).toEqual([211, 164, 4346, 4346]);
   const low = () => page.locator('#hcore rect[fill="var(--d-low)"]').evaluateAll(r => r.reduce((a, b) => a + +b.getAttribute("height"), 0));
   await scrub(page, "#hfilm", 0); const full = await low(); await expect(page.locator("#gM")).toHaveText("31 rods");
@@ -67,19 +68,22 @@ test("the opening film ends with the water pushed out, and passes through the re
   expect(at[1]).toBeLessThan(200); expect(at[2.5]).toBeGreaterThan(350); expect(at[4]).toBeGreaterThan(at[2.5]); expect(at[6]).toBeGreaterThan(3200); expect(at[7]).toBe(11330);
   expect(await low()).toBe(0); await expect(page.locator("#hsay")).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(errors).toEqual([]);
 });
-test("the channel and the excursion follow their clocks", async ({page}) => {
-  const errors = await open(page);
-  await page.locator("#channel").scrollIntoViewIfNeeded(); await scrub(page, "#cfilm", 1.5); await expect(page.locator("#csay")).toContainText("60 centimeters"); await scrub(page, "#cfilm", 4); await expect(page.locator("#csay")).toContainText("No water is left");
+test("the channel follows its clock", async ({page}) => {
+  const errors = await open(page, RODS); await page.locator("#channel").scrollIntoViewIfNeeded();
+  await scrub(page, "#cfilm", 1.5); await expect(page.locator("#csay")).toContainText("60 centimeters"); await scrub(page, "#cfilm", 4); await expect(page.locator("#csay")).toContainText("No water is left"); expect(errors).toEqual([]);
+});
+test("the excursion follows its clock", async ({page}) => {
+  const errors = await open(page, LOWP);
   await page.locator("#excursion").scrollIntoViewIfNeeded(); await scrub(page, "#efilm", 7); await expect(page.locator("#esteps li.on")).toHaveCount(5); await expect(page.locator("#epow")).toContainText("3.54");
   await expect(page.locator("#ecore")).toHaveAttribute("aria-label", /peak is 1\.[12] meters above the bottom/); expect(errors).toEqual([]);
 });
 test("films play by themselves once, and stand still for a reader who prefers that", async ({page, browser}) => {
-  await open(page); await page.locator("#hfilm").scrollIntoViewIfNeeded(); await expect(page.locator("#hfilm")).toHaveAttribute("data-on", "yes", {timeout: 6000});
-  const c = await browser.newContext({reducedMotion: "reduce"}), p = await c.newPage(); await p.goto(page6); await p.waitForTimeout(1600);
+  await open(page, RODS); await page.locator("#hfilm").scrollIntoViewIfNeeded(); await expect(page.locator("#hfilm")).toHaveAttribute("data-on", "yes", {timeout: 6000});
+  const c = await browser.newContext({reducedMotion: "reduce"}), p = await c.newPage(); await p.goto(url(RODS)); await p.waitForTimeout(1600);
   await expect(p.locator("#hfilm")).toHaveAttribute("data-on", "no"); await expect(p.locator("#hsay")).toContainText("164 are not inserted"); await c.close();
 });
 test("low power: the balance turns over as the power falls, and the four runs are in order", async ({page}) => {
-  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url)));
+  const errors = await open(page, LOWP), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url)));
   expect(L.order).toEqual([true, true]);
   await page.locator("#lowpower").scrollIntoViewIfNeeded(); await scrub(page, "#pfilm", 0); await expect(page.locator("#psay")).toContainText("dies out");
   await scrub(page, "#pfilm", 3000); await expect(page.locator("#psay")).toContainText("the rise grows"); await expect(page.locator("#psay")).toContainText("200 megawatts, when the test began");
@@ -87,28 +91,30 @@ test("low power: the balance turns over as the power falls, and the four runs ar
   await scrub(page, "#pfilm", 1700); await expect(page.locator("#pchan")).toHaveAttribute("aria-label", new RegExp(`1500 megawatts, ${Math.round(D.day.v[D.t.indexOf(12)])} percent steam`)); expect(errors).toEqual([]);
 });
 test("one failure fewer: only the two together pass prompt criticality", async ({page}) => {
-  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))).less;
+  const errors = await open(page, LOWP), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))).less;
   expect(L.night.peak).toBeGreaterThan(1); expect(L.no_steam.peak).toBeLessThan(.9); expect(L.good_rods.peak).toBeLessThanOrEqual(0); expect(L.no_steam.peakP / 200).toBeCloseTo(4.7, 1);
   await page.locator("#oneless").scrollIntoViewIfNeeded(); await expect(page.locator("#fO path")).toHaveCount(3); await expect(page.locator("#oneless .lanes li")).toHaveCount(11);
   await page.click(".close a"); await expect(page.locator("#many-failures-at-once")).toBeInViewport(); expect(errors).toEqual([]);
 });
 test("the clock in the film doesn't shift as it runs", async ({page}) => {
-  await open(page); const at = async f => { await scrub(page, "#hfilm", f); return page.evaluate(() => { const b = document.querySelector("#hsay b"), n = b.firstChild, r = document.createRange(); r.setStart(n, n.length - 5); r.setEnd(n, n.length); const q = r.getBoundingClientRect(); return [b.textContent, Math.round(q.left * 10), Math.round(q.width * 10)]; }); };
+  await open(page, LOWP); const at = async f => { await scrub(page, "#hfilm", f); return page.evaluate(() => { const b = document.querySelector("#hsay b"), n = b.firstChild, r = document.createRange(); r.setStart(n, n.length - 5); r.setEnd(n, n.length); const q = r.getBoundingClientRect(); return [b.textContent, Math.round(q.left * 10), Math.round(q.width * 10)]; }); };
   const A = []; for (let f = 2; f < 18.8; f += .37) A.push(await at(f));
   expect(A[0][0]).toMatch(/^25 April, \d\d:\d\d$/); expect(new Set(A.map(a => a[1])).size).toBe(1); expect(new Set(A.map(a => a[2])).size).toBe(1);
 });
-test("every source is linked, and cited pages open at the right page", async ({page}) => {
-  await open(page); const docs = JSON.parse(fs.readFileSync(new URL("../pages/data/documents.json", import.meta.url)));
-  const hrefs = await page.locator("#sources a").evaluateAll(a => a.map(x => [x.textContent, x.getAttribute("href"), x.target]));
-  for (const d of docs) expect(hrefs.some(([t, h]) => t === d.title && h === d.url)).toBe(true);
+for (const n of PAGES) test(`every source of ${n} is linked, and cited pages open at the right page`, async ({page}) => {
+  await open(page, n); const docs = JSON.parse(fs.readFileSync(new URL("../pages/data/documents.json", import.meta.url)));
+  const hrefs = await page.locator("#sources a").evaluateAll(a => a.map(x => [x.textContent, x.getAttribute("href"), x.target])), listed = await page.locator("#sources .docs a").allTextContents();
+  expect(listed.length).toBeGreaterThan(4); for (const t of listed) expect(docs.some(d => d.title === t)).toBe(true);
+  // every document linked anywhere in the section is in the page's list
+  const used = new Set(hrefs.map(([, h]) => docs.find(d => h.startsWith(d.url))?.title).filter(Boolean)); for (const t of used) expect(listed).toContain(t);
   expect(hrefs.every(([, h, t]) => /^https:/.test(h) && t === "_blank")).toBe(true);
   const unlinked = await page.locator("#sources td").evaluateAll(c => c.flatMap(x => { const y = x.cloneNode(true); y.querySelectorAll("a").forEach(a => a.remove()); return y.textContent.match(/\bpp?\. \d+/g) ?? []; }));
   expect(unlinked).toEqual([]);
   // Table I-I is on the report's page 53, the PDF's page 63
-  expect(hrefs.some(([t, h]) => t === "53" && h.endsWith("Pub913e_web.pdf#page=63"))).toBe(true);
+  if (n !== LOWP) expect(hrefs.some(([t, h]) => t === "53" && h.endsWith("Pub913e_web.pdf#page=63"))).toBe(true);
 });
 test("prompt criticality: the page's times match tools/push.py, and the rod stops mattering past one beta", async ({page}) => {
-  const errors = await open(page), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
+  const errors = await open(page, LOWP), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
   await page.locator("#prompt").scrollIntoViewIfNeeded();
   const set = v => page.locator("#nset").evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input")); }, v);
   await set(.5); await expect(page.locator("#nsay")).toContainText("every 15 seconds"); await expect(page.locator("#nsay")).toContainText("6.0 meters"); await expect(page.locator("#nsay")).toContainText("still waits");
@@ -119,7 +125,7 @@ test("prompt criticality: the page's times match tools/push.py, and the rod stop
   expect(errors).toEqual([]);
 });
 test("the same push: full power settles and 200 megawatts runs away, at every size offered", async ({page}) => {
-  const errors = await open(page), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
+  const errors = await open(page, LOWP), P = JSON.parse(fs.readFileSync(new URL("../pages/data/push.json", import.meta.url)));
   for (const r of P.runs) { expect(r.full.off).toBe(false); expect(r.full.P.at(-1)).toBeLessThan(5500); expect(r.low.P.at(-1) / 200).toBeGreaterThan(r.full.P.at(-1) / 3200); }
   await page.locator("#push").scrollIntoViewIfNeeded(); await scrub(page, "#ufilm", 60);
   await expect(page.locator("#usay")).toContainText("From 200 MW: past twice full power after 47 seconds"); await expect(page.locator("#usay")).toContainText("From 3,200 MW: 4,270 megawatts, 1.3 times the start");
@@ -127,7 +133,7 @@ test("the same push: full power settles and 200 megawatts runs away, at every si
   expect(errors).toEqual([]);
 });
 test("low power lets the reactivity build: the narration's numbers are the model's", async ({page}) => {
-  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))), a = L.build[200], b = L.build[3200];
+  const errors = await open(page, LOWP), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))), a = L.build[200], b = L.build[3200];
   expect(L.passes).toEqual([8, 7, 3, 0]);
   expect(b.fuel[50] / b.added[50]).toBeGreaterThan(.3); expect(b.fuel[50] / b.added[50]).toBeLessThan(.37); expect(a.fuel[50] / a.added[50]).toBeLessThan(.04);
   expect(a.P[50]).toBeLessThan(1000); expect(Math.round(a.P[60] / 100)).toBe(29); expect(Math.round(a.P[70] / 3200)).toBe(19); expect(a.P[74] / 3200).toBeGreaterThan(70);
@@ -136,7 +142,27 @@ test("low power lets the reactivity build: the narration's numbers are the model
   await expect(page.locator("#qn")).toContainText("all eight from 200 megawatts, in seven from 700, in three from 1,600, and in none from 3,200"); expect(errors).toEqual([]);
 });
 test("the same margin, two arrangements: the rods drawn add up to what the captions say", async ({page}) => {
-  const errors = await open(page); await page.locator("#arrange").scrollIntoViewIfNeeded();
+  const errors = await open(page, RODS); await page.locator("#arrange").scrollIntoViewIfNeeded();
   const inserted = id => page.locator(`${id} rect[fill="var(--d-rod)"]`).evaluateAll(r => { const h = r.map(e => +e.getAttribute("height")), up = Math.min(...h); return h.filter(v => v > up + 1).length * 6; });
   expect(await inserted("#a1")).toBe(102); expect(await inserted("#a2")).toBe(30); expect(errors).toEqual([]);
+});
+test("the story's film names each event, stops at midnight, and never shows the accident", async ({page}) => {
+  const errors = await open(page, STORY), say = page.locator("#hsay");
+  await scrub(page, "#hfilm", 5); await expect(say).toContainText("25 April, 03:47"); await expect(page.locator("#gT7")).toHaveText("on");
+  await scrub(page, "#hfilm", 15); await expect(say).toContainText("25 April, 14:00"); await expect(say).toContainText("asks the plant to wait"); await expect(page.locator("#gT7")).toHaveText("off"); await expect(page.locator("#gE")).toHaveText("cut off");
+  await scrub(page, "#hfilm", 22); await expect(say).toContainText("23:10"); await scrub(page, "#hfilm", 31); await expect(say).toContainText("26 April, 00:00");
+  const mw = +(await page.locator("#gP").textContent()).replace(/[^\d]/g, ""); expect(mw).toBeGreaterThan(690); expect(mw).toBeLessThan(1000); expect(errors).toEqual([]);
+});
+test("the first explanation's film stops before the emergency button", async ({page}) => {
+  const errors = await open(page, RODS); expect(await page.locator("#hfilm input").getAttribute("max")).toBe("33");
+  await scrub(page, "#hfilm", 33); await expect(page.locator("#hsay")).toContainText("164 are not inserted"); await expect(page.locator("#gMn")).toHaveText("Margin"); expect(errors).toEqual([]);
+});
+test("the pages link to each other, and every link inside the site leads somewhere", async ({page}) => {
+  const ids = {}; for (const n of PAGES) { await open(page, n); ids[n] = await page.evaluate(() => [...document.querySelectorAll("[id]")].map(e => e.id)); }
+  for (const n of PAGES) { await open(page, n); const own = await page.locator('a:not([target="_blank"])').evaluateAll(a => a.map(x => x.getAttribute("href")));
+    for (const m of PAGES) if (m !== n) expect(own.some(h => h.startsWith(m))).toBe(true);
+    for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
+});
+test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
+  for (const [n, want] of [[STORY, 1], [RODS, 7], [LOWP, 9]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });

@@ -1,8 +1,8 @@
 # How Chernobyl Failed
 
-**[▶ Open chapter 6, "The test"](https://dougdew64.github.io/hcf/pages/ep2-ch06-the-test.html)**: why pressing the
-emergency button raised the reactor's power. Read it or listen to it, watch the control rods move, then change the inputs and
-run the day again in your browser. Nothing to install.
+**[▶ Open the site](https://dougdew64.github.io/hcf/)**: chapter 6, *The test*, and two explanations, *The rods and the margin* and
+*Why low power was dangerous*. Read them or listen to them, watch the control rods move, then change the inputs and run the
+day again in your browser. Nothing to install.
 
 An account of the Chernobyl accident of 26 April 1986: how the RBMK reactor was designed, what
 happened that night, how the investigations explained it, and what it teaches about how
@@ -15,10 +15,10 @@ It exists for its author's own education. It is public so it can be seen, not as
 
 | Folder | What it holds |
 |---|---|
-| `chapters/` | The twenty narration scripts and the introduction, each with its sources table (`*-sources.md`) |
+| `chapters/` | The twenty narration scripts, the introduction and two explanations, each with its sources table (`*-sources.md`) |
 | `audio/` | The recordings, one per script (not in the repository; rebuilt with `tools/render.sh`) |
 | `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
-| `pages/` | Web pages, one per chapter: the narration's prose with its figures (chapter 6 so far) |
+| `pages/` | Web pages, one per chapter: the narration's prose with its figures (chapter 6 and two explanations so far) |
 | `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), the page standard (`PAGES.md`), and the study ideas (`STUDY.html`) |
 | `tools/` | Checking scripts, rendering recordings, building pages and the site |
 | `sources/` | The local reference library (not in the repository; see `sources/README.md`) |

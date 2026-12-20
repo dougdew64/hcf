@@ -1,7 +1,7 @@
 # Chapter pages: the standard
 
-**Purpose:** what every chapter's web page has, and how one is built. **Status:** live; chapter 6 is the
-first and sets the standard, so change this file when an iteration changes the standard.
+**Purpose:** what every chapter's web page has, and how one is built. **Status:** live; chapter 6 and its two
+explanations set the standard, so change this file when an iteration changes the standard.
 **Read when:** building or revising a page.
 
 ## What a page has
@@ -39,10 +39,10 @@ first and sets the standard, so change this file when an iteration changes the s
 ```sh
 tools/render.sh chapters/<name>.txt "<title>"     # the recording
 python3 tools/align.py chapters/<name>.txt        # sentence times -> pages/data/<name>.times.json
-python3 tools/day.py                              # the day model -> pages/data/day.json (chapters 6, 7)
-python3 tools/night.py                            # runs and checks models/Night.mo (chapters 6, 12)
-python3 tools/lowpower.py                         # the low-power results -> pages/data/lowpower.json (chapter 6)
-python3 tools/push.py                             # the same push at two powers -> pages/data/push.json (chapter 6)
+python3 tools/day.py                              # the day model -> pages/data/day.json (chapter 6, The rods and the margin)
+python3 tools/night.py                            # runs and checks models/Night.mo (Why low power was dangerous, chapter 12)
+python3 tools/lowpower.py                         # the low-power results -> pages/data/lowpower.json (Why low power was dangerous)
+python3 tools/push.py                             # the same push at two powers -> pages/data/push.json (Why low power was dangerous)
 python3 tools/page.py <name>                      # pages/src/<name>.html -> pages/<name>.html
 npm install && npm run vendor                     # Rumoca for the page, and the model's parameters
 npm test                                          # the page's simulator against tools/day.py's solver
@@ -54,6 +54,8 @@ Run `npm run vendor` again after changing a model; `tools/page.py` stops if it's
 figure comes near, and starts a worker that compiles the model. `run(channel, changes, end, done)` sends a request; on
 each channel only the newest one waits, so dragging never builds a queue. `controls(...)` makes the sliders.
 
+**Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film).
+
 Edit `pages/src/`, never `pages/*.html`. `tools/page.py` documents the marks a source file uses, and stops if
 a figure's paragraph has changed or the recording is older than the script's wording. Open the page from
 `pages/`, so that it finds `../audio/`; without the recording, or the simulator, it still works as text and figures.
@@ -64,4 +66,5 @@ robot-risk-lab. It packs Rumoca, checks that each committed page matches its sou
 recordings from the `recordings` release, and publishes what `tools/site.sh` assembles. If a step fails, the old site stays.
 - **After rendering a chapter that has a page:** `tools/recordings.sh --upload`, then commit `audio/SHA256SUMS` with the page.
 - **The picture a shared link shows:** `node tools/preview.mjs <name> <seconds into the opening film>`.
-- **A new page** needs its own `og:` tags, its picture, and a place in `pages/index.html`, which opens chapter 6 for now.
+- **A new page** needs its own `og:` tags, its picture, a place in `pages/index.html`, a link in the other pages'
+  `nav.pages`, and its name in `PAGES` in `tests/pages.spec.mjs`.

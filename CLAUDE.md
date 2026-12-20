@@ -50,19 +50,18 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   (`cd ~/dev/rumoca/hrw/gpui && cargo run -- ~/dev/hcf/models/Night.mo`). HRW is in `~/dev/rumoca`,
   branch `hrw-rebase-0.11.0`; Doug edits it in parallel, so don't build or change it without asking.
 
-## State (2026-12-19)
-- **All 21 recordings are current** (the introduction and chapters 1 to 20).
-- **In progress: chapter 6's page** (`pages/ep2-ch06-the-test.html`), which sets the standard for the rest
-  ([docs/PAGES.md](docs/PAGES.md)). Doug is iterating on it. Second version, 2026-12-19: it carries Rumoca and the
-  model, so the reader changes inputs and runs the day again (two figures, and "Run the day yourself").
-  **Plan (Doug, 2026-12-20):** keep adding to chapter 6 until it explains enough for Doug, and only then split it up.
+## State (2026-12-20)
+- **All 23 recordings are current** (the introduction, chapters 1 to 20, and two explanations).
+- **Chapter 6 was split on 2026-12-20** into the story (`pages/ep2-ch06-the-test.html`) and two unnumbered explanations,
+  `ep2-ch07a-rods-and-margin` and `ep2-ch09a-low-power`. The three pages set the standard for the rest
+  ([docs/PAGES.md](docs/PAGES.md)). The first explanation carries Rumoca and the day's model. Doug is reading the result.
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
 - **`models/WayOut.mo`** (2026-12-19) is chapter 19's way out, one-point: no button, let xenon and cooling graphite shut the
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
-  delayed-neutron groups. Chapters 6 and 12 changed with it; `tools/night.py` runs and checks it.
+  delayed-neutron groups. The low-power explanation and chapter 12 use it; `tools/night.py` runs and checks it.
 - **Next pages, when Doug chooses:** chapter 7 (same model; what its page should show is in
   [docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)), chapter 9 (has `Night.mo`), chapter 4 (the positive scram; needs a
   two-axial-zone model with each rod's water column tracked, which would also make chapter 19's question

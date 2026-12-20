@@ -1,0 +1,103 @@
+How Chernobyl Failed. Episode two. An explanation. Why low power was dangerous.
+
+In chapter nine, the operators pressed the emergency button, the rods started down, and within ten seconds the reactor was destroyed. This explanation stops the story to ask why. The withdrawn rods are one half of the answer, and the explanation after chapter seven described them. The low power is the other half. If you would rather stay with the story, go on to chapter ten, and come back.
+
+How the low power was chosen.
+
+Why was the test to be run at low power? None of the sources we have read gives a reason. The sources do explain part of it. INSAG's first report says the level was chosen to be above the lowest power at which the reactor was allowed to run, about seven hundred megawatts. INSAG seven later found that no such limit had been written down. So we have a reason for not going lower, and not a reason for going so low.
+
+The rest is the series' own inference. Low power was convenient. The reactor was coming down for maintenance anyway. And the test needed very little from the reactor. The American Department of Energy's analysts wrote that the reactor's power was needed only to provide steam for the turbine at the start. One turbine was to be tested, and the German safety report says that in this range of power, one turbine runs and the other is switched off. The people who planned the test thought of it as an electrical test, so it is unlikely that anyone asked what low power would do to the reactor. Low power was this reactor's most dangerous condition.
+
+What the shutdown did that night.
+
+Start with the chain that the shutdown set off. Before the test, the margin was only six to eight rods, and one hundred and sixty-four of the two hundred and eleven rods were not inserted at all. As the rods started down, their graphite displacers pushed the water out of the bottom of the core. Water absorbs neutrons, and graphite absorbs fewer. What followed from the displaced water was a chain of causes, and each cause fed the next. The Soviet experts calculated the chain. In the first second, the reactivity dips, as the absorbers enter the top of the core. Then the reactivity climbs, as the water leaves the bottom. With fewer neutrons absorbed at the bottom, the chain reaction at the bottom of the core speeds up, and the power shifts downward. Four seconds after the button, in that calculation, the neutron flux is highest a little over one meter above the bottom of the core, and the top of the core has almost none.
+
+Now the water in the fuel channels joins in. At the bottom of the core, the cooling water in the fuel channels was only about three degrees below boiling. The water was that hot because the power was low. Normally, steam from the reactor is condensed after it has passed through the turbines, and returns as cool feedwater. The feedwater mixes with the hot water from the steam drums, and cools the water entering the core. At two hundred megawatts, the reactor made little steam, so little feedwater returned, and the water entering the core was hardly cooled at all.
+
+The added power boils that hot water. And in this reactor, steam adds reactivity. So the power at the bottom rises again, and boils more water, which adds more reactivity. The displaced water starts the excursion. The boiling water feeds the excursion.
+
+The excursion ends in prompt criticality. As chapter nine explained, once the added reactivity exceeds one beta, the chain reaction no longer needs the delayed neutrons, and the power can multiply many times in a single second. INSAG's first report says that the continuous addition of reactivity by steam carried the reactor past that point. INSAG seven says that it is not known for certain what started the excursion, but that the insertion of the fully withdrawn rods was probably a decisive contributory factor.
+
+A low margin also changes the void coefficient. INSAG seven says that under the conditions of the accident, with so few rods inserted, the void coefficient became large enough to make the reactor's overall power coefficient positive. With a positive power coefficient, a rise in power adds reactivity, and the added reactivity raises the power further.
+
+The age of the fuel added to this. About three quarters of the fuel assemblies were still from the first load the reactor had ever received, and those assemblies were well used. A new core of this kind starts with about two hundred and forty extra absorbers, to hold down the reactivity of the fresh fuel. As the fuel is used up, the absorbers are taken out. By April, Unit Four had one left. INSAG seven says that removing the extra absorbers made the void coefficient much more positive. The removal also made the void coefficient depend strongly on how far the control rods were inserted.
+
+Why low power was dangerous.
+
+The Soviet commission writes that, no matter how paradoxical it may seem, low power levels proved to be the most dangerous ones. When the test began, the reactor was at two hundred megawatts, about six percent of full power. The low power mattered in four ways.
+
+First, the low power is a large part of the reason that the rods were withdrawn. At two hundred megawatts, the core held almost no steam to add reactivity, and the graphite was cooling. So the operators had to withdraw more rods than they would have needed to withdraw at seven hundred megawatts, the power in the plan. In the series' own calculation, holding seven hundred megawatts would have left about six more rods' worth in the core.
+
+Second, at low power, each added megawatt makes more new steam. In the series' own calculation, steam fills about a third of the space in the fuel channels at full power, and a little more power makes only a little more steam. At two hundred megawatts, the channels are nearly full of water, and the first steam to form takes up far more room than the water that boiled. So each added megawatt makes about three times as much new steam, by volume, as at full power. INSAG's first report makes the same point. Below about seven hundred megawatts, the report says, small changes in power lead to large changes in the volume of steam.
+
+Third, at low power, the reactor's natural brake is too weak. When the power rises, the fuel gets hotter, and hotter fuel takes reactivity away. At full power, the hotter fuel takes away more reactivity than the new steam adds, so a small rise in power dies out. At low power, the new steam adds more reactivity than the hotter fuel takes away, so a small rise in power grows. INSAG's first report puts the change from one behavior to the other at about twenty percent of full power. The reactor was far below twenty percent.
+
+The cooled graphite made that balance worse, by an indirect route. In this reactor, steam adds reactivity, and hotter graphite adds reactivity. Of all the coefficients that matter, an American report says, only the fuel's is negative. The graphite heats and cools over hours, so the graphite has no time to act in an excursion that lasts seconds. But the graphite had been cooling since the power came down, and the operators had withdrawn rods to make up for the reactivity the graphite took away. A Soviet study from nineteen eighty, quoted by the commission, says that a smaller margin shifts every coefficient in the positive direction, except the fuel's. So the cool graphite led to withdrawn rods, and the withdrawn rods made the effect of steam stronger. When the test began, the heating of the fuel was the only thing in the core still pushing back against a rise in power.
+
+Fourth, at low power, nearly all of the reactivity that steam could add was still to come. INSAG seven says that replacing all the water in the fuel channels with steam, in a core that has settled into steady refueling, adds four to five beta. At full power, a good part of the channels has already filled with steam, and the reactor is already balanced with that steam in place. At two hundred megawatts, the channels had almost all of their water left to lose.
+
+The same push, at two powers.
+
+A given amount of reactivity makes the power grow at the same rate whether the reactor starts at two hundred megawatts or at full power. So why was two hundred megawatts more dangerous? Because of what the reactor does next.
+
+The series' own model can show the difference. Take two copies of the same reactor, one at full power and one at two hundred megawatts. Add the same small amount of reactivity to each, a tenth of one beta, about the worth of a single rod. Then let no rod move.
+
+At full power, the power rises, and the fuel gets hotter by almost two hundred degrees. The hotter fuel takes away as much reactivity as the push and the new steam have added. The power stops rising at about one third above where it started.
+
+At two hundred megawatts, the same rise in percent is a very small rise in megawatts, so at first the fuel hardly gets hotter. But each added megawatt makes much more new steam than at full power. So the steam adds reactivity faster than the fuel takes reactivity away, and the rise feeds itself. In about forty-five seconds, the power passes the reactor's full rated power, sixteen times where the power started, and is still climbing.
+
+The model is simple, and several of its numbers are uncertain. When those numbers were varied at random, the reactor at two hundred megawatts did not pass full power within a minute every time. But in every trial, the power grew by a larger factor at two hundred megawatts than at full power. And on the night itself, the reactivity that the rods added was not a tenth of a beta. In the German report's estimate, the rods added about six times as much.
+
+Two effects, at two times.
+
+Put these together, and low power did two things, at two different times.
+
+Before the button was pressed, low power prepared a large amount of reactivity to be added. As the power fell, the core lost reactivity. The graphite cooled, the steam collapsed, and xenon built up. The operators withdrew rods to replace the lost reactivity, so the total stayed close to zero, and the power held steady. But the losses were not alike. Graphite takes hours to heat up again. Xenon takes hours to clear. Steam can come back in seconds. So some of the rods had been withdrawn to make up for steam that was missing, and the steam could come back all at once, with those rods still withdrawn.
+
+After the button was pressed, low power let the added reactivity build up. When reactivity is added to a reactor, the power rises, the fuel heats, and the hotter fuel begins to cancel what was added. Until the fuel is hot enough, the reactivity goes on building. At full power, the fuel heats quickly. If the power doubles from full power, the extra heat warms the fuel by about forty-five degrees every second, and takes away about a tenth of a beta every second. If the power doubles from two hundred megawatts, the extra heat warms the fuel by only about three degrees every second, and takes away less than a hundredth of a beta. From two hundred megawatts, the power has to grow to about seventeen times its starting value before the fuel heats as quickly as that.
+
+A second model of the series' own shows the result. This model runs the emergency shutdown of that night from two starting powers, with the same rods. Five seconds after the button, starting from full power, the hotter fuel has already cancelled about a third of the reactivity that the rods and the steam have added. Starting from two hundred megawatts, the fuel has cancelled almost none. So from two hundred megawatts, the reactivity goes on building, past one beta.
+
+That much is true of any reactor that depends on the heating of its fuel to stop a rise in power. At low power, the fuel acts late. What made the RBMK so much worse was its steam. In an American boiling water reactor, the water also slows the neutrons, so steam takes reactivity away over the whole range of normal power, and helps to stop a rise. In the RBMK, the graphite slows the neutrons, the water mostly absorbs them, and steam adds reactivity. And the cooling of the graphite, in the hours before the test, made that worse again. The graphite did not add reactivity in the last seconds. But to make up for the cooling of the graphite, the operators had withdrawn more rods. The withdrawn rods left more water under the displacers, and made the steam's effect stronger.
+
+Would the planned seven hundred megawatts have been safe? The commission wrote that at seven hundred megawatts, the accident might not have happened, but that nobody had yet done the studies to test the idea. The series' own model can test one part of the idea. The model runs the same shutdown, with the same rods, from four starting powers. Each case was run eight times, with the uncertain numbers changed. From two hundred megawatts, the reactor passes one beta, prompt criticality, in all eight. From seven hundred megawatts, in seven of the eight. From half power, in three. From full power, in none. The lower the starting power, the higher the reactivity climbs.
+
+That does not make the other powers safe. With so few rods inserted, the model's power climbs to several times full power from all four, and that would be a severe accident without prompt criticality. And the model treats the whole core as a single point, though the real rise was concentrated at the bottom. The withdrawn rods were dangerous at any power. The low power made the same rods more dangerous still.
+
+That is how the stage was set. The commission says that the power reduction did not play an initiating role in the accident. But the reduction, and the rods the operators withdrew to compensate for the lost reactivity, left the reactor in a state with two properties. An increase in power would add reactivity, which would increase the power further. And for about the first eight seconds of an emergency shutdown, the rods would make the reactivity higher, not lower. The commission says that the designers had realized how a low margin weakened the emergency protection, and had not informed the operating staff.
+
+Why nobody could simply brake.
+
+A rising power may not sound like a disaster. Here is an analogy. If a car is speeding up too fast, the driver takes a foot off the gas pedal, presses the brake pedal, and the car slows down at once. Why could the operators not do the same? The analogy fails in three places, and each place shows something about the reactor.
+
+First, no foot was on the gas pedal. Reactivity is what makes the power rise, and reactivity comes from the condition of the core. How much steam is in the channels. How much water the displacers have pushed out. Nobody can let go of steam. And in this reactor, the power makes the steam. It is as if the car pressed its own gas pedal, and pressed harder the faster the car went.
+
+Second, the brake was far too slow, and at first the brake worked backward. The rods needed eighteen seconds to go all the way in. And on that night, the first seconds of braking were what added the reactivity.
+
+Third, a car gains speed by adding. A car that is speeding up steadily gains the same amount of speed in each second. A reactor gains power by multiplying, and past one beta, the power multiplies many times over in a second. In the series' own model of that night, five seconds after the button, the power is still below one thousand megawatts. At six seconds, the power is about two thousand nine hundred megawatts. That is still less than full power, the power the reactor was built to run at. At seven seconds, the power is nineteen times full power. Less than half a second later, the power is more than seventy times full power. From six seconds until then, a rod moves a little more than half a meter. The sizes are the model's own, and they are not reliable, because the model treats the core as a single point and does not let the fuel break apart. The pattern is what matters. For about six seconds, the power stays within the range that the reactor was built for, though it is rising fast enough to set off the alarms. Then there is no time left.
+
+The driver of the car is right about one thing. The power of a reactor has no momentum. If someone could take all of the added reactivity away in an instant, the power would drop at once. But nothing that the operators had could take reactivity away in the second or so that was left.
+
+And the heat stays behind. The energy that has gone into the fuel cannot be taken back, and that energy is what breaks the fuel. The hot fuel also goes on boiling water after the power has passed its peak, so the steam goes on adding reactivity.
+
+So what stops such a rise? The heating of the fuel is the only brake that is fast enough. At full power, that brake takes hold early. At two hundred megawatts, that brake does almost nothing until the power is enormous. By then, the fuel is hot enough to break apart.
+
+Many failures at once.
+
+Look at how many things had to be true at the same moment. INSAG seven names the conditions that the final excursion needed. A particular arrangement of the rods. Rods that added reactivity when they were inserted. A core in which a rise in power fed itself. And an upper half and a lower half that behaved almost as separate reactors. All of these conditions, INSAG says, prevailed at the same time.
+
+Behind each condition was an earlier failure. Some were failures of design. Steam added reactivity. The displacers left water at the bottom of the core. The rods took eighteen seconds to go in. And nothing in the control room displayed the margin, or shut the reactor down when the margin was too small.
+
+Some were failures of operation. The operators withdrew rods past the limit. The power fell far below the plan. And the staff went ahead, and changed the conditions of the test on the spot, with a second programme of measurements running until minutes before it began.
+
+And some were failures of the organizations around the plant. The effect of the rods had been discovered in nineteen eighty-three, and nobody had corrected the rods or told the operators what the effect meant. No rule in force limited how many rods could be fully withdrawn. No rule forbade running at low power. And the people who designed the reactor were not required to review the test.
+
+Would the accident have happened with one failure fewer? The series' own model can take away one failure at a time. Take away the reactivity that steam adds, and leave the faulty rods. The power rises to almost five times where it started, stops, and falls. Take away the fault in the rods, and leave the steam. The shutdown works, and the power only falls. With both, the reactor passes prompt criticality within seconds. Neither failure was enough. The two together were.
+
+INSAG seven finds the factors that led to the accident in three places. In the safety features of the design, in the actions of the operators, and in the general framework of safety and regulation. In the series' own view, that is why Chernobyl is worth studying so closely. It is the clearest case we have of a whole system failing, with many failures, made years apart by different people, all meeting in the same few seconds.
+
+Recap.
+
+So, to recap. Most likely, the displaced water started the rise in power. Then the boiling water fed the rise. At two hundred megawatts, the channels were nearly full of water, the water entering the core was close to boiling, and any rise in power would make steam that raised the power further. The cool fuel heated too slowly to cancel the added reactivity before the reactor passed prompt criticality. The rods were too slow to stop the rise, and at first they added to it. No single failure destroyed the reactor. Many failures did, at once.
+
+Now back to the story. In chapter ten, the first hours after the explosions. The fire, the instruments that could not measure, and the evacuation of Pripyat.

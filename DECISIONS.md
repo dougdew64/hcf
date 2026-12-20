@@ -92,7 +92,15 @@ Doug can overrule.
   says so: the answer depends on whether the power rose before the button.
 - **The margin is a total, not an arrangement** (Doug, 2026-12-20). A fully withdrawn rod adds reactivity near its own
   channel at any margin, and the rules in our sources limited only the total. Say a low margin "strongly affected" the
-  shutdown, never that it "decided" whether the shutdown would work. Chapter 6, "Which rods, not how many".
+  shutdown, never that it "decided" whether the shutdown would work. *The rods and the margin*, "Which rods, not how many".
+
+- **A chapter tells the story; a long explanation is its own piece** (Doug, 2026-12-20, after reading chapter 6: "so many
+  explanations that it's difficult to remember the narrative of the test"). Chapter 6 was split three ways: the story, up to
+  midnight; *The rods and the margin*, after chapter 7; *Why low power was dangerous*, after chapter 9. Nothing was cut.
+  The explanations are unnumbered, so chapters keep their numbers and file names (Claude). "Why low power made the danger
+  greater" moved from chapter 9 into the second one, and the tests of other explanations moved into chapter 9 (Claude).
+- **Run the day yourself is on the page for The rods and the margin** (Claude, 2026-12-20), because the model is about xenon
+  and the margin, and chapter 7 has no page yet.
 
 ## The repository
 

@@ -1,6 +1,7 @@
 # How Chernobyl Failed — contents
 
-Four episodes. Chapters run as long as their content needs.
+Four episodes. Chapters run as long as their content needs. A chapter tells the story; an explanation
+stops to say why, is unnumbered, and can be skipped.
 
 ## Episode 1. The machine
 - 0. Introduction (`ep1-intro.txt`)
@@ -11,10 +12,12 @@ Four episodes. Chapters run as long as their content needs.
 - 5. Contrasts: Three Mile Island, Hanford's N Reactor, CANDU; containment, and the decision not to build it
 
 ## Episode 2. The night
-- 6. The test: what it was for, the earlier attempts, the grid controller's postponement
+- 6. The test: what it was for, the earlier attempts, the grid controller's postponement, the blocked shutdown; up to midnight
 - 7. Xenon: the drop to near zero power, and the rods pulled out to recover it
+- *Explanation: The rods and the margin* (`ep2-ch07a-rods-and-margin.txt`): why the rods came out, the fifteen-rod rule, the total and the arrangement
 - 8. The last hour: low power, high flow, little steam, a reactor hard to control
 - 9. The last minute: from 01:23:04 to the explosions
+- *Explanation: Why low power was dangerous* (`ep2-ch09a-low-power.txt`): what the shutdown set off, how low power let the reactivity build, many failures at once
 - 10. The first hours: the fire, instruments that couldn't measure, disbelief, the evacuation
 
 ## Episode 3. The investigation

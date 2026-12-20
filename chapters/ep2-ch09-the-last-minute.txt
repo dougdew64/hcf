@@ -80,17 +80,7 @@ What carried the reactor past one beta? In the German report's estimate, the rod
 
 When did the reactor pass one beta? The sources differ. The American Department of Energy's team wrote in nineteen eighty-six that the excursion was already prompt critical at forty-three seconds past, when the protection signals began. In one of the Soviet working group's calculations, the reactivity reaches one beta about seven seconds after the button, at about forty-seven seconds past. And that calculation, as you have heard, did not reproduce the early signals. So the order of events is clearer than the times.
 
-Why low power made the danger greater.
-
-A given amount of reactivity makes the power grow at the same rate whether the reactor starts at two hundred megawatts or at full power. So why was two hundred megawatts more dangerous? Because of what the reactor does next.
-
-The series' own model can show the difference. Take two copies of the same reactor, one at full power and one at two hundred megawatts. Add the same small amount of reactivity to each, a tenth of one beta, about the worth of a single rod. Then let no rod move.
-
-At full power, the power rises, and the fuel gets hotter by almost two hundred degrees. The hotter fuel takes away as much reactivity as the push and the new steam have added. The power stops rising at about one third above where it started.
-
-At two hundred megawatts, the same rise in percent is a very small rise in megawatts, so at first the fuel hardly gets hotter. But each added megawatt makes much more new steam than at full power. So the steam adds reactivity faster than the fuel takes reactivity away, and the rise feeds itself. In about forty-five seconds, the power passes the reactor's full rated power, sixteen times where the power started, and is still climbing.
-
-The model is simple, and several of its numbers are uncertain. When those numbers were varied at random, the reactor at two hundred megawatts did not pass full power within a minute every time. But in every trial, the power grew by a larger factor at two hundred megawatts than at full power. And on the night itself, the reactivity that the rods added was not a tenth of a beta. In the German report's estimate, the rods added about six times as much.
+Why the reactor passed one beta so easily from two hundred megawatts, and why nobody could stop the rise in power, is the subject of the explanation that follows this chapter.
 
 The fuel.
 
@@ -120,12 +110,14 @@ The Soviet working group notes that most of the people at the plant reported two
 
 What is not known.
 
-INSAG seven's conclusion is the sentence from the series introduction. It is not known for certain what started the power excursion. Some positive reactivity probably came from steam as the flow fell. The insertion of the fully withdrawn rods was probably a decisive contributory factor.
+INSAG seven's conclusion is the sentence from the series introduction. It is not known for certain what started the power excursion. Some positive reactivity probably came from steam as the flow fell. The insertion of the fully withdrawn rods was probably a decisive contributory factor. And in discussing the design, INSAG seven says that the most likely final event now seems to have been the insertion of safety rods at a vital moment in the test.
 
-Not every Soviet institute agreed. One institute's calculation confirmed the shift of power to the bottom of the core, but found the local surges too small to damage the fuel, and argued for other causes as well, such as pump cavitation. The commission rejected that conclusion, saying the method's accuracy could not be guaranteed. But it recorded the disagreement.
+Other explanations were tested. In nineteen eighty-six, the Kurchatov Institute of Atomic Energy compared thirteen proposed explanations with the data that the plant had recorded. Among the thirteen were a hydrogen explosion, broken pipes, sabotage, and steam forming in the main pumps. The institute found that twelve of the thirteen contradicted the recorded data. The one that did not was the effect of the rods' displacers.
+
+Not every Soviet institute agreed. One institute's calculation confirmed the shift of power to the bottom of the core, but found the local surges too small to damage the fuel, and argued for other causes as well, such as pump cavitation. The commission rejected that conclusion, saying the method's accuracy could not be guaranteed. The commission also noted that, in four years of investigation, no organization had published proof of any other factor. But it recorded the disagreement.
 
 Recap.
 
 So, to recap. At twenty-three minutes and four seconds past one, the turbine's valves closed and the test began. For thirty-six seconds, the flow fell slowly, and the reports disagree on whether the power rose. At twenty-three minutes and forty seconds past one, for reasons never established, the emergency button was pressed. The rods began to fall, the displacers pushed water out of the bottom of the core, and power surged in the lower part. Three seconds later, the protection signals came. Within seconds of the button, steam carried the reactor past prompt criticality, where the power multiplies faster than any rod could stop. Nine seconds after the button, the recordings show a fuel channel rupturing. The rods jammed part way down, and the reactor was destroyed.
 
-In the next chapter, the first hours after the explosions. The fire, the instruments that could not measure, and the evacuation of Pripyat.
+Next, an explanation, called Why low power was dangerous. Then the story goes on in chapter ten, with the first hours after the explosions. The fire, the instruments that could not measure, and the evacuation of Pripyat.
