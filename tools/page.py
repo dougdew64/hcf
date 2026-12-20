@@ -37,6 +37,7 @@ def link(x):
         if named is not None: out[named] = A(doc["url"], out[named])
     def page(m):
         if "pages" in doc and m[0] in doc["pages"]: return A(f'{doc["url"]}#page={doc["pages"][m[0]]}', m[0])
+        if doc.get("whole"): return A(doc["url"], m[0], f' title="Opens the document: go to page {m[0]}"')
         if "offset" not in doc: return m[0]
         n = int(m[0].split("-")[0])+doc["offset"]
         return A(doc["url"], m[0], f' title="Page {n} of the PDF"') if doc.get("download") else A(f'{doc["url"]}#page={n}', m[0])

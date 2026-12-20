@@ -59,6 +59,9 @@ each channel only the newest one waits, so dragging never builds a queue. `contr
 
 **Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film, chapters 9 and 12).
 
+After changing `hcf.css` or any shared `.js`, rebuild every page: the site refuses to publish a committed page that
+doesn't match its source (2026-12-20).
+
 Edit `pages/src/`, never `pages/*.html`. `tools/page.py` documents the marks a source file uses, and stops if
 a figure's paragraph has changed or the recording is older than the script's wording. Open the page from
 `pages/`, so that it finds `../audio/`; without the recording, or the simulator, it still works as text and figures.

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chernobyl: the introduction</title>
+<meta name="description" content="At 01:23:40 on 26 April 1986, the button meant to stop Chernobyl’s Unit Four helped to destroy it. The introduction to a narrated, illustrated account, built from public sources.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the introduction"><meta property="og:description" content="At 01:23:40 on 26 April 1986, the button meant to stop Chernobyl’s Unit Four helped to destroy it. The introduction to a narrated, illustrated account, built from public sources.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-intro.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-intro.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style><!--css--></style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, the introduction.</p>
+<h1>The introduction</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p>
+<dl class="gauges"><div><dt>Power, calculated</dt><dd id="gP"></dd><i id="bP" style="--c:var(--alarm)"></i></div><div><dt>Rods inserted</dt><dd id="gR"></dd><i id="bR" style="--c:#f2f4f4"></i></div></dl></div>
+<svg id="hpow"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i class="l" style="background:var(--alarm)"></i>The power, as the Soviet experts calculated it</li><li><i class="l" style="background:#9aa3a8"></i>What an emergency shutdown is meant to do, an illustration</li><li><i style="background:#f2f4f4;border-radius:50%"></i>Recorded signals</li></ul>
+<p class="small">After the button, the power is the Soviet expert group’s calculation, read by eye from INSAG-7, and the group warned that none of its models reproduced the real excursion exactly. The times of the button and of the two signals are from the plant’s record. The grey line only illustrates a shutdown that works: the power falls as the rods go in. The scale rises tenfold at each step, so that both lines show: the calculated power rises more than fiftyfold.</p>
+<div class="leads" style="margin-top:26px"><p class="lead">At 01:23:40 on 26 April 1986, someone in the control room of Chernobyl’s Unit Four pressed the emergency button. The button sends the rods into the core to stop the chain reaction, and the power is meant to fall. Instead, three seconds later, the reactor’s protection signalled that the power was rising too fast. Seconds after that signal, the reactor destroyed itself.</p>
+<p class="lead">This series asks how a button meant to stop a reactor could help to destroy it. Episode one explains the machine, episode two tells the night, episode three the investigations, and episode four the lessons. The main source, INSAG-7, says plainly that it is not known for certain what started the excursion, so the series says what is known, and what is not.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<!--contents-->
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<!--prose from="" to=""-->
+</div></div>
+</main>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<!--documents auto-->
+<details><summary>Every claim in the narration</summary><!--sources--></details>
+<details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>The power after the button: INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye, and the dip in the first second, Annex I, 1-4.6.3, p. 66. That none of the group’s three models reproduced the real excursion: Annex II, p. 121. The button, the signals at 01:23:43 and the rupture at 01:23:49: Annex I, Table I-I, p. 55. Rod speed: Annex I, 1-3.6, p. 41. The grey line is an illustration, not a calculation.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-intro-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script><!--js-->
+<!--code scram--></script>
+<script>{
+// the opening film: the seconds after the button. POW and RHO are the Soviet experts' calculation (scram.js)
+const LEN = 9, ev = [[0, "01:23:40", "The senior reactor control engineer presses the emergency button. The rods start down into the core at 0.4 meters a second. A shutdown is meant to make the power fall."],
+  [1, "01:23:41", "In the calculation, the power dips slightly for the first second, as the absorbers enter the top of the core."],
+  [1.6, "01:23:42", "Then the power rises. The rods’ graphite displacers are pushing water out of the bottom of the core, and that adds reactivity at the bottom."],
+  [3, "01:23:43", "The plant records the signals that the power is rising too fast."],
+  [5.6, "01:23:46", "In the calculation, the power passes full power, 3,200 megawatts."],
+  [6.85, "01:23:47", "In the calculation, the reactor passes prompt criticality, at more than three times full power. The calculation stops soon afterward, because the fuel breaks apart."],
+  [8.6, "01:23:49", "The plant records a fuel channel rupturing. The reactor is destroying itself."]];
+const meant = t => 200 * Math.exp(-t / 1.6); let ht = 0;
+const MW = v => (v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v)).toLocaleString("en"), lg = Math.log10;
+const calc = POW[1].map(v => lg(v * 3200)), TS = Array.from({length: 46}, (_, i) => i / 5);
+const hp = chart($("#hpow"), () => { const n = POW[0].filter(x => x < ht).length, x = Math.min(ht, 7);
+  return {x: [0, LEN], xt: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => [v, v ? v + " s" : "button"]), y: [lg(10), lg(20000)], yt: [lg(10), lg(100), lg(1000), lg(10000)], left: 56, top: 30, h: 300, fy: v => MW(10 ** v), fv: v => MW(10 ** v) + " MW", fx: v => v.toFixed(1) + " seconds after the button", title: "Power, megawatts, on a scale of tenfold steps", cursor: ht, pick: v => hf.show(v),
+    refs: [{y: lg(3200), label: "full power, 3,200", left: true}], dots: [{x: 3, lo: lg(at(POW[0], POW[1], 3) * 3200), hi: lg(at(POW[0], POW[1], 3) * 3200), label: "01:23:43, power rising too fast", dx: 10, dy: 16}, {x: 8.6, lo: lg(15000), hi: lg(15000), label: "01:23:49, channel rupture", a: "end", dx: -10, dy: 4}],
+    series: [{name: "A shutdown that works", c: "#9aa3a8", w: 2.2, dash: "6 5", xs: TS, ys: TS.map(t => lg(meant(t))), label: [2.2, -10]},
+      {name: "All of it", c: "var(--muted)", w: 1.2, dash: "3 4", xs: POW[0], ys: calc},
+      {name: "Calculated power", c: "var(--alarm)", w: 3, xs: [...POW[0].slice(0, n), x], ys: [...calc.slice(0, n), lg(at(POW[0], POW[1], x) * 3200)]}]}; });
+const hf = film($("#hfilm"), {name: "Seconds after the emergency button", length: LEN, rate: .8, auto: true, still: LEN, watch: $("#hpow"), say: v => v.toFixed(1) + " seconds", draw: v => { ht = v; hp();
+  const e = ev.filter(q => q[0] <= v).at(-1), P = v <= 7 ? at(POW[0], POW[1], v) * 3200 : null, rod = Math.min(7, .4 * v);
+  $("#hsay").innerHTML = `<b>${e[1]}, ${v.toFixed(1)} seconds after the button</b>${e[2]}`;
+  $("#gP").textContent = P == null ? "–" : MW(P) + " MW"; $("#gR").textContent = rod.toFixed(1) + " of 7 m";
+  $("#bP").style.setProperty("--v", Math.min(1, (P ?? 12000) / 12000)); $("#bR").style.setProperty("--v", rod / 7); }});
+listen(<!--total-->, () => {});
+}</script>
+</body></html>

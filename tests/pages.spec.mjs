@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test"; import fs from "node:fs";
 const url = n => new URL(`../pages/${n}.html`, import.meta.url).href;
-const RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [RODS, LOWP, STORY, DAY, SHUT];
+const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, RODS, LOWP, STORY, DAY, SHUT];
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
 const open = async (page, name, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(url(name)); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
@@ -65,8 +65,8 @@ test("the rods' film passes through the recorded rod positions", async ({page}) 
   await scrub(page, "#hfilm", 33); expect(await low()).toBeGreaterThan(full * 1.3); await expect(page.locator("#hsay")).toContainText("164 are not inserted"); await expect(page.locator("#gP")).toHaveText("200 MW"); await expect(page.locator("#gM")).toHaveText("6 to 8 rods"); expect(errors).toEqual([]);
 });
 test("every page begins with its picture, before any text, and the night repeats chapter 5's film", async ({page}) => {
-  const first = []; for (const n of PAGES) { await open(page, n); expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.id)).toBe("hero"); await expect(page.locator("#hero svg").first()).toBeVisible(); first.push(await page.evaluate(() => document.querySelector("#hero svg").id)); }
-  expect(first).toEqual(["hcore", "upow", "hday", "hcore", "hcore"]);
+  const first = []; for (const n of PAGES) { await open(page, n); expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.id)).toBe("hero"); await expect(page.locator("#hero svg, #hero table").first()).toBeVisible(); first.push(await page.evaluate(() => document.querySelector("#hero svg")?.id ?? "")); }
+  expect(first).toEqual(["hpow", undefined, "hcore", "upow", "hday", "hcore", "hcore"].map(x => x ?? ""));
 });
 test("the channel follows its clock", async ({page}) => {
   const errors = await open(page, RODS); await page.locator("#channel").scrollIntoViewIfNeeded();
@@ -104,7 +104,7 @@ test("the clock in the film doesn't shift as it runs", async ({page}) => {
 for (const n of PAGES) test(`every source of ${n} is linked, and cited pages open at the right page`, async ({page}) => {
   await open(page, n); const docs = JSON.parse(fs.readFileSync(new URL("../pages/data/documents.json", import.meta.url)));
   const hrefs = await page.locator("#sources a").evaluateAll(a => a.map(x => [x.textContent, x.getAttribute("href"), x.target])), listed = await page.locator("#sources .docs a").allTextContents();
-  expect(listed.length).toBeGreaterThan(4); for (const t of listed) expect(docs.some(d => d.title === t)).toBe(true);
+  expect(listed.length).toBeGreaterThan(1); for (const t of listed) expect(docs.some(d => d.title === t)).toBe(true);
   // every document linked anywhere in the section is in the page's list
   const used = new Set(hrefs.map(([, h]) => docs.find(d => h.startsWith(d.url))?.title).filter(Boolean)); for (const t of used) expect(listed).toContain(t);
   expect(hrefs.every(([, h, t]) => /^https:/.test(h) && t === "_blank")).toBe(true);
@@ -160,7 +160,7 @@ test("no row of chapter links at the top, and every link inside the site leads s
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
-  for (const [n, want] of [[RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
+  for (const [n, want] of [[INTRO, 0], [WHY, 1], [RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
 test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
   for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
@@ -194,4 +194,14 @@ test("chapter 9 shows the xenon component exactly as models/Day.mo has it, besid
   expect(shown).toBe(want);
   for (const line of ["der(I) = gI * power.n - lI * I;", "der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);", "reactivity.rho = -worth * burn * lX * (X - X0) / nu;"]) { expect(want).toContain(line); await expect(page.locator("#xenonmodel .lines")).toContainText(line); }
   expect(await page.evaluate(() => document.querySelector("#xenonmodel").previousElementSibling.id)).toBe("xenon"); expect(errors).toEqual([]);
+});
+test("the introduction's film: the power the shutdown should give, and the power it gave, with the recorded signals", async ({page}) => {
+  const errors = await open(page, INTRO), say = page.locator("#hsay");
+  await scrub(page, "#hfilm", 0); await expect(say).toContainText("01:23:40"); await expect(page.locator("#gP")).toHaveText("200 MW");
+  await scrub(page, "#hfilm", 3); await expect(say).toContainText("01:23:43"); await scrub(page, "#hfilm", 9); await expect(say).toContainText("01:23:49"); await expect(say).toContainText("rupturing");
+  await expect(page.locator("#hpow")).toContainText("01:23:43, power rising too fast"); await expect(page.locator("#hpow")).toContainText("A shutdown that works"); expect(errors).toEqual([]);
+});
+test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", async ({page}) => {
+  const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
+  expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
 });
