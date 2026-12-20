@@ -19,7 +19,7 @@
 //
 // The soviet and doe inputs are published only for their first 3 s; after that each is held at
 // its final value, ignoring the rods' later negative effect. That is an assumption, and it
-// favors a runaway: in the doe copy the late excursion comes from it.
+// favors a runaway: the doe_rise copy's late excursion depends on it.
 //
 // Whether the power rose before the button. INSAG-7's Soviet commission says the recordings show
 // no rise during the coastdown (Annex I, section I-4.6.2). INSAG-1 (1986) had the power rising
@@ -34,8 +34,8 @@
 // Until the button the power follows that recorded or published course, held there by a
 // stand-in (rho_hold), because the model lacks what held it: the drum pressure rose from about
 // 01:23:10 and collapsed steam (NUREG-1250 Table 4.1), and the automatic regulator's rods moved
-// (same table). Neither has a published curve. Left out, the falling flow alone runs the model away at about 01:23:29, which
-// the record rules out. rho_hold_dollars shows how much the stand-in absorbed; at the button its
+// (same table). Neither has a published curve. Left out, the falling flow alone raises the power all through the rundown, and
+// past 530 MW at about 01:23:41 with no rods moving; INSAG-7's recordings show no such rise. rho_hold_dollars shows how much the stand-in absorbed; at the button its
 // rods stop, as the emergency rods take over.
 //
 // What the record says, to check each copy against (INSAG-7 Annex I, Table I-I; GRS-121 App.):
@@ -66,8 +66,7 @@
 //   P0       200 MW thermal at 01:23: INSAG-7 Annex I, p. 64; DOE/NE-0076 Table 2 (PDF page 32).
 //   beta     0.0048, Lambda 0.77 ms: DOE/NE-0076 Appendix F (PDF page 165), from a WIMS
 //            calculation; NUREG-1250 (1987) gives the same.
-//   lambda   One group of delayed neutrons, 0.08 per second: DOE Fundamentals Handbook,
-//            DOE-HDBK-1019/2-93, module 4, p. 13.
+//   share, lam  Six groups of delayed neutrons: DOE/NE-0076 Table 8, p. 6-39 (PDF page 82).
 //   c_void   0.03 per unit void fraction "at the start of the Chernobyl-4 accident sequence":
 //            DOE/NE-0076, PDF page 23. (NUREG-1250: 2 to 3 x 10^-4 per percent at test conditions.)
 //   alpha_D  -1.2 x 10^-5 per degree: INSAG-7 Annex II Table II-I; NUREG-1250 Table 2.4.
@@ -84,9 +83,15 @@
 //            uncertainty in everything else.
 //   T_c      Coolant at saturation, 558 K (7 MPa).
 //   dT_nom   Average fuel above coolant at full power, 600 K: assumed. It sets how fast heat
-//            leaves the fuel, which hardly matters in the last ten seconds.
-//   tau_v    How fast the steam fraction follows the power, 1 s: assumed.
-//   kp, ki   The stand-in's gains: assumed. Halving them changes the results by under 0.01 s.
+//            leaves the fuel: with it, steam follows the power about 12 s late.
+//   direct   Share of the heat made in the water itself, which makes steam at once: 5%, assumed. The rest is
+//            made in the fuel and "must be conducted to the coolant from the fuel" (DOE/NE-0076, p. C-9).
+//   tau_v    How fast the steam fraction follows the heat reaching the water, 1 s: assumed.
+//
+// Corrected 2026-12-20. Until then all the heat reached the water at once, so steam came too soon, and the
+// delayed neutrons were one group (0.08 per second). tools/night.py runs and checks this file.
+//
+//   kp, ki   The stand-in's gains: assumed. Halving them changes the 530 MW times by at most 0.02 s.
 
 model Night "Chernobyl Unit 4, 01:23:00 to 01:23:50, one copy per published scram reactivity"
   RbmkNightCore soviet(scram = 1);
@@ -95,8 +100,6 @@ model Night "Chernobyl Unit 4, 01:23:00 to 01:23:50, one copy per published scra
   RbmkNightCore soviet_rise(scram = 1, rising = true);
   RbmkNightCore doe_rise(scram = 2, rising = true);
   RbmkNightCore grs_rise(scram = 3, rising = true);
-  // The last event in any copy is the DOE copy's fuel starting to break at 49.7 s (01:23:49.7);
-  // the record's explosions came at 01:23:44 to 01:23:47.
   annotation(experiment(StartTime = 0, StopTime = 50));
 end Night;
 
@@ -165,7 +168,9 @@ model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam an
   parameter Real P0(unit = "W") = 200e6 "power at 01:23";
   parameter Real beta = 0.0048 "delayed neutron fraction";
   parameter Real Lambda(unit = "s") = 0.77e-3 "prompt neutron generation time";
-  parameter Real lambda(unit = "1/s") = 0.08 "one-group precursor decay constant";
+  parameter Real share[6] = {0.033, 0.219, 0.196, 0.395, 0.115, 0.042} "delayed neutron groups, shares of beta";
+  parameter Real lam[6] = {0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01} "their decay constants, 1/s";
+  parameter Real direct = 0.05 "share of the heat made in the water (assumed)";
   parameter Real c_void = 0.03 "reactivity per unit core-average void fraction";
   parameter Real alpha_D(unit = "1/K") = -1.2e-5 "fuel temperature coefficient";
   parameter Real m_fuel(unit = "kg") = 215e3 "uranium dioxide in the core";
@@ -195,12 +200,13 @@ model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam an
   parameter Real T_f0(unit = "K") = T_c + P0 / G "average fuel temperature at 01:23";
 
   Real n(start = n0, fixed = true) "power, fraction of rated";
-  Real c(start = beta * n0 / (Lambda * lambda), fixed = true) "precursors, same units as n";
+  Real c[6](start = {share[i] * beta * n0 / (Lambda * lam[i]) for i in 1:6}, each fixed = true) "precursors, same units as n";
+  Real Q(unit = "W") "heat reaching the water";
   Real T_f(unit = "K", start = T_f0, fixed = true) "average fuel temperature";
   Real a(start = a0, fixed = true) "core-average void fraction";
   Real P_MW "power, MW thermal";
   Real flow_frac "core flow, fraction of the flow at 01:23";
-  Real x_eq "core-average quality the present power and flow would produce";
+  Real x_eq "core-average quality the present heat and flow would produce";
   Real a_eq "void fraction that quality would produce";
   Real rho_rods "reactivity from the emergency rods (the disputed input)";
   Real rho_rods_dollars "the same, in units of beta";
@@ -224,7 +230,8 @@ equation
     else if scram == 4 then (if time < t_button then 0 else if time < t_button + 6 then -0.5 * beta * (time - t_button) / 6 else -0.5 * beta - beta * (time - t_button - 6) / 6)
     else beta * grsScram(time - t_button);
   rho_rods_dollars = rho_rods / beta;
-  x_eq = max(0, (n * P_nom - flow_frac * mdot0 * cp_l * dT_sub) / (flow_frac * mdot0 * h_fg)) / 2;
+  Q = direct * n * P_nom + (1 - direct) * G * (T_f - T_c);
+  x_eq = max(0, (Q - flow_frac * mdot0 * cp_l * dT_sub) / (flow_frac * mdot0 * h_fg)) / 2;
   a_eq = x_eq * rho_l / (x_eq * rho_l + (1 - x_eq) * rho_g);
   tau_v * der(a) = a_eq - a;
   rho_void = c_void * (a - a0);
@@ -234,8 +241,10 @@ equation
   rho_hold_dollars = rho_hold / beta;
   rho = rho_rods + rho_hold + rho_void + rho_fuel;
   rho_dollars = rho / beta;
-  der(n) = (rho - beta) / Lambda * n + lambda * c;
-  der(c) = beta / Lambda * n - lambda * c;
-  m_fuel / M_UO2 * uo2Cp(T_f) * der(T_f) = n * P_nom - G * (T_f - T_c);
+  der(n) = (rho - beta) / Lambda * n + lam * c;
+  for i in 1:6 loop
+    der(c[i]) = share[i] * beta / Lambda * n - lam[i] * c[i];
+  end for;
+  m_fuel / M_UO2 * uo2Cp(T_f) * der(T_f) = (1 - direct) * (n * P_nom - G * (T_f - T_c));
   h_fuel = uo2H(T_f) / (M_UO2 * 1000);
 end RbmkNightCore;

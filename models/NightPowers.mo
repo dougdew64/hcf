@@ -15,11 +15,12 @@
 model NightPowers "The shutdown of 01:23:40 from 200, 700, 1600 and 3200 MW, the rods' reactivity held the same"
   parameter Real tau_v(unit = "s") = 1 "steam response time";
   parameter Real c_void = 0.03 "void coefficient";
+  parameter Real direct = 0.05 "share of heat made in the water";
   parameter Integer scram = 3 "3: GRS; 1: the Soviet curve as the DOE read it";
-  RbmkNightCore p200(scram = scram, tau_v = tau_v, c_void = c_void);
-  RbmkNightCore p700(scram = scram, tau_v = tau_v, c_void = c_void, P0 = 700e6, dT_sub = 3);
-  RbmkNightCore p1600(scram = scram, tau_v = tau_v, c_void = c_void, P0 = 1600e6, dT_sub = 6.1);
-  RbmkNightCore p3200(scram = scram, tau_v = tau_v, c_void = c_void, P0 = 3200e6, dT_sub = 12.2);
+  RbmkNightCore p200(scram = scram, tau_v = tau_v, c_void = c_void, direct = direct);
+  RbmkNightCore p700(scram = scram, tau_v = tau_v, c_void = c_void, direct = direct, P0 = 700e6, dT_sub = 3);
+  RbmkNightCore p1600(scram = scram, tau_v = tau_v, c_void = c_void, direct = direct, P0 = 1600e6, dT_sub = 6.1);
+  RbmkNightCore p3200(scram = scram, tau_v = tau_v, c_void = c_void, direct = direct, P0 = 3200e6, dT_sub = 12.2);
   annotation(experiment(StartTime = 0, StopTime = 50));
 end NightPowers;
 

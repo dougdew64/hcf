@@ -82,7 +82,7 @@ Material cut earlier only to meet a word limit that no longer exists.
 | "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
 | Already prompt critical at 01:23:43 | DOE/NE-0076, Appendix C, p. C-4 (PDF page 126) |
 | One beta about seven seconds after the button | INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye; that no model reproduced the early signals, p. 121 |
-| The same push at 200 megawatts and at full power | **The series' own calculation**, `models/Push.mo` and `tools/push.py`, checked against a second solver (within 0.2% in power). 240 random draws of the uncertain inputs: 200 MW passed full power within a minute in 199, and 3,200 MW settled in 204; the power grew by the larger factor at 200 MW in all 240 |
+| The same push at 200 megawatts and at full power | **The series' own calculation**, `models/Push.mo` and `tools/push.py`, checked against a second solver (within 0.2% in power). 240 random draws of the uncertain inputs: 200 MW passed full power within a minute in 199, and 3,200 MW settled in 202; the power grew by the larger factor at 200 MW in all 240 |
 | One rod's worth is about a tenth of a beta | INSAG-7, Annex II, Table II-I, p. 105: all the rods, 10.5 percent, over 211 rods, divided by beta |
 
 Revised 2026-12-20: the two sections above ("Prompt criticality" and "Why low power made the danger greater"), and a sentence in the recap.

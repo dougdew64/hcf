@@ -21,34 +21,36 @@ Each copy can be checked against the record, which says the power passed 530 MW 
   Plot the six P_MW (a log scale helps); the three rho_rods_dollars; and each copy's above_530MW,
   prompt_critical and fuel_failed.
 
-When each copy passes 530 MW (rtol 1e-7 and 1e-9 agree; the range is over the sensitivity runs):
+When each copy passes 530 MW (the range is over the sensitivity runs; tools/night.py prints them all):
 
   rods     power flat to the button     power rising to the button
-  soviet   41.8 s (41.6 to 42.0)        41.0 s (40.9 to 41.0)
-  doe      45.3 s (44.2 to 48.5)        41.6 s (41.4 to 41.9)
-  grs      43.7 s (43.5 to 43.9)        42.7 s (42.6 to 43.0)
+  soviet   42.2 s (42.2 to 42.3)        41.2 s (41.2 to 41.2)
+  doe      never                        42.7 s (42.5 to 42.9)
+  grs      44.1 s (44.1 to 44.4)        42.7 s (42.6 to 42.7)
   record   01:23:43                     01:23:43
 
-What this says. The Soviet curve is too strong under either start: it passes 530 MW one to two
-seconds before the record. The GRS curve fits under either start. The DOE team's small value fits
-neither: with a flat start it is late, and it runs away at all only because its +0.5 thousandths is
-held after 3 s, ignoring the rods' later negative effect; with a rising start it is more than a
-second early. The peaks, 150 to 200 times rated power, come from a model that cannot fail and are
-not estimates.
+What this says. It depends on whether the power rose before the button, which the sources dispute. If it was flat, the
+DOE team's small value is ruled out, and the record falls between the Soviet curve (0.8 s early) and the GRS curve (1.1 s
+late). If it was rising, the GRS curve and the DOE value both fit, and the Soviet curve is 1.8 s early. Only the GRS curve
+is close under both. The peaks, 70 to 110 times rated power, come from a model that cannot fail and are not estimates.
+
+Corrected 2026-12-20. Before that, all the heat reached the water about 1 s after it was made, though most of it must first
+pass through the fuel (about 12 s), and the delayed neutrons were one group. The old results had only the GRS curve
+fitting, and the DOE value running away late from a flat start. Chapters 6 and 12 were corrected with the model.
 
 Sensitivity runs, each changing one assumed or uncertain number: steam response time 0.5 s and
 2 s (assumed 1 s); inlet subcooling 2 K and 4 K (INSAG-7: 3 K); the stand-in's gains halved; the
-fuel's full-power temperature rise 400 K (assumed 600 K). The steam response time moves the results
-most.
+fuel's full-power temperature rise 400 K and 800 K (assumed 600 K); the share of heat made in the water 3% and 10%
+(assumed 5%); void coefficient 0.025 (DOE: 0.03). Run, check and vary it with: python3 tools/night.py
 
 What the model cannot do: it is one point, so it cannot show the power moving to the bottom of the
 core, or the hottest fuel, which fails first. Drum pressure is held constant. Until the button, a
 stand-in holds the power on its recorded or published course, because the model lacks what held it (rising
-pressure and the regulator's rods); without the stand-in the model runs away at 01:23:29, which the
-record rules out. After a copy's fuel_failed turns true, its numbers are not an account of
+pressure and the regulator's rods); without the stand-in the falling flow alone raises the power all through the rundown,
+which INSAG-7's recordings rule out. After a copy's fuel_failed turns true, its numbers are not an account of
 anything.
 
-Checked 2026-12-17: HRW's pipeline compiles it (30 states). The sources are in ../sources/
+Checked 2026-12-20: Rumoca runs it, and a separate solver agrees to 0.001 s. This version not yet opened in HRW. The sources are in ../sources/
 (INSAG-7, and in sources/us the DOE team's report DOE/NE-0076, NUREG-1250, NUREG-1251, GRS-121,
 GRS-S-40) and ../sources/iaea (IAEA-TECDOC-1496).
 
@@ -56,14 +58,7 @@ retired/VoidFeedback.mo: the earlier teaching model, a hypothetical push and reg
 an account. Kept for reference only.
 
 Push.mo: the same small push of reactivity at 200 MW and at full power, the rods held still. Full power settles; 200 MW
-runs away. Here the steam follows the heat leaving the fuel, and there are six groups of delayed neutrons. Night.mo has the
-steam following the chain reaction directly, and one group: see the known weakness below. Run and vary it with:
-python3 tools/push.py
-
-Known weakness of Night.mo (found 2026-12-20, not yet changed): all the heat reaches the steam about 1 s after it is made,
-though most of it must first pass through the fuel, which takes about 12 s. So its steam acts too soon and its peaks are too
-high. A trial with the heat path and six groups kept the order of NightPowers.mo's results (in all six of its variations)
-and the conclusion of OneLess, but changed the sizes.
+runs away. Run, check and vary it with: python3 tools/push.py
 
 Day.mo: the model Day is the account; DayWhatIf holds counterfactuals. Plot core.margin, core.X_rel, and the four
 core.rods_ terms (what each cause gave or took, in rods). The inputs and their sources are at the top of the

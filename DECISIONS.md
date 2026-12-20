@@ -86,8 +86,10 @@ Doug can overrule.
 - **Chapter 4 gives the 1.25 m figure** (Doug, 2026-12-18): only the first 1.25 m of a rod's travel
   (about three seconds) adds reactivity, from INSAG-7 Fig. 1 and Annex II Fig. II-13.
 - **Prompt criticality is explained in full, not as a reminder** (Doug, 2026-12-20), and so is why the same reactivity is
-  more dangerous at low power: chapter 9 and two figures on chapter 6's page. `models/Push.mo` was written for the second,
-  because `Night.mo` lets steam follow the power without passing through the fuel (Claude, 2026-12-20).
+  more dangerous at low power: chapter 9 and two figures on chapter 6's page. `models/Push.mo` is for the second.
+- **Heat reaches the steam through the fuel, in every model of the excursion** (Claude, approved by Doug, 2026-12-20).
+  `Night.mo` had let steam follow the power directly. Corrected, it no longer singles out the GRS curve, and chapter 12
+  says so: the answer depends on whether the power rose before the button.
 
 ## The repository
 

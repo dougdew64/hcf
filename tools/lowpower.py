@@ -25,7 +25,7 @@ def cross(p):
 def run(model="NightPowers", **k):
     with tempfile.TemporaryDirectory() as d:
         text = open(os.path.join(ROOT, "models/Night.mo")).read()+open(os.path.join(ROOT, "models/NightPowers.mo")).read()
-        for n, v in k.items(): text, c = re.subn(rf"(parameter \w+ {n}(?:\(unit = \"s\"\))? = )[\d.]+( \"(?:steam response time|void coefficient|3: GRS))", rf"\g<1>{v}\2", text); assert c == 1, n
+        for n, v in k.items(): text, c = re.subn(rf"(parameter \w+ {n}(?:\(unit = \"s\"\))? = )[\d.]+( \"(?:steam response time|void coefficient|share of heat|3: GRS))", rf"\g<1>{v}\2", text); assert c == 1, n
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(text)
         subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", model, "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
         s = open(f).read(); j = json.JSONDecoder().raw_decode(s[s.rindex('payload: {"version"')+9:])[0]; r = dict(zip(j["names"], j["allData"][1:])); r["t"] = j["allData"][0]; return r
@@ -37,7 +37,7 @@ def main():
     print(f"net effect of more power turns positive below {cross(NOM):.0f} MW (90%: {q(X,.05):.0f} to {q(X,.95):.0f}); with the night's void coefficient, {night:.0f}")
     print(f"new steam per MW at 200 over full power: {step(200, NOM)[0]/step(3168, NOM)[0]:.1f} (90%: {q(ratio,.05):.1f} to {q(ratio,.95):.1f})")
     full = sum(step(3168, NOM))*BETA/STEP; print(f"check: power coefficient at full power {full:.1e} per MW; INSAG-7 Table II-I gives -0.5e-6")
-    V = [dict(), dict(tau_v=.5), dict(tau_v=2), dict(c_void=.02), dict(c_void=.025), dict(scram=1)]
+    V = [dict(), dict(tau_v=.5), dict(tau_v=2), dict(c_void=.02), dict(c_void=.025), dict(direct=.03), dict(direct=.1), dict(scram=1)]
     with ThreadPoolExecutor(3) as ex: R = list(ex.map(lambda v: run(**v), V))
     ok = []
     for v, r in zip(V, R):

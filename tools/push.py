@@ -33,7 +33,7 @@ def solve(P0, push, T=T, dt=.001, c_void=2e-4, alpha=-1.2e-5, tau=1., slip=1.6, 
         n = (n+dt*sum(k*q/(1+k*dt) for k, q in zip(l, C)))/(1-dt*((rho-B)/L+sb)); C = [(c+dt*q*B/L*n)/(1+k*dt) for q, k, c in zip(a, l, C)]
         v = (v+dt/tau*void(direct*n*3200+(1-direct)*3200*(F-558)/dTf))*e
         th = 548.68/F; cp = (81.613*th*th*math.exp(th)/(math.exp(th)-1)**2+2*2.285e-3*F+2.36e7*18531.7*math.exp(-18531.7/F)/F**2)/.27003
-        F += dt*(n*3200e6-3200e6/dTf*(F-558))/(215e3*cp)
+        F += dt*(1-direct)*(n*3200e6-3200e6/dTf*(F-558))/(215e3*cp)
     return out
 
 def tenfold(d):

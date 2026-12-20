@@ -88,7 +88,7 @@ test("low power: the balance turns over as the power falls, and the four runs ar
 });
 test("one failure fewer: only the two together pass prompt criticality", async ({page}) => {
   const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))).less;
-  expect(L.night.peak).toBeGreaterThan(1); expect(L.no_steam.peak).toBeLessThan(.9); expect(L.good_rods.peak).toBeLessThanOrEqual(0); expect(L.no_steam.peakP).toBeLessThan(700);
+  expect(L.night.peak).toBeGreaterThan(1); expect(L.no_steam.peak).toBeLessThan(.9); expect(L.good_rods.peak).toBeLessThanOrEqual(0); expect(L.no_steam.peakP / 200).toBeCloseTo(4.7, 1);
   await page.locator("#oneless").scrollIntoViewIfNeeded(); await expect(page.locator("#fO path")).toHaveCount(3); await expect(page.locator("#oneless .lanes li")).toHaveCount(11);
   await page.click(".close a"); await expect(page.locator("#many-failures-at-once")).toBeInViewport(); expect(errors).toEqual([]);
 });

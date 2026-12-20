@@ -49,7 +49,7 @@ Added 2026-12-17, the size of the positive scram and the series' own check:
 | A2 | An American national laboratory used about the same | DOE/NE-0076 PDF page 37: PNL hypothesis, "approximately $1.00 positive ramp reactivity insertion of 0.0045 Δk/k over the first 3 seconds" |
 | A3 | The team's own calculations: about a tenth of β or under; negligible | DOE/NE-0076 PDF page 40: "may have totaled only about 0.5 millik" (0.10 β); Appendix H, PDF pages 183–184: "< 10 cents", "negligible" |
 | A4 | GRS (1996) curve: dips, then peaks about 0.6 β about 5 s after the button | GRS-121 (Feb 1996), Fig. 7-4, p. 107, curve "26.4.1986 (ORM = 7)", read from the figure |
-| A5 | The series' own model and its result: only the GRS curve passes 530 MW within a second of 01:23:43, with power steady or rising before the button | The series' own analysis: ~/dev/hcf/models/Night.mo and README.txt (run 2026-12-17). Labeled in the narration as the series' own check. |
+| A5 | The series' own model: with steady power, the Soviet curve passes 530 MW 0.8 s before 01:23:43, the GRS curve 1.1 s after, and the DOE value never; with rising power, the GRS curve and the DOE value 0.3 s before, and the Soviet curve 1.8 s before | The series' own analysis, `models/Night.mo`, run and checked by `tools/night.py`, with ranges from eleven runs in `models/README.txt`. Labeled in the narration as the series' own check. |
 
 
 Revised 2026-12-17 after a fact-check: the IAEA translated the annexes (INSAG-7 p. 2); "nothing extraordinary" (Annex I p. 31); the Shteynberg commission's view of the ECCS (Annex I §I-4.7.2, p. 72); the steam drum item split into the drum level trip, technically a violation (INSAG-7 p. 12), and the steam pressure protection, not blamed; the 00:28 drop as the annex puts it (Annex I pp. 73–74); the "not known for certain" sentence is in INSAG-7's conclusions, §6(4), p. 23.
@@ -61,3 +61,5 @@ Material cut earlier only to meet a word limit that no longer exists.
 |---|---|
 | Steam drum protection changed "as early as 00:36", not 01:19:00 | INSAG-7 §3(6), p. 12 |
 | Eight pumps "not forbidden by any document, including the test procedures" | INSAG-7 §5.2.1, p. 18 |
+
+Revised 2026-12-20: the series' own check was corrected. The model had let steam follow the power directly, though most of the heat must first pass through the fuel, and had used one group of delayed neutrons instead of six. The chapter had said that only the German curve fits the record and that the positive scram was "neither negligible nor as large as it was first read". The corrected model supports neither statement without knowing whether the power rose before the button.

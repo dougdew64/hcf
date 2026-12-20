@@ -4,10 +4,11 @@
 // one second and then held. No rod moves and no protection acts, so only the steam and the fuel respond. The series' own
 // demonstration, not an account of the night.
 //
-// Why a new core, and not Night.mo's. Two things matter here that Night.mo simplifies:
+// Why a separate core from Night.mo's: that one is an account of the night, with its flow, its rods and the void coefficient
+// of that night. Two things matter here, and both cores have them:
 //   - Heat path. Most of the heat is made in the fuel and "must be conducted to the coolant from the fuel"
-//     (DOE/NE-0076, p. C-9), so steam follows the heat leaving the fuel, about 12 s behind the chain reaction. Night.mo
-//     lets steam follow the chain reaction itself, about 1 s behind. With that shortcut even full power runs away.
+//     (DOE/NE-0076, p. C-9), so steam follows the heat leaving the fuel, about 12 s behind the chain reaction. If
+//     steam followed the chain reaction itself, about 1 s behind, even full power would run away.
 //   - Delayed neutrons. Six groups, not one: one group gives growth about half as fast as six at half a beta.
 //
 // Where the numbers come from:
@@ -79,5 +80,5 @@ equation
   for i in 1:6 loop
     der(c[i]) = share[i] * beta / Lambda * n - lam[i] * c[i];
   end for;
-  m_fuel / 0.27003 * (81.613 * 548.68 ^ 2 * exp(548.68 / T_f) / (T_f ^ 2 * (exp(548.68 / T_f) - 1) ^ 2) + 2 * 2.285e-3 * T_f + 2.360e7 * 18531.7 * exp(-18531.7 / T_f) / T_f ^ 2) * der(T_f) = 1e6 * (P - P_nom * (T_f - T_c) / dT_nom);
+  m_fuel / 0.27003 * (81.613 * 548.68 ^ 2 * exp(548.68 / T_f) / (T_f ^ 2 * (exp(548.68 / T_f) - 1) ^ 2) + 2 * 2.285e-3 * T_f + 2.360e7 * 18531.7 * exp(-18531.7 / T_f) / T_f ^ 2) * der(T_f) = 1e6 * (1 - direct) * (P - P_nom * (T_f - T_c) / dT_nom);
 end PushCore;

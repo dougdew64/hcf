@@ -119,7 +119,7 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Claim | Source |
 |---|---|
 | The operators lower the regulators' target; the regulators insert rods | Annex I, 1-4.7.1, p. 71, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. 103 (the control system "automatically maintains the preset power level"); NUREG-1250, section 2.4 (the automatic regulating rods hold the power) |
-| Less than a tenth of one rod's worth | **The series' own calculation:** a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and lambda 0.08 per second (`models/Night.mo`), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded. |
+| Less than a tenth of one rod's worth | **The series' own calculation:** a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and a mean lambda of 0.08 per second (DOE-HDBK-1019/2-93, module 4), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded. |
 | The half-power operation was one reason the planned power could not be reached | INSAG-7, 5.2.2, p. 19 |
 
 ## Added 2026-12-19: why low power was dangerous
@@ -132,7 +132,7 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Power coefficient negative at full power, positive below about 20% | INSAG-1, pp. 3 and 23 |
 | Total loss of coolant adds 4 to 5 beta in the steady refueling regime | INSAG-7, 2.1, p. 3 |
 | At 700 MW "the accident might not have happened. However, this theory needs to be tested by studies which have not yet been carried out" | Annex I, 1-4.7.9, p. 79 |
-| The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; runs away from all four with the best values | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all six variations tried. Whether 1600 and 3200 MW run away does not: with a steam response of 0.5 s they don't. |
+| The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; several times full power from all four | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all eight variations tried, and the peak passes three times full power in every one. The model passes one beta from 200 MW in all eight, and from 3200 MW in none. Corrected 2026-12-20 with the model. |
 
 ## Added 2026-12-19: from the hot inlet water to prompt criticality
 | Claim | Source |
@@ -154,7 +154,7 @@ Material cut earlier only to meet a word limit that no longer exists. The chapte
 | Rods 18 s; no display or trip on the margin | INSAG-7, 2.3, p. 4; Annex I, 1-3.3, p. 38 |
 | Rod effect found in 1983, not corrected, its significance not passed on | INSAG-7, section 6 (4), p. 23; Annex I, 1-3.8, pp. 43-44; 1-4.8, p. 81 |
 | No rule against low power; designers not required to review the test | INSAG-7, 5.2.1, p. 18; Annex I, 1-4.1, p. 52 |
-| One failure fewer: without steam's reactivity the peak is 0.6 beta and the power about three times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
+| One failure fewer: without steam's reactivity the peak is 0.6 beta and the power 4.7 times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
 | Factors "in the safety features of the design, the actions of the operators, and the general safety and regulatory framework" | INSAG-7, 5.8, p. 22 |
 | The clearest case of a whole system failing | **The series' own view**, labeled so |
 
@@ -168,3 +168,5 @@ The GRS-121 passage on reactor states and prompt criticality is in section 1.4, 
 | The Kurchatov Institute compared 13 proposed scenarios with the recorded data in 1986; all but the rod displacers contradicted it | INSAG-7, Annex I, 1-4.5, pp. 61-62 |
 | The Scientific Research and Design Institute for Power Technology confirmed the downward shift, found the local surges too small to damage the fuel, and concluded that other factors were needed | INSAG-7, Annex I, 1-4.6.3, pp. 69-70 |
 | The commission could not accept that conclusion; no organization had published proof of the other factors in four years | INSAG-7, Annex I, 1-4.6.3, p. 70 |
+
+Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam through the fuel, and six groups of delayed neutrons), so two results in the narration changed. Without the steam's reactivity the power reaches almost five times its start, not about three; and from all four starting powers the power climbs to several times full power, where the text had said that it "runs away".
