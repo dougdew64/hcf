@@ -62,3 +62,6 @@ Notes:
 
 
 Revised 2026-12-17 after a fact-check: the RBMK is no longer called dual purpose: GAO p. 9 lists Chernobyl's use as "Electricity generation" and the N Reactor's as plutonium and steam (ep1-ch01-sources.md had already declined the claim); Kemeny A.4 gives no order for the HPI cutback; "kept from knowing" replaced (INSAG-7 §4.1, §6(4): information was promulgated but not followed up); "in a free society" replaced with a neutral contrast.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. A sentence that was spoken twice, "Like the RBMK, the N Reactor was moderated by graphite", is now spoken once.

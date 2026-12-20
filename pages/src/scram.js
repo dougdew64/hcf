@@ -21,7 +21,8 @@ const flux = (cm, t) => { let i = 0; while (i < FLUX.length - 2 && t > FLUX[i + 
 
 // The core from the side: 35 columns, each six of the 211 rods. Two published states fix it: about 100 rods at 1.4 m for a margin
 // of 30 (Annex I, p. 39), and Fig. II-6 for a margin of about 7. Between and beyond them the drawing interpolates.
-const COLS = 35, colOrder = [...Array(COLS).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1);
+// The rightmost column is last in the order, so it stays fully withdrawn and the labels beside it point at what they name.
+const COLS = 35, colOrder = [...[...Array(COLS - 1).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1), COLS - 1];
 const recorded = (() => { const s = DEPTHS.slice().sort((a, b) => b - a), o = []; for (let i = 0; i < 48; i += 6) o.push(s.slice(i, i + 6).reduce((a, b) => a + b) / 600); return o; })();  // meters
 const partway = m => Math.max(0, m >= 7 ? 47 + (m - 7) * (103 - 47) / 24 : 47 * m / 7);   // rods at least partly inserted
 function depths(m) { const n = partway(m) / 6, d = Array(COLS).fill(0); colOrder.forEach((c, j) => { const k = Math.max(0, Math.min(1, n - j + (m >= 7 ? 1 / 6 : 0))); d[c] = (j < 8 ? recorded[j] : 1.4) * k; }); return d; }

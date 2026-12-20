@@ -63,3 +63,6 @@ Revised 2026-12-17 after a fact-check: the SKALA cycle given as disputed (INSAG-
 
 ## Revised 2026-12-18
 Margin wording: "reserve" replaced by the total negative reactivity (worth) of the rods in the core, as chapter 3 (GRS-121, p. 28). Chapter 14 keeps INSAG-1's word "reserve", attributed (INSAG-1, p. 13 area, line 969 of the text).
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

@@ -61,3 +61,6 @@ Material cut earlier only to meet a word limit that no longer exists.
 | The operator brought the feedwater back to about 120 t/h on each side, the average for 200 MW | Annex I §1-4.5, p. 61 (note by the Commission) |
 | DREG: no power, reactivity or channel flow; nine of 211 rods; one of the lowest priorities; three interruptions from SKALA restarts | Annex I §1-4.3.2, p. 56 |
 | Reactivity lost to xenon, steam and cooling | Chapter 9, claims 33 to 35 |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost. The German report's reason for blocking the two-turbine trip now follows INSAG-7's points, so that each claim is attributed to its report.

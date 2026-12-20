@@ -72,3 +72,6 @@ Material cut earlier only to meet a word limit that no longer exists.
 | Loose coupling; power distribution controlled "almost as if there were several independent reactors within the core volume" | INSAG-7 §2.6, p. 6 |
 | No list of violations, none analyzed or authorized | Annex I §I-3.1, pp. 34–35 |
 | Design not brought into line with GSP-82 (1982) | Annex I §I-3.13, p. 50 |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

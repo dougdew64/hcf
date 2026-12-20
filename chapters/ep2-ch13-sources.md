@@ -69,3 +69,6 @@ INSAG-7 says almost nothing about the hours after the explosion, so this chapter
 
 
 Revised 2026-12-17 after a fact-check: evacuation timing no longer said to be agreed (INSAG-1 p. 55: morning of 27 April); INSAG-1 p. 49 placed in its context (surveys of the damaged unit); beta burns per INSAG-1 pp. 6, 53; INSAG-1 p. 6 count of 29 deaths added beside Legacy p. 14's 28; Ilyin p. 17 "0.36-0.54 R/h" and the single criterion level; NEA "not actually dropped on the target"; the unsourced "popular retellings" removed; both Bulletin articles named. Not adopted: NUREG-1250's noon announcement and 45,000 residents (optional). Note: NEA gives both "the ninth of May" and "after the tenth day" for the graphite fire. Note: the UNSCEAR files in sources/ are HTML error pages, not PDFs; UNSCEAR figures are checked only through Chernobyl's Legacy.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

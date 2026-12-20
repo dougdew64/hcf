@@ -52,3 +52,6 @@ Revised 2026-12-17 after a fact-check: "never told" narrowed as in ch. 14; Lenin
 
 ## Restored 2026-12-19
 Material cut earlier only to meet a word limit that no longer exists. Wording only; no new claims.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

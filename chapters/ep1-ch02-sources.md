@@ -56,3 +56,6 @@ Source key (as in chapter 1):
 
 ## Less than fully confident
 - Kemeny text is OCR of a scan; the numbers quoted (2,155 psi; 36,816; 177; 193 feet; 4 feet; 40-foot) were read in the OCR text and are legible there.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

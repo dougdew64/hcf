@@ -68,3 +68,6 @@ Prompt criticality, explained here in full, moved from chapter 11, which keeps a
 | Faster instruments would not have helped | **The series' own reasoning** from those distances |
 | Low power: the operators withdraw rods to hold the power | Annex I, 1-4.6.1, pp. 63-64; `ep1-ch05-sources.md` |
 | A tenth of a beta, and an emergency shutdown with most rods withdrawn can add far more | Annex I, 1-3.3, p. 39 (positive for eight seconds at a margin of 7) |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The sentences that spoke of reactivity being lost or replaced now say what puts negative reactivity into the core and what balances it.

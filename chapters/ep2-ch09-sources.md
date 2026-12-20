@@ -88,3 +88,6 @@ Revised 2026-12-20: chapter 6 was split, so the pointers now name the two explan
 | At 200 MW, new xenon could disappear only by decay, which takes far longer | The same calculation (burnup over decay about 0.2 at 200 MW); DOE-HDBK-1019/2-93, module 3, p. 38 |
 | At a margin of about 30, roughly 100 rods at 1.4 m | Annex I, 1-3.3, p. 39 |
 
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.

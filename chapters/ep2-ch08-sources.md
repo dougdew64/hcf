@@ -134,3 +134,6 @@ The explanations became chapters 5, 6 and 12. This chapter now gives the full ac
 | No such minimum was written down | INSAG-7, section 3 (2), pp. 10-11; Annex I, 1-4.7.6, pp. 76-77 |
 | In the planned range one turbine runs and the other is off | GRS-121, 2.1, p. 39 |
 
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.

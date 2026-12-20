@@ -61,3 +61,6 @@ Material cut earlier only to meet a word limit that no longer exists.
 |---|---|
 | Neil Armstrong, vice chairman; former astronaut | Rogers Commission report, Vol. I, The Commission, https://www.nasa.gov/history/rogersrep/v1comm.htm (read 2026-12-19) |
 | No launch rule for joint temperature | Claim 22, above |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. "They might not launch" in Mulloy's account is now "NASA might not launch": Mulloy was NASA's booster project manager, speaking of NASA's launches (Ch. V).

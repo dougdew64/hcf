@@ -51,3 +51,6 @@ Less than fully confident:
 
 
 Revised 2026-12-17 after a fact-check: design documentation given as disputed: INSAG-7 §2.1, p. 3 (negative) against Annex I §I-3.2, p. 35 (a high positive value foreseen at steady-state burnup); the Scientific Manager as a single role (Annex I p. 44); the 1983 discovery (p. 43) and the 1984 passage (p. 81) set out correctly; the "right to expect" quotation is the commission quoting its Ref. [45] (p. 82); the recap attributes the ministry commission reading to the Shteynberg commission (p. 48).
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

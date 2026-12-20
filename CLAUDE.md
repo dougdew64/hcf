@@ -63,6 +63,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
   delayed-neutron groups. Chapters 12 and 15 use it; `tools/night.py` runs and checks it.
+- **Next, agreed with Doug (2026-12-20):** the models as components, each page explaining its component, xenon on chapter 9
+  first. The plan and the check that Rumoca in the browser supports it are in [DECISIONS.md](DECISIONS.md).
 - **Next pages, when Doug chooses:** chapter 11 (has `Night.mo`), chapter 4 (the positive scram; needs a
   two-axial-zone model with each rod's water column tracked, which would also make chapter 22's question
   computable). Page design notes go in `docs/pages/`.

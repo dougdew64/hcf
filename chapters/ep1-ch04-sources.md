@@ -65,3 +65,6 @@ Revised 2026-12-17 after a fact-check: shortened rods now given as disputed, 24 
 The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 5, "Which rods, not how many", and `ep1-ch05-sources.md`.
 
 Revised 2026-12-20: the pointer "Chapter six comes back to this" now names the next chapter, and the last line points to chapter 5.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

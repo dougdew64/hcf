@@ -170,7 +170,7 @@ test("the contents are a vertical list with nothing to scroll sideways", async (
 });
 test("chapter 5's film is the machine at any time: no clock and no button, only the margin falling", async ({page}) => {
   const errors = await open(page, RODS), say = page.locator("#hsay");
-  await scrub(page, "#hfilm", 0); await expect(page.locator("#gM")).toHaveText("31 rods");
+  await scrub(page, "#hfilm", 0); await expect(page.locator("#gM")).toHaveText("30 rods"); await expect(say).toContainText("26 to 30");
   await scrub(page, "#hfilm", 999); await expect(page.locator("#gM")).toHaveText("7 rods"); await expect(page.locator("#gW")).toHaveText("164");
   const wet = +(await page.locator("#gL").textContent()); expect(wet).toBeGreaterThan(150);
   for (const f of [0, 5, 10, 16]) { await scrub(page, "#hfilm", f); await expect(say).not.toContainText(/April|seconds|after the/); }
@@ -181,4 +181,10 @@ test("chapter 12's film goes past the button, and passes prompt criticality", as
 });
 test("the old addresses forward to the new pages, keeping the place", async ({page}) => {
   for (const [o, n] of [["ep2-ch06-the-test", STORY], ["ep2-ch07a-rods-and-margin", RODS], ["ep2-ch09a-low-power", LOWP]]) { await page.goto(url(o) + "#sources"); await expect(page).toHaveURL(new RegExp(n + "\\.html#sources$")); }
+});
+test("the rightmost column, beside the labels, is a fully withdrawn rod at every margin drawn", async ({page}) => {
+  for (const n of [RODS, DAY, SHUT]) { await open(page, n);
+    expect(await page.evaluate(() => [0, 7, 15, 30, 31].every(m => depths(m)[COLS - 1] === 0))).toBe(true);
+    for (const f of [0, 8, 16, 31]) { await scrub(page, "#hfilm", f); const h = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => r.map(e => [+e.getAttribute("x"), +e.getAttribute("height")]).sort((a, b) => a[0] - b[0]).at(-1)[1]);
+      const top = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => Math.min(...r.map(e => +e.getAttribute("height")))); expect(h).toBeLessThanOrEqual(top + .5); } }
 });

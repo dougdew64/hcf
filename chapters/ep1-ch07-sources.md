@@ -68,3 +68,6 @@ Source key:
 - Item 24–29: TRS-407 describes pressurized heavy water reactors generally (CANDU being the main example, CANDU 6 named); the script applies it to "Canada's CANDU reactors".
 
 Revised 2026-12-17 after a fact-check: the cover plate's mass now given as disputed (INSAG-7 p. 9, 2000 tonnes; WNA, 1000 tonnes); the GAO's 10 s for Chernobyl set beside INSAG-7's 18 s; the N Reactor contrast narrowed to coolant temperature (GAO p. 20 gives a positive moderator coefficient for both); TRS-407 p. 163 on positive coolant feedback in normal running; CANDU named as TRS-407's main example; CNSC's "reactor building" wording; "None of them exploded" and "closest relative" replaced; TMI contrast reworded to Kemeny's findings A.1–A.2 (equipment and human failures; the safety equipment and containment held, Pigford); Soviet commission's use of TMI described as being about blame (Annex I p. 86).
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

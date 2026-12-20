@@ -106,6 +106,12 @@ Doug can overrule.
   which would be true with no test and no accident, so they moved to episode one as chapters 5 and 6; what was the night's
   became chapter 12 and parts of chapters 8, 9 and 11. Every later chapter moved up. *Supersedes the unnumbered
   explanations above.* Episode two's films repeat episode one's graphics on the night's timeline, as reminders (Doug).
+- **The models become components, and each page explains the component it uses** (Doug, 2026-12-20). Plan: split
+  `models/Day.mo` into Xenon, Steam, Fuel, Graphite and Margin components joined by connectors, accepted only when every
+  result is unchanged (`tools/day.py`, `npm test`, chapter 9's checks); then the page builder shows one component beside
+  the paragraph it explains, starting with xenon on chapter 9; then Night, Push and WayOut use the same components. Checked
+  the same day (Claude): the browser's Rumoca 0.11.1 compiles components with connectors, gives identical numbers to a
+  single-block model, sets a parameter inside a component, and lists those parameters for the sliders.
 - **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
   is the day's xenon and margin.
 

@@ -99,3 +99,6 @@ Revised 2026-12-20: the two sections above ("Prompt criticality" and "Why low po
 | The commission could not accept that conclusion; no organization had published proof of the other factors in four years | INSAG-7, Annex I, 1-4.6.3, p. 70 |
 
 Revised 2026-12-20: the full explanation of prompt criticality moved to chapter 6, which is about the machine; this chapter keeps a reminder of it, with the tenfold time at 1.5 beta and the rod's 25 centimeters (rows above). The pointer at the end now names chapter 12.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

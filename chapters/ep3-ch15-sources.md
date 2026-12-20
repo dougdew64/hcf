@@ -65,3 +65,6 @@ Material cut earlier only to meet a word limit that no longer exists.
 | Eight pumps "not forbidden by any document, including the test procedures" | INSAG-7 §5.2.1, p. 18 |
 
 Revised 2026-12-20: the series' own check was corrected. The model had let steam follow the power directly, though most of the heat must first pass through the fuel, and had used one group of delayed neutrons instead of six. The chapter had said that only the German curve fits the record and that the positive scram was "neither negligible nor as large as it was first read". The corrected model supports neither statement without knowing whether the power rose before the button.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

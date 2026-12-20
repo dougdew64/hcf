@@ -101,3 +101,6 @@ Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam thro
 | Claim | Source |
 |---|---|
 | In chapter six, a tenth of a beta started a rise that fed itself at 200 MW; the rods that night added about six times as much | `ep1-ch06-sources.md`, the same push; GRS-121, Fig. 7-4, as in `ep2-ch11-sources.md` |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.

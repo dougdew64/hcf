@@ -93,3 +93,6 @@ Doug pointed out that a fully withdrawn rod adds reactivity near its own channel
 | The procedures asked for 26 to 30 rods at full power | Annex I, 1-4.8, p. 79 |
 | After a cut from full power to half, xenon keeps rising for roughly 7 to 8 hours | DOE-HDBK-1019/2-93, module 3, p. 40 |
 | 164 rods not inserted on the night | Annex II, Fig. II-6, p. 119 |
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The sentences that spoke of reactivity being lost or replaced now say what puts negative reactivity into the core and what balances it.

@@ -40,6 +40,10 @@ night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
 - **Say why a fact matters, where it's stated.** Not "the reactor ran at half power for most of a day" but "the delay
   gave the reactor time to burn away the extra xenon, which let the operators insert rods again" (Doug,
   2026-12-19).
+- **Prefer the clearer sentence, even when it is longer** (Doug, 2026-12-20). Repeat a noun rather than risk a reader
+  wondering what a word refers to. Say what happens in the order it happens, with the actor first: the operators lower the
+  power; at the lower power, xenon builds up and puts negative reactivity into the core; the operators withdraw rods to
+  balance that negative reactivity. Reactivity is not a stock, so nothing "loses" or "replaces" it.
 - **Make every pronoun's noun unmistakable.** If "they" or "it" could mean two things, or its noun is a sentence
   back, repeat the noun: the operators, the rods, the xenon (Doug, 2026-12-19). A label on a drawing has no
   pronouns at all. `python3 tools/pronouns.py <chapter or page>` lists every sentence to check.

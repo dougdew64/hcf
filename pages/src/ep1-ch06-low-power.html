@@ -20,7 +20,7 @@
 <p>Two copies of one reactor, alike in everything but the starting power. Each gets the same reactivity, added in one second. Then no rod moves. One rod’s worth is about 0.1 beta.</p>
 <div class="row" id="uset" role="group" aria-label="Reactivity added, beta"></div>
 </div>
-<p class="small">The series’ own calculation, <code>models/Push.mo</code>. “Settles” means only that the rise stops, not that a third above full power is safe. The lines stop at twice full power. The void coefficient is the design value. On that night, with so few rods inserted, it was larger. With the uncertain inputs of the 0.1 beta run drawn at random <span id="un"></span> times, 200 megawatts passed full power within a minute in <span id="ua"></span>, full power settled in <span id="ub"></span>, and the power grew by the larger factor at 200 megawatts in every one.</p>
+<p class="small">The series’ own calculation, <code>models/Push.mo</code>. “Settles” means only that the rise stops, not that a third above full power is safe. The lines stop at twice full power. The void coefficient is the design value. On that night, with so few rods inserted, the void coefficient was larger. With the uncertain inputs of the 0.1 beta run drawn at random <span id="un"></span> times, 200 megawatts passed full power within a minute in <span id="ua"></span>, full power settled in <span id="ub"></span>, and the power grew by the larger factor at 200 megawatts in every one.</p>
 <details><summary>The numbers</summary><div class="tw" id="uT"></div></details>
 <div class="leads" style="margin-top:26px"><p class="lead">The steam is the difference. At low power the fuel channels are nearly full of water, so each added megawatt makes much more new steam than at full power. In this reactor steam adds reactivity, and the hotter fuel, the only effect that pushes back, heats too slowly to keep up.</p>
 <p class="lead">Past one beta of added reactivity, the power multiplies faster than any rod can move. And the rods need eighteen seconds to go in, and with most of them fully withdrawn, their first seconds add reactivity at the bottom of the core.</p></div>
@@ -60,7 +60,7 @@
 
 <template data-after="The model is simple, and several"><p class="small">The film at <a href="#hero">the top of this page</a> shows both runs, and four other sizes of push.</p></template>
 
-<template data-after="Here is what that does to the power."><figure id="prompt">
+<template data-after="Here is what that speed does to the power."><figure id="prompt">
 <h3>Past one beta, the power outruns the rods</h3>
 <p>Set the reactivity, and watch the power. A beta is the share of neutrons that come late, about half a percent.</p>
 <label class="row" style="flex-wrap:nowrap"><span class="now" id="nval" style="flex:none;width:6.2em"></span><input type="range" id="nset" min="0.1" max="2" step="0.05" value="0.5" aria-label="Reactivity added, beta"></label>
@@ -68,7 +68,7 @@
 <p class="say" id="nsay" style="min-height:4.8em;margin:0 0 12px"></p>
 <div class="trio"><div><svg id="npow"></svg></div><div><svg id="nten"></svg></div></div>
 <svg id="nrod" style="margin-top:14px"></svg>
-<p style="margin-top:16px">Below one beta, the prompt neutrons alone can’t keep the chain reaction going. The chain reaction has to wait for the late neutrons, and that wait is what gives rods and operators time. From one beta up, the prompt neutrons are enough by themselves, and a new generation follows in less than a thousandth of a second. A faster instrument would see the rise sooner, but the rod would still move at 0.4 meters per second. So a reactor with rods this slow can only be controlled by never getting there.</p>
+<p style="margin-top:16px">Below one beta, the prompt neutrons alone can’t keep the chain reaction going. The chain reaction has to wait for the late neutrons, and that wait is what gives rods and operators time. From one beta up, the prompt neutrons are enough by themselves, and a new generation follows in less than a thousandth of a second. A faster instrument would see the rise sooner, but the rod would still move at 0.4 meters per second. So a reactor with rods this slow can only be controlled by never reaching one beta.</p>
 <figcaption>The series’ own calculation: the reactivity is added at once and held, and nothing pushes back. A real reactor’s fuel would heat and its water would boil. Six groups of delayed neutrons, from the US Department of Energy team’s model of the reactor; a neutron generation of 0.77 thousandths of a second, from the same report. Rod speed: INSAG-7. The power line stops at 100 times full power.</figcaption>
 <details><summary>The numbers</summary><div class="tw" id="nT"></div></details>
 </figure></template>

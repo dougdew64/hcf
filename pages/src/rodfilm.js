@@ -4,7 +4,7 @@ const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), l
 const LEG = [[0, 0], [1.5, 0], [8, 6.6], [14, 12.9], [19, 22.067], [23.5, 23.367], [25, 23.5], [29, END], [33, END]], PRESS = 33, SLOW = .55, DAYLEN = BUTTON ? PRESS + 7 / SLOW + 3 : PRESS;
 const dayAt = f => at(LEG.map(q => q[0]), LEG.map(q => q[1]), f);
 const ACTS = [[0, "The reactor is at full power. The margin is 31 rods, which means that about 100 of the 211 rods are partly inserted."],
-  [1.5, "The operators lower the target of the automatic regulators, and the regulators insert rods, by an amount too small to see here, until the power falls to half. Then xenon builds up, the core loses reactivity, and the operators withdraw rods to hold the power."],
+  [1.5, "The operators lower the target of the automatic regulators, and the regulators insert rods, by an amount too small to see here, until the power falls to half. Then xenon builds up, putting negative reactivity into the core, and the operators withdraw rods to hold the power."],
   [8, "The xenon has passed its peak. Neutrons and decay now remove xenon faster than iodine supplies xenon. Reactivity rises, and the operators insert rods again."],
   [14, "The grid controller refuses to allow a further reduction, and the test must wait. For nine more hours the reactor burns away xenon, and the operators insert more rods."],
   [19, "The operators lower the regulators’ target again. The power falls, xenon builds up, the steam collapses, the graphite cools, and the operators withdraw rods a second time."],

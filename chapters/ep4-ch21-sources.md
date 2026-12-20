@@ -59,3 +59,6 @@ Revised 2026-12-17 after a fact-check: cover plate mass given as disputed (INSAG
 
 ## Revised 2026-12-18
 Closing pointer changed to the new chapter 19 (No safe way out); the former chapter 19 is now chapter 20.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

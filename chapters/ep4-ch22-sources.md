@@ -72,3 +72,6 @@ The sequence is Doug's: don't press the button, let the reactor shut itself down
 | 46 | The procedures allowed power to be restored after a partial reduction; no clear definitions of "minimum controllable power level" and "shutdown reactor" | Annex I, 1-4.7.3, p. 74 |
 
 Left out now: the commission's statement that the steam's reactivity in the test could have been offset by emergency rods inserted up to 1.4 m (claim 12). It answers a different question, and doesn't fit the GRS curve, on which rods starting from the top are still adding reactivity at 1.4 m.
+
+
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
