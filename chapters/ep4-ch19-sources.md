@@ -17,7 +17,7 @@ Written 2026-12-18. Page numbers in INSAG-7 are printed page numbers in `sources
 | 5 | Margin ~30: strong negative; ~15: under one beta negative in 6 s; 7: positive for 8 s | Annex I §I-3.4, p. 39 (research ref. [20]) |
 | 6 | "could no longer guarantee the termination of the nuclear reaction" | Annex I §I-4.6.1, p. 64 |
 | 7 | "not only did not function, but itself initiated a reactor runaway" (for a number of operating modes) | Annex I §I-3.4, p. 39 |
-| 8 | No report analyzes a safe shutdown path from that state; the slow-insertion path is the series' own reasoning, labeled so in the narration | Search of INSAG-7, INSAG-1, NUREG-1250/1251, GRS-121 texts for shutdown-path analysis: none found |
+| 8 | No report analyzes a safe shutdown path from that state; the path is the series' own reasoning and calculation, labeled so in the narration (revised 2026-12-19, below) | Search of INSAG-7, INSAG-1, NUREG-1250/1251, GRS-121 texts for shutdown-path analysis: none found |
 | 9 | A rod already partly in has no water column below the displacer; the positive effect comes from rods leaving the top stop | INSAG-7 §2.2, p. 4; §2.6, p. 6 (as chapter 4); the post-accident 1.2 m stop and the 1983 recommendation are the designers' own use of this |
 | 10 | 1983: no more than 150 rods fully withdrawn, the rest at least 0.5 m in | Annex I §I-3.8, p. 44 (ref. [22]) |
 | 11 | After the accident: all rods except the shortened ones inserted 1.2 m (upper stop readjusted); minimum ORM 15 → 30; extra absorbers (30, later 80); ORM recalculated every 5 min instead of 15 | Annex I §I-3.12, p. 49 |
@@ -42,7 +42,31 @@ Written 2026-12-18. Page numbers in INSAG-7 are printed page numbers in `sources
 | 30 | INSAG-1: automatic safety systems must act as soon as safety is seriously threatened; fast positive power coefficient depended on quick operator action, "in unacceptable conflict with this fundamental design tenet" | INSAG-7 §5.1, p. 16 |
 
 ## Less than fully confident
-- Item 8 and the "probably a path existed" passage: inference, said so in the narration.
+- Item 8 and the "a path probably existed" passage: inference and our own calculation, said so in the narration.
 - Item 23 restates controlled invariance in plain words; Ames et al.'s definition is forward invariance of the closed-loop system.
 - Item 2: the margin figures differ by source (1.9 rods with an assumed power shape, 6–8 or 8 with the measured one); "eight rods or fewer" follows chapter 8.
 - Length about 2,000 words, above the style guide's 1,800: kept, at Doug's direction that this chapter carries the most lessons.
+
+## Revised 2026-12-19: the way out, worked through
+The sequence is Doug's: don't press the button, let the reactor shut itself down, insert the rods, then press the button. The old text had rods inserted slowly while the reactor was still running, and said a rod's push would be taken away once it was past its first meter. The GRS curve says otherwise (claim 40), so each group now goes all the way in. Also corrected: the rods were withdrawn for the xenon, the lost steam and the cooling graphite, not for the xenon alone (chapter 6).
+
+| # | Claim | Source |
+|---|---|---|
+| 31 | From 00:30 "it would have been impossible to use the emergency protection system ... either in response to emergency signals or manually after completion of the tests, without damaging the core. This will have to be confirmed by further studies" | INSAG-7, Annex I, 1-4.6.1, p. 65 |
+| 32 | At 00:28 the regulators dropped out and, the commission presumes, "as a result of the continued 'poisoning', the reactor power started to fall"; 30 MW; zero neutron power for about 5 min | Annex I, 1-4.7.3, pp. 73-74 |
+| 33 | The operators withdrew rods to bring the power back | Chapter 7 and its sources |
+| 34 | Twelve automatic rods have no displacers | INSAG-7, 2.2, p. 4 |
+| 35 | The "fast power reduction" button lowers the regulators' set points | Annex I, 1-4.7.3, p. 73 |
+| 36 | Waiting at 200 MW: a steady push of about 0.001 to 0.003 beta sends the power up | **The series' own calculation**, `models/WayOut.mo`, Drift, with no regulator. The size depends heavily on the inlet water: with 4 degrees of subcooling instead of 3 it takes about 0.05 beta. The narration says "most of our runs". |
+| 37 | Xenon and graphite after the power goes to zero at 01:23: net -0.8 beta at 1 h (90% of runs -0.6 to -1.0), -2.1 at 4 h (-1.4 to -2.5), given back after about 18 to 26 h; graphite takes more than xenon at 1 h in every run | **The series' own calculation**, `models/WayOut.mo`, Quiet; `tools/wayout.py`, 1,000 runs, agrees with a separate solver to 0.0001 beta. Net includes the fuel's +0.09. Steam lost is counted as nothing, which understates the effect. |
+| 38 | Power at zero from 00:28 instead: net about -1.2 beta at 1 h (-0.9 to -1.3) | The same (not in the narration) |
+| 39 | Cooler graphite means less reactivity | Annex II, Table II-I, p. 105 (as chapter 6) |
+| 40 | All rods together: still rising at 1.25 m (+0.35 beta), highest near 2 m (+0.63), zero at about 3.6 m | GRS-121, Fig. 7-4, margin 7, read by eye (`models/Night.mo`, grsScram), with rods at 0.4 m/s (Annex II, II-1, p. 103). The Soviet curve as the US Department of Energy read it is higher, 0.94 beta. |
+| 41 | Groups of four, all the way in: largest push 0.015 beta, about 12 min. Stopped at 1.25 m: the pushes add to 0.35 beta | **The series' own calculation**, `models/WayOut.mo`, RodsIn. Assumes each rod has an equal share; that four rods can move together is assumed too. |
+| 42 | 164 rods fully withdrawn | Annex II, Fig. II-6, p. 119 (as chapter 6) |
+| 43 | A part of the core 0.7 to 2.0 m tall could be critical | Annex I, 1-3.8, p. 43 |
+| 44 | "The experiment should have been terminated under these conditions" | INSAG-1, p. 29, on the power falling below 700 MW. The same page says the disabled trips would have shut the reactor down "regardless of all other circumstances"; INSAG-7 no longer holds that, and claim 31 contradicts it. |
+| 45 | Operating "blindly", relying "more on experience and intuition"; "risk of large field distortions" when a non-uniformly poisoned reactor is being shut down | Annex I, 1-3.4, p. 40 |
+| 46 | The procedures allowed power to be restored after a partial reduction; no clear definitions of "minimum controllable power level" and "shutdown reactor" | Annex I, 1-4.7.3, p. 74 |
+
+Left out now: the commission's statement that the steam's reactivity in the test could have been offset by emergency rods inserted up to 1.4 m (claim 12). It answers a different question, and doesn't fit the GRS curve, on which rods starting from the top are still adding reactivity at 1.4 m.

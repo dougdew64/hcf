@@ -72,6 +72,9 @@ Doug can overrule.
 - **No length limit on chapters** (Doug, 2026-12-19). The 1,500 to 1,800 words in `docs/STYLE.md` was never Doug's
   rule. What chapters 1, 6, 7, 8, 9, 12, 14, 15 and 20 lost to it, in this repository and when the series was first
   written, was restored the same day. Edits that a fact-check made were kept.
+- **Chapter 19's way out follows Doug's sequence** (Doug, 2026-12-19): no emergency button, let the reactor shut itself down,
+  then insert the rods, then press the button. From the calculation (Claude): start down with the regulators' own rods, and
+  take each group all the way in, because stopping when the water is out adds the pushes together.
 - **Chapter 19, "No safe way out", is over the 1,800-word limit (about 2,000)** (Doug, 2026-12-18;
   *the limit is gone, see above*):
   it carries the most lessons for a safety engineer. The old chapter 19 became chapter 20.

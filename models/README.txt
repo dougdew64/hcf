@@ -67,3 +67,8 @@ file. Nothing is fitted to the margin after 01:06. Run, verify and vary it with:
 
 It loses margin too fast in the first hours: 21 rods at 03:00, where the record says just under 26.
 Checked 2026-12-19: Rumoca runs it, and a separate solver agrees to 0.01 rod. Not yet opened in HRW.
+
+WayOut.mo: a counterfactual for chapter 19, needing Day.mo and Night.mo beside it. WayOut: what xenon and the cooling
+graphite take away if the power goes to zero at 01:23, or at 00:28. RodsIn: the withdrawn rods inserted all together, or a
+group at a time. Drift: 200 MW with no regulator, to see whether the power goes down or up. Run, verify and vary it with:
+python3 tools/wayout.py

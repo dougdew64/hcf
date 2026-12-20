@@ -58,6 +58,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
+- **`models/WayOut.mo`** (2026-12-19) is chapter 19's way out, one-point: no button, let xenon and cooling graphite shut the
+  reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **Next pages, when Doug chooses:** chapter 7 (same model; what its page should show is in
   [docs/pages/ep2-ch06-xenon.md](docs/pages/ep2-ch06-xenon.md)), chapter 9 (has `Night.mo`), chapter 4 (the positive scram; needs a
   two-axial-zone model with each rod's water column tracked, which would also make chapter 19's question
