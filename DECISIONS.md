@@ -90,6 +90,9 @@ Doug can overrule.
 - **Heat reaches the steam through the fuel, in every model of the excursion** (Claude, approved by Doug, 2026-12-20).
   `Night.mo` had let steam follow the power directly. Corrected, it no longer singles out the GRS curve, and chapter 12
   says so: the answer depends on whether the power rose before the button.
+- **The margin is a total, not an arrangement** (Doug, 2026-12-20). A fully withdrawn rod adds reactivity near its own
+  channel at any margin, and the rules in our sources limited only the total. Say a low margin "strongly affected" the
+  shutdown, never that it "decided" whether the shutdown would work. Chapter 6, "Which rods, not how many".
 
 ## The repository
 

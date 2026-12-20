@@ -198,3 +198,25 @@ Added because the chapter stated the rule and gave no reason for it.
 | Why too few rods should mean a shutdown: both corrections need rods that can be withdrawn, and without them a region's fuel could overheat at a normal total power | **Conjecture, the series' own reasoning. Not documented** in any source read. The narration says so. |
 | Why the limit was fifteen and not another number | **Not found** in any source read. The narration says so. |
 | Rods as brakes: the margin counts the brakes already applied, which can still be released | **The series' own analogy**, labeled as one in the narration. That the margin is the reactivity that would arise if all the rods were withdrawn: INSAG-7, 2.5, p. 6 |
+
+## Revised 2026-12-20: which rods, not how many
+
+Doug pointed out that a fully withdrawn rod adds reactivity near its own channel at any margin, and that the rules limited only the total. The chapter had said the margin "decided" whether the shutdown worked; that was too strong.
+
+| Claim | Source |
+|---|---|
+| "local introduction of positive reactivity in the lower part of the core"; "could cause the formation of a local critical mass" at "a particular core composition and power density field profile" | Annex I, 1-3.8, p. 43 |
+| A rod at 1.4 m has no water left below its displacer | Geometry: INSAG-7, 2.2, p. 4 (1.25 m) |
+| A partly inserted rod can offset some of what a withdrawn neighbor adds | **The series' own reasoning** |
+| A margin of 30 as about 100 rods at 1.4 m; the results at 30, 15 and 7 | Annex I, 1-3.3, p. 39 |
+| The margin is counted in "equivalent fully inserted RCPS rods" | Annex II, p. 105 |
+| 30 rods fully in and 181 fully withdrawn | **The series' own example**, from that definition; the shutdown is not calculated |
+| The staff apparently believed 15 rods was enough "no matter what the actual rod configuration was"; "This is far from true"; "No policy for proper rod positioning seemed to have applied during the test" | INSAG-7, 4.2, pp. 14-15 |
+| The margin's definition "is inappropriate for complete assurance that the control rod configuration secures fully adequate reactor protection" | INSAG-7, section 5, p. 17 |
+| A low margin makes a bad arrangement almost certain; a high margin doesn't guarantee a good one | **The series' own reasoning** |
+| A low margin makes the void coefficient more positive | INSAG-7, 4.2, p. 14; Annex I, p. 48 |
+| Full withdrawal "is not prohibited in other reactors", and "was unacceptable for the RBMK reactor, owing to the design of the manual control rods" | Annex I, 1-4.7.1, p. 72 |
+| No limit in force other than the total | Not stated outright by a source. Supported by INSAG-7, pp. 14-15 (no policy; restrictions "never imposed") and by the procedures as quoted in Annex I, 1-4.8, pp. 79-80. The procedures themselves have not been read, so the narration says "in the sources we have read" |
+| At most 150 rods fully withdrawn, the rest at least 0.5 m in; the commission's objection; a margin of 3 to 5 would have been possible | Annex I, 1-3.8, p. 44; also 1-4.8, p. 81 |
+| 164 rods at zero at 01:22:30 | Annex II, Fig. II-6, p. 119 |
+| Afterward: minimum margin 30, and all rods but the shortened ones at least 1.2 m in | Annex I, 1-3.12, p. 49 |

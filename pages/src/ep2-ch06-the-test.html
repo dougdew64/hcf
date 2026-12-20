@@ -119,9 +119,22 @@
 <div><b>15 rods</b><svg id="c15"></svg><p>The shutdown adds <strong>less than one beta</strong> of negative reactivity in the first six seconds. At a margin of 15 the procedures required a shutdown.</p></div>
 <div><b>7 rods</b><svg id="c7"></svg><p>The reactivity added is <strong>positive</strong> for the first eight seconds. “The chain reaction is being accelerated rather than terminated.”</p></div>
 </div>
-<p style="margin-top:16px">Compare the bright blue at the bottom of the three cores. Each bright blue column is an absorber that the shutdown takes away. The lower the margin, the more bright blue columns there are, and the fewer rods are already inserted far enough to have pushed the water out.</p>
+<p style="margin-top:16px">Compare the bright blue at the bottom of the three cores. Each bright blue column is an absorber that the shutdown takes away. In these three states, the lower the margin, the more bright blue columns there are, and the fewer rods are already inserted far enough to have pushed the water out.</p>
 <p>A low margin also increases the void coefficient, the reactivity added by each percent of steam. INSAG-7 says that in the conditions of the accident the void coefficient outweighed the other feedbacks, so that the power coefficient became positive: a rise in power added reactivity, and the added reactivity raised the power further. No instrument in the control room displayed the margin.</p>
 <figcaption>Results: the Soviet commission, in INSAG-7, p. 39. The 7-rod drawing uses the recorded rod positions; the other two are scaled from the commission’s description of a margin of 30.</figcaption>
+</figure></template>
+
+<template data-after="Here are two arrangements with the same margin."><figure id="arrange">
+<h3>The same margin, two arrangements</h3>
+<div class="two"><div><b>About 100 rods, each 1.4 meters in</b><svg id="a1" style="margin-top:8px"></svg><p>A margin of about 30. In a shutdown these rods only take reactivity away, and they stand among the withdrawn ones.</p></div>
+<div><b>30 rods all the way in, 181 fully withdrawn</b><svg id="a2" style="margin-top:8px"></svg><p>Also a margin of 30. Most of the rods that can still move begin by pushing water, <b style="color:var(--d-low)">the bright blue</b>, out of the bottom of the core.</p></div></div>
+<p style="margin-top:16px"><strong>The limit of 15 rods was a limit on the total.</strong> INSAG-7 says the staff apparently believed that above the limit the demands of safety were met, “no matter what the actual rod configuration was”, and answers: “This is far from true.”</p>
+<div class="tw"><table><tr><th></th><th>Limit on the total</th><th>Limit on the arrangement</th></tr>
+<tr><td>Before the accident</td><td>Shut down at 15 rods</td><td>None found in the sources</td></tr>
+<tr><td>Recommended, never imposed</td><td></td><td>At most 150 rods fully withdrawn, the rest at least 0.5 meters in</td></tr>
+<tr><td>The night, 01:22:30</td><td>6 to 8 rods</td><td>164 rods fully withdrawn</td></tr>
+<tr><td>After the accident</td><td>Shut down at 30 rods</td><td>Every rod except the shortened ones at least 1.2 meters in</td></tr></table></div>
+<figcaption>Each column stands for six rods. A few of the 211 are shortened rods that enter from below, which the drawing doesn’t show separately. The left arrangement is the Soviet commission’s description of a margin of 30. The right one is the series’ own example, chosen to be extreme: no reactor is known to have run that way, and its shutdown has not been calculated. Sources: INSAG-7, 4.2, pp. 14-15; Annex I, pp. 39, 44, 49 and 79; Annex II, pp. 105 and 119.</figcaption>
 </figure></template>
 
 <template data-after="When the operator presses the emergency button"><figure id="channel">
@@ -301,6 +314,7 @@
 <tr><td>Margins in the record</td><td>Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113, calculated after the accident.</td></tr>
 <tr><td>Xenon, the causes, the delay, the bars</td><td>The series’ own calculation: <code>models/Day.mo</code> and <code>tools/day.py</code>. Constants from DOE-HDBK-1019/2-93, INSAG-7 Table II-I, NUREG-1250, DOE/NE-0076 and GRS-121. Xenon at test power after a hold: INSAG-1, Table I.</td></tr>
 <tr><td>Why a margin of 15 required a shutdown</td><td>That the procedures treated the margin as a way of controlling the power distribution: INSAG-7, Annex I, 1-4.8, p. 80. The large, loosely coupled core: INSAG-7, 2.6. The tendency to xenon instability: 4.2, p. 14. <strong>Why too few rods should mean a shutdown is the series’ own explanation: reasonable conjecture, not documented.</strong> No source read for this page says why the limit was 15.</td></tr>
+<tr><td>The same margin, two arrangements</td><td>A fully withdrawn rod’s “local introduction of positive reactivity”, and the “local critical mass”: INSAG-7, Annex I, 1-3.8, p. 43. The recommended limit of 150 rods, and that it would have allowed a margin of 3 to 5: p. 44. Never imposed, no policy for rod positioning, and “far from true”: INSAG-7, 4.2, p. 15. The margin’s definition as “inappropriate for complete assurance”: INSAG-7, section 5, p. 17. Full withdrawal “unacceptable for the RBMK reactor”: Annex I, 1-4.7.1, p. 72. The margin counted in fully inserted rods: Annex II, p. 105. The changes afterward: Annex I, 1-3.12, p. 49. That a rod partly in can offset a withdrawn neighbor is the series’ own reasoning. The plant’s operating procedures themselves were not available; INSAG-7 quotes them.</td></tr>
 <tr><td>The void coefficient at a low margin</td><td>INSAG-7, 4.2, p. 14. The margin had no display: Annex I, 1-4.7.1, p. 72.</td></tr>
 </table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
 </section>
@@ -329,6 +343,7 @@ const dayT = ticks([3, "03:00"], [9, "09:00"], [15, "15:00"], [21, "21:00"]), ni
 const full = t => date(t) + ", " + clock(t), ink = "var(--ink)";
 const logged = D.checks.map(c => ({x: c.t, lo: c.lo, hi: c.hi, label: c.lo === c.hi ? String(c.lo) : "6 to 8"}));
 
+for (const [id, m, d] of [["#a1", "about 100 of 211 rods are 1.4 meters in, and the rest are fully withdrawn", c => colOrder.indexOf(c) < 17 ? 1.4 : 0], ["#a2", "30 rods are fully inserted, and 181 are fully withdrawn, with water below their graphite", c => colOrder.indexOf(c) < 5 ? 7 : 0]]) { const v = rodView($(id), {h: 220}); v.set(Array.from({length: COLS}, (_, c) => d(c))); v.label("Schematic of the core from the side at a margin of 30: " + m); }
 core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
 
 // the opening film: the day, the night, then the button

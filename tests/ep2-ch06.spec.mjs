@@ -135,3 +135,8 @@ test("low power lets the reactivity build: the narration's numbers are the model
   await page.locator("#seconds").scrollIntoViewIfNeeded(); await scrub(page, "#sfilm", 7.4); await expect(page.locator("#sT tr").last()).toHaveText(/233,000\s*73/);
   await expect(page.locator("#qn")).toContainText("all eight from 200 megawatts, in seven from 700, in three from 1,600, and in none from 3,200"); expect(errors).toEqual([]);
 });
+test("the same margin, two arrangements: the rods drawn add up to what the captions say", async ({page}) => {
+  const errors = await open(page); await page.locator("#arrange").scrollIntoViewIfNeeded();
+  const inserted = id => page.locator(`${id} rect[fill="var(--d-rod)"]`).evaluateAll(r => { const h = r.map(e => +e.getAttribute("height")), up = Math.min(...h); return h.filter(v => v > up + 1).length * 6; });
+  expect(await inserted("#a1")).toBe(102); expect(await inserted("#a2")).toBe(30); expect(errors).toEqual([]);
+});
