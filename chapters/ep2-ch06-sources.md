@@ -197,3 +197,4 @@ Added because the chapter stated the rule and gave no reason for it.
 | The personnel had not been told that the margin determined whether the emergency protection worked | Annex I, 1-4.8, pp. 81-82 |
 | Why too few rods should mean a shutdown: both corrections need rods that can be withdrawn, and without them a region's fuel could overheat at a normal total power | **Conjecture, the series' own reasoning. Not documented** in any source read. The narration says so. |
 | Why the limit was fifteen and not another number | **Not found** in any source read. The narration says so. |
+| Rods as brakes: the margin counts the brakes already applied, which can still be released | **The series' own analogy**, labeled as one in the narration. That the margin is the reactivity that would arise if all the rods were withdrawn: INSAG-7, 2.5, p. 6 |
