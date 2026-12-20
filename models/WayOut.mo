@@ -2,7 +2,7 @@
 //
 // A COUNTERFACTUAL, and the series' own. No report analyzes a slow shutdown from the state before the test. The sequence
 // tested here: don't press the emergency button; let the power go to zero; let xenon and the cooling graphite take reactivity
-// away; then insert the rods a few at a time. Uses RbmkDayCore from Day.mo and grsScram from Night.mo, both unchanged.
+// away; then insert the rods a few at a time. Uses RbmkDayCore from Day.mo (its xenon and graphite components, core.xe and core.gr) and grsScram from Night.mo.
 // Run, verify and vary it with: python3 tools/wayout.py
 //
 // What it leaves out, and it matters:
@@ -17,8 +17,8 @@ model Quiet "The reactor left to shut itself down at t_stop: reactivity since th
   parameter Real beta = 0.0048 "DOE/NE-0076, App. F";
   RbmkDayCore core "the day as it happened, which goes on at 200 MW";
   Real n "this reactor's power over rated";
-  Real I(start = core.gI / core.lI, fixed = true);
-  Real X(start = core.X0, fixed = true);
+  Real I(start = core.xe.gI / core.xe.lI, fixed = true);
+  Real X(start = core.xe.X0, fixed = true);
   Real Tg(start = core.dTg, fixed = true) "graphite above coolant, K";
   Real xenon(start = 0, fixed = true) "beta";
   Real graphite(start = 0, fixed = true) "beta";
@@ -26,10 +26,10 @@ model Quiet "The reactor left to shut itself down at t_stop: reactivity since th
   Real net "beta: what the rods' push must stay below";
 equation
   n = if time < t_stop then core.n else 0;
-  der(I) = core.gI * n - core.lI * I;
-  der(X) = core.gX * n + core.lI * I - core.lX * X * (1 + core.burn * n);
-  core.tau_g * der(Tg) = core.dTg * n - Tg / core.R;
-  der(xenon) = if time < t_stop then 0 else -core.xeWorth * core.burn * core.lX * der(X) / core.nu / beta;
+  der(I) = core.xe.gI * n - core.xe.lI * I;
+  der(X) = core.xe.gX * n + core.xe.lI * I - core.xe.lX * X * (1 + core.burn * n);
+  core.gr.tau_g * der(Tg) = core.dTg * n - Tg / core.gr.R;
+  der(xenon) = if time < t_stop then 0 else -core.xeWorth * core.burn * core.xe.lX * der(X) / core.xe.nu / beta;
   der(graphite) = if time < t_stop then 0 else core.alpha_g * der(Tg) / beta;
   fuel = if time < t_stop then 0 else -core.alpha_f * core.dTf * 200 / core.P_nom / beta;
   net = xenon + graphite + fuel;

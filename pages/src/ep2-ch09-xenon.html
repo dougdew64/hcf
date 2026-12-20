@@ -49,6 +49,31 @@
 <figcaption>Both lines are the series’ own calculation, relative to 01:06 on 25 April. The equations are below, under the check on the calculation.</figcaption>
 </figure></template>
 
+<template data-after="Xenon one thirty-five is a fission product"><figure id="xenonmodel">
+<h3>The xenon in the model: two equations, and one line for the reactivity</h3>
+<p>The day’s model is built from five parts. The recorded power drives four of them, and the reactivity each one puts into the core goes to the fifth, which turns it into the margin. This is the xenon part, exactly as the page runs it. The day’s core passes in the values it sets, such as <code>burn</code>, which it works out from the fuel, so the defaults written here are only starting points.</p>
+<svg viewBox="0 0 640 196" role="img" aria-label="The recorded power goes to four components, xenon, steam, fuel temperature and graphite. Each sends its reactivity to the margin component, which gives the margin in rods." style="max-width:640px">
+<defs><marker id="xa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>
+<g fill="none" stroke="var(--muted)" stroke-width="1.6"><path d="M126 98H150V22H200M150 22V174M150 74H200M150 126H200M150 174H200" /><path d="M200 22H200" marker-end="url(#xa)"/></g>
+<g stroke="var(--muted)" stroke-width="1.6" fill="none"><path d="M200 22h0" marker-end="url(#xa)"/><path d="M196 74h4" marker-end="url(#xa)"/><path d="M196 126h4" marker-end="url(#xa)"/><path d="M196 174h4" marker-end="url(#xa)"/>
+<path d="M330 22H380V174H330M330 74H380M330 126H380"/><path d="M380 98H426" marker-end="url(#xa)"/><path d="M546 98H584" marker-end="url(#xa)"/></g>
+<rect x="2" y="76" width="124" height="44" rx="4" fill="var(--d-core)"/><text class="strong" x="64" y="96" text-anchor="middle">Recorded</text><text class="strong" x="64" y="112" text-anchor="middle">power</text>
+<rect x="200" y="4" width="130" height="36" rx="4" fill="var(--xenon)"/><text x="265" y="27" text-anchor="middle" style="fill:#fff;font-weight:700">Xenon</text>
+<rect x="200" y="56" width="130" height="36" rx="4" fill="var(--steam)"/><text x="265" y="79" text-anchor="middle" style="fill:#fff;font-weight:700">Steam</text>
+<rect x="200" y="108" width="130" height="36" rx="4" fill="var(--fuel)"/><text x="265" y="131" text-anchor="middle" style="fill:#fff;font-weight:700">Fuel temperature</text>
+<rect x="200" y="156" width="130" height="36" rx="4" fill="var(--graphite)"/><text x="265" y="179" text-anchor="middle" style="fill:#fff;font-weight:700">Graphite</text>
+<rect x="426" y="76" width="120" height="44" rx="4" fill="var(--d-core)"/><text class="strong" x="486" y="103" text-anchor="middle">Margin</text><text x="590" y="102">rods</text>
+<text x="156" y="14">power</text><text x="336" y="14">reactivity</text></svg>
+<div class="code"><!--modeltext Day.Xenon--></div>
+<ul class="lines">
+<li><code>der(I) = gI * power.n - lI * I;</code>How fast the iodine changes. Fission makes iodine in proportion to the power, <code style="display:inline">power.n</code>, the power over 3,200 megawatts: 6 percent of fissions, through tellurium-135. Iodine decays with a half-life of 6.57 hours. When the operators lower the power, the first term falls at once. The second term depends on the iodine already made, and falls only as that iodine decays.</li>
+<li><code>der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);</code>How fast the xenon changes: two sources and two ways out. Fission makes a little xenon directly, 0.3 percent of fissions, and the decaying iodine makes most of it. Xenon decays, with a half-life of 9.10 hours, and neutrons burn xenon away. The burning is in proportion to the power. At full power the burning is <code style="display:inline">burn</code> times as fast as the decay, about 3.7 in this model, at 1,500 megawatts about 1.7, and at 200 megawatts about 0.2. That last ratio is why xenon made at 200 megawatts can only decay away, slowly.</li>
+<li><code>reactivity.rho = -worth * burn * lX * (X - X0) / nu;</code>The reactivity the xenon puts in. <code style="display:inline">X0</code> is the xenon at steady full power, so only xenon above or below that level counts. <code style="display:inline">burn * lX</code> is how fast each atom of xenon absorbs neutrons at full power. Fission at full power is one unit here, and makes <code style="display:inline">nu</code>, 2.42, neutrons. So the extra xenon absorbs that share of the neutrons, and the minus sign makes the absorption negative reactivity. <code style="display:inline">worth</code> is 1, and the uncertainty runs vary it from 0.85 to 1.15.</li>
+<li>The power arrives through the connector <code style="display:inline">power</code>, and the reactivity leaves through <code style="display:inline">reactivity</code> to the margin part. The margin part divides the reactivity by one rod’s worth, 0.050 percent, and adds the result to the margin. The minus sign is why rising xenon lowers the margin: the operators withdraw rods to balance the xenon’s negative reactivity.</li>
+</ul>
+<figcaption>The equations are the iodine and xenon equations of the US Department of Energy’s reactor theory handbook, DOE-HDBK-1019/2-93, module 3, pp. 35-36, with its yields and half-lives. How fast neutrons burn xenon at full power is not published for the RBMK: the series worked it out from the power, the fuel and the cross-sections, as the comments at the top of the model explain. The reactivity line is an approximation that leaves out fast fission and the capture of neutrons as they slow down. The series’ own model. Split into its five parts on 20 December 2026, it gives the same numbers, to the last digit, as the model written as one block.</figcaption>
+</figure></template>
+
 <template data-after="We already have a clue"><figure id="ledger">
 <h3>What the rods had to compensate for</h3>
 <svg id="fL"></svg>
@@ -112,7 +137,7 @@
 <p>Why the margin changed, and roughly how much. Don’t use the model for the accident itself, for a rod’s position, or for a margin to the nearest rod.</p>
 </div></div>
 <details><summary>The equations</summary>
-<p>Iodine <i>I</i> and xenon <i>X</i>, with <i>n</i> the power as a fraction of full power and <i>b</i> how fast full-power neutrons destroy xenon compared with its decay (about 3.6, worked out from the power and the fuel):</p>
+<p>Iodine <i>I</i> and xenon <i>X</i>, with <i>n</i> the power as a fraction of full power and <i>b</i> how fast full-power neutrons destroy xenon compared with its decay (about 3.7, worked out from the power and the fuel):</p>
 <p class="eq">d<i>I</i>/d<i>t</i> = γ<sub>I</sub> <i>n</i> − λ<sub>I</sub> <i>I</i></p>
 <p class="eq">d<i>X</i>/d<i>t</i> = γ<sub>X</sub> <i>n</i> + λ<sub>I</sub> <i>I</i> − λ<sub>X</sub> <i>X</i> (1 + <i>b n</i>)</p>
 <p>Graphite temperature above the coolant <i>T</i>, with <i>R</i> the insulation of the gas (1, then 1.6 in nitrogen) and τ about 1.6 hours:</p>

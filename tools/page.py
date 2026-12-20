@@ -13,6 +13,7 @@ The source file is plain HTML with these marks:
   <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
   <!--params name=Day-->                        the model's parameters that have ranges, for its controls (npm run vendor)
   <!--modeltext Day-->                          models/Day.mo as text to read
+  <!--modeltext Day.Xenon-->                    one class of models/Day.mo, its comments set apart, to read beside the text
   <!--prose from="Heading." to="Heading."-->    the script from one heading up to the next ("" is the start or the end)
   <!--cue "Paragraph starts" 6.07 "07:10"-->    a moment (hours) that a paragraph sets in the page's drawing
   <template data-after="Paragraph starts">      a figure, placed after that paragraph
@@ -109,6 +110,11 @@ def main(name):
         return f"const {m[1]} = {json.dumps(j['params'])};"
     src = re.sub(r"<!--params (\w+)=(\w+)-->", params, src)
     src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
+    def one_class(m):
+        text = R("models", m[1]+".mo"); c = re.search(rf"^(model|block|connector) {m[2]}\b.*?^end {m[2]};", text, re.S | re.M)
+        if not c: sys.exit(f"no class {m[2]} in models/{m[1]}.mo")
+        return "\n".join(f'<span class="c">{html.escape(l, quote=False)}</span>' if l.strip().startswith("//") else html.escape(l, quote=False) for l in c[0].split("\n"))
+    src = re.sub(r"<!--modeltext (\w+)\.(\w+)-->", one_class, src)
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
     heads = re.findall(r'<h2 id="([^"]+)" data-h="[^"]+"><span class="s" data-t="[^"]+">(.*?)</span></h2>', src)
     src = src.replace("<!--contents-->", "\n".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in heads))

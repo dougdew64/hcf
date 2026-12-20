@@ -160,7 +160,7 @@ test("no row of chapter links at the top, and every link inside the site leads s
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
-  for (const [n, want] of [[RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 4], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
+  for (const [n, want] of [[RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
 test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
   for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
@@ -187,4 +187,11 @@ test("the rightmost column, beside the labels, is a fully withdrawn rod at every
     expect(await page.evaluate(() => [0, 7, 15, 30, 31].every(m => depths(m)[COLS - 1] === 0))).toBe(true);
     for (const f of [0, 8, 16, 31]) { await scrub(page, "#hfilm", f); const h = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => r.map(e => [+e.getAttribute("x"), +e.getAttribute("height")]).sort((a, b) => a[0] - b[0]).at(-1)[1]);
       const top = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => Math.min(...r.map(e => +e.getAttribute("height")))); expect(h).toBeLessThanOrEqual(top + .5); } }
+});
+test("chapter 9 shows the xenon component exactly as models/Day.mo has it, beside the paragraph about xenon", async ({page}) => {
+  const errors = await open(page, DAY), mo = fs.readFileSync(new URL("../models/Day.mo", import.meta.url), "utf8");
+  const shown = await page.locator("#xenonmodel .code").textContent(), want = mo.slice(mo.indexOf("model Xenon "), mo.indexOf("end Xenon;") + 10);
+  expect(shown).toBe(want);
+  for (const line of ["der(I) = gI * power.n - lI * I;", "der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);", "reactivity.rho = -worth * burn * lX * (X - X0) / nu;"]) { expect(want).toContain(line); await expect(page.locator("#xenonmodel .lines")).toContainText(line); }
+  expect(await page.evaluate(() => document.querySelector("#xenonmodel").previousElementSibling.id)).toBe("xenon"); expect(errors).toEqual([]);
 });
