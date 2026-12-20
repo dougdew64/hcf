@@ -58,7 +58,17 @@ By thirteen minutes to four in the morning, the operators had reduced the power 
 
 At the lower power, the core itself lost reactivity, for reasons we come to in a moment. To keep the power from falling further, the operators made up the loss by withdrawing control rods, many rods' worth, and every withdrawal reduced the margin. The commission says the margin fell below twenty-six rods at around three in the morning. At ten minutes past seven, the plant's log records thirteen point two.
 
-The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately. The staff kept the reactor running. The commission finds that the margin was at or below fifteen rods from about seven in the morning until about half past one in the afternoon. The commission assumes the staff broke this rule deliberately. The commission also notes that the computer program that calculated the margin was unreliable at the time, because the program left out the positions of the twelve automatic control rods, and that the procedures said nothing about what to do when the calculation was unreliable. And the commission judges that this violation did not cause the accident.
+The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately.
+
+Why would the procedures require that? Part of the answer is documented. The Soviet commission says the procedures treated the margin as a way of controlling how the power was distributed through the core. The core was seven meters high and almost twelve meters across, so large that the main report says the power distribution had to be controlled almost as if there were several independent reactors inside. And xenon made the distribution unstable. Where the power falls, fewer neutrons burn the xenon away, the xenon builds up, and the xenon pushes the power in that region down further.
+
+The sources we have do not explain the rest, why too few rods should mean a shutdown, or why the limit was fifteen. So here is the series' own explanation. Treat the explanation as reasonable conjecture. No source we have read documents it.
+
+To raise the power in a weak region, the operators withdraw rods from that region. To lower the power in a strong region, the operators insert rods there. But inserting rods takes reactivity away from the whole core, so to hold the total power steady, the operators must withdraw rods somewhere else. Both corrections need rods that are still in the core and can be withdrawn. When few such rods are left, the operators can no longer correct the distribution and also hold the total power. The power in one region could then climb until the fuel there overheats, while the total power looks normal. On this reasoning, the limit of fifteen rods meant, shut the reactor down while you can still control the distribution of the power.
+
+That reason is about control. The commission says the procedures did not present the margin as a measure of whether the emergency shutdown would work. In fact the margin decided that as well, as we will hear later in this chapter, and the operators had not been told.
+
+The staff kept the reactor running. The commission finds that the margin was at or below fifteen rods from about seven in the morning until about half past one in the afternoon. The commission assumes the staff broke this rule deliberately. The commission also notes that the computer program that calculated the margin was unreliable at the time, because the program left out the positions of the twelve automatic control rods, and that the procedures said nothing about what to do when the calculation was unreliable. And the commission judges that this violation did not cause the accident.
 
 Where the rods went.
 

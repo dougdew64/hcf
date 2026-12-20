@@ -184,3 +184,16 @@ Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam thro
 | Steam's reactivity still rising after the peak | The same run: 3.2 beta at 7.4 s, 4.4 beta at 8 s |
 | The car | An analogy, labeled as one, used for where it fails |
 | The alarms were already on | INSAG-7, Annex I, Table I-I, p. 55: signals for the rate of rise and for excessive power at 01:23:43 |
+
+## Revised 2026-12-20: why the procedures required a shutdown at fifteen rods
+
+Added because the chapter stated the rule and gave no reason for it.
+
+| Claim | Source |
+|---|---|
+| The procedures treated the margin as a way of controlling the power distribution, and not as an indicator of whether the emergency protection could do its job | Annex I, 1-4.8, pp. 80-81 ("unambiguously treat the ORM as a way of controlling the power density field") |
+| Core 7 m high, 11.8 m across; controlled "almost as if there were several independent reactors within the core volume" | INSAG-7, 2.6, p. 6 |
+| The tendency to xenon instability in a large, loosely coupled core, as the reason operators knew for the margin | INSAG-7, 4.2, p. 14 |
+| The personnel had not been told that the margin determined whether the emergency protection worked | Annex I, 1-4.8, pp. 81-82 |
+| Why too few rods should mean a shutdown: both corrections need rods that can be withdrawn, and without them a region's fuel could overheat at a normal total power | **Conjecture, the series' own reasoning. Not documented** in any source read. The narration says so. |
+| Why the limit was fifteen and not another number | **Not found** in any source read. The narration says so. |
