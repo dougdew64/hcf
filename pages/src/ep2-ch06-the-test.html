@@ -26,7 +26,7 @@
 <p class="lead close">No single failure destroyed the reactor. Faults in the design, decisions during the night, and failures of the organizations around the plant had to meet in the same few seconds. <a href="#many-failures-at-once">How the failures combined</a> is at the end of the chapter.</p>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
-<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#why-low-power-was-dangerous">Why low power was dangerous</a><a href="#many-failures-at-once">Many failures at once</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
+<a href="#what-the-test-was-for">The test</a><a href="#the-power-reduction-begins">The day</a><a href="#where-the-rods-went">Where the rods went</a><a href="#what-the-delay-did">What the delay did</a><a href="#setting-the-stage">Setting the stage</a><a href="#why-low-power-was-dangerous">Why low power was dangerous</a><a href="#why-nobody-could-simply-brake">Why nobody could simply brake</a><a href="#many-failures-at-once">Many failures at once</a><a href="#lab">Run the day yourself</a><a href="#trust">Can you trust the calculation?</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
@@ -178,10 +178,28 @@
 <details><summary>The numbers</summary><div class="tw" id="uT"></div></details>
 </figure></template>
 
+<template data-after="The series' own model shows the result."><figure id="build">
+<h3>At low power, the reactivity builds up before the fuel can cancel it</h3>
+<p>The blue line is the reactivity that the rods and the steam have added. The orange line is how much of it the hotter fuel has cancelled. The gap between the two lines is what drives the power.</p>
+<div class="film" id="gfilm"></div>
+<p class="say" id="gsay" style="min-height:6.2em;margin:0 0 12px"></p>
+<div class="two"><div><svg id="g200"></svg></div><div><svg id="g3200"></svg></div></div>
+<ul class="key"><li><i class="l" style="background:var(--steam)"></i>Added by the rods and the steam</li><li><i class="l" style="background:var(--fuel)"></i>Cancelled by the hotter fuel</li><li><i style="background:var(--alarm);opacity:.25"></i>The gap, which drives the power</li></ul>
+<figcaption>The series’ own model of the last seconds, <code>models/NightPowers.mo</code>, with that night’s rods and void coefficient at both powers, and its best values. A reactor at full power would normally have more rods inserted. The model is one point and doesn’t let the fuel break up, so compare the two shapes rather than the sizes.</figcaption>
+<details><summary>The numbers</summary><div class="tw" id="gT"></div></details>
+</figure></template>
+
+<template data-after="Third, a car gains speed by adding."><figure id="seconds">
+<h3>For six seconds the power stays below full power. Then there is no time left</h3>
+<div class="film" id="sfilm"></div>
+<div class="trio" style="margin-top:14px"><div><svg id="sP"></svg></div><div class="tw"><table id="sT"></table></div></div>
+<figcaption>The series’ own model of that night, starting from 200 megawatts, with the German report’s curve for the rods and the power steady before the button. Full power is 3,200 megawatts. The sizes are the model’s, not a measurement: the plant’s instruments could not follow the rise. In the record, the power alarms came three seconds after the button, with the rods already moving.</figcaption>
+</figure></template>
+
 <template data-after="Would the planned seven hundred"><figure id="fourpowers">
-<h3>The same shutdown, from four starting powers</h3>
-<div class="two"><div><h3>Highest reactivity reached, beta</h3><svg id="q1"></svg></div><div><h3>Energy added to the fuel, joules per gram</h3><svg id="q2"></svg></div></div>
-<figcaption>The series’ own model of the last seconds, <code>models/NightPowers.mo</code>, with the rods of that night at every power. Bars are the model’s best values. Thin lines span eight runs with the steam’s response time, the void coefficient, the share of heat made in the water or the rods’ reactivity changed. In every one of the eight, a lower starting power gives a higher reactivity and at least as much energy. The sizes are not reliable: the core is one point, and the model doesn’t let the fuel break up. From 200 megawatts the model passes one beta, prompt criticality, in all eight. From 3,200 megawatts it does in none. At 700 megawatts the operators would also have had more rods inserted, which this comparison leaves out.</figcaption>
+<h3>The same shutdown passes one beta from 200 megawatts, and doesn’t from full power</h3>
+<div class="two"><div><h3 style="margin-bottom:26px">Highest reactivity reached, beta</h3><svg id="q1"></svg></div><div><h3 style="margin-bottom:26px">Energy added to the fuel, joules per gram</h3><svg id="q2"></svg></div></div>
+<figcaption>The series’ own model of the last seconds, <code>models/NightPowers.mo</code>, with the rods of that night at every power. Bars are the model’s best values. Thin lines span eight runs with the steam’s response time, the void coefficient, the share of heat made in the water or the rods’ reactivity changed. In every one of the eight, a lower starting power gives a higher reactivity and at least as much energy. The sizes are not reliable: the core is one point, and the model doesn’t let the fuel break up. <span id="qn"></span> From 3,200 megawatts the power still climbs to about five times full power, so staying below one beta doesn’t mean safe. At 700 megawatts the operators would also have had more rods inserted, which this comparison leaves out.</figcaption>
 </figure></template>
 
 <template data-after="The cooled graphite made that balance worse"><figure id="coefficients">
@@ -266,7 +284,7 @@
 <section class="in" id="sources">
 <h2>Sources</h2>
 <p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
-<!--documents INSAG-7, INSAG-1, GRS-121, NUREG-1250, DOE/NE-0076, DOE-HDBK-1019/2-93, NEA 2002-->
+<!--documents INSAG-7, INSAG-1, GRS-121, NUREG-1250, NUREG-1251, DOE/NE-0076, DOE-HDBK-1019/2-93, NEA 2002-->
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
@@ -277,6 +295,7 @@
 <tr><td>Why low power was dangerous</td><td>INSAG-1 (1986), p. 23, for steam volume below 700 MW; pp. 3 and 23, for the power coefficient turning positive below about 20 percent; INSAG-7, 2.1, p. 3, for +4 to 5 beta on losing all the coolant; Annex I, 1-4.7.9, p. 79, for 700 MW. The rest is the series’ own calculation: <code>tools/lowpower.py</code> and <code>models/NightPowers.mo</code>.</td></tr>
 <tr><td>Past one beta</td><td>The series’ own calculation, with beta and the neutron generation time from DOE/NE-0076, p. F-3, and the six groups of delayed neutrons from its Table 8, p. 6-39. That growth above one beta can’t be controlled by inserting rods: GRS-121, section 1.4, pp. 24-25. Rod speed: INSAG-7, Annex I, p. 41.</td></tr>
 <tr><td>The same small push</td><td>The series’ own calculation: <code>models/Push.mo</code>, checked and varied by <code>tools/push.py</code>. Coefficients: INSAG-7, Table II-I, p. 105. Heat “must be conducted to the coolant from the fuel”: DOE/NE-0076, p. C-9.</td></tr>
+<tr><td>How the reactivity builds, and the last seconds</td><td>The series’ own calculation: <code>models/NightPowers.mo</code> and <code>tools/lowpower.py</code>. The rods’ reactivity: GRS-121, Fig. 7-4, p. 107, read by eye. American boiling water reactors: NUREG-1251, p. 2-2.</td></tr>
 <tr><td>Why the power was lowered, and how</td><td>The planned test power, 700 to 1,000 megawatts: INSAG-1 (1986), p. 23. The maintenance shutdown: INSAG-7, Annex II, II-1, p. 107. INSAG-7 Annex I, 1-4.7.1, p. 71, quoting the Operating Procedures (“using the set point adjusters of the automatic regulators”); Annex II, II-1, p. 103 (the control system holds the preset power). The size of the insertion is the series’ own calculation, from the recorded rate of the reduction and the delayed neutrons (beta 0.0048, and a mean decay constant of 0.08 per second): at most about 0.04 of one rod’s worth.</td></tr>
 <tr><td>Power</td><td>Annex I, Table I-I, p. 53, and 1-4.7.1, p. 71; between 01:06 and 03:47, read by eye from Annex II, Fig. II-3, p. 117.</td></tr>
 <tr><td>Margins in the record</td><td>Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113, calculated after the accident.</td></tr>
@@ -440,8 +459,28 @@ film($("#hfilm"), {name: "The day, then the emergency button", length: DAYLEN, d
   chart($("#fO"), () => ({x: [0, 7], xt: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v ? v + " s" : "button"]), y: [-1, 2], yt: [-1, 0, 1, 2], h: 300, title: "Reactivity, beta", fx: x => x.toFixed(1) + " seconds after the button", fv: v => v.toFixed(2), refs: [{y: 1, label: "1, prompt criticality", left: true}],
     series: [{name: "As that night", c: "var(--alarm)", xs: sec7.slice(0, top), ys: LL.night.rho.slice(0, top), label: [6.35, -12, "end"]}, {name: "Without the steam’s reactivity", c: "var(--steam)", xs: sec7, ys: LL.no_steam.rho, label: [6.95, 30, "end"]}, {name: "With sound rods", c: "var(--ink)", xs: sec7, ys: LL.good_rods.rho, label: [4.6, 20, "end"]}]}));
   const R4 = LOW.runs.map((r, i) => ({name: r.P.toLocaleString("en") + " MW", c: i ? "var(--steam)" : "var(--alarm)", r, i})), span = a => [Math.min(...a), Math.max(...a)];
-  bars($("#q1"), R4.map(q => ({...q, v: [span(LOW.spreadRho[q.i])[0], q.r.rho, span(LOW.spreadRho[q.i])[1]]})), [-.45, 3], [0, 1, 2, 3], {f: 1, unit: "beta", of: "Eight runs"});
+  bars($("#q1"), R4.map(q => ({...q, v: [span(LOW.spreadRho[q.i])[0], q.r.rho, span(LOW.spreadRho[q.i])[1]]})), [-.45, 3], [0, 1, 2, 3], {f: 1, unit: "beta", of: "Eight runs", ref: {x: 1, label: "prompt criticality"}});
   bars($("#q2"), R4.map(q => ({...q, v: [span(LOW.spread[q.i])[0], q.r.h, span(LOW.spread[q.i])[1]]})), [-190, 1400], [0, 500, 1000], {f: 0, unit: "J/g", of: "Eight runs"});
+}
+
+// how the reactivity builds, from two powers; and the last seconds from 200 megawatts
+{
+  const S = Array.from({length: 81}, (_, i) => i / 10), END7 = 7.4, ENDG = 7, G = LOW.build; let te = 0, ts = 0;
+  const part = (y, x) => { const n = S.filter(v => v < x).length; return [[...S.slice(0, n), x], [...y.slice(0, n), at(S, y, x)]]; };
+  const pane = (id, p, name) => { const g = G[p]; return chart($(id), () => { const a = part(g.added, te), f = part(g.fuel, te); return {x: [0, ENDG], xt: [0, 2, 4, 6].map(v => [v, v ? v + " s" : "button"]), y: [-.3, 2.5], yt: [0, 1, 2], h: 300, title: name, value: "net " + minus(at(S, g.net, te).toFixed(2)) + " beta", fx: x => x.toFixed(1) + " seconds after the button", fv: v => v.toFixed(2) + " beta", cursor: te, pick: v => gf.show(v),
+    band: a[0].map((x, i) => [x, Math.min(a[1][i], f[1][i]), 0, Math.max(a[1][i], f[1][i])]), bandc: "var(--alarm)",
+    series: [{name: "Added, all of it", c: "var(--muted)", w: 1.2, dash: "3 4", xs: S, ys: g.added}, {name: "Cancelled, all of it", c: "var(--muted)", w: 1.2, dash: "3 4", xs: S, ys: g.fuel}, {name: "Added", c: "var(--steam)", xs: a[0], ys: a[1]}, {name: "Cancelled by the fuel", c: "var(--fuel)", xs: f[0], ys: f[1]}]}; }); };
+  const A = pane("#g200", 200, "Starting from 200 MW, beta"), C = pane("#g3200", 3200, "Starting from 3,200 MW, beta");
+  const say = (p, name) => { const g = G[p], a = at(S, g.added, te), f = at(S, g.fuel, te), n = at(S, g.net, te); return `<span style="display:block">From ${name}: ${a < .05 ? "almost nothing added yet." : `${a.toFixed(2)} beta added, and the fuel has cancelled ${f < .005 ? "none of it" : f.toFixed(2)}.${n > 1 ? " The gap is <strong>past one beta.</strong>" : ""}`}</span>`; };
+  const gf = film($("#gfilm"), {name: "Seconds after the emergency button", length: ENDG, rate: .7, auto: true, still: ENDG, watch: $("#build"), say: v => v.toFixed(1) + " seconds", draw: v => { te = v; A(); C(); $("#gsay").innerHTML = `<b>${te.toFixed(1)} seconds after the button.</b>` + say(200, "200 megawatts") + say(3200, "3,200 megawatts"); }});
+  const rows = [2, 4, 5, 6, 6.5, 7];
+  $("#gT").innerHTML = "<table><tr><th>Seconds</th><th>Start</th><th class=n>Power, MW</th><th class=n>Added, beta</th><th class=n>Cancelled</th><th class=n>Net</th></tr>" + rows.flatMap(x => [[200, "200 MW"], [3200, "3,200 MW"]].map(([p, n]) => `<tr><td>${x}</td><td>${n}</td><td class=n>${at(S, G[p].P, x).toLocaleString("en", {maximumFractionDigits: 0})}</td>${["added", "fuel", "net"].map(k => `<td class=n>${minus(at(S, G[p][k], x).toFixed(2))}</td>`).join("")}</tr>`)).join("") + "</table>";
+  const g = G[200], X = g.P.map(v => v / 3200), K = [4, 5, 6, 6.4, 6.8, 7, 7.4], T2 = v => v >= 1e4 ? (Math.round(v / 1000) * 1000).toLocaleString("en") : (Math.round(v / 10) * 10).toLocaleString("en");
+  $("#sT").innerHTML = "<tr><th>Seconds after the button</th><th class=n>Power, MW</th><th class=n>Times full power</th></tr>" + K.map(x => { const P = at(S, g.P, x); return `<tr><td>${x.toFixed(1)}</td><td class=n>${T2(P)}</td><td class=n>${P / 3200 < 10 ? (P / 3200).toFixed(1) : Math.round(P / 3200)}</td></tr>`; }).join("");
+  const sp = chart($("#sP"), () => { const a = part(X, ts); return {x: [0, END7], xt: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v ? v + " s" : "button"]), y: [0, 80], yt: [0, 20, 40, 60, 80], h: 300, title: "Power, times full power", value: at(S, X, ts).toFixed(1), fx: x => x.toFixed(1) + " seconds after the button", fv: v => v.toFixed(1), cursor: ts, pick: v => sf.show(v), series: [{name: "All of it", c: "var(--muted)", w: 1.2, dash: "3 4", xs: S, ys: X}, {name: "Power", c: "var(--alarm)", xs: a[0], ys: a[1]}]}; });
+  const sf = film($("#sfilm"), {name: "Seconds after the emergency button", length: END7, rate: 1, auto: true, still: END7, watch: $("#seconds"), say: v => v.toFixed(1) + " seconds", draw: v => { ts = v; sp(); $$("#sT tr").slice(1).forEach((r, i) => r.style.opacity = ts >= K[i] - .001 ? 1 : .3); }});
+  const word = ["none", "one", "two", "three", "four", "five", "six", "seven", "all eight"];
+  $("#qn").textContent = `The model passes one beta, prompt criticality, in ${word[LOW.passes[0]]} from 200 megawatts, in ${word[LOW.passes[1]]} from 700, in ${word[LOW.passes[2]]} from 1,600, and in ${word[LOW.passes[3]]} from 3,200.`;
 }
 
 // prompt criticality: the power after a step of reactivity, with no feedback

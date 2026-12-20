@@ -82,6 +82,7 @@ function bars(svg, rows, [lo, hi], ticks, o = {f: 0, unit: "rods", of: "90% of r
   const draw = () => {
     const W = svg.clientWidth, l = 78, r = 12, rh = 38, H = rows.length * rh + 26, X = v => l + (v - lo) / (hi - lo) * (W - l - r);
     let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? (o.sign ?? "") + v.toLocaleString("en") : minus(v)}</text>`).join("");
+    if (o.ref) s += `<line x1="${X(o.ref.x)}" x2="${X(o.ref.x)}" y1="0" y2="${H - 24}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="strong" x="${X(o.ref.x)}" y="-8" text-anchor="middle">${o.ref.label}</text>`;
     rows.forEach((q, i) => {
       const y = i * rh + 9, [a, m, b] = q.v, x0 = X(Math.min(0, m));
       s += `<text class="strong" x="0" y="${y + 14}">${q.name}</text><rect x="${x0}" y="${y}" width="${Math.abs(X(m) - X(0))}" height="20" rx="3" fill="${q.c}"/><line x1="${X(a)}" x2="${X(b)}" y1="${y + 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="1.5"/>`

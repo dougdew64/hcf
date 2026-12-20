@@ -170,3 +170,17 @@ The GRS-121 passage on reactor states and prompt criticality is in section 1.4, 
 | The commission could not accept that conclusion; no organization had published proof of the other factors in four years | INSAG-7, Annex I, 1-4.6.3, p. 70 |
 
 Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam through the fuel, and six groups of delayed neutrons), so two results in the narration changed. Without the steam's reactivity the power reaches almost five times its start, not about three; and from all four starting powers the power climbs to several times full power, where the text had said that it "runs away".
+
+## Added 2026-12-20: how low power let the reactivity build, and why nobody could simply brake
+| Claim | Source |
+|---|---|
+| The losses of the second reduction: graphite, steam, xenon; steam returns in seconds, graphite and xenon over hours | **The series' own calculation**, `models/Day.mo`. The response times are those in the models |
+| If the power doubles, the fuel warms by about 45 degrees and 3 degrees per second, taking away about 0.1 and 0.007 beta per second; seventeen times | **The series' own arithmetic**: 3,200 or 200 MW of added heat, 215 t of fuel (DOE/NE-0076) at about 310 J/(kg K), and the fuel coefficient of INSAG-7, Annex II, Table II-I, p. 105. An added 3,200 MW on top of 200 MW is seventeen times 200 MW |
+| Five seconds after the button the fuel has cancelled 0.34 of 1.00 beta from full power, and 0.02 of 0.79 beta from 200 MW | **The series' own calculation**, `models/NightPowers.mo`, best values |
+| American boiling water reactors "have a strongly negative void coefficient throughout the power range", because the water is also the moderator | NUREG-1251, p. 2-2. The same page notes exceptions outside the range of normal power |
+| The withdrawn rods made the steam's effect stronger | INSAG-7, 4.2, p. 14; Annex I, 1-3.12, p. 48 |
+| One beta passed in 8, 7, 3 and 0 of eight runs, from 200, 700, 1,600 and 3,200 MW | **The series' own calculation**, `tools/lowpower.py`. The eight runs change the steam's response time, the void coefficient, the share of heat made in the water and the rods' curve |
+| Power after the button: 967 MW at 5 s, 2,932 at 6 s, 61,800 at 7 s (19 times full power), 233,000 at 7.4 s (73 times) | **The series' own calculation**, `models/Night.mo`, the grs copy. Rod travel: 1.4 s at 0.4 m/s |
+| Steam's reactivity still rising after the peak | The same run: 3.2 beta at 7.4 s, 4.4 beta at 8 s |
+| The car | An analogy, labeled as one, used for where it fails |
+| The alarms were already on | INSAG-7, Annex I, Table I-I, p. 55: signals for the rate of rise and for excessive power at 01:23:43 |

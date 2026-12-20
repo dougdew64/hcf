@@ -47,7 +47,13 @@ def main():
     for n in ("night", "no_steam", "good_rods"):
         less[n] = dict(rho=[round(at(L["t"], L[n+".rho_dollars"], 40+.1*j), 3) for j in range(71)], peakP=round(max(L[n+".P_MW"][i:])), peak=round(max(L[n+".rho_dollars"][i:]), 2)); print("one less:", n, less[n]["peak"], "beta,", less[n]["peakP"], "MW")
     r, s = R[0], summary(R[0]); grid = list(range(50, 3201, 50))
-    json.dump(dict(P=grid, void=[round(void(p, NOM["slip"]), 2) for p in grid], steam=[round(step(p, NOM)[0], 4) for p in grid], fuel=round(step(200, NOM)[1], 4), cross=round(cross(NOM)), crossBand=[round(q(X, .05)), round(q(X, .95))], crossNight=round(night),
+    build = {}
+    for p in (200, 3200):
+        g = lambda k, t: at(r["t"], r[f"p{p}.{k}"], 40+t); ts = [round(.1*j, 1) for j in range(81)]; fuel = [g("rho_fuel", t)/BETA for t in ts]
+        build[p] = dict(P=[round(g("P_MW", t)) for t in ts], fuel=[round(-x, 3) for x in fuel], net=[round(g("rho_dollars", t), 3) for t in ts], added=[round(g("rho_dollars", t)-x, 3) for t, x in zip(ts, fuel)])
+        print("added, cancelled and net at 5 s, from", p, [build[p][k][50] for k in ("added", "fuel", "net")], "MW at 5, 6, 7, 7.4 s", [build[p]["P"][j] for j in (50, 60, 70, 74)])
+    passes = [sum(summary(x)[p][0] > 1 for x in R) for p in P4]; print("runs that pass one beta, by starting power:", dict(zip(P4, passes)), "of", len(R))
+    json.dump(dict(build=build, passes=passes, P=grid, void=[round(void(p, NOM["slip"]), 2) for p in grid], steam=[round(step(p, NOM)[0], 4) for p in grid], fuel=round(step(200, NOM)[1], 4), cross=round(cross(NOM)), crossBand=[round(q(X, .05)), round(q(X, .95))], crossNight=round(night),
         ratio=[round(q(ratio, f), 1) for f in (.05, .5, .95)], runs=[dict(P=p, rho=round(s[p][0], 2), h=round(s[p][1]), frac=round(100*at(r["t"], r[f"p{p}.a"], 39.9), 1)) for p in P4],
         less=less, order=[all(o[0] for o in ok), all(o[1] for o in ok)], spread=[[round(summary(x)[p][1]) for x in R] for p in P4], spreadRho=[[round(summary(x)[p][0], 2) for x in R] for p in P4]), open(os.path.join(ROOT, "pages/data/lowpower.json"), "w"), separators=(",", ":"))
 main()

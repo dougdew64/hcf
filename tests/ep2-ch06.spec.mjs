@@ -126,3 +126,12 @@ test("the same push: full power settles and 200 megawatts runs away, at every si
   await page.locator("#uset button").last().click(); await expect(page.locator("#usay")).toContainText("after 17 seconds"); await expect(page.locator("#uset button").last()).toHaveAttribute("aria-pressed", "true");
   expect(errors).toEqual([]);
 });
+test("low power lets the reactivity build: the narration's numbers are the model's", async ({page}) => {
+  const errors = await open(page), L = JSON.parse(fs.readFileSync(new URL("../pages/data/lowpower.json", import.meta.url))), a = L.build[200], b = L.build[3200];
+  expect(L.passes).toEqual([8, 7, 3, 0]);
+  expect(b.fuel[50] / b.added[50]).toBeGreaterThan(.3); expect(b.fuel[50] / b.added[50]).toBeLessThan(.37); expect(a.fuel[50] / a.added[50]).toBeLessThan(.04);
+  expect(a.P[50]).toBeLessThan(1000); expect(Math.round(a.P[60] / 100)).toBe(29); expect(Math.round(a.P[70] / 3200)).toBe(19); expect(a.P[74] / 3200).toBeGreaterThan(70);
+  await page.locator("#build").scrollIntoViewIfNeeded(); await scrub(page, "#gfilm", 7); await expect(page.locator("#gsay")).toContainText("From 200 megawatts: 2.34 beta added"); await expect(page.locator("#gsay strong")).toHaveCount(1);
+  await page.locator("#seconds").scrollIntoViewIfNeeded(); await scrub(page, "#sfilm", 7.4); await expect(page.locator("#sT tr").last()).toHaveText(/233,000\s*73/);
+  await expect(page.locator("#qn")).toContainText("all eight from 200 megawatts, in seven from 700, in three from 1,600, and in none from 3,200"); expect(errors).toEqual([]);
+});
