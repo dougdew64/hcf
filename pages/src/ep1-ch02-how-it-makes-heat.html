@@ -83,11 +83,11 @@ svg.innerHTML = `<rect x="240" y="40" width="120" height="290" rx="6" fill="var(
 <rect x="390" y="44" width="110" height="36" rx="18" fill="var(--d-core)" stroke="var(--ink)"/><text x="445" y="67" text-anchor="middle" class="strong">steam drum</text>
 <rect x="600" y="38" width="80" height="44" rx="4" fill="var(--d-core)" stroke="var(--ink)"/><text x="640" y="65" text-anchor="middle" class="strong">turbine</text>
 <rect x="600" y="182" width="80" height="36" rx="4" fill="var(--d-core)" stroke="var(--ink)"/><text x="640" y="205" text-anchor="middle" class="strong">condenser</text>
-<circle cx="150" cy="330" r="22" fill="var(--steam)"/><text x="150" y="335" text-anchor="middle" style="fill:#fff;font-weight:700">pumps</text>
-<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M172 330H250V300H288" stroke="var(--d-low)"/><path d="M312 40H340V62H390" stroke="#cfe4f1"/><path d="M500 60H600" stroke="#f2f4f4"/><path d="M640 82V182" stroke="#f2f4f4"/><path d="M600 200H445V80" stroke="var(--d-low)" opacity=".8"/><path d="M445 200V300H250" stroke="var(--d-low)"/></g>
-<text x="520" y="52">steam</text><text x="520" y="194">feedwater</text><text x="455" y="250">water from the drum, and feedwater</text><text x="180" y="318">inlet</text>
+<circle cx="445" cy="330" r="22" fill="var(--steam)"/><text x="445" y="335" text-anchor="middle" style="fill:#fff;font-weight:700">pumps</text>
+<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M423 330H380V300H312" stroke="var(--d-low)"/><path d="M312 40H340V62H390" stroke="#cfe4f1"/><path d="M500 60H600" stroke="#f2f4f4"/><path d="M640 82V182" stroke="#f2f4f4"/><path d="M600 200H445V80" stroke="var(--d-low)" opacity=".8"/><path d="M445 200V308" stroke="var(--d-low)"/></g>
+<text x="520" y="52">steam</text><text x="520" y="194">feedwater</text><text x="455" y="250">water from the drum, and feedwater</text><text x="386" y="292">inlet</text>
 <circle id="drop" r="9" fill="var(--alarm)" stroke="var(--bg)" stroke-width="2"/>`;
-const PTS = [[150, 330], [250, 330], [250, 300], [300, 300], [300, 233], [300, 40], [340, 62], [445, 62], [600, 60], [640, 82], [640, 182], [600, 200], [445, 200], [445, 300], [250, 300], [172, 330]];
+const PTS = [[445, 330], [380, 330], [380, 300], [300, 300], [300, 233], [300, 40], [340, 62], [445, 62], [600, 60], [640, 82], [640, 182], [600, 200], [445, 200], [445, 330]];
 const L = [0]; for (let i = 1; i < PTS.length; i++) L.push(L[i - 1] + Math.hypot(PTS[i][0] - PTS[i - 1][0], PTS[i][1] - PTS[i - 1][1]));
 const pos = u => { const d = u * L.at(-1); let i = 1; while (i < L.length - 1 && L[i] < d) i++; const f = (d - L[i - 1]) / (L[i] - L[i - 1] || 1); return [PTS[i - 1][0] + f * (PTS[i][0] - PTS[i - 1][0]), PTS[i - 1][1] + f * (PTS[i][1] - PTS[i - 1][1])]; };
 const KNOT = [0, L[2] / L.at(-1), L[4] / L.at(-1), L[5] / L.at(-1), L[7] / L.at(-1), L[8] / L.at(-1), L[11] / L.at(-1), .985];

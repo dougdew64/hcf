@@ -111,21 +111,21 @@ svg.innerHTML = `<rect x="240" y="40" width="120" height="290" rx="6" fill="var(
 <rect x="390" y="44" width="110" height="36" rx="18" fill="var(--d-core)" stroke="var(--ink)"/><text x="445" y="67" text-anchor="middle" class="strong">steam drum</text>
 <rect x="600" y="38" width="80" height="44" rx="4" fill="var(--d-core)" stroke="var(--ink)"/><text x="640" y="65" text-anchor="middle" class="strong">turbine</text>
 <rect x="600" y="182" width="80" height="36" rx="4" fill="var(--d-core)" stroke="var(--ink)"/><text x="640" y="205" text-anchor="middle" class="strong">condenser</text>
-<g fill="none" stroke-linecap="round"><path id="pin" d="M172 330H250V300H288" stroke="var(--d-low)" stroke-width="5"/><path d="M312 40H340V62H390" stroke="#cfe4f1" stroke-width="5"/><path d="M500 60H600" stroke="#f2f4f4" stroke-width="5"/><path d="M640 82V182" stroke="#f2f4f4" stroke-width="5"/><path id="fw" d="M600 200H445V80" stroke="var(--d-low)" opacity=".8" stroke-width="2"/><path id="pret" d="M445 200V300H250" stroke="var(--d-low)" stroke-width="5"/></g>
-<circle cx="150" cy="330" r="26" fill="var(--steam)"/><text id="np" x="150" y="335" text-anchor="middle" style="fill:#fff;font-weight:700">6 pumps</text>
-<text x="520" y="194">feedwater</text><text x="180" y="318">inlet</text>
+<g fill="none" stroke-linecap="round"><path id="pin" d="M419 330H380V300H312" stroke="var(--d-low)" stroke-width="5"/><path d="M312 40H340V62H390" stroke="#cfe4f1" stroke-width="5"/><path d="M500 60H600" stroke="#f2f4f4" stroke-width="5"/><path d="M640 82V182" stroke="#f2f4f4" stroke-width="5"/><path id="fw" d="M600 200H445V80" stroke="var(--d-low)" opacity=".8" stroke-width="2"/><path id="pret" d="M445 200V304" stroke="var(--d-low)" stroke-width="5"/></g>
+<circle cx="445" cy="330" r="26" fill="var(--steam)"/><text id="np" x="445" y="337" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:20px">6</text><text x="445" y="372" text-anchor="middle">pumps</text>
+<text x="520" y="194">feedwater</text><text x="386" y="292">inlet</text>
 <g id="flags"></g>`;
 const draw = f => { const k = Math.min(LEN - 1, Math.floor(f)), [clk, title, text, n, fwT, fw, g] = SEG[k];
-  $("#np").textContent = n + " pumps"; $("#pin").setAttribute("stroke-width", 3 + n); $("#pret").setAttribute("stroke-width", 3 + n);
+  $("#np").textContent = n; $("#pin").setAttribute("stroke-width", 3 + n); $("#pret").setAttribute("stroke-width", 3 + n);
   $("#fw").setAttribute("stroke-width", fw ? 1 + fw / 140 : 1.5); $("#fw").setAttribute("stroke-dasharray", fw ? "" : "3 5");
   let s = "";
   if (g.drum) s += `<text class="flag" x="470" y="238">drum pressure trip: 50, was 55</text>`;
   if (g.trip) s += `<text class="flag" x="470" y="256">two-turbine trip: blocked</text>`;
   if (g.tg) s += `<text class="flag" x="600" y="24">turbine 8: off the grid, running down</text>`;
-  if (g.hot === 1) s += `<text class="flag" x="20" y="300">pump inlets: 280.8 and 283.2 °C</text>`;
-  if (g.hot === 2) s += `<text class="flag" x="20" y="300">about 3 °C below boiling</text>`;
-  if (g.tape) s += `<rect x="470" y="262" width="270" height="${g.margin ? 96 : 52}" rx="6" fill="none" stroke="#b9c0c4"/><text class="flag" x="482" y="284">control room</text><text x="482" y="304" style="fill:#d5dadc">margin: no instrument shows it</text>`;
-  if (g.margin) s += `<text class="tag" x="482" y="328">margin, calculated after the accident:</text><text class="tag" x="482" y="348">8 rods. Limit: 15</text>`;
+  if (g.hot === 1) s += `<text class="flag" x="412" y="372" text-anchor="end">pump inlets: 280.8 and 283.2 °C</text>`;
+  if (g.hot === 2) s += `<text class="flag" x="412" y="372" text-anchor="end">about 3 °C below boiling</text>`;
+  if (g.tape) s += `<rect x="480" y="262" width="270" height="${g.margin ? 96 : 52}" rx="6" fill="none" stroke="#b9c0c4"/><text class="flag" x="492" y="284">control room</text><text x="492" y="304" style="fill:#d5dadc">margin: no instrument shows it</text>`;
+  if (g.margin) s += `<text class="tag" x="492" y="328">margin, calculated after the accident:</text><text class="tag" x="492" y="348">8 rods. Limit: 15</text>`;
   $("#flags").innerHTML = s;
   $("#hsay").innerHTML = `<b>${clk}. ${title}</b>${text}`;
   $("#gN").textContent = n + " of 8"; $("#gNb").style.setProperty("--v", n / 8);
