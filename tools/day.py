@@ -78,7 +78,7 @@ def solve(p, T=24.3, dt=.02, hold=True, pw=None, t8=23.95):
 def rumoca(model, dt=.02):
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "o.html")
-        subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", os.path.join(ROOT, "models/Day.mo"), "-m", model,
+        subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", os.path.join(ROOT, "models/Day.mo"), "--source-root", os.path.join(ROOT, "models/Rbmk.mo"), "-m", model,
                         "--dt", str(dt), "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
         s = open(f).read()
     j = json.JSONDecoder().raw_decode(s[s.rindex('payload: {"version"')+9:])[0]

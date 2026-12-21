@@ -5,7 +5,7 @@ import {test} from "node:test"; import assert from "node:assert/strict"; import 
 const at = process.env.RUMOCA_WASM ?? new URL("../node_modules/@cognipilot/rumoca/", import.meta.url).pathname;
 const rumoca = await import(at + "rumoca_bind_wasm.js");
 rumoca.initSync({module: fs.readFileSync(at + "rumoca_bind_wasm_bg.wasm")});
-const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), source = read("models/Day.mo");
+const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), source = read("models/Rbmk.mo") + read("models/Day.mo");
 const run = (set, T) => { const p = JSON.parse(rumoca.simulate_model(source, "Day", T, .05, "auto", JSON.stringify(set))).payload; return n => n === "time" ? p.allData[0] : p.allData[p.names.indexOf("core." + n) + 1]; };
 const at_ = (x, y, t) => { let i = x.findIndex(v => v >= t - 1e-9); if (i < 1) return y[0]; return y[i - 1] + (y[i] - y[i - 1]) * (t - x[i - 1]) / (x[i] - x[i - 1] || 1); };
 

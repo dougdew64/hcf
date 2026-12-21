@@ -116,122 +116,10 @@ algorithm
   end if;
 end secondReduction;
 
-// The core is built from five components, one for each thing that changes the reactivity in the day, joined by two kinds
-// of connector: the power the core runs at, and the reactivity each component puts into the core. Each component carries
-// its own sources, so that a page can show one component beside the paragraph that explains it.
-
-connector PowerPort "The core's thermal power, as a fraction of rated power (3200 MW)"
-  Real n;
-end PowerPort;
-
-connector ReactivityPort "Reactivity that one effect has put into the core since 01:06, as a fraction (not in beta)"
-  Real rho;
-end ReactivityPort;
-
-model Xenon "Iodine-135 and xenon-135, and the reactivity xenon puts in"
-  // The iodine and xenon equations of DOE-HDBK-1019/2-93, module 3, pp. 35-36. Fission makes iodine (yield gI, 6%, as
-  // tellurium-135) and some xenon directly (gX, 0.3%). Iodine decays into xenon (half-life 6.57 h). Xenon decays
-  // (9.10 h), and neutrons burn xenon away, at full power `burn` times as fast as xenon decays. Xenon absorbs neutrons,
-  // so more xenon is negative reactivity: its absorption over nu fission neutrons (an APPROXIMATION, see the header).
-  // Amounts are in units of the full-power fission rate, so that I and X are at most a few hours' production.
-  parameter Real gI = 0.06 "iodine-135 per fission";
-  parameter Real gX = 0.003 "xenon-135 per fission, made directly";
-  parameter Real lI(unit = "1/h") = log(2) / 6.57 "iodine's decay constant";
-  parameter Real lX(unit = "1/h") = log(2) / 9.10 "xenon's decay constant";
-  parameter Real burn = 3.6 "at full power, how fast neutrons burn xenon, over xenon's decay";
-  parameter Real worth = 1 "xenon's strength as an absorber, against the estimate";
-  parameter Real nu = 2.42 "neutrons per fission";
-  parameter Real X0 = (gI + gX) / (lX * (1 + burn)) "xenon at steady full power";
-  PowerPort power;
-  ReactivityPort reactivity;
-  Real I(start = gI / lI, fixed = true) "iodine-135";
-  Real X(start = X0, fixed = true) "xenon-135";
-equation
-  der(I) = gI * power.n - lI * I;
-  der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);
-  reactivity.rho = -worth * burn * lX * (X - X0) / nu;
-end Xenon;
-
-model Steam "The steam in the fuel channels, and the reactivity steam puts in"
-  // The void coefficient c_void, 2.0e-4 per percent of steam: INSAG-7 Annex II, Table II-I, p. 105. Positive: more steam,
-  // more reactivity. The steam fraction by mass at the core outlet is 14.5% at full power (NUREG-1250 Table 2.2) and
-  // follows the power over the flow. The average steam fraction by volume comes from a slip model (steam moves `slip`
-  // times faster than water, ASSUMED 1.6), with the inlet water's subcooling, which the returning feedwater makes,
-  // scaled with the steam made (INSAG-7, p. 7). Steam follows the power at once: in the day's hours that is exact enough.
-  parameter Real c_void = 2.0e-4 "void coefficient, per percent of steam";
-  parameter Real x_nom = 0.145 "steam by mass at the outlet, full power";
-  parameter Real slip = 1.6 "steam's speed over water's";
-  parameter Real h_sub = 5400 * 14 / 1505e3 / x_nom "subcooling per unit of steam, over latent heat";
-  parameter Real cs = slip * 36.5 / 740 "slip times the density of steam over that of water";
-  parameter Real void0 = 100 * (1 / (1 + h_sub)) * (1 / (1 - cs) - cs / (1 - cs) ^ 2 * log((cs + (1 - cs) * x_nom) / cs) / x_nom) "average void at full power, percent";
-  PowerPort power;
-  ReactivityPort reactivity;
-  input Real flowRel "core flow over nominal";
-  Real x_out "steam by mass at the core outlet";
-  Real x_b "x_out, kept above zero for the logarithm";
-  Real void_pct "average void, percent";
-equation
-  x_out = x_nom * power.n / flowRel;
-  x_b = max(x_out, 1e-4);
-  void_pct = 100 * (1 / (1 + h_sub)) * (1 / (1 - cs) - cs / (1 - cs) ^ 2 * log((cs + (1 - cs) * x_b) / cs) / x_b);
-  reactivity.rho = c_void * (void_pct - void0);
-end Steam;
-
-model FuelTemperature "The fuel's temperature, and the reactivity it puts in"
-  // The fuel temperature coefficient alpha_f, -1.2e-5 per degree: INSAG-7 Annex II, Table II-I, p. 105. Negative: cooler
-  // fuel, more reactivity. The fuel's average temperature above the coolant is dTf at full power (600 K, ASSUMED, as in
-  // Night.mo) and follows the power at once: the fuel's time constant is seconds, and the day is hours.
-  parameter Real alpha_f(unit = "1/K") = -1.2e-5 "fuel temperature coefficient, per degree";
-  parameter Real dTf(unit = "K") = 600 "fuel above coolant at full power";
-  PowerPort power;
-  ReactivityPort reactivity;
-equation
-  reactivity.rho = alpha_f * dTf * (power.n - 1);
-end FuelTemperature;
-
-model Graphite "The graphite's temperature, and the reactivity it puts in"
-  // The graphite temperature coefficient alpha_g, 6e-5 per degree: INSAG-7 Annex II, Table II-I, p. 105. Positive: cooler
-  // graphite, less reactivity. 1700 t of graphite (NUREG-1250 Table 2.2), heat capacity 1644 J/(kg K) at 800 K (Butland
-  // and Maddison, 1973), 5.5% of the core's heat made in the graphite and 600 to 650 C at full power (NUREG-1250, p. 3-31),
-  // so the graphite warms and cools over hours. From 03:45 (t = 2.65) the crew replaced the helium-nitrogen gas around
-  // the graphite with nitrogen, which insulates it (GRS-121, Appendix, p. 161): R rises to `resist`, over gasTime, ASSUMED.
-  parameter Real alpha_g(unit = "1/K") = 6e-5 "graphite temperature coefficient, per degree";
-  parameter Real dTg(unit = "K") = 341 "graphite above coolant at full power";
-  parameter Real cpg(unit = "J/(kg.K)") = 1644 "graphite's heat capacity";
-  parameter Real P_nom = 3200 "MW";
-  parameter Real tau_g(unit = "h") = 1.7e6 * cpg * dTg / (0.055 * P_nom * 1e6) / 3600 "time constant in helium-nitrogen";
-  parameter Real resist = 1.6 "how well nitrogen insulates the graphite";
-  parameter Real gasTime(unit = "h") = 1.0 "time to change the gas";
-  parameter Boolean helium = false "keep the helium-nitrogen gas";
-  PowerPort power;
-  ReactivityPort reactivity;
-  Real Tg(start = dTg, fixed = true) "graphite above coolant, K";
-  Real R "thermal resistance, over its helium-nitrogen value";
-equation
-  R = if helium or time < 2.65 then 1 else if time < 2.65 + gasTime then 1 + (resist - 1) * (time - 2.65) / gasTime else resist;
-  tau_g * der(Tg) = dTg * power.n - Tg / R;
-  reactivity.rho = alpha_g * (Tg - dTg);
-end Graphite;
-
-model Margin "The operational reactivity margin: the rods' worth that balances the other four"
-  // At steady power the core is critical, so the rods put in whatever the other effects do not: every reactivity that xenon,
-  // steam, fuel and graphite put in since 01:06 is balanced by the rods, and changes the margin by that amount over one
-  // rod's worth. One rod is 10.5% (all the control rods, INSAG-7 Table II-I, p. 105) over 211 rods: 0.050%.
-  parameter Real orm0 = 31 "margin at the start, rods";
-  parameter Real w_rod = 0.105 / 211 "one rod's worth of reactivity";
-  ReactivityPort xenon, steam, fuel, graphite;
-  Real rods_xe "rods' worth that xenon gave or took since 01:06";
-  Real rods_void "the same, steam";
-  Real rods_fuel "the same, fuel temperature";
-  Real rods_graphite "the same, graphite temperature";
-  Real margin "operational reactivity margin, rods";
-equation
-  rods_xe = xenon.rho / w_rod;
-  rods_void = steam.rho / w_rod;
-  rods_fuel = fuel.rho / w_rod;
-  rods_graphite = graphite.rho / w_rod;
-  margin = orm0 + rods_xe + rods_void + rods_fuel + rods_graphite;
-end Margin;
+// The core is built from five components in models/Rbmk.mo, one for each thing that changes the reactivity in the day:
+// Rbmk.Xenon, Rbmk.Steam, Rbmk.FuelTemperature, Rbmk.Graphite, and Rbmk.Margin, which turns their reactivity into the
+// margin. They are joined by two kinds of connector: the power the core runs at, and the reactivity each puts into the core.
+// Each component carries its own sources. Run with: rumoca sim models/Day.mo --source-root models/Rbmk.mo
 
 model RbmkDayCore "The day's core: the recorded power drives the five components"
   // What the operators and the grid did. The defaults are the record.
@@ -261,12 +149,12 @@ model RbmkDayCore "The day's core: the recorded power drives the five components
   parameter Real w_rod(min = 0.0004, max = 0.00055) = 0.105 / 211 "One rod's worth of reactivity";
   parameter Real P_fall = max(P_low, P_half * secondReduction(1.3)) "power just before the fall, MW";
 
-  Xenon xe(burn = burn, worth = xeWorth);
-  Steam steam(c_void = c_void, slip = slip);
-  FuelTemperature fuel(alpha_f = alpha_f, dTf = dTf);
-  Graphite gr(alpha_g = alpha_g, dTg = dTg, cpg = cpg, P_nom = P_nom, resist = resist, gasTime = gasTime, helium = helium);
-  Margin rods(orm0 = orm0, w_rod = w_rod);
-  PowerPort power;
+  Rbmk.Xenon xe(burn = burn, worth = xeWorth);
+  Rbmk.Steam steam(c_void = c_void, slip = slip);
+  Rbmk.FuelTemperature fuel(alpha_f = alpha_f, dTf = dTf);
+  Rbmk.Graphite gr(alpha_g = alpha_g, dTg = dTg, cpg = cpg, P_nom = P_nom, resist = resist, gasTime = gasTime, helium = helium);
+  Rbmk.Margin rods(orm0 = orm0, w_rod = w_rod);
+  Rbmk.PowerPort power;
 
   Real s "hours after the second reduction starts";
   Real P_MW "thermal power";

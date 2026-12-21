@@ -10,10 +10,10 @@ The source file is plain HTML with these marks:
   <!--contents-->                               a list item linking to each heading of the prose
   <!--cite--> ... <!--/cite-->                  a table whose cited pages become links, as they do in the sources table
   <!--data name=file.json-->                    pages/data/file.json as the JavaScript constant `name`
-  <!--model name=Day-->                         models/Day.mo as the constant `name`, for the page to compile and run
+  <!--model name=Day-->                         models/Rbmk.mo and models/Day.mo as the constant `name`, for the page to compile and run
   <!--params name=Day-->                        the model's parameters that have ranges, for its controls (npm run vendor)
   <!--modeltext Day-->                          models/Day.mo as text to read
-  <!--modeltext Day.Xenon-->                    one class of models/Day.mo, its comments set apart, to read beside the text
+  <!--modeltext Rbmk.Xenon-->                   one class of models/Rbmk.mo (or any model file), its comments set apart, to read beside the text
   <!--prose from="Heading." to="Heading."-->    the script from one heading up to the next ("" is the start or the end)
   <!--cue "Paragraph starts" 6.07 "07:10"-->    a moment (hours) that a paragraph sets in the page's drawing
   <template data-after="Paragraph starts">      a figure, placed after that paragraph
@@ -24,6 +24,7 @@ import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from align import sentences, root
 R = lambda *p: open(os.path.join(root, *p)).read()
+model = lambda m: R("models", "Rbmk.mo")+R("models", m+".mo")    # a model as Rumoca compiles it: the components package, then the model
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 DOCS = json.loads(R("pages/data/documents.json")); BY = {n: d for d in DOCS for n in d["names"]}
@@ -107,14 +108,15 @@ def main(name):
     src = re.sub(r"<!--data (\w+)=(\S+)-->", lambda m: f"const {m[1]} = {R('pages/data', m[2])};", src)
     def params(m):
         j = json.loads(R("pages/data", m[2]+".params.json"))
-        if j["sha"] != hashlib.sha256(R("models", m[2]+".mo").encode()).hexdigest(): sys.exit(f"models/{m[2]}.mo has changed: run npm run vendor")
+        if j["sha"] != hashlib.sha256(model(m[2]).encode()).hexdigest(): sys.exit(f"models/{m[2]}.mo has changed: run npm run vendor")
         return f"const {m[1]} = {json.dumps(j['params'])};"
     src = re.sub(r"<!--params (\w+)=(\w+)-->", params, src)
-    src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(R('models', m[2]+'.mo')).replace('</', '<\\/')};", src)
+    src = re.sub(r"<!--model (\w+)=(\w+)-->", lambda m: f"const {m[1]} = {json.dumps(model(m[2])).replace('</', '<\\/')};", src)
     def one_class(m):
-        text = R("models", m[1]+".mo"); c = re.search(rf"^(model|block|connector) {m[2]}\b.*?^end {m[2]};", text, re.S | re.M)
+        text = R("models", m[1]+".mo"); c = re.search(rf"^( *)(model|block|connector|function) {m[2]}\b.*?^\1end {m[2]};", text, re.S | re.M)
         if not c: sys.exit(f"no class {m[2]} in models/{m[1]}.mo")
-        return "\n".join(f'<span class="c">{html.escape(l, quote=False)}</span>' if l.strip().startswith("//") else html.escape(l, quote=False) for l in c[0].split("\n"))
+        lines = [l[len(c[1]):] if l.startswith(c[1]) else l for l in c[0].split("\n")]; lines[0] = lines[0].lstrip()
+        return "\n".join(f'<span class="c">{html.escape(l, quote=False)}</span>' if l.strip().startswith("//") else html.escape(l, quote=False) for l in lines)
     src = re.sub(r"<!--modeltext (\w+)\.(\w+)-->", one_class, src)
     src = re.sub(r"<!--modeltext (\w+)-->", lambda m: html.escape(R("models", m[1]+".mo"), quote=False), src)
     heads = re.findall(r'<h2 id="([^"]+)" data-h="[^"]+"><span class="s" data-t="[^"]+">(.*?)</span></h2>', src)

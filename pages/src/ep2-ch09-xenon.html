@@ -64,7 +64,7 @@
 <rect x="200" y="156" width="130" height="36" rx="4" fill="var(--graphite)"/><text x="265" y="179" text-anchor="middle" style="fill:#fff;font-weight:700">Graphite</text>
 <rect x="426" y="76" width="120" height="44" rx="4" fill="var(--d-core)"/><text class="strong" x="486" y="103" text-anchor="middle">Margin</text><text x="590" y="102">rods</text>
 <text x="156" y="14">power</text><text x="336" y="14">reactivity</text></svg>
-<div class="code"><!--modeltext Day.Xenon--></div>
+<div class="code"><!--modeltext Rbmk.Xenon--></div>
 <ul class="lines">
 <li><code>der(I) = gI * power.n - lI * I;</code>How fast the iodine changes. Fission makes iodine in proportion to the power, <code style="display:inline">power.n</code>, the power over 3,200 megawatts: 6 percent of fissions, through tellurium-135. Iodine decays with a half-life of 6.57 hours. When the operators lower the power, the first term falls at once. The second term depends on the iodine already made, and falls only as that iodine decays.</li>
 <li><code>der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);</code>How fast the xenon changes: two sources and two ways out. Fission makes a little xenon directly, 0.3 percent of fissions, and the decaying iodine makes most of it. Xenon decays, with a half-life of 9.10 hours, and neutrons burn xenon away. The burning is in proportion to the power. At full power the burning is <code style="display:inline">burn</code> times as fast as the decay, about 3.7 in this model, at 1,500 megawatts about 1.7, and at 200 megawatts about 0.2. That last ratio is why xenon made at 200 megawatts can only decay away, slowly.</li>
@@ -145,7 +145,7 @@
 <p>The margin <i>M</i>, with each reactivity change ρ counted from 01:06 and <i>w</i> one rod’s worth:</p>
 <p class="eq"><i>M</i> = 31 + (ρ<sub>xenon</sub> + ρ<sub>steam</sub> + ρ<sub>fuel</sub> + ρ<sub>graphite</sub>) / <i>w</i></p>
 <p>Every constant and its source is at the top of the model, below.</p></details>
-<details><summary>The model, in Modelica</summary><div class="tw"><pre style="font-size:13px;line-height:1.45;margin:0"><!--modeltext Day--></pre></div></details>
+<details><summary>The model, in Modelica</summary><p><code>models/Day.mo</code>, the day’s core and the recorded power:</p><div class="tw"><pre style="font-size:13px;line-height:1.45;margin:0"><!--modeltext Day--></pre></div><p><code>models/Rbmk.mo</code>, the components the core is built from. The night’s models use the same file.</p><div class="tw"><pre style="font-size:13px;line-height:1.45;margin:0"><!--modeltext Rbmk--></pre></div></details>
 <details><summary>The readings, and the model at each</summary><div class="tw" id="tV"></div></details>
 <details><summary>The uncertain inputs, and which matter most</summary><p>Each input was drawn evenly from its range, 2,000 times. The last two columns are correlations with the margin: near 0, the input hardly matters; toward 1 or −1, the input dominates. The ranges are judgments.</p><div class="tw" id="tS"></div></details>
 <details><summary>The plotted values, every two hours and through the night</summary><div class="tw" id="tD"></div></details>

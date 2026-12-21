@@ -112,6 +112,12 @@ Doug can overrule.
   the paragraph it explains, starting with xenon on chapter 9; then Night, Push and WayOut use the same components. Checked
   the same day (Claude): the browser's Rumoca 0.11.1 compiles components with connectors, gives identical numbers to a
   single-block model, sets a parameter inside a component, and lists those parameters for the sliders.
+- **The components are one Modelica package, `models/Rbmk.mo`, that every model loads** (Claude, 2026-12-20). Day, Night,
+  NightPowers, Push and WayOut's quiet shutdown were rebuilt on it and give the same numbers, to the last digit printed.
+  Two steam components stay, because the night's model and Push.mo work out the steam differently, and making them one
+  would change the night's results and the chapters with them: Doug's call if wanted. WayOut's Drift still had the physics
+  corrected in Night.mo on 2026-12-20 (steam following the chain reaction, one delayed group); rebuilt on the components,
+  the push that sends the power up grew from about 0.001 to 0.002 beta, which chapter 22's narration still covers.
 - **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
   is the day's xenon and margin.
 

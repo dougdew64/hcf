@@ -59,7 +59,7 @@ The sequence is Doug's: don't press the button, let the reactor shut itself down
 | 33 | The operators withdrew rods to bring the power back | Chapter 9 and its sources |
 | 34 | Twelve automatic rods have no displacers | INSAG-7, 2.2, p. 4 |
 | 35 | The "fast power reduction" button lowers the regulators' set points | Annex I, 1-4.7.3, p. 73 |
-| 36 | Waiting at 200 MW: a steady push of about 0.001 to 0.003 beta sends the power up | **The series' own calculation**, `models/WayOut.mo`, Drift, with no regulator. The size depends heavily on the inlet water: with 4 degrees of subcooling instead of 3 it takes about 0.05 beta. The narration says "most of our runs". |
+| 36 | Waiting at 200 MW: a steady push of about 0.001 to 0.005 beta sends the power up | **The series' own calculation**, `models/WayOut.mo`, Drift, with no regulator. The size depends heavily on the inlet water: with 4 degrees of subcooling instead of 3 it takes about 0.05 beta. The narration says "most of our runs". |
 | 37 | Xenon and graphite after the power goes to zero at 01:23: net -0.8 beta at 1 h (90% of runs -0.6 to -1.0), -2.1 at 4 h (-1.4 to -2.5), given back after about 18 to 26 h; graphite takes more than xenon at 1 h in every run | **The series' own calculation**, `models/WayOut.mo`, Quiet; `tools/wayout.py`, 1,000 runs, agrees with a separate solver to 0.0001 beta. Net includes the fuel's +0.09. Steam lost is counted as nothing, which understates the effect. |
 | 38 | Power at zero from 00:28 instead: net about -1.2 beta at 1 h (-0.9 to -1.3) | The same (not in the narration) |
 | 39 | Cooler graphite means less reactivity | Annex II, Table II-I, p. 105 (as chapter 8) |
@@ -75,3 +75,5 @@ Left out now: the commission's statement that the steam's reactivity in the test
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+
+Revised 2026-12-20: `models/WayOut.mo`'s Drift was rebuilt on the night's corrected components (`models/Rbmk.mo`): the steam now follows the heat leaving the fuel, with six groups of delayed neutrons. The smallest push that sends the power up grew from 0.001 to 0.003 beta to 0.001 to 0.005 beta in six of the seven runs (nominal 0.0015 to 0.0023), and 0.05 beta with 4 degrees of subcooling, as before. A push of 0.003 beta now passes 900 MW after 85 s, not 32 s. The narration's "a few thousandths of one beta" in "most of our runs" still holds, so the script is unchanged.

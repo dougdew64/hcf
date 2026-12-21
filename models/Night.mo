@@ -91,6 +91,10 @@
 // Corrected 2026-12-20. Until then all the heat reached the water at once, so steam came too soon, and the
 // delayed neutrons were one group (0.08 per second). tools/night.py runs and checks this file.
 //
+// Split into components on 2026-12-20: the chain reaction, the fuel and the steam are models/Rbmk.mo's Neutrons, Fuel and
+// Boiling, and the constants above are passed to them by the core below. The results are the same to the last digit.
+// Run with: rumoca sim models/Night.mo -m Night --source-root models/Rbmk.mo
+//
 //   kp, ki   The stand-in's gains: assumed. Halving them changes the 530 MW times by at most 0.02 s.
 
 model Night "Chernobyl Unit 4, 01:23:00 to 01:23:50, one copy per published scram reactivity"
@@ -102,32 +106,6 @@ model Night "Chernobyl Unit 4, 01:23:00 to 01:23:50, one copy per published scra
   RbmkNightCore grs_rise(scram = 3, rising = true);
   annotation(experiment(StartTime = 0, StopTime = 50));
 end Night;
-
-function uo2Cp "Heat capacity of solid UO2, J/(mol K): IAEA-TECDOC-1496 eq. 2"
-  input Real T "K";
-  output Real cp;
-protected
-  Real C1 = 81.613;
-  Real th = 548.68;
-  Real C2 = 2.285e-3;
-  Real C3 = 2.360e7;
-  Real Ea = 18531.7;
-algorithm
-  cp := C1 * th ^ 2 * exp(th / T) / (T ^ 2 * (exp(th / T) - 1) ^ 2) + 2 * C2 * T + C3 * Ea * exp(-Ea / T) / T ^ 2;
-end uo2Cp;
-
-function uo2H "Enthalpy of solid UO2 above 298.15 K, J/mol: IAEA-TECDOC-1496 eq. 1"
-  input Real T "K";
-  output Real H;
-protected
-  Real C1 = 81.613;
-  Real th = 548.68;
-  Real C2 = 2.285e-3;
-  Real C3 = 2.360e7;
-  Real Ea = 18531.7;
-algorithm
-  H := C1 * th * (1 / (exp(th / T) - 1) - 1 / (exp(th / 298.15) - 1)) + C2 * (T ^ 2 - 298.15 ^ 2) + C3 * exp(-Ea / T);
-end uo2H;
 
 function grsScram "GRS-121 Fig. 7-4, 26.4.1986 (ORM = 7): rods' reactivity in beta, s after the button"
   input Real s;
@@ -162,32 +140,63 @@ algorithm
   end if;
 end grsScram;
 
-model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam and fuel feedback"
+// The night's core is built from Rbmk.mo's components for the seconds: Rbmk.Neutrons, the chain reaction; Rbmk.Fuel, which
+// stores heat and passes it to the water; and Rbmk.Boiling, the steam that heat makes. Two more are the night's own, below:
+// the emergency rods, whose reactivity is the disputed input, and the stand-in that holds the power on its course until the
+// button. Each puts a reactivity into the core; the core adds them up and gives the sum to Neutrons.
+
+model EmergencyRods "The emergency rods' reactivity after the button: the disputed input"
+  // scram = 1: the Soviet curve as the DOE team read it; 2: the DOE team's own; 3: GRS-121 Fig. 7-4. The sources of each are
+  // at the top of this file. 4: rods with no water below their displacers, not that night: see NightPowers.mo's OneLess.
+  parameter Integer scram = 1 "which published curve";
+  parameter Real t_button(unit = "s") = 40 "EPS-5 pressed, 01:23:40";
+  parameter Real beta = 0.0048 "delayed neutron fraction";
+  Rbmk.ReactivityPort reactivity;
+equation
+  reactivity.rho = if scram == 1 then (if time < t_button + 0.25 then 0 else if time < t_button + 3.25 then 1.5e-3 * (time - t_button - 0.25) else 4.5e-3)
+    else if scram == 2 then (if time < t_button + 0.25 then 0 else if time < t_button + 3.25 then 0.5e-3 * (time - t_button - 0.25) / 3 else 0.5e-3)
+    else if scram == 4 then (if time < t_button then 0 else if time < t_button + 6 then -0.5 * beta * (time - t_button) / 6 else -0.5 * beta - beta * (time - t_button - 6) / 6)
+    else beta * grsScram(time - t_button);
+end EmergencyRods;
+
+model Hold "Stand-in for what held the power on its recorded course until the button"
+  // The model lacks what held the power: the drum pressure, which rose from about 01:23:10 and collapsed steam, and the
+  // automatic regulator's rods (NUREG-1250 Table 4.1). Neither has a published curve. So this component puts in whatever
+  // reactivity keeps the power on its course, flat at 200 MW, or rising steadily from 01:23:31 to 336 MW at the button.
+  // It acts on how far the power is from that course and how fast the power is leaving it; its gains kp and ki are
+  // ASSUMED, and halving them changes the 530 MW times by at most 0.02 s. At the button it stops, as the emergency rods take
+  // over, and its reactivity stays where it was.
+  parameter Real n0 = 1 / 16 "power at the start, fraction of rated";
+  parameter Real kp = 0.02 "reactivity per unit relative power error";
+  parameter Real ki(unit = "1/s") = 0.05 "reactivity per second per unit relative power error";
+  parameter Real t_button(unit = "s") = 40 "EPS-5 pressed, 01:23:40";
+  parameter Boolean rising = false "the power rose before the button";
+  parameter Real t_rise(unit = "s") = 31 "start of the rise";
+  parameter Real k_rise(unit = "1/s") = 0 "the rise's rate";
+  Rbmk.PowerPort power;
+  Rbmk.ReactivityPort reactivity;
+  Real n_held "the power held to, fraction of rated";
+  Real rho(start = 0, fixed = true) "the stand-in's reactivity";
+equation
+  n_held = if rising and time > t_rise then n0 * exp(k_rise * (min(time, t_button) - t_rise)) else n0;
+  der(rho) = if time < t_button then kp * ((if rising and time > t_rise then k_rise * n_held else 0) - der(power.n)) / n0 + ki * (n_held - power.n) / n0 else 0;
+  reactivity.rho = rho;
+end Hold;
+
+model RbmkNightCore "One-point RBMK core for the night: the chain reaction, the fuel, the steam, the rods and the stand-in"
   parameter Integer scram = 1 "1: Soviet curve as the DOE read it; 2: DOE team; 3: GRS; 4: not that night, see NightPowers.mo";
   parameter Real P_nom(unit = "W") = 3200e6 "rated thermal power";
   parameter Real P0(unit = "W") = 200e6 "power at 01:23";
   parameter Real beta = 0.0048 "delayed neutron fraction";
   parameter Real Lambda(unit = "s") = 0.77e-3 "prompt neutron generation time";
-  parameter Real share[6] = {0.033, 0.219, 0.196, 0.395, 0.115, 0.042} "delayed neutron groups, shares of beta";
-  parameter Real lam[6] = {0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01} "their decay constants, 1/s";
   parameter Real direct = 0.05 "share of the heat made in the water (assumed)";
   parameter Real c_void = 0.03 "reactivity per unit core-average void fraction";
   parameter Real alpha_D(unit = "1/K") = -1.2e-5 "fuel temperature coefficient";
-  parameter Real m_fuel(unit = "kg") = 215e3 "uranium dioxide in the core";
-  parameter Real M_UO2(unit = "kg/mol") = 0.27003 "molar mass of UO2";
-  parameter Real T_c(unit = "K") = 558 "coolant at saturation";
   parameter Real dT_nom(unit = "K") = 600 "average fuel above coolant at full power (assumed)";
-  parameter Real G(unit = "W/K") = P_nom / dT_nom "heat flow from fuel to coolant per degree";
   parameter Real tau_v(unit = "s") = 1 "steam fraction response time (assumed)";
-  parameter Real rho_l(unit = "kg/m3") = 740 "saturated water density";
-  parameter Real rho_g(unit = "kg/m3") = 36.5 "saturated steam density";
-  parameter Real h_fg(unit = "J/kg") = 1505e3 "latent heat";
-  parameter Real cp_l(unit = "J/(kg.K)") = 5400 "water specific heat near saturation";
   parameter Real dT_sub(unit = "K") = 3 "inlet subcooling";
   parameter Real mdot0(unit = "kg/s") = 12000 "core flow at 01:23";
   parameter Real t_button(unit = "s") = 40 "EPS-5 pressed, 01:23:40";
-  parameter Real h_fail = 1242 "J/g: DOE's estimated fuel energy at failure";
-  parameter Real h_breaking = 920 "J/g: INSAG-7's onset of fuel disintegration (220 cal/g)";
   parameter Real kp = 0.02 "stand-in's reactivity per unit relative power error (assumed)";
   parameter Real ki(unit = "1/s") = 0.05 "stand-in's reactivity per second per unit relative power error (assumed)";
   parameter Boolean rising = false "the power rose before the button (GRS-S-40, INSAG-1)";
@@ -195,23 +204,23 @@ model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam an
   parameter Real P_button(unit = "W") = 336e6 "power at the button if it rose: 10.5% of rated";
   parameter Real k_rise(unit = "1/s") = log(P_button / P0) / (t_button - t_rise) "steady exponential rise";
   parameter Real n0 = P0 / P_nom;
-  parameter Real x0 = max(0, (P0 - mdot0 * cp_l * dT_sub) / (mdot0 * h_fg)) / 2 "core-average quality";
-  parameter Real a0 = x0 * rho_l / (x0 * rho_l + (1 - x0) * rho_g) "core-average void fraction";
-  parameter Real T_f0(unit = "K") = T_c + P0 / G "average fuel temperature at 01:23";
 
-  Real n(start = n0, fixed = true) "power, fraction of rated";
-  Real c[6](start = {share[i] * beta * n0 / (Lambda * lam[i]) for i in 1:6}, each fixed = true) "precursors, same units as n";
-  Real Q(unit = "W") "heat reaching the water";
-  Real T_f(unit = "K", start = T_f0, fixed = true) "average fuel temperature";
-  Real a(start = a0, fixed = true) "core-average void fraction";
+  Rbmk.Neutrons kin(n0 = n0, beta = beta, Lambda = Lambda) "the chain reaction";
+  Rbmk.Fuel fuel(P_nom = P_nom, n0 = n0, alpha_f = alpha_D, dT_nom = dT_nom, direct = direct) "the fuel";
+  Rbmk.Boiling steam(Q0 = P0, mdot0 = mdot0, dT_sub = dT_sub, tau_v = tau_v, c_void = c_void) "the steam";
+  EmergencyRods rods(scram = scram, t_button = t_button, beta = beta) "the emergency rods";
+  Hold hold(n0 = n0, kp = kp, ki = ki, t_button = t_button, rising = rising, t_rise = t_rise, k_rise = k_rise) "the stand-in";
+
+  // The names the tools and pages read.
+  Real n "power, fraction of rated";
   Real P_MW "power, MW thermal";
   Real flow_frac "core flow, fraction of the flow at 01:23";
-  Real x_eq "core-average quality the present heat and flow would produce";
-  Real a_eq "void fraction that quality would produce";
+  Real Q(unit = "W") "heat reaching the water";
+  Real T_f(unit = "K") "average fuel temperature";
+  Real a "core-average void fraction";
   Real rho_rods "reactivity from the emergency rods (the disputed input)";
   Real rho_rods_dollars "the same, in units of beta";
-  Real n_held "the power the stand-in holds before the button, fraction of rated";
-  Real rho_hold(start = 0, fixed = true) "stand-in for what held the power at 200 MW until the button";
+  Real rho_hold "the stand-in's reactivity";
   Real rho_hold_dollars "the same, in units of beta";
   Real rho_void "reactivity from steam";
   Real rho_fuel "reactivity from fuel temperature";
@@ -220,31 +229,28 @@ model RbmkNightCore "One-point RBMK core for the night: point kinetics, steam an
   Real h_fuel "average fuel energy above 298 K, J/g";
   Boolean prompt_critical = rho >= beta "critical on prompt neutrons alone";
   Boolean above_530MW = P_MW > 530 "the record: above 530 MW by 01:23:43";
-  Boolean fuel_breaking = h_fuel >= h_breaking "average fuel at INSAG-7's onset of disintegration";
-  Boolean fuel_failed = h_fuel >= h_fail "average fuel at the DOE's failure estimate: after this, not an account";
+  Boolean fuel_breaking = fuel.breaking "average fuel at INSAG-7's onset of disintegration";
+  Boolean fuel_failed = fuel.failed "average fuel at the DOE's failure estimate: after this, not an account";
 equation
-  P_MW = n * P_nom / 1e6;
+  // The recorded flow: 2% down at 01:23:22, 12.5% down 35 s after 01:23:04 (see the top of the file).
   flow_frac = if time < 4 then 1.0 else if time < 22 then 1.0 - 0.020 * (time - 4) / 18 else 0.980 - 0.105 * (time - 22) / 17;
-  rho_rods = if scram == 1 then (if time < 40.25 then 0 else if time < 43.25 then 1.5e-3 * (time - 40.25) else 4.5e-3)
-    else if scram == 2 then (if time < 40.25 then 0 else if time < 43.25 then 0.5e-3 * (time - 40.25) / 3 else 0.5e-3)
-    else if scram == 4 then (if time < t_button then 0 else if time < t_button + 6 then -0.5 * beta * (time - t_button) / 6 else -0.5 * beta - beta * (time - t_button - 6) / 6)
-    else beta * grsScram(time - t_button);
+  steam.flow_frac = flow_frac;
+  connect(kin.power, fuel.power);
+  connect(kin.power, hold.power);
+  connect(fuel.heat, steam.heat);
+  kin.reactivity.rho = rods.reactivity.rho + hold.reactivity.rho + steam.reactivity.rho + fuel.reactivity.rho;
+  n = kin.n;
+  P_MW = n * P_nom / 1e6;
+  Q = fuel.heat.Q;
+  T_f = fuel.T_f;
+  a = steam.a;
+  rho_rods = rods.reactivity.rho;
   rho_rods_dollars = rho_rods / beta;
-  Q = direct * n * P_nom + (1 - direct) * G * (T_f - T_c);
-  x_eq = max(0, (Q - flow_frac * mdot0 * cp_l * dT_sub) / (flow_frac * mdot0 * h_fg)) / 2;
-  a_eq = x_eq * rho_l / (x_eq * rho_l + (1 - x_eq) * rho_g);
-  tau_v * der(a) = a_eq - a;
-  rho_void = c_void * (a - a0);
-  rho_fuel = alpha_D * (T_f - T_f0);
-  n_held = if rising and time > t_rise then n0 * exp(k_rise * (min(time, t_button) - t_rise)) else n0;
-  der(rho_hold) = if time < t_button then kp * ((if rising and time > t_rise then k_rise * n_held else 0) - der(n)) / n0 + ki * (n_held - n) / n0 else 0;
+  rho_hold = hold.rho;
   rho_hold_dollars = rho_hold / beta;
-  rho = rho_rods + rho_hold + rho_void + rho_fuel;
+  rho_void = steam.reactivity.rho;
+  rho_fuel = fuel.reactivity.rho;
+  rho = kin.reactivity.rho;
   rho_dollars = rho / beta;
-  der(n) = (rho - beta) / Lambda * n + lam * c;
-  for i in 1:6 loop
-    der(c[i]) = share[i] * beta / Lambda * n - lam[i] * c[i];
-  end for;
-  m_fuel / M_UO2 * uo2Cp(T_f) * der(T_f) = (1 - direct) * (n * P_nom - G * (T_f - T_c));
-  h_fuel = uo2H(T_f) / (M_UO2 * 1000);
+  h_fuel = fuel.h;
 end RbmkNightCore;

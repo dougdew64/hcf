@@ -12,8 +12,10 @@ COPIES = [(r, u) for r in ("soviet", "doe", "grs") for u in (False, True)]; name
 CASES = [{}, dict(tau_v=.5), dict(tau_v=2), dict(dT_sub=2), dict(dT_sub=4), dict(kp=.01, ki=.025), dict(dT_nom=400), dict(dT_nom=800), dict(direct=.03), dict(direct=.1), dict(c_void=.025)]
 
 def rumoca(ch, whole=False):
-    s = open(os.path.join(ROOT, "models/Night.mo")).read()
-    for k, v in ch.items(): s, c = re.subn(rf"(  parameter Real {k}(?:\(unit = \"[^\"]*\"\))? = )[\d.e-]+", rf"\g<1>{v}", s); assert c == 1, k
+    s = open(os.path.join(ROOT, "models/Rbmk.mo")).read()+open(os.path.join(ROOT, "models/Night.mo")).read()
+    head, s = s.split("model RbmkNightCore ")      # only the core's own parameters change; the components take theirs from it
+    for k, v in ch.items(): s, c = re.subn(rf"(?m)^(  parameter Real {k}(?:\(unit = \"[^\"]*\"\))? = )[\d.e-]+", rf"\g<1>{v}", s); assert c == 1, k
+    s = head+"model RbmkNightCore "+s
     with tempfile.TemporaryDirectory() as d:
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(s)
         subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", "Night", "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)

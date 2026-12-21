@@ -12,7 +12,7 @@ B, L = .0048, .77e-3; G = ((.033, .219, .196, .395, .115, .042), (.0124, .0305, 
 
 def rumoca(push):
     with tempfile.TemporaryDirectory() as d:
-        s = open(os.path.join(ROOT, "models/Push.mo")).read(); s, c = re.subn(r"(model Push \"[^\"]*\"\s+parameter Real push = )[\d.]+", rf"\g<1>{push}", s); assert c == 1
+        s = open(os.path.join(ROOT, "models/Rbmk.mo")).read()+open(os.path.join(ROOT, "models/Push.mo")).read(); s, c = re.subn(r"(model Push \"[^\"]*\"\s+parameter Real push = )[\d.]+", rf"\g<1>{push}", s); assert c == 1
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(s)
         subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", "Push", "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
         s = open(f).read()

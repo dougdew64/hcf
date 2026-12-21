@@ -24,7 +24,7 @@ def cross(p):
     return lo
 def run(model="NightPowers", **k):
     with tempfile.TemporaryDirectory() as d:
-        text = open(os.path.join(ROOT, "models/Night.mo")).read()+open(os.path.join(ROOT, "models/NightPowers.mo")).read()
+        text = open(os.path.join(ROOT, "models/Rbmk.mo")).read()+open(os.path.join(ROOT, "models/Night.mo")).read()+open(os.path.join(ROOT, "models/NightPowers.mo")).read()
         for n, v in k.items(): text, c = re.subn(rf"(parameter \w+ {n}(?:\(unit = \"s\"\))? = )[\d.]+( \"(?:steam response time|void coefficient|share of heat|3: GRS))", rf"\g<1>{v}\2", text); assert c == 1, n
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(text)
         subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", model, "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)

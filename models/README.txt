@@ -1,12 +1,24 @@
-Companion models for How Chernobyl Failed. Day.mo: 01:06 on 25 April to the test, in hours; why the
-margin fell, recovered and fell again. Night.mo: the last fifty seconds. NightPowers.mo: the same shutdown from four starting
-powers (a counterfactual; it uses Night.mo's core, so load both).  Each opens in HRW:
+Companion models for How Chernobyl Failed. Rbmk.mo: the components every model is built from, a Modelica package
+(xenon, steam, fuel and graphite for the hours; the chain reaction, the fuel and the steam for the seconds), each with its
+sources. Day.mo: 01:06 on 25 April to the test, in hours; why the margin fell, recovered and fell again. Night.mo: the last
+fifty seconds. NightPowers.mo: the same shutdown from four starting powers (a counterfactual; it uses Night.mo's core).
+Push.mo and WayOut.mo: below.
+
+Every model needs Rbmk.mo. Rumoca finds it with --source-root, or with MODELICAPATH set to this folder:
+
+  ~/dev/rumoca/target/release/rumoca sim ~/dev/hcf/models/Night.mo -m Night --source-root ~/dev/hcf/models/Rbmk.mo
+
+For HRW, set MODELICAPATH the same way (not yet tried in HRW):
 
   cd ~/dev/rumoca/hrw/gpui
-  cargo run -- ~/dev/hcf/models/Night.mo
+  MODELICAPATH=~/dev/hcf/models cargo run -- ~/dev/hcf/models/Night.mo
 
 The model declares its stop time, 50 seconds, in annotation(experiment(StopTime = 50)). If HRW
 does not yet read it, set the stop time to 50 seconds on the Simulation tab (the default is 2).
+
+Split into components on 2026-12-20: Day.mo, Night.mo, NightPowers.mo, Push.mo and WayOut's quiet shutdown give the same
+numbers, to the last digit printed, as before. WayOut's Drift was rebuilt on the corrected night components and changed
+(below).
 
 Night.mo: Chernobyl Unit 4 from 01:23:00 to 01:23:50 on 26 April 1986. Time zero is 01:23:00, so
 t = 43 is 01:23:43. Every input is recorded or published, and cited at the top of the file. Two
@@ -73,7 +85,8 @@ file. Nothing is fitted to the margin after 01:06. Run, verify and vary it with:
 It loses margin too fast in the first hours: 21 rods at 03:00, where the record says just under 26.
 Checked 2026-12-19: Rumoca runs it, and a separate solver agrees to 0.01 rod. Not yet opened in HRW.
 
-WayOut.mo: a counterfactual for chapter 22, needing Day.mo and Night.mo beside it. WayOut: what xenon and the cooling
+WayOut.mo: a counterfactual for chapter 22, needing Rbmk.mo, Day.mo and Night.mo beside it. WayOut: what xenon and the cooling
 graphite take away if the power goes to zero at 01:23, or at 00:28. RodsIn: the withdrawn rods inserted all together, or a
-group at a time. Drift: 200 MW with no regulator, to see whether the power goes down or up. Run, verify and vary it with:
+group at a time. Drift: 200 MW with no regulator, to see whether the power goes down or up; on the night's components since
+2026-12-20, when the smallest push that sends the power up grew from about 0.001 to about 0.002 beta. Run, verify and vary it with:
 python3 tools/wayout.py

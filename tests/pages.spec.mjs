@@ -188,9 +188,12 @@ test("the rightmost column, beside the labels, is a fully withdrawn rod at every
     for (const f of [0, 8, 16, 31]) { await scrub(page, "#hfilm", f); const h = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => r.map(e => [+e.getAttribute("x"), +e.getAttribute("height")]).sort((a, b) => a[0] - b[0]).at(-1)[1]);
       const top = await page.locator("#hcore rect[fill='var(--d-rod)']").evaluateAll(r => Math.min(...r.map(e => +e.getAttribute("height")))); expect(h).toBeLessThanOrEqual(top + .5); } }
 });
-test("chapter 9 shows the xenon component exactly as models/Day.mo has it, beside the paragraph about xenon", async ({page}) => {
-  const errors = await open(page, DAY), mo = fs.readFileSync(new URL("../models/Day.mo", import.meta.url), "utf8");
-  const shown = await page.locator("#xenonmodel .code").textContent(), want = mo.slice(mo.indexOf("model Xenon "), mo.indexOf("end Xenon;") + 10);
+// One class of a model file, as the page shows it: the lines from "model Name" to "end Name;", indentation inside a package taken off.
+const component = (file, name) => { const mo = fs.readFileSync(new URL(`../models/${file}.mo`, import.meta.url), "utf8"), m = mo.match(new RegExp(`^( *)(model|block|connector|function) ${name}\\b[\\s\\S]*?^\\1end ${name};`, "m"));
+  return m[0].split("\n").map(l => l.startsWith(m[1]) ? l.slice(m[1].length) : l).join("\n"); };
+test("chapter 9 shows the xenon component exactly as models/Rbmk.mo has it, beside the paragraph about xenon", async ({page}) => {
+  const errors = await open(page, DAY);
+  const shown = await page.locator("#xenonmodel .code").textContent(), want = component("Rbmk", "Xenon");
   expect(shown).toBe(want);
   for (const line of ["der(I) = gI * power.n - lI * I;", "der(X) = gX * power.n + lI * I - lX * X * (1 + burn * power.n);", "reactivity.rho = -worth * burn * lX * (X - X0) / nu;"]) { expect(want).toContain(line); await expect(page.locator("#xenonmodel .lines")).toContainText(line); }
   expect(await page.evaluate(() => document.querySelector("#xenonmodel").previousElementSibling.id)).toBe("xenon"); expect(errors).toEqual([]);

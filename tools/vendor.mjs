@@ -22,7 +22,7 @@ fs.copyFileSync(new URL("LICENSE", pkg), new URL("pages/vendor/rumoca-LICENSE", 
 
 const rumoca = await import(new URL("rumoca_bind_wasm.js", pkg)); rumoca.initSync({module: wasm});
 for (const model of ["Day"]) {
-  const source = fs.readFileSync(new URL(`models/${model}.mo`, root), "utf8");
+  const source = ["Rbmk", model].map(f => fs.readFileSync(new URL(`models/${f}.mo`, root), "utf8")).join("");
   const params = JSON.parse(rumoca.model_parameter_metadata(source, model)).filter(p => p.min != null && p.max != null)
     .map(p => ({name: p.name, value: p.defaultValue, min: +p.min, max: +p.max, unit: p.unit, label: p.description}));
   fs.writeFileSync(new URL(`pages/data/${model}.params.json`, root), JSON.stringify({sha: crypto.createHash("sha256").update(source).digest("hex"), version, params}));

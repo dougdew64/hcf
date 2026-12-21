@@ -16,7 +16,7 @@ ROOT, RUMOCA, NOM, RANGE, at, power = (D[k] for k in ("ROOT", "RUMOCA", "NOM", "
 BETA, STOPS = .0048, {"before_test": 24.283, "at_0028": 23.387}
 def sim(model, dt, **k):
     with tempfile.TemporaryDirectory() as d:
-        text = "".join(open(os.path.join(ROOT, "models", f+".mo")).read() for f in ("Day", "Night", "WayOut"))
+        text = "".join(open(os.path.join(ROOT, "models", f+".mo")).read() for f in ("Rbmk", "Day", "Night", "WayOut"))
         head, tail = text.split(f"model {model} ")
         for n, v in k.items(): a = tail.index(f"parameter Real {n}"); e = tail.index("=", tail.index(")", a) if tail[a+15+len(n)] == "(" else a); z = tail.index(" \"", e); tail = tail[:e]+f"= {v}"+tail[z:]
         m, f = os.path.join(d, "m.mo"), os.path.join(d, "o.html"); open(m, "w").write(head+f"model {model} "+tail)
