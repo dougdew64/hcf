@@ -214,9 +214,9 @@ package Rbmk "Components of the series' RBMK models"
     // in the water itself and reaches it at once. 215 t of uranium dioxide (DOE/NE-0076 Table 3, PDF page 46), whose heat
     // capacity and stored energy are IAEA-TECDOC-1496 (2006), p. 25, equations 1 and 2. The fuel temperature coefficient,
     // -1.2e-5 per degree: INSAG-7 Annex II, Table II-I; NUREG-1250 Table 2.4. Negative: hotter fuel, less reactivity.
-    // The stored energy is checked against two thresholds: 920 J/g (220 cal/g), where INSAG-7 (Annex I, p. 66) says fuel
-    // begins to break up, which applies to the hottest fuel, not the average; and 1242 J/g, where the DOE team estimated the
-    // fuel failed (DOE/NE-0076 Table 3, PDF page 46). After `failed`, the numbers are not an account of anything.
+    // The stored energy is checked against two thresholds: 920 J/g (220 cal/g), where INSAG-7 (Annex I, 1-4.6.3, p. 67)
+    // says fuel begins to break up, which applies to the hottest fuel, not the average; and 1242 J/g, where the DOE team
+    // estimated the fuel failed (DOE/NE-0076 Table 3, PDF page 46). After `failed`, the numbers are not an account of anything.
     parameter Real P_nom(unit = "W") = 3200e6 "rated thermal power";
     parameter Real n0 = 1 / 16 "power at the start, fraction of rated";
     parameter Real alpha_f(unit = "1/K") = -1.2e-5 "fuel temperature coefficient";

@@ -65,9 +65,11 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
   delayed-neutron groups. Chapters 11, 12 and 15 use it; `tools/night.py` runs and checks it.
-- **Next, agreed with Doug (2026-12-20):** the models as components, each page explaining its component. Done: `Day.mo`, and
-  xenon on chapter 9. Still to do: `Night.mo`, `Push.mo` and `WayOut.mo` on the same components (the night needs a dynamic fuel
-  and steam), and chapter 11's page explaining them. The plan and the check that Rumoca in the browser supports it are in [DECISIONS.md](DECISIONS.md).
+- **The models are built from components (2026-12-20):** `models/Rbmk.mo` is one Modelica package that every model loads
+  (tools pass `--source-root`, pages join the two files). Day, Night, NightPowers, Push and WayOut give the same numbers
+  as before; WayOut's Drift was rebuilt on the corrected night physics (chapter 22's sources updated). Chapter 9 explains the
+  xenon component; chapter 11 explains the night's five parts. Open: the night's steam and Push's steam are worked out
+  differently (`Rbmk.Boiling`, `Rbmk.ChannelBoiling`); making them one would change the night's results, Doug's call.
 - **Next pages, when Doug chooses:** episode three. A two-axial-zone model with each rod's water column tracked would
   sharpen chapters 4 and 11 and make chapter 22's question computable. Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,

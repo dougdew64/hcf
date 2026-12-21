@@ -160,7 +160,7 @@ test("no row of chapter links at the top, and every link inside the site leads s
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
-  for (const [n, want] of [[INTRO, 0], [WHY, 1], [HEAT, 1], [VOID, 1], [ROD, 0], [RODS, 3], [LOWP, 3], [CONTRAST, 2], [STORY, 1], [DAY, 5], [HOUR, 4], [MINUTE, 3], [SHUT, 5], [FIRST, 3]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
+  for (const [n, want] of [[INTRO, 0], [WHY, 1], [HEAT, 1], [VOID, 1], [ROD, 0], [RODS, 3], [LOWP, 3], [CONTRAST, 2], [STORY, 1], [DAY, 5], [HOUR, 4], [MINUTE, 8], [SHUT, 5], [FIRST, 3]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
 test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
   for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
@@ -247,4 +247,13 @@ test("chapters 2, 3 and 4 open with their films: the water's circuit, steam in t
   let errors = await open(page, HEAT); await scrub(page, "#hfilm", 2); await expect(page.locator("#hsay")).toContainText("About a third of the way up"); await scrub(page, "#hfilm", 7.5); await expect(page.locator("#hsay")).toContainText("At low power"); expect(errors).toEqual([]);
   errors = await open(page, VOID); await scrub(page, "#hfilm", 100); await expect(page.locator("#gR")).toHaveText("+4.5 beta"); await expect(page.locator("#gF")).toHaveText("−2.0 beta"); expect(errors).toEqual([]);
   errors = await open(page, ROD); await scrub(page, "#hfilm", 2); await expect(page.locator("#gBot")).toHaveText("adds"); await scrub(page, "#hfilm", 4); await expect(page.locator("#gBot")).toHaveText("removes"); await scrub(page, "#hfilm", 17.5); await expect(page.locator("#gD")).toHaveText("7.0 of 7 m"); expect(errors).toEqual([]);
+});
+test("chapter 11 shows the night model's five parts exactly as models/Rbmk.mo and models/Night.mo have them, each beside its paragraph", async ({page}) => {
+  const errors = await open(page, MINUTE);
+  for (const [id, file, name, after] of [["nightmodel", "Rbmk", "Boiling", "Less flow means more steam"], ["holdmodel", "Night", "Hold", "The other reports of the time"], ["rodsmodel", "Night", "EmergencyRods", "The Soviet commission reports a calculation"], ["kinmodel", "Rbmk", "Neutrons", "In those seconds"], ["fuelmodel", "Rbmk", "Fuel", "What carried the reactor"]]) {
+    expect(await page.locator(`#${id} .code`).textContent()).toBe(component(file, name));
+    for (const line of await page.locator(`#${id} .lines li > code:first-child`).allTextContents()) expect(component(file, name)).toContain(line);
+    expect(await page.evaluate(i => document.getElementById(i).previousElementSibling.textContent, id)).toContain(after);
+  }
+  expect(errors).toEqual([]);
 });

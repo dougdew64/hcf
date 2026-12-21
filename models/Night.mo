@@ -51,7 +51,7 @@
 // Each copy marks when its average fuel reaches the energy at which the DOE estimated the fuel
 // failed, 1242 J/g (DOE/NE-0076 Table 3, PDF page 46): fuel_failed turns true. After that, that copy's numbers
 // are not an account of anything: the fuel broke and the model goes on as if it had not.
-// fuel_breaking marks 920 J/g (220 cal/g), where INSAG-7 (Annex I, p. 66) says fuel begins to
+// fuel_breaking marks 920 J/g (220 cal/g), where INSAG-7 (Annex I, 1-4.6.3, p. 67) says fuel begins to
 // disintegrate; that threshold applies to the hottest fuel, which this model cannot show.
 //
 // The model's limits. The whole core is one point. The real power moved to the bottom of the core
