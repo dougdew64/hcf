@@ -70,6 +70,9 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   as before; WayOut's Drift was rebuilt on the corrected night physics (chapter 23's sources updated). Chapter 10 explains the
   xenon component; chapter 12 explains the night's five parts. Open: the night's steam and Push's steam are worked out
   differently (`Rbmk.Boiling`, `Rbmk.ChannelBoiling`); making them one would change the night's results, Doug's call.
+- **The plan (2026-12-21): four ways in** (film, account, model, simulation), each correct on its own. Next come the vocabulary,
+  then the films pass, then all of chapter 3, then the other chapters, then a preface: [docs/pages/four-ways-in.md](docs/pages/four-ways-in.md).
+  First Doug wants to discuss the story's central theme.
 - **Next pages, when Doug chooses:** episode three. A two-axial-zone model with each rod's water column tracked would
   sharpen chapters 5 and 12 and make chapter 23's question computable. Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,

@@ -135,6 +135,11 @@ Doug can overrule.
 - **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
   is the day's xenon and margin.
 
+- **Four ways in: the film, the account, the model, the simulation** (Doug, 2026-12-21). They differ in kind, not only
+  in depth. Each must be correct on its own; the films alone must tell the accident story. The work goes in this order:
+  the vocabulary, the films pass, all of chapter 3, the other chapters, then a preface. Plan and reasons:
+  `docs/pages/four-ways-in.md`.
+
 ## The repository
 
 - **Moved from `~/dev/audio/hcf` to `~/dev/hcf` and made a git repository** (Doug, 2026-12-19).
