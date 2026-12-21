@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chernobyl, the first hours</title>
+<meta name="description" content="After the explosion at Chernobyl: the roof fires out by five in the morning, the reactor burning for two weeks, instruments that could not measure, the world learning from Sweden and Finland, and Pripyat evacuated on the second afternoon. Narrated, from public sources.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the first hours"><meta property="og:description" content="After the explosion at Chernobyl: the roof fires out by five in the morning, the reactor burning for two weeks, instruments that could not measure, the world learning from Sweden and Finland, and Pripyat evacuated on the second afternoon. Narrated, from public sources.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep2-ch13-the-first-hours.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep2-ch13-the-first-hours.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>/* Shared by every chapter page. tools/page.py puts it inside each page. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#15181b);--ink:light-dark(#1b1f22,#eceeee);--muted:light-dark(#596167,#a3abb0);
+ --line:light-dark(#d9dddf,#343a3f);--wash:light-dark(#f1f3f3,#1d2125);--link:light-dark(#0a5fb0,#79b8f2);
+ --hero:light-dark(#262b2e,#0e1012);--mark:light-dark(#d5ebfa,#1d3f58);--alarm:light-dark(#c8321f,#f0745f);
+ --xenon:light-dark(#6a4ce2,#9887ef);--steam:light-dark(#257de0,#338ced);--graphite:light-dark(#00b894,#00a888);--fuel:light-dark(#f47230,#e76624);
+ --d-rod:light-dark(#b3261e,#e0604f);--d-water:light-dark(#b5d5e6,#35586b);--d-low:light-dark(#0090e6,#2fb4ff);--d-heat:light-dark(#ff9d00,#ffb21f);--d-gr:light-dark(#8b9296,#70777b);--d-core:light-dark(#e3e6e7,#262b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--steam);outline-offset:2px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:.1em 0 .3em;font-weight:700}
+h2{font-size:27px;line-height:1.2;margin:1.9em 0 .5em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:1.6em 0 .3em}
+p{margin:0 0 1em}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:13px}svg .strong{fill:var(--ink);font-weight:600}
+
+/* opening */
+header{background:var(--hero);color:#f2f4f4;color-scheme:dark;padding:26px 0 34px}
+header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
+#hero h2{margin:.4em 0 .3em;font-size:26px}
+header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
+
+.film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}
+@media(min-width:980px){.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-bottom:.6em}.leads.three{grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
+header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px;align-items:end;margin:0 0 12px}
+.scene .say{font-size:18px;line-height:1.45;min-height:7.7em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}
+.gauges{display:flex;align-items:end;gap:22px;margin:0}.gauges div{width:116px}.gauges dt{font-size:14px;color:var(--muted)}.gauges dd{margin:0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauges i{display:block;height:6px;border-radius:3px;background:#454c50;margin-top:4px;overflow:hidden}.gauges i::before{content:"";display:block;height:100%;width:calc(var(--v)*100%);background:var(--c)}
+@media(max-width:820px){.scene{grid-template-columns:minmax(0,1fr)}.scene .say{min-height:7.4em}.gauges div{flex:1;width:auto}}
+.zoom{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:26px;align-items:start}.zoom canvas{display:block;width:100%;border-radius:4px}
+@media(max-width:620px){.zoom{grid-template-columns:118px minmax(0,1fr);gap:14px}}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px 20px;grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}
+.steps li{border-top:3px solid var(--line);padding-top:8px;font-size:16px;line-height:1.45;color:var(--muted)}.steps li.on{border-color:var(--alarm);color:var(--ink)}.steps b{display:block}
+.trio{display:grid;gap:18px 30px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.key i{display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.key i.l{height:3px;width:18px;vertical-align:4px}
+.small{font-size:15px;line-height:1.5;color:var(--muted)}header .small{color:#b9c0c4;max-width:52em;margin:12px 0 0}
+
+/* contents */
+nav.toc{border-bottom:1px solid var(--line);padding:22px 0 24px}nav.toc h2{margin:0 0 .4em;font-size:21px}
+main{padding-top:24px}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc a{display:inline-block;text-decoration:none;padding:4px 0}nav.toc a:hover{text-decoration:underline}
+
+/* narration */
+.prose{max-width:38em}
+.s{border-radius:3px;cursor:pointer}.s:hover{background:var(--wash)}.s.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px}
+@media(min-width:1020px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}.split>aside{order:2}
+ .stick{position:sticky;top:14px;max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:thin}.stick figure{margin-top:18px}}
+.split>aside.after{order:2}.wide>p{max-width:38em}.wide figure{max-width:1000px}.wide figure>p,.wide figcaption{max-width:44em}
+p .at{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin:0 8px 0 0;cursor:pointer;vertical-align:1px}
+p .at:hover{background:var(--wash)}
+
+/* figures */
+figure{margin:30px 0 36px;padding:20px 0 0;border-top:3px solid var(--ink)}
+figure.hit{animation:hit 2.2s}@keyframes hit{0%,60%{box-shadow:0 0 0 8px var(--mark);background:var(--mark)}}
+figure>h3{margin:0 0 6px;font-size:21px;line-height:1.25;text-wrap:balance}
+figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.cores b{display:block;font-size:20px}.cores p{font-size:15.5px;line-height:1.45;margin:8px 0 0}
+@media(max-width:620px){.cores{grid-template-columns:1fr}.cores>div{display:grid;grid-template-columns:150px 1fr;gap:4px 14px}.cores b{grid-column:1/3}.cores p{margin:0}h2{font-size:24px}}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+button,input[type=range]{font:inherit}input[type=range]{width:100%;height:30px;accent-color:var(--steam);margin:0}
+.btn{min-height:38px;padding:4px 13px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.now small{font-size:15px;font-weight:400;color:var(--muted)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:7px 10px;border-radius:5px;max-width:270px;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:4px}
+ul.docs{margin:14px 0;padding-left:20px;font-size:15.5px;line-height:1.5;max-width:82ch}ul.docs li{margin:6px 0;overflow-wrap:anywhere}
+details{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--link);font-size:15.5px;padding:5px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,"Noto Serif",serif;font-size:17px;margin:.5em 0 .9em;overflow-x:auto;white-space:nowrap}
+.trust{background:var(--wash);padding:8px 0 40px;margin-top:48px}
+.two{display:grid;gap:0 56px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+
+/* listening bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--hero);color:#f2f4f4;color-scheme:dark;border-top:1px solid #454c50}
+.bar .in{display:flex;align-items:center;gap:8px 16px;padding-block:9px}
+.bar button{min-width:46px;height:46px;border:0;border-radius:5px;background:#f2f4f4;color:#1b1f22;font-weight:700;font-size:15px;cursor:pointer;padding:0 14px}
+.bar button.q{background:none;color:#f2f4f4;border:1px solid #626a6e;font-weight:400}
+.bar .mid{flex:1}.bar .sec{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .sec span{color:#b9c0c4}
+.bar input[type=range]{height:22px}.bar label{font-size:15px;display:flex;gap:7px;align-items:center;white-space:nowrap}.bar input[type=checkbox]{width:19px;height:19px}
+.bar .none{padding:10px 0;font-size:15px}
+@media(max-width:700px){.bar .q{display:none}.bar label{font-size:14px;white-space:normal;width:84px;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{.bar,nav.toc{display:none}}
+
+/* live figures: controls that re-run the model */
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:5px 0}
+.ctl label{font-size:16px;line-height:1.35}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl.moved output{color:var(--live)}
+.ctl .track{grid-column:1/3;position:relative}.ctl .track::before{content:"";position:absolute;left:calc(10px + (100% - 20px)*var(--d));top:3px;width:2px;height:26px;margin-left:-1px;background:var(--alarm)}
+.ctl input{position:relative}
+:root{--live:light-dark(#0a5fb0,#79b8f2)}
+.lab{border-top:1px solid var(--line);margin-top:40px;padding-bottom:20px}.lab .split{align-items:start}@media(min-width:1020px){.lab .split>div{position:sticky;top:14px}.lab .result{min-height:9em}}
+.lab .asks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.lab .result{font-size:18px;line-height:1.5}.lab .result b{font-variant-numeric:tabular-nums}
+.status{font-size:15px;color:var(--muted);min-height:1.5em;margin:4px 0 0}
+.ghost{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)!important}
+.three{margin-top:24px}
+.close{margin-top:10px!important;font-size:19px!important;max-width:52em!important}
+.push .up{color:var(--alarm);font-weight:600}.push .down{font-weight:600}.push td:first-child{font-weight:600}
+.lanes{display:grid;gap:6px 30px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}.lanes ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.45}.lanes li{margin:0 0 .5em}.lanes h3{margin:.6em 0 .4em}
+.say,.say b,.result,.tip{font-variant-numeric:tabular-nums}
+.next{max-width:38em;border-top:3px solid var(--ink);margin:40px 0}.next h2{margin-top:.8em}.next b{display:block}
+#sources p,#sources td,#sources a{overflow-wrap:anywhere}
+.code{font:13px/1.5 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:var(--wash);border-radius:4px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre}.code .c{color:var(--muted)}
+.lines{list-style:none;margin:14px 0 0;padding:0;max-width:44em}.lines li{margin:0 0 12px}.lines code{display:block;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;color:var(--xenon);overflow-x:auto;white-space:pre;margin-bottom:2px}
+.lanes2{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:16px;line-height:1.4}.lanes2 th{text-align:left;font-size:15px;color:#b9c0c4;font-weight:600;padding:0 10px 8px}.lanes2 td{padding:8px 10px;vertical-align:top;border-top:1px solid #343a3f}.lanes2 td.yr{font-weight:700;font-variant-numeric:tabular-nums;width:3.2em}.lanes2 td.rf{background:color-mix(in srgb,var(--fuel) 22%,transparent)}.lanes2 td.ri{background:color-mix(in srgb,var(--xenon) 30%,transparent)}
+</style>
+<style>@media(max-width:820px){#hero .gauges dd{font-size:18px}}</style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode two, chapter thirteen.</p>
+<h1>The first hours</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Roof fires</dt><dd id="gR"></dd><i id="gRb" style="--c:var(--d-heat)"></i></div><div><dt>The reactor</dt><dd id="gC"></dd><i id="gCb" style="--c:var(--d-heat)"></i></div><div><dt>Pripyat, mR/h</dt><dd id="gP"></dd><i id="gPb" style="--c:var(--alarm)"></i></div></dl></div>
+<svg id="hweeks"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i style="background:var(--d-heat)"></i>Fire</li><li><i style="background:var(--d-heat);opacity:.4"></i>Radioactive material still pouring out</li><li><i style="background:var(--steam);opacity:.45"></i>Told to stay indoors</li><li><i style="background:var(--steam)"></i>The evacuation</li><li><i style="background:var(--alarm)"></i>Dose rate measured in Pripyat’s streets</li></ul>
+<p class="small">Time since the explosion, on a stretched scale: each step to the right is about three times longer than the one before, so the first hours and the first two weeks fit on one line. Times from INSAG’s first report, the Nuclear Energy Agency’s assessment, two articles in the IAEA Bulletin and Chernobyl’s Legacy. Where the reports give only a morning or a day, the drawing says so.</p>
+<div class="leads" style="margin-top:26px"><p class="lead">The explosions threw burning graphite and fuel onto the roofs around Unit 4. Firefighters from the plant, Pripyat and Chernobyl put out the roof fires by five in the morning. By then the graphite in the reactor was burning, and that fire was out only by 9 May.</p>
+<p class="lead">The instruments, fixed and personal, could not measure the radiation they were in. Pripyat’s 49,000 people were kept indoors on the first day and taken away on the afternoon of the second, in about two and a half hours. The world learned of the accident from measurements in Sweden and Finland, and the Soviet Union confirmed the accident on the evening of 28 April.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<li><a href="#the-fire">The fire</a></li>
+<li><a href="#water">Water</a></li>
+<li><a href="#instruments-that-could-not-measure">Instruments that could not measure</a></li>
+<li><a href="#what-was-known-and-what-was-reported">What was known, and what was reported</a></li>
+<li><a href="#pripyat">Pripyat</a></li>
+<li><a href="#the-evacuation">The evacuation</a></li>
+<li><a href="#the-reactor-burns">The reactor burns</a></li>
+<li><a href="#recap">Recap</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<p><span class="s" data-t="8.93">In chapter eleven, the reactor of Unit Four destroyed itself, in the seconds after twenty-three minutes and forty seconds past one in the morning, on Saturday the twenty-sixth of April, nineteen eighty-six.</span> <span class="s" data-t="23.43"> In the last chapter, we heard why.</span></p>
+<p><span class="s" data-t="26.79">This chapter covers what came next.</span> <span class="s" data-t="30.01"> The fire.</span> <span class="s" data-t="31.55"> The instruments.</span> <span class="s" data-t="33.8"> What was known, and what was reported.</span> <span class="s" data-t="37.02"> And the evacuation of the nearest town, Pripyat.</span></p>
+<p><span class="s" data-t="40.86">A note on sources first.</span> <span class="s" data-t="43.59"> INSAG seven, our main source, is about the causes of the accident.</span> <span class="s" data-t="49.3"> INSAG seven says almost nothing about the hours after the accident.</span> <span class="s" data-t="54.73"> So this chapter draws on other public reports.</span> <span class="s" data-t="59.01"> INSAG’s own first report of nineteen eighty-six, which recorded what Soviet experts told the meeting in Vienna that August.</span> <span class="s" data-t="67.91"> Two articles in the International Atomic Energy Agency’s Bulletin, one from the autumn of nineteen eighty-six and one from nineteen eighty-seven by two specialists from the Soviet Institute of Biophysics in Moscow.</span> <span class="s" data-t="82.26"> The Nuclear Energy Agency’s assessment of two thousand and two.</span> <span class="s" data-t="87.26"> And the Chernobyl Forum’s report of two thousand and six, called Chernobyl’s Legacy.</span> <span class="s" data-t="93.94"> Where these reports disagree, you will hear the disagreement.</span> <span class="s" data-t="98.18"> Many popular retellings of this night add scenes and dialogue.</span> <span class="s" data-t="103.01"> You will not hear those scenes here, because these reports do not contain them.</span></p>
+<h2 id="the-fire" data-h="108.44"><span class="s" data-t="108.44">The fire</span></h2>
+<p><span class="s" data-t="110.05">The explosions threw out a shower of hot, highly radioactive debris.</span> <span class="s" data-t="115.29"> The Nuclear Energy Agency lists fuel, pieces of the core, structural parts, and graphite.</span> <span class="s" data-t="122.07"> Hot graphite and fuel landed on the roofs of the buildings nearby.</span></p>
+<p><span class="s" data-t="127.02">Fires started.</span> <span class="s" data-t="128.91"> INSAG’s first report names where.</span> <span class="s" data-t="132.21"> In the hall of Unit Four.</span> <span class="s" data-t="134.8"> On the roof of Unit Three, the reactor next door, which was still running.</span> <span class="s" data-t="140.0"> And on the roof of the machine hall, the long building that housed the turbines of both units.</span></p>
+<p><span class="s" data-t="146.77">Fire crews from the nearby towns of Pripyat and Chernobyl came to reinforce the plant’s own.</span> <span class="s" data-t="153.61"> INSAG’s first report says the fire crews responded promptly and fought the fire heroically, and that for a time the fire threatened Unit Three.</span> <span class="s" data-t="163.22"> The crews’ main tasks were to stop the fire spreading to Unit Three, to hold the fire on the roof of the shared machine hall, to protect what was left of Unit Four, including its control room and pump rooms, and to keep the fire away from the diesel oil, gas and chemicals stored on the site.</span> <span class="s" data-t="182.52"> The report notes one practical problem.</span> <span class="s" data-t="185.78"> The crews lacked hydraulic lifts to get firefighters onto the roofs.</span></p>
+<p><span class="s" data-t="190.86">The crews used water and foam.</span> <span class="s" data-t="193.86"> Burning graphite blocks were isolated and quenched with water.</span> <span class="s" data-t="198.48"> The report’s chronology says the roof fire on Unit Three was localized at ten minutes past two, and the one on Unit Four at twenty past two.</span> <span class="s" data-t="208.8"> By five in the morning, the fires were out.</span> <span class="s" data-t="212.46"> About three and a half hours.</span></p>
+<p><span class="s" data-t="215.36">At five, Unit Three was shut down.</span> <span class="s" data-t="218.52"> Units One and Two followed early the next morning.</span></p>
+<p><span class="s" data-t="222.49">But the Nuclear Energy Agency adds the sentence that matters most.</span> <span class="s" data-t="227.95"> By then, the graphite fire had started.</span> <span class="s" data-t="231.4"> The fires on the roofs were out.</span> <span class="s" data-t="234.43"> The fire in the reactor itself was not.</span></p>
+<h2 id="water" data-h="237.95"><span class="s" data-t="237.95">Water</span></h2>
+<p><span class="s" data-t="239.45">The staff also tried to get water into the reactor.</span> <span class="s" data-t="243.8"> INSAG’s first report explains why the attempt failed.</span> <span class="s" data-t="248.1"> Every fuel channel had been destroyed, along with the pipework above and below the core, and the upper plate had been lifted and twisted.</span> <span class="s" data-t="256.97"> The water fed in by the emergency feedwater pumps went to other parts of the broken circuit.</span> <span class="s" data-t="263.56"> Steam and white smoke rose from the reactor on the first day, which suggests some water reached hot material.</span> <span class="s" data-t="271.37"> On the second day, no steam was seen.</span> <span class="s" data-t="275.1"> The water was stopped when it was found that contaminated water was flowing from Unit Four toward Units One and Two.</span></p>
+<h2 id="instruments-that-could-not-measure" data-h="282.64"><span class="s" data-t="282.64">Instruments that could not measure</span></h2>
+<p><span class="s" data-t="285.75">About four hundred workers were on the site that night, the Nuclear Energy Agency says.</span> <span class="s" data-t="292.01"> How much radiation did the workers receive?</span></p>
+<p><span class="s" data-t="295.58">The plain answer is that the instruments could not say.</span> <span class="s" data-t="299.7"> INSAG’s first report, describing the surveys of the wrecked unit, says the plant’s regular installed measuring system had completely broken down.</span> <span class="s" data-t="309.74"> The report says that the majority of the dosimetric instruments did not work properly in the high radiation fields, and in many cases gave wrong or very inaccurate readings.</span></p>
+<p><span class="s" data-t="321.33">The personal dosimeters failed too.</span> <span class="s" data-t="324.44"> The Nuclear Energy Agency writes that all of the dosimeters worn by the workers were over-exposed, and did not allow the doses to be estimated.</span> <span class="s" data-t="334.02"> A proper dosimetry service, the agency says, was not in place until the middle of June.</span> <span class="s" data-t="340.83"> The doses of the people taken to hospital were later estimated by biological methods instead.</span></p>
+<p><span class="s" data-t="347.87">INSAG’s first report drew a lesson from these failures.</span> <span class="s" data-t="352.1"> Emergency and firefighting teams, the report says, must have personal alarm dosimeters that add up their dose.</span> <span class="s" data-t="359.79"> The report also notes that beta radiation from contamination in the air caused severe skin burns, and that these burns contributed substantially to the deaths.</span></p>
+<h2 id="what-was-known-and-what-was-reported" data-h="370.96"><span class="s" data-t="370.96">What was known, and what was reported</span></h2>
+<p><span class="s" data-t="374.47">The official reports say little about what individuals believed.</span> <span class="s" data-t="379.11"> What the official reports do say is as follows.</span></p>
+<p><span class="s" data-t="383.29">The Soviet working group, in INSAG seven, notes that some of the staff’s later accounts of the sequence were highly inaccurate.</span> <span class="s" data-t="391.52"> INSAG’s first report says that the authorities in Moscow were alerted on the twenty-sixth of April, and a specialist team was sent at once.</span> <span class="s" data-t="400.81"> The first report adds, with diplomatic care, that initially there were some problems in accurately reporting the severity of the situation, at the plant and off the site.</span></p>
+<p><span class="s" data-t="412.22">The rest of the world learned of the accident from its own instruments.</span> <span class="s" data-t="417.32"> An article in the agency’s Bulletin in the autumn of nineteen eighty-six says that raised radiation levels were announced in Sweden and Finland on the twenty-eighth of April.</span> <span class="s" data-t="429.32"> The first rumors pointed to a Swedish plant.</span> <span class="s" data-t="433.09"> The weather pointed to the Soviet Union.</span> <span class="s" data-t="436.2"> The radioactive material suggested a reactor accident, and its makeup suggested graphite at high temperature.</span> <span class="s" data-t="444.23"> On the evening of the twenty-eighth, the Soviet Union confirmed that a severe accident had happened at Chernobyl.</span> <span class="s" data-t="452.06"> That confirmation was more than two and a half days after the explosion.</span></p>
+<h2 id="pripyat" data-h="457.24"><span class="s" data-t="457.24">Pripyat</span></h2>
+<p><span class="s" data-t="459.09">Pripyat was the plant’s town.</span> <span class="s" data-t="461.8"> The Nuclear Energy Agency puts the town about three kilometers from the reactor, with forty-nine thousand inhabitants.</span></p>
+<p><span class="s" data-t="470.4">On the morning of the twenty-sixth, INSAG’s first report says, people were told to stay indoors with their windows and doors shut.</span> <span class="s" data-t="478.93"> Schools and kindergartens were closed.</span> <span class="s" data-t="482.52"> The nineteen eighty-seven Bulletin article says outdoor activities at children’s institutions were forbidden.</span> <span class="s" data-t="490.56"> And tablets of potassium iodide, to block the uptake of radioactive iodine by the thyroid, were handed out to the people around the plant, by volunteers going door to door, from the morning of the twenty-sixth.</span></p>
+<p><span class="s" data-t="504.38">At first, the Bulletin article says, the radioactive cloud passed the town by.</span> <span class="s" data-t="510.57"> Later, as the height of the release fell and the wind near the ground shifted, the plume reached the town.</span> <span class="s" data-t="517.46"> Up to nine in the evening of the twenty-sixth, the dose rate in some streets was between fourteen and one hundred and forty milliroentgen an hour.</span> <span class="s" data-t="527.59"> Overnight the dose rate rose.</span> <span class="s" data-t="530.63"> By seven in the morning of the twenty-seventh, in the street closest to the plant, the dose rate was between one hundred and eighty and six hundred milliroentgen an hour.</span></p>
+<figure id="dose">
+<h3>Overnight the dose rate in Pripyat’s streets rose about tenfold</h3>
+<svg id="dosesvg"></svg>
+<div class="tw"><table><tr><th>When</th><th>Where</th><th>Milliroentgen an hour</th></tr>
+<tr><td>Up to 21:00, 26 April</td><td>Some streets</td><td>14 to 140</td></tr>
+<tr><td>07:00, 27 April</td><td>The street closest to the plant</td><td>180 to 600</td></tr>
+<tr><td>07:00, 27 April</td><td>Other streets</td><td>180 to 300</td></tr>
+<tr><td>The end of the evacuation, 27 April</td><td>The town</td><td>360 to 540</td></tr>
+<tr><td>The end of the evacuation, 27 April</td><td>The street closest to the plant</td><td>720 to 1,000</td></tr></table></div>
+<figcaption>Ilyin and Pavlovskij, IAEA Bulletin 4/1987, p. 17. The article gives the last two as 0.36 to 0.54 and 0.72 to 1.0 roentgen an hour. People who stayed mostly indoors on 26 and 27 April received two to five times less gamma dose than these outdoor levels (p. 18).</figcaption>
+</figure>
+<p><span class="s" data-t="541.8">The Soviet rules set a level of exposure at which emergency measures, such as evacuation, were to be considered, and a higher level at which they had to be taken.</span> <span class="s" data-t="552.74"> The forecast was that people who stayed might exceed the lower level.</span> <span class="s" data-t="557.28"> INSAG’s first report says that the lower level for evacuation could be exceeded, and eventually even the upper one, if people stayed in their homes.</span> <span class="s" data-t="567.17"> The Nuclear Energy Agency gives a further reason.</span> <span class="s" data-t="571.46"> Once the graphite fire started, the agency says, it soon became obvious that contamination would make the town uninhabitable.</span></p>
+<h2 id="the-evacuation" data-h="580.27"><span class="s" data-t="580.27">The evacuation</span></h2>
+<p><span class="s" data-t="582.41">The Nuclear Energy Agency says the evacuation was announced at eleven in the morning on the twenty-seventh of April, and began at two in the afternoon.</span> <span class="s" data-t="592.97"> The agency says Pripyat was emptied in about two and a half hours.</span> <span class="s" data-t="598.61"> The nineteen eighty-seven Bulletin article says the evacuation began at two and was complete by five.</span> <span class="s" data-t="606.07"> INSAG’s first report says the evacuation started on the morning of the twenty-seventh, once safe routes had been chosen from the first radiation surveys and the transport, escorts and reception centers were ready.</span> <span class="s" data-t="620.36"> Most of the reports put the evacuation on the afternoon of the second day, and agree that it took only a few hours.</span></p>
+<p><span class="s" data-t="628.26">By the time the town was emptied, the dose rate in Pripyat had reached about four tenths to half a roentgen an hour, and up to one roentgen an hour in the street nearest the plant.</span></p>
+<p><span class="s" data-t="640.38">Chernobyl’s Legacy puts the number at about fifty thousand people, evacuated within forty hours of the accident.</span> <span class="s" data-t="648.57"> In the following days, the same measures spread to the other towns and villages within about thirty kilometers of the plant, along with tens of thousands of cattle.</span> <span class="s" data-t="659.25"> Estimates of the total evacuated that year differ, from about one hundred and fifteen thousand to about one hundred and thirty-five thousand.</span> <span class="s" data-t="669.0"> And the Bulletin article reports that people who mostly stayed indoors on the twenty-sixth and twenty-seventh received two to five times less gamma dose than the levels measured outside.</span></p>
+<p><span class="s" data-t="681.31">The cost to the people on the site.</span></p>
+<p><span class="s" data-t="684.0">The counts differ, too.</span> <span class="s" data-t="686.64"> INSAG’s first report said about three hundred people were taken to hospital, and two hundred and three had acute radiation syndrome.</span> <span class="s" data-t="696.2"> The Nuclear Energy Agency gives two hundred and thirty-seven people diagnosed with acute radiation syndrome.</span> <span class="s" data-t="704.39"> The United Nations scientific committee’s later review, as summarized in Chernobyl’s Legacy, confirmed the syndrome in one hundred and thirty-four.</span> <span class="s" data-t="714.78"> Of those, twenty-eight died in nineteen eighty-six.</span> <span class="s" data-t="719.11"> INSAG’s first report, written that August, had counted twenty-nine.</span> <span class="s" data-t="724.66"> Two more people had died at Unit Four from injuries unrelated to radiation.</span></p>
+<figure id="counts">
+<h3>The count of acute radiation syndrome fell as the diagnoses were confirmed</h3>
+<div class="tw"><table><tr><th>Report</th><th>Acute radiation syndrome</th><th>Died of the syndrome in 1986</th></tr>
+<tr><td>INSAG’s first report, August 1986</td><td>203, of about 300 taken to hospital</td><td>29</td></tr>
+<tr><td>The Nuclear Energy Agency, 2002</td><td>237 diagnosed</td><td></td></tr>
+<tr><td>The UN scientific committee, as summarized in Chernobyl’s Legacy, 2006</td><td>134 confirmed</td><td>28</td></tr></table></div>
+<figcaption>INSAG-1, Section 9, p. 6; NEA 2002, chapter IV; Chernobyl Forum 2006, p. 14. Two more people died at Unit 4 of injuries unrelated to radiation (Chernobyl Forum 2006, p. 14). Among the people evacuated from the 30 kilometer zone, none showed clinical signs of acute radiation syndrome (INSAG-1, p. 6).</figcaption>
+</figure>
+<p><span class="s" data-t="730.46">No one among the people evacuated from the thirty kilometer zone, INSAG’s first report says, showed clinical signs of acute radiation syndrome.</span></p>
+<h2 id="the-reactor-burns" data-h="740.85"><span class="s" data-t="740.85">The reactor burns</span></h2>
+<p><span class="s" data-t="743.11">The graphite fire was not fought from the ground.</span> <span class="s" data-t="746.8"> From the twenty-seventh or twenty-eighth of April, the sources differ on which, helicopters dropped material into the ruined reactor.</span> <span class="s" data-t="755.65"> Boron carbide, to prevent the chain reaction restarting.</span> <span class="s" data-t="760.48"> Dolomite, to give off carbon dioxide.</span> <span class="s" data-t="763.98"> Clay and sand, to filter what was escaping and smother the fire.</span> <span class="s" data-t="768.94"> And lead, to absorb heat as it melted.</span> <span class="s" data-t="772.32"> INSAG’s first report gives about five thousand tonnes in all.</span> <span class="s" data-t="777.29"> The Nuclear Energy Agency gives the same total, and says that much of the material did not actually land on its target.</span></p>
+<figure id="drops">
+<h3>About 5,000 tonnes were dropped from helicopters, each material for a purpose</h3>
+<svg id="dropsvg"></svg>
+<figcaption>INSAG-1, pp. 45-46: boron carbide, 40 tonnes, to prevent the chain reaction restarting; dolomite, 800 tonnes, to give off carbon dioxide; clay and sand, 1,800 tonnes, to filter what escaped and smother the fire; lead, 2,400 tonnes, to absorb heat as it melted. The Nuclear Energy Agency gives the same total, and says much of the material did not land on its target.</figcaption>
+</figure>
+<p><span class="s" data-t="786.01">Radioactive material kept pouring out until after the fifth of May, about nine days after the accident, INSAG’s first report says.</span> <span class="s" data-t="796.04"> The Nuclear Energy Agency says the graphite fire was out by the ninth of May.</span></p>
+<h2 id="recap" data-h="802.06"><span class="s" data-t="802.06">Recap</span></h2>
+<p><span class="s" data-t="803.7">So, to recap.</span> <span class="s" data-t="805.93"> The explosions scattered burning graphite and fuel.</span> <span class="s" data-t="809.93"> Firefighters from the plant and two nearby towns put out the roof fires by five in the morning, but the graphite in the reactor kept burning.</span> <span class="s" data-t="819.25"> The instruments, fixed and personal, could not measure the radiation they were in.</span> <span class="s" data-t="825.29"> The severity was not accurately reported at first, and the world learned of the accident from measurements in Sweden and Finland.</span> <span class="s" data-t="834.03"> Pripyat’s people were kept indoors on the first day, and taken away on the afternoon of the second.</span> <span class="s" data-t="841.28"> Twenty-eight workers died of radiation sickness that year.</span></p>
+<p><span class="s" data-t="845.91">So ends the night.</span> <span class="s" data-t="848.2"> In episode three, the investigation.</span> <span class="s" data-t="851.87"> The first account, which blamed the operators, and how it was corrected.</span></p>
+</div></div>
+</main>
+
+
+
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">INSAG-7 says almost nothing about the hours after the accident, so this chapter draws on INSAG’s first report, the Nuclear Energy Agency’s assessment, two articles in the IAEA Bulletin and Chernobyl’s Legacy. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<ul class=docs><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7, The Chernobyl Accident: Updating of INSAG-1</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-7, 1992. Reprints the two Soviet reports of 1991: Annex I, by the commission to the State Committee for the Supervision of Safety in Industry and Nuclear Power, and Annex II, by a working group of Soviet experts.</li><li><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1, Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-1, 1986. The link opens the report’s record, where the PDF can be downloaded. Page 1 is the PDF’s page 13. INSAG-7 corrected parts of it.</li><li><a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250, Report on the Accident at the Chernobyl Nuclear Power Station</a>. US Nuclear Regulatory Commission, 1987.</li><li><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">Chernobyl: Assessment of Radiological and Health Impacts, chapter I</a>. OECD Nuclear Energy Agency, 2002.</li><li><a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf" target="_blank" rel="noopener">Radiological consequences of the Chernobyl accident in the Soviet Union and measures taken to mitigate their impact</a>. L. A. Ilyin and O. A. Pavlovskij, Institute of Biophysics, Moscow, IAEA Bulletin 4/1987.</li><li><a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf" target="_blank" rel="noopener">Information exchange after Chernobyl</a>. Anneli Salo, IAEA Bulletin, Autumn 1986.</li><li><a href="https://www.iaea.org/sites/default/files/chernobyl.pdf" target="_blank" rel="noopener">Chernobyl’s Legacy: Health, Environmental and Socio-Economic Impacts</a>. The Chernobyl Forum, second revised version, IAEA, 2006.</li></ul>
+<details><summary>Every claim in the narration</summary><p>Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.</p>
+<p><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> says almost nothing about the hours after the explosion, so this chapter rests on the sources below, all read 2026-12-17.</p>
+<p><b><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a></b>: IAEA Safety Series No. 75-INSAG-1, <i>Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident</i> (1986), PDF from INIS, <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">https://inis.iaea.org/records/8e700-gms57</a> (file 53074791.pdf). Printed page numbers. It records what Soviet experts reported in August 1986; <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a> superseded its account of the causes, not of the emergency response.</p>
+<p><b>Ilyin 1987</b>: L.A. Ilyin and O.A. Pavlovskij (Institute of Biophysics, USSR Ministry of Public Health), "Radiological consequences of the Chernobyl accident in the Soviet Union and measures taken to mitigate their impact", <i>IAEA Bulletin</i> 4/1987, pp. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17-19</a>, <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf" target="_blank" rel="noopener">https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf</a>. A Soviet-authored account.</p>
+<p><b>Salo 1986</b>: Anneli Salo, "Information exchange after Chernobyl", <i>IAEA Bulletin</i>, Autumn 1986, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf#page=1" target="_blank" rel="noopener">18</a>, <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf" target="_blank" rel="noopener">https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf</a></p>
+<p><b><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I / ch. III / ch. IV</b>: OECD Nuclear Energy Agency, <i>Chernobyl: Assessment of Radiological and Health Impacts</i> (2002 update), chapter pages <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">https://oecd-nea.org/jcms/pl_28271</a> (I, site and accident sequence), <a href="https://oecd-nea.org/jcms/pl_28303" target="_blank" rel="noopener">https://oecd-nea.org/jcms/pl_28303</a> (III, reactions of national authorities), <a href="https://oecd-nea.org/jcms/pl_28312" target="_blank" rel="noopener">https://oecd-nea.org/jcms/pl_28312</a> (IV, dose estimates). The NEA site refused direct download; these were read through a fetch tool that returns short quotations, so the wording below is as quoted by that tool, not checked against the PDF.</p>
+<p><b><a href="https://www.iaea.org/sites/default/files/chernobyl.pdf" target="_blank" rel="noopener">Chernobyl Forum 2006</a></b>: The Chernobyl Forum, <i>Chernobyl's Legacy: Health, Environmental and Socio-Economic Impacts</i>, second revised version (IAEA, 2006), <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf" target="_blank" rel="noopener">https://www.iaea.org/sites/default/files/chernobyl.pdf</a> (printed pages 14, 17, 35; it summarizes UNSCEAR 2000).</p>
+<div class="tw"><table><tr><th>#</th><th>Claim</th><th>Source</th></tr><tr><td>1</td><td>Accident at 01:23 on Saturday, 26 April 1986</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I ("01:23 hr on Saturday, 26 April 1986")</td></tr><tr><td>2</td><td>Explosions produced "a shower of hot and highly radioactive debris, including fuel, core components, structural items and graphite"</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I</td></tr><tr><td>3</td><td>Hot graphite and fuel blown onto roofs of nearby buildings; fires in the hall of Unit 4, on the roof of Unit 3, and on the roof of the machine room housing both units' turbogenerators</td><td>INSAG-1, Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a></td></tr><tr><td>4</td><td>Fire units from Pripyat and Chernobyl "responded promptly and heroically fought the fire, which for a time threatened Unit 3"</td><td>INSAG-1, Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a></td></tr><tr><td>5</td><td>Three fire-fighting teams left Pripyat and Chernobyl to add to the teams at the site</td><td>INSAG-1, "1. Fire-fighting", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44</a></td></tr><tr><td>6</td><td>Main challenges: prevent spread to Unit 3; localize on the common machine hall roof; protect undamaged parts of Unit 4 (control room, pump compartments, cable trays); protect stored diesel oil, gas, chemicals</td><td>INSAG-1, "Fire-fighting", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44</a></td></tr><tr><td>7</td><td>Lack of hydraulic lifters to put firefighters on roofs</td><td>INSAG-1, "Fire-fighting", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44</a></td></tr><tr><td>8</td><td>Water and foam used; graphite blocks isolated and water quenched</td><td>INSAG-1, "Fire-fighting", pp. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44-45</a></td></tr><tr><td>9</td><td>Roof fires on Units 3 and 4 localized at 02:10 and 02:20; quenched at 05:00, about 3.5 hours after starting</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44</a>; Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a></td></tr><tr><td>10</td><td>Unit 3 shut down at the same time (05:00); Units 1 and 2 early on 27 April</td><td>INSAG-1, Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a></td></tr><tr><td>11</td><td>"These fires were put out by 05:00 hr of the same day, but by then the graphite fire had started"</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I</td></tr><tr><td>12</td><td>Water from emergency feedwater pumps went to other parts of the damaged circuit because channels and pipework were destroyed and the upper plate lifted and twisted; steam and white smoke on the first day, none on the second; water stopped when contaminated water flowed toward Units 1 and 2</td><td>INSAG-1, "Accident management", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 57 of the PDF">45</a></td></tr><tr><td>13</td><td>About 400 workers on site the night of 26 April</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. IV, "The liquidators"</td></tr><tr><td>14</td><td>"The regular installed measurement system had completely broken down"; "the majority of the dosimetric instrumentation did not function properly in the high radiation fields and in many cases provided erroneous or very inaccurate data"</td><td>INSAG-1, "Diagnostic instrumentation", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 61 of the PDF">49</a></td></tr><tr><td>15</td><td>"All of the dosimeters worn by the workers were over-exposed and did not allow an estimate of the doses received"; dosimetric service "inadequate until the middle of June of 1986"; biological dosimetry used for hospitalized patients</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. IV, "The liquidators"</td></tr><tr><td>16</td><td>Need for personal integrating alarm dosimeters for emergency and fire-fighting teams; high airborne beta contamination caused severe beta skin burns</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 65 of the PDF">53</a></td></tr><tr><td>17</td><td>Some personnel accounts of the sequence "highly inaccurate"</td><td>INSAG-7, Annex II, II-2.3.4, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=125" target="_blank" rel="noopener">115-116</a></td></tr><tr><td>18</td><td>Moscow alerted on 26 April; specialist team dispatched immediately; "Initially there were some problems in accurately reporting the severity of the accident situation at the plant and off-site"</td><td>INSAG-1, "Off-site emergency response", p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 66 of the PDF">54</a></td></tr><tr><td>19</td><td>Elevated radiation announced from Sweden and Finland on 28 April; first rumours pointed to Forsmark (Sweden); meteorology pointed to the USSR; composition suggested a reactor accident, and certain substances indicated high temperatures and graphite; USSR confirmed a severe accident on the evening of 28 April</td><td>Salo 1986, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf#page=1" target="_blank" rel="noopener">18</a></td></tr><tr><td>20</td><td>"more than two and a half days" (01:23 on 26 April to the evening of 28 April)</td><td>Arithmetic</td></tr><tr><td>21</td><td>Pripyat about 3 km from the reactor, 49 000 inhabitants</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I</td></tr><tr><td>22</td><td>Morning of 26 April: people told to stay indoors, windows and doors shut; schools and kindergartens closed</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 66 of the PDF">54</a></td></tr><tr><td>23</td><td>Outdoor activities at children's institutions forbidden on 26 April</td><td>Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=2" target="_blank" rel="noopener">18</a></td></tr><tr><td>24</td><td>Potassium iodide tablets distributed to the population of the surrounding zone, door to door by volunteers, from the morning of 26 April</td><td>INSAG-1, pp. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 66 of the PDF">54-55</a></td></tr><tr><td>25</td><td>Cloud at first bypassed Pripyat; later, as release height fell and ground-level wind changed, the plume enveloped the town</td><td>Ilyin 1987, pp. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17-18</a></td></tr><tr><td>26</td><td>Up to 21:00 on 26 April, 14-140 mR/h in some streets; by 07:00 on 27 April, 180-600 mR/h in the area closest to the plant (Kurchatov Street), 180-300 on other streets</td><td>Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a></td></tr><tr><td>27</td><td>Soviet criteria: lower level (A) triggers consideration of emergency measures, upper level (B) where measures must be taken; forecast that public exposure might exceed the criterion</td><td>Ilyin 1987, pp. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a>, <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=3" target="_blank" rel="noopener">19</a> (table)</td></tr><tr><td>28</td><td>Lower intervention level for evacuation (250 mSv) could be exceeded and eventually the upper (750 mSv) if people stayed</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 67 of the PDF">55</a></td></tr><tr><td>29</td><td>"once the graphite fire started, it soon became obvious that contamination would make the town uninhabitable"</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. III</td></tr><tr><td>30</td><td>Announcement at 11:00 on 27 April; began 14:00; Pripyat evacuated in about two and a half hours</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. III</td></tr><tr><td>31</td><td>Began 2:00 p.m., completed by 5:00 p.m. on 27 April</td><td>Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a></td></tr><tr><td>32</td><td><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a>: started on the morning of 27 April, after evacuation routes set from first monitoring results and transport, escorts and relocation centres ready</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 67 of the PDF">55</a>. <b>Conflicts</b> with claims 30-31 on the start time; the narration states all three.</td></tr><tr><td>33</td><td>By the end of the evacuation, 0.36-0.54 R/h in the town, 0.72-1.0 R/h at Kurchatov Street</td><td>Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a></td></tr><tr><td>34</td><td>About 50 000 Pripyat residents evacuated within 40 hours</td><td>Chernobyl Forum 2006, p. <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf#page=15" target="_blank" rel="noopener">17</a></td></tr><tr><td>35</td><td>Same measures applied in following days to other population centres within about 30 km; tens of thousands of cattle evacuated</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 67 of the PDF">55</a></td></tr><tr><td>36</td><td>Total evacuees: 115 000 (Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=2" target="_blank" rel="noopener">18</a>); about 135 000 (<a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. III; INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a>); Chernobyl Forum 2006 gives 116 000 "evacuated immediately after the accident" (p. <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf#page=33" target="_blank" rel="noopener">35</a>)</td><td>as listed. The narration says estimates range from about 115 000 to about 135 000.</td></tr><tr><td>37</td><td>People mostly indoors on 26 and 27 April received gamma doses two to five times lower than outdoor levels</td><td>Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=2" target="_blank" rel="noopener">18</a></td></tr><tr><td>38</td><td>About 300 hospitalized, 203 with acute radiation syndrome</td><td>INSAG-1, Section 9, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a></td></tr><tr><td>39</td><td>237 persons hospitalized and diagnosed with ARS</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. IV</td></tr><tr><td>40</td><td>ARS diagnosed (confirmed) in 134 emergency workers per UNSCEAR 2000; 28 died in 1986 of ARS; two more died at Unit 4 from injuries unrelated to radiation</td><td>Chernobyl Forum 2006, p. <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf#page=12" target="_blank" rel="noopener">14</a></td></tr><tr><td>41</td><td>No clinical ARS among the 135 000 evacuated from the 30 km zone</td><td>INSAG-1, Section 9, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a></td></tr><tr><td>42</td><td>Helicopter drops: <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a> says the operation began 28 April; NEA says 150 t on 27 April and 300 t on 28 April</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 57 of the PDF">45</a>; <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I</td></tr><tr><td>43</td><td>Materials and purposes: boron carbide (recriticality), dolomite (CO2 gas blanket), clay and sand (filtration, quench), lead (absorb heat, seal and shield)</td><td>INSAG-1, pp. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 57 of the PDF">45-46</a></td></tr><tr><td>44</td><td><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a> amounts: B4C 40 t, dolomite 800 t, clay/sand 1800 t, lead 2400 t (about 5000 t); NEA: about 5000 t, and much may not have reached the target</td><td>INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 58 of the PDF">46</a>; <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I</td></tr><tr><td>45</td><td>Substantial release until after 5 May, about nine days</td><td>INSAG-1, Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a></td></tr><tr><td>46</td><td>Graphite fire extinguished by 9 May</td><td><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> ch. I. <b>Note:</b> the fetch tool reported that the same NEA page elsewhere says the fire was out "after the tenth day"; and that emissions continued "about twenty days". The narration uses only "by the ninth of May".</td></tr></table></div>
+<h3>Left out for lack of a source</h3>
+<p>Any specific dosimeter scale limits (for example the often quoted maximum readings of the instruments on site), the names and actions of individual firefighters and operators, and what people in the control room said or believed: none of these appear in the sources above. The chapter says so explicitly.</p>
+<p>The number of buses used for the evacuation, and what residents were told about returning: not in the sources read.</p>
+<h3>Less than fully confident</h3>
+<p>All <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a> wording came through a fetch tool limited to short quotations; the NEA PDF could not be downloaded to check it directly. Claim 44's "much of it may not have reached its target" is the tool's paraphrase of NEA's text.</p>
+<p>UNSCEAR 2000 Annex J and UNSCEAR 2008 Annex D were not reachable (the UNSCEAR site returned an error page); UNSCEAR figures are cited through <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf" target="_blank" rel="noopener">Chernobyl Forum 2006</a>.</p>
+<p>Revised 2026-12-17 after a fact-check: evacuation timing no longer said to be agreed (INSAG-1 p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 67 of the PDF">55</a>: morning of 27 April); INSAG-1 p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 61 of the PDF">49</a> placed in its context (surveys of the damaged unit); beta burns per INSAG-1 pp. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a>, <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 65 of the PDF">53</a>; INSAG-1 p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a> count of 29 deaths added beside Legacy p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 26 of the PDF">14</a>'s 28; Ilyin p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 29 of the PDF">17</a> "0.36-0.54 R/h" and the single criterion level; NEA "not actually dropped on the target"; the unsourced "popular retellings" removed; both Bulletin articles named. Not adopted: <a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250</a>'s noon announcement and 45,000 residents (optional). Note: NEA gives both "the ninth of May" and "after the tenth day" for the graphite fire. Note: the UNSCEAR files in sources/ are HTML error pages, not PDFs; UNSCEAR figures are checked only through Chernobyl's Legacy.</p>
+<p>Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.</p></details>
+<details open><summary>What the figures rest on</summary><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>The roof fires, localized at 02:10 and 02:20 and out at 05:00: INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 56 of the PDF">44</a>, and Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a>. The graphite fire started by 05:00, and out by 9 May: <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a>, chapter I. Material pouring out until after 5 May: INSAG-1, Section 6, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 16 of the PDF">4</a>. Indoors from the morning of 26 April: INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 66 of the PDF">54</a>. The evacuation announced at 11:00 and begun at 14:00 on 27 April: <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a>, chapter III; complete by 17:00: Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a>. The dose rates: Ilyin 1987, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17</a>. The helicopters from 27 April (<a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a>, chapter I) or 28 April (INSAG-1, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 57 of the PDF">45</a>). Sweden and Finland on 28 April, and the Soviet confirmation that evening: Salo 1986, p. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf#page=1" target="_blank" rel="noopener">18</a>.</td></tr>
+<tr><td>The dose rates</td><td>Ilyin 1987, pp. <a href="https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf#page=1" target="_blank" rel="noopener">17-18</a>.</td></tr>
+<tr><td>The counts</td><td>INSAG-1, Section 9, p. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 18 of the PDF">6</a>; <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a>, chapter IV; Chernobyl Forum 2006, p. <a href="https://www.iaea.org/sites/default/files/chernobyl.pdf#page=12" target="_blank" rel="noopener">14</a>.</td></tr>
+<tr><td>The helicopters’ loads</td><td>INSAG-1, pp. <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener" title="Page 57 of the PDF">45-46</a>; <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a>, chapter I.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep2-ch13-the-first-hours-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script>// Shared by every chapter page: charts, the drawing of the core, and the listening bar.
+// tools/page.py puts it inside each page. No libraries.
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const minus = s => String(s).replace(/(^|[\s>e+])-(?=\d)/g, "$1\u2212");  // a minus before a number, not a hyphen
+
+// value of a series at x, by straight line between its points
+function at(xs, ys, x) {
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs.at(-1)) return ys.at(-1);
+  let a = 0, b = xs.length - 1;
+  while (b - a > 1) { const m = (a + b) >> 1; if (xs[m] <= x) a = m; else b = m; }
+  return ys[a] + (ys[b] - ys[a]) * (x - xs[a]) / (xs[b] - xs[a] || 1);
+}
+
+const tip = document.body.appendChild(Object.assign(document.createElement("div"), {className: "tip", hidden: true}));
+function showTip(html, e) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, e.clientX + 14)) + "px";
+  tip.style.top = Math.max(8, e.clientY - r.height - 14) + "px";
+}
+
+// A line chart drawn at its real width. o: {x:[lo,hi], y:[lo,hi], xt:[[x,label]], yt:[values], h, series, band, dots,
+// refs:[{y,label}], title, fx, fy, cursor, pick(x)}; a series is {name, c, xs, ys, dash, label:[x,dy,anchor]}
+function chart(svg, get) {
+  let o, X, W;
+  const draw = () => {
+    o = get(); W = svg.clientWidth; if (!W) return;
+    const H = o.h, l = o.left ?? 40, r = o.right ?? 8, t = o.top ?? 24, b = o.bottom ?? 24;
+    X = x => l + (x - o.x[0]) / (o.x[1] - o.x[0]) * (W - l - r);
+    const Y = y => t + (o.y[1] - y) / (o.y[1] - o.y[0]) * (H - t - b);
+    const inX = x => x >= o.x[0] - 1e-9 && x <= o.x[1] + 1e-9;
+    const path = (xs, ys) => {
+      const p = []; if (xs[0] < o.x[0]) p.push([o.x[0], at(xs, ys, o.x[0])]);
+      xs.forEach((x, i) => inX(x) && p.push([x, ys[i]]));
+      if (xs.at(-1) > o.x[1]) p.push([o.x[1], at(xs, ys, o.x[1])]);
+      return p.map(([x, y], i) => (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], y))).toFixed(1)).join("");
+    };
+    let s = "";
+    for (const v of o.yt) s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end">${minus((o.fy || String)(v))}</text>`;
+    if (b > 10) for (const [x, n] of o.xt) if (inX(x)) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${H - b}" y2="${H - b + 5}" stroke="var(--muted)"/><text x="${X(x)}" y="${H - b + 18}" text-anchor="middle">${n}</text>`;
+    for (const z of o.spans || []) { const a = Math.max(o.x[0], z.x[0]), c = Math.min(o.x[1], z.x[1]); if (c > a) s += `<rect x="${X(a)}" y="${t}" width="${X(c) - X(a)}" height="${H - t - b}" fill="var(--wash)"/>` + (z.label && X(c) - X(a) > 90 ? `<text x="${(X(a) + X(c)) / 2}" y="${t + 14}" text-anchor="middle">${z.label}</text>` : ""); }
+    if (o.band) {
+      const k = o.band.filter(d => inX(d[0]));
+      s += `<path d="${k.map((d, i) => (i ? "L" : "M") + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], d[3]))).toFixed(1)).join("")}${k.slice().reverse().map(d => "L" + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], d[1])).toFixed(1)).join("")}Z" fill="${o.bandc || "var(--steam)"}" opacity=".16"/>`;
+    }
+    for (const f of o.refs || []) s += `<line x1="${l}" x2="${W - r}" y1="${Y(f.y)}" y2="${Y(f.y)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${f.x != null ? X(f.x) : f.left ? l + 5 : W - r}" y="${Y(f.y) + (f.dy || -6)}" text-anchor="${f.left || f.x != null ? "start" : "end"}">${f.label}</text>`;
+    for (const q of o.series) {
+      s += `<path d="${path(q.xs, q.ys)}" fill="none" stroke="${q.c}" stroke-width="${q.w || 2.2}" stroke-linejoin="round" stroke-linecap="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ""}/>`;
+      if (q.label && inX(q.label[0])) s += `<text class="strong" x="${X(q.label[0])}" y="${Y(at(q.xs, q.ys, q.label[0])) + q.label[1]}" text-anchor="${q.label[2] || "start"}">${q.name}</text>`;
+    }
+    for (const d of o.dots || []) if (inX(d.x)) {
+      if (d.lo !== d.hi) s += `<line x1="${X(d.x)}" x2="${X(d.x)}" y1="${Y(d.lo)}" y2="${Y(d.hi)}" stroke="var(--alarm)" stroke-width="5" stroke-linecap="round"/>`;
+      else s += `<circle cx="${X(d.x)}" cy="${Y(d.lo)}" r="5" fill="var(--alarm)" stroke="var(--bg)" stroke-width="2"/>`;
+      if (d.label) s += `<text class="strong" x="${X(d.x) + (d.dx ?? 9)}" y="${Y(d.lo) + (d.dy ?? 4)}" text-anchor="${d.a || "start"}">${d.label}</text>`;
+    }
+    if (o.title) s += `<text class="strong" x="0" y="13">${o.title}</text>`;
+    if (o.value) s += `<text class="strong" x="${W - r}" y="13" text-anchor="end">${o.value}</text>`;
+    if (o.cursor != null && inX(o.cursor)) {
+      s += `<line x1="${X(o.cursor)}" x2="${X(o.cursor)}" y1="${t - 3}" y2="${H - b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      for (const q of o.series) if (!q.dash && o.cursor <= q.xs.at(-1) + 1e-6) s += `<circle cx="${X(o.cursor)}" cy="${Y(at(q.xs, q.ys, o.cursor))}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`;
+    }
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+    svg._x = e => { const q = svg.getBoundingClientRect(); return Math.max(o.x[0], Math.min(o.x[1], o.x[0] + (e.clientX - q.left - l) / (W - l - r) * (o.x[1] - o.x[0]))); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  const move = e => {
+    if (!svg._x) return; const x = svg._x(e);
+    if (o.pick && (e.buttons || e.type === "pointerdown")) { o.pick(x); tip.hidden = true; return; }
+    showTip(`<b>${o.fx(x)}</b>` + o.series.map(q => x < q.xs[0] - .05 || x > q.xs.at(-1) + .05 ? "" : `<br><i style="background:${q.c}"></i>${q.name}: ${minus((q.f || o.fv || (v => v.toFixed(1)))(at(q.xs, q.ys, x)))}`).join("")
+      + (o.refs || []).map(f => `<br>${f.label}`).join(""), e);
+  };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+  if (get().pick) svg.style.cssText = "cursor:ew-resize;touch-action:pan-y";
+  return draw;
+}
+
+// Horizontal bars about zero, with a range. rows: [{name, c, v:[lo, mid, hi]}]
+function bars(svg, rows, [lo, hi], ticks, o = {f: 0, unit: "rods", of: "90% of runs", sign: "+"}) {
+  const draw = () => {
+    const W = svg.clientWidth, l = 78, r = 12, rh = 38, H = rows.length * rh + 26, X = v => l + (v - lo) / (hi - lo) * (W - l - r);
+    let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? (o.sign ?? "") + v.toLocaleString("en") : minus(v)}</text>`).join("");
+    if (o.ref) s += `<line x1="${X(o.ref.x)}" x2="${X(o.ref.x)}" y1="0" y2="${H - 24}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="strong" x="${X(o.ref.x)}" y="-8" text-anchor="middle">${o.ref.label}</text>`;
+    rows.forEach((q, i) => {
+      const y = i * rh + 9, [a, m, b] = q.v, x0 = X(Math.min(0, m));
+      s += `<text class="strong" x="0" y="${y + 14}">${q.name}</text><rect x="${x0}" y="${y}" width="${Math.abs(X(m) - X(0))}" height="20" rx="3" fill="${q.c}"/><line x1="${X(a)}" x2="${X(b)}" y1="${y + 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="1.5"/>`
+        + [a, b].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${y + 5}" y2="${y + 15}" stroke="var(--ink)" stroke-width="1.5"/>`).join("")
+        + `<text class="strong" x="${m < 0 ? X(0) + 7 : X(0) - 7}" y="${y + 14}" text-anchor="${m < 0 ? "start" : "end"}">${m > 0 ? o.sign ?? "" : ""}${minus(m.toFixed(o.f))}</text>`;
+    });
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  svg.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - svg.getBoundingClientRect().top) / 38), q = rows[i]; if (q) showTip(`<b>${q.name}</b><br>${minus(q.v[1].toFixed(1))} ${o.unit}<br>${o.of}: ${minus(q.v[0].toFixed(1))} to ${minus(q.v[2].toFixed(1))}`, e); else tip.hidden = true; });
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+}
+
+// Listening: the sentence being spoken is marked, a click on a sentence plays from it, and the voice can stop at each figure.
+// onCue(paragraph) runs when the voice or the reader reaches a paragraph that has a moment attached (data-cue).
+function listen(total, onCue) {
+  const a = $("audio"), S = $$(".s"), T = S.map(s => +s.dataset.t), play = $("#play"), pos = $("#pos"), sec = $("#sec"), stop = $("#stopfig");
+  const heads = $$("[data-h]"), mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  let cur = -1, wait = null;
+  try { stop.checked = localStorage.hcfStop !== "0"; } catch {}
+  stop.onchange = () => { try { localStorage.hcfStop = stop.checked ? "1" : "0"; } catch {} };
+  a.addEventListener("error", () => { $(".bar .in").innerHTML = '<p class="none" style="margin:0">The recording can\u2019t be played here. If its file is missing, tools/render.sh rebuilds it. The text and figures work without it.</p>'; document.body.dataset.silent = 1; }, true);
+  const idx = t => { let i = T.length - 1; while (i > 0 && T[i] > t + .05) i--; return i; };
+  const label = t => { const h = heads.filter(h => +h.dataset.h <= t + .05).at(-1); sec.innerHTML = `${h ? esc(h.textContent) : "Opening"} <span>${mmss(t)} of ${mmss(total)}</span>`; };
+  const seek = (t, go) => { a.currentTime = t + .01; cur = -1; tick(); if (go) a.play().catch(() => {}); };
+  function tick() {
+    const t = a.currentTime, i = idx(t); pos.value = t; label(t);
+    if (i === cur) return;
+    const was = cur; cur = i;
+    S.forEach((s, k) => s.classList.toggle("on", k === i && (t > 0 || !a.paused)));
+    const p = S[i].closest("p,h2"), before = was >= 0 && S[was].closest("p,h2");
+    if (!a.paused && before && before !== p && i === was + 1 && stop.checked) {
+      const f = before.nextElementSibling;
+      if (f && f.matches("figure")) { a.pause(); cur = was; wait = T[i]; a.currentTime = T[i] - .2; f.scrollIntoView({behavior: "smooth", block: "center"}); f.classList.remove("hit"); void f.offsetWidth; f.classList.add("hit"); sec.innerHTML = "Stopped at a figure. <span>Press Play to go on.</span>"; return; }
+    }
+    if (!a.paused && before !== p) { const r = p.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 100) p.scrollIntoView({behavior: "smooth", block: "center"}); }
+    if (p.dataset.cue) onCue(p);
+  }
+  a.addEventListener("timeupdate", () => { if (wait == null) tick(); });
+  a.addEventListener("play", () => { if (wait != null) { const w = wait; wait = null; a.currentTime = w + .01; cur = -1; } play.textContent = "Pause"; });
+  a.addEventListener("pause", () => play.textContent = "Play");
+  play.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause();
+  $("#back").onclick = () => { wait = null; seek(Math.max(0, a.currentTime - 15)); };
+  pos.max = total; pos.oninput = () => { wait = null; seek(+pos.value); };
+  S.forEach((s, i) => s.addEventListener("click", () => { if (document.body.dataset.silent || String(getSelection())) return; wait = null; seek(T[i], true); }));
+  label(0);
+  // reading without listening: the paragraph nearest the middle of the window sets the moment
+  const cues = $$("p[data-cue]"); let last = null, q = 0;
+  addEventListener("scroll", () => { if (!a.paused || q) return; q = requestAnimationFrame(() => { q = 0; const mid = innerHeight * .48; let best = null, d = 1e9;
+    for (const p of cues) { const r = p.getBoundingClientRect(), e = Math.abs((r.top + r.bottom) / 2 - mid); if (e < d) { d = e; best = p; } }
+    if (best && best !== last && d < innerHeight * .4) { last = best; onCue(best); } }); }, {passive: true});
+}
+
+// Shared: the control rods, drawn and moving. Used by chapters 5, 8, 9 and 12; meant for 4 and 11 too.
+// Geometry: INSAG-7, 2.2, p. 4 and Fig. 1: core 7 m; fully withdrawn, a rod leaves 1.25 m of water, a 4.5 m graphite
+// displacer and 1.25 m of water in the core. Speed 0.4 m/s: Annex II, p. 103.
+
+// INSAG-7 Annex II, Fig. II-6, p. 119: insertion of each of the 211 rods at 01:22:30, cm, row by row. A check: 211 entries.
+const DEPTHS = [[0,0,0,0],[0,0,86,0,20,0,0],[0,0,240,0,0,0,0,0],[0,0,0,110,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,30,0,140,0,0,0,0,0],[0,0,0,0,0,0,120,0,0,0],
+ [0,70,160,0,0,160,30,0],[0,0,120,0,0,100,0,30,0,20,140,0],[0,0,0,0,0,20,0,80,120,0,190],[0,0,0,0,20,0,0,0,140,0,0,180],[0,0,140,20,0,20,140,0,0],[0,0,0,0,0,0,90,0,0,0,0,0],
+ [180,0,0,0,0,20,20,0,100,170,0],[20,120,0,0,20,260,0,0,40,0,20,0],[0,0,160,0,0,160,0,0],[0,0,0,0,0,0,0,0,30,0,0],[0,20,0,0,0,140,0,0,0,0,0],[0,0,0,0,0,0,0,80,0,0],
+ [0,0,0,20,0,0,0],[0,0,0,0,0,30,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0]].flat();
+if (DEPTHS.length !== 211) throw new Error("Fig. II-6 should have 211 rods");
+// Annex II, Fig. II-9, p. 122, read by eye: neutron flux (relative) by distance from the core top, cm, at 0, 4, 6 and 7 s
+const FLUX = [[0, [0,15,37,88,130,172,210,257,310,350,400,440,493,545,590,625,665,685,700], [.45,.62,.8,1.18,1.38,1.47,1.43,1.26,1.07,.97,.92,.91,.95,.96,.9,.8,.58,.4,.28]],
+ [4, [0,50,160,270,335,385,430,473,518,550,575,600,618,648,670,700], [.05,.08,.16,.36,.63,.96,1.42,1.79,2.14,2.38,2.49,2.42,2.28,1.89,1.42,.8]],
+ [6, [0,60,120,185,245,307,358,400,430,470,512,545,576,600,625,648,667,700], [.01,.02,.06,.11,.18,.34,.68,1.1,1.43,1.9,2.24,2.5,2.67,2.6,2.45,2.18,1.79,.95]],
+ [7, [0,65,160,235,293,353,400,430,470,495,540,583,610,635,655,666,680,700], [.02,.04,.05,.1,.2,.53,1.06,1.45,1.95,2.17,2.57,2.81,2.72,2.54,2.25,2.13,1.65,1]]];
+// Annex II, Fig. II-11, p. 124 (Model 1), read by eye: reactivity in beta, and power as a multiple of full power
+const RHO = [[0,.55,1,2,2.37,2.77,3.5,4.55,5.2,5.55,6.6,7.1], [0,-.14,-.12,.09,.3,.52,.72,.89,.88,.9,.98,1]];
+// The first second can't be read closely from the figure; the small dip is the one the plant's recorder showed (Annex I, p. 66).
+const POW = [[0,1,1.6,2.7,3.65,4.6,5.5,6.05,6.55,6.7,6.83,7], [.0625,.055,.07,.17,.29,.49,.8,1.23,1.78,2.22,2.9,3.54]];
+const flux = (cm, t) => { let i = 0; while (i < FLUX.length - 2 && t > FLUX[i + 1][0]) i++; const [a, b] = [FLUX[i], FLUX[i + 1]], f = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return at(a[1], a[2], cm) * (1 - f) + at(b[1], b[2], cm) * f; };
+
+// The core from the side: 35 columns, each six of the 211 rods. Two published states fix it: about 100 rods at 1.4 m for a margin
+// of 30 (Annex I, p. 39), and Fig. II-6 for a margin of about 7. Between and beyond them the drawing interpolates.
+// The rightmost column is last in the order, so it stays fully withdrawn and the labels beside it point at what they name.
+const COLS = 35, colOrder = [...[...Array(COLS - 1).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1), COLS - 1];
+const recorded = (() => { const s = DEPTHS.slice().sort((a, b) => b - a), o = []; for (let i = 0; i < 48; i += 6) o.push(s.slice(i, i + 6).reduce((a, b) => a + b) / 600); return o; })();  // meters
+const partway = m => Math.max(0, m >= 7 ? 47 + (m - 7) * (103 - 47) / 24 : 47 * m / 7);   // rods at least partly inserted
+function depths(m) { const n = partway(m) / 6, d = Array(COLS).fill(0); colOrder.forEach((c, j) => { const k = Math.max(0, Math.min(1, n - j + (m >= 7 ? 1 / 6 : 0))); d[c] = (j < 8 ? recorded[j] : 1.4) * k; }); return d; }
+
+// A drawing that can be redrawn many times a second. o.labels: name the parts at the side when there's room.
+function rodView(svg, o = {}) {
+  const N = "http://www.w3.org/2000/svg", make = (n, a, p = svg) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+  let parts = null, last = null;
+  function build() {
+    const W = svg.clientWidth || 420, H = typeof o.h === "function" ? o.h(W) : o.h ?? 150, gut = o.labels && W > 720 ? 206 : 0, cw = W - gut, top = Math.round(H * .13), k = (H - top) / 7, w = cw / COLS, pad = w * .17;
+    svg.textContent = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--d-core)"});
+    const haze = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--xenon)", opacity: 0});
+    const cols = Array.from({length: COLS}, (_, i) => ["water", "gr", "low", "rod"].map(c => make("rect", {x: i * w + pad, width: w - 2 * pad, y: 0, height: 0, fill: `var(--d-${c})`})));
+    // after the button: heat where the calculated flux peaks, and steam in the gaps between the rods, which stand for the fuel channels
+    const gid = "heat" + (rodView.n = (rodView.n ?? 0) + 1), def = make("linearGradient", {id: gid, x1: 0, x2: 0, y1: 0, y2: 1}, make("defs", {}));
+    for (const [o2, a] of [[0, 0], [.45, 0], [.62, .45], [.82, 1], [1, .75]]) make("stop", {offset: o2, style: `stop-color:var(--d-heat);stop-opacity:${a}`}, def);
+    const heat = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: `url(#${gid})`, opacity: 0});
+    const steam = o.labels ? Array.from({length: 190}, (_, i) => { const z = 1 - .55 * ((i * .7548777) % 1) ** 1.3, c = i % (COLS - 1); return make("circle", {cx: (c + 1) * w + ((i * .5698403) % 1 - .5) * w * .2, cy: top + z * 7 * k - 3, r: Math.max(1, w * (.07 + .09 * ((i * .618034) % 1))), fill: "#fff", class: "bub", opacity: 0}); }) : [];
+    make("line", {x1: 0, x2: cw, y1: top, y2: top, stroke: "var(--ink)", "stroke-width": 1.5});
+    const tags = []; if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
+      const yy = y ? top + y * k : top * .45, g = make("g", {}); tags.push(g); make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"}, g);
+      const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}, g); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}, g); u.textContent = b; }
+    }
+    parts = {top, k, cols, haze, heat, steam, tags}; if (last) set(...last);
+  }
+  function set(d, x = {}) {
+    last = [d, x]; if (!parts) return; const {top, k, cols} = parts;
+    const put = (e, a, b) => { a = Math.max(a, -top / k); b = Math.min(b, 7); e.setAttribute("y", top + a * k); e.setAttribute("height", Math.max(0, (b - a) * k)); };
+    cols.forEach(([w, g, l, r], i) => { const v = d[i]; put(r, -2, v); put(w, Math.max(0, v), v + 1.25); put(g, v + 1.25, v + 5.75); put(l, v + 5.75, 7); });
+    // the labels of the moving parts move with a rod that began fully withdrawn; the last one says what is at the bottom now
+    const z = x.down ?? 0, g = parts.tags; if (g.length) { for (const i of [1, 2]) g[i].setAttribute("transform", `translate(0 ${Math.min(z, i === 1 ? 2.8 : 1.6) * k})`);
+      const [a, b] = z >= 1.25 ? ["The power peaks here", "where the water was"] : ["Water below the displacer", z > 0 ? "being pushed out" : "pushed out by a shutdown"], t = g[3].querySelectorAll("text"); t[0].textContent = a; t[1].textContent = b; }
+    parts.haze.setAttribute("opacity", x.haze ?? 0); parts.heat.setAttribute("opacity", x.heat ?? 0); parts.steam.forEach((b, i) => b.setAttribute("opacity", i < (x.steam ?? 0) * parts.steam.length ? .9 : 0));
+  }
+  svg.setAttribute("role", "img"); new ResizeObserver(build).observe(svg); build();
+  return {set, label: s => svg.setAttribute("aria-label", s)};
+}
+const views = new WeakMap();
+function core(svg, m, H = 150) {   // a still of the core at a margin
+  if (!views.has(svg)) views.set(svg, rodView(svg, {h: H}));
+  const v = views.get(svg), n = Math.round(partway(m)); v.set(depths(m)); v.label(`Schematic of the core from the side at a margin of ${Math.round(m)} rods: about ${n} of 211 rods are at least partly inserted, and the rest are fully withdrawn, with water below their graphite`);
+}
+
+// Play, pause and scrub. el gets a button and a slider; draw(s) paints second s of the film. With auto, it plays once when
+// first seen, unless the reader prefers reduced motion; then it stands at o.still. o.stops are the moments where the film's
+// text moves to a new segment: playing, the film holds there for as long as o.read() takes to read, at about 200 words a
+// minute (Doug, 2026-12-20: "pause to permit reading of a segment's text before moving on").
+function film(el, o) {
+  el.innerHTML = `<button class="btn" type="button">Play</button><input type="range" min="0" max="${o.length}" step="0.01" value="0" aria-label="${o.name}">`;
+  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false, hold = 0;
+  const stops = (o.stops ?? []).slice().sort((a, b) => a - b), words = () => String(o.read?.() ?? "").split(/\s+/).filter(Boolean).length;
+  const wait = now => { hold = now + 1000 * Math.min(14, Math.max(2.5, words() / 3.3)); el.dataset.reading = "yes"; };
+  const show = v => { s = Math.max(0, Math.min(o.length, v)); r.value = s; r.setAttribute("aria-valuetext", o.say?.(s) ?? s.toFixed(1)); o.draw(s); };
+  const step = now => { if (!on) return;
+    if (hold) { if (now < hold) { requestAnimationFrame(step); return; } hold = 0; el.dataset.reading = "no"; t0 = now; }
+    const dt = Math.min(.1, (now - t0) / 1000), next = s + dt * (o.rate ?? 1), at = stops.find(x => x > s + 1e-9 && x <= next); t0 = now;
+    if (at != null) { show(at); wait(now); requestAnimationFrame(step); return; }
+    show(next); if (s >= o.length) stop(); else requestAnimationFrame(step); };
+  const stop = () => { on = false; hold = 0; el.dataset.reading = "no"; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
+  const play = () => { if (s >= o.length) show(0); on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); if (stops.some(x => Math.abs(x - s) < 1e-6)) wait(t0); requestAnimationFrame(step); };
+  b.onclick = () => on ? stop() : play(); r.oninput = () => { stop(); show(+r.value); };
+  show(calm && o.still != null ? o.still : 0); stop();
+  if (o.auto && !calm) new IntersectionObserver((e, w) => { if (e.some(x => x.isIntersecting)) { w.disconnect(); setTimeout(() => { if (s === 0 && !on) play(); }, 900); } }, {threshold: .35}).observe(o.watch ?? el);
+  // out of sight, a film waits
+  new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
+  return {show, play, stop, stops};
+}</script>
+<script>{
+// hours since 01:23 on 26 April; the film runs in log10 of those hours
+const H0 = .25, H1 = 400, L0 = Math.log10(H0), L1 = Math.log10(H1), day = (d, h) => (d - 26) * 24 + h - 1.383;
+const EV = [[H0, "01:23, 26 April. The explosions", "Hot, highly radioactive debris is thrown out: fuel, pieces of the core, structural parts and graphite. Fires start in the hall of Unit 4, on the roof of Unit 3, which is still running, and on the roof of the machine hall the two units share."],
+  [day(26, 2.17), "02:10 and 02:20. The roof fires held", "Fire crews from Pripyat and Chernobyl reinforce the plant’s own. The roof fire on Unit 3 is localized at 02:10, the one on Unit 4 at 02:20. The crews have no hydraulic lifts to reach the roofs."],
+  [day(26, 5), "05:00. The roof fires out", "About three and a half hours after the explosion the roof fires are out, and Unit 3 is shut down. By then, the Nuclear Energy Agency says, the graphite fire had started. The fire in the reactor itself is not out."],
+  [day(26, 7), "The morning of 26 April. Indoors", "Pripyat’s people are told to stay indoors with windows and doors shut. Schools and kindergartens close. Volunteers go door to door with potassium iodide tablets. The reports give the morning, not the hour; the drawing starts at 07:00."],
+  [day(26, 21), "21:00, 26 April. The plume reaches the town", "At first the cloud passed Pripyat by. As the height of the release fell and the wind near the ground shifted, the plume reached the town. Up to 21:00 the dose rate in some streets is 14 to 140 milliroentgen an hour."],
+  [day(27, 7), "07:00, 27 April. Tenfold", "In the street closest to the plant the dose rate is 180 to 600 milliroentgen an hour."],
+  [day(27, 11), "11:00, 27 April. The evacuation announced", "The forecast: people who stayed in their homes could exceed the lower level for evacuation, and eventually the upper one. Once the graphite fire started, the Nuclear Energy Agency says, it soon became obvious that the town would be uninhabitable."],
+  [day(27, 14), "14:00 to 17:00, 27 April. Pripyat emptied", "The evacuation begins at 14:00 and is complete by 17:00. By then the dose rate in the town is 360 to 540 milliroentgen an hour, and up to 1,000 in the street nearest the plant. About 50,000 people are taken away, within 40 hours of the accident."],
+  [day(28, 0), "27 or 28 April. Helicopters", "Helicopters begin dropping boron carbide, dolomite, clay, sand and lead into the reactor; the sources differ on the day. About 5,000 tonnes in all, and much of the material misses."],
+  [day(28, 20), "The evening of 28 April. The world is told", "Sweden and Finland announced raised radiation levels on 28 April; the first rumors pointed to a Swedish plant, the weather to the Soviet Union. That evening, more than two and a half days after the explosion, the Soviet Union confirms a severe accident at Chernobyl."],
+  [day(5 + 30, 24), "After 5 May. Still pouring out", "Radioactive material keeps pouring out until after 5 May, about nine days after the accident."],
+  [day(9 + 30, 0), "By 9 May. The graphite fire out", "The Nuclear Energy Agency puts the graphite fire out by 9 May, about two weeks after the explosion."]];
+const svg = $("#hweeks"); let hc = H0;
+const drawW = () => { const W = svg.clientWidth || 700, narrow = W < 640, lw = narrow ? 0 : 120, x0 = lw + 8, x1 = W - 10, X = h => x0 + (Math.log10(Math.max(H0, h)) - L0) / (L1 - L0) * (x1 - x0);
+  const lanes = [["On the roofs", 0], ["In the reactor", 1], ["Pripyat", 2], ["Helicopters", 3], ["The world", 4]], top = 20, lh = narrow ? 44 : 50, H = top + lanes.length * lh + 34, yl = i => top + i * lh + (narrow ? 14 : 8);
+  const bar = (i, a, b, c, o = 1, txt = "", tc = "#15181b") => { if (hc <= a) return ""; const e = Math.min(b, hc); return `<rect x="${X(a)}" y="${yl(i)}" width="${Math.max(2, X(e) - X(a))}" height="20" rx="4" fill="${c}" opacity="${o}"/>${txt && X(e) - X(a) > 70 ? `<text x="${X(a) + 6}" y="${yl(i) + 15}" style="fill:${tc};font-weight:600">${txt}</text>` : ""}`; };
+  let s = lanes.map(([n, i]) => `<line x1="${x0}" x2="${x1}" y1="${yl(i) + 10}" y2="${yl(i) + 10}" stroke="#343a3f"/>` + (narrow ? `<text x="${x0}" y="${yl(i) - 3}" style="fill:#b9c0c4">${n}</text>` : `<text x="0" y="${yl(i) + 15}" style="fill:#b9c0c4;font-weight:600">${n}</text>`)).join("");
+  s += bar(0, H0, day(26, 5), "var(--d-heat)", 1, "roof fires");
+  s += bar(1, day(26, 5), day(5 + 30, 24), "var(--d-heat)", .4) + bar(1, day(26, 5), day(9 + 30, 0), "var(--d-heat)", .85, "graphite fire");
+  s += bar(2, day(26, 7), day(27, 14), "var(--steam)", .45, "indoors", "#f2f4f4") + bar(2, day(27, 14), day(27, 17), "var(--steam)", 1);
+  for (const [h, lo, hi] of [[day(26, 21), 14, 140], [day(27, 7), 180, 600], [day(27, 17), 360, 1000]]) if (hc >= h) s += `<line x1="${X(h)}" x2="${X(h)}" y1="${yl(2) - 4}" y2="${yl(2) + 24}" stroke="var(--alarm)" stroke-width="3"/>`;
+  if (hc >= day(27, 17)) s += `<text x="${X(day(27, 17)) + 6}" y="${yl(2) + 15}" style="fill:#f2f4f4">evacuated</text>`;
+  if (hc >= day(28, 0)) s += `<rect x="${X(day(27, 0))}" y="${yl(3)}" width="${X(day(29, 0)) - X(day(27, 0))}" height="20" rx="4" fill="none" stroke="#f2f4f4" stroke-dasharray="3 3"/><text x="${X(day(27, 0)) - 6}" y="${yl(3) + 15}" text-anchor="end" style="fill:#f2f4f4">drops begin, 27 or 28 April</text>`;
+  if (hc >= day(28, 20)) s += `<rect x="${X(day(28, 0))}" y="${yl(4)}" width="${X(day(29, 0)) - X(day(28, 0))}" height="20" rx="4" fill="#f2f4f4" opacity=".25"/><circle cx="${X(day(28, 20))}" cy="${yl(4) + 10}" r="6" fill="#f2f4f4"/><text x="${X(day(28, 0)) - 6}" y="${yl(4) + 15}" text-anchor="end" style="fill:#f2f4f4">${narrow ? "28 April" : "Sweden and Finland; the Soviet confirmation that evening"}</text>`;
+  const ticks = [[1, "1 hour"], [3, "3 hours"], [10, "10 hours"], [day(27, 1.383), "1 day"], [day(28, 1.383), "2 days"], [day(30, 1.383), "4 days"], [day(33, 1.383), "1 week"], [day(40, 1.383), "2 weeks"]];
+  for (const [h, n] of ticks) if (!narrow || /^(1 hour|10 hours|2 days|2 weeks)$/.test(n)) s += `<line x1="${X(h)}" x2="${X(h)}" y1="${H - 30}" y2="${H - 24}" stroke="#a3abb0"/><text x="${X(h)}" y="${H - 8}" text-anchor="middle" style="fill:#a3abb0">${n}</text>`;
+  s += `<line x1="${X(hc)}" x2="${X(hc)}" y1="${top - 6}" y2="${H - 30}" stroke="#f2f4f4" stroke-width="1.5"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "The first two weeks after the explosion: the roof fires, the graphite fire, Pripyat indoors and evacuated, the helicopters, and the world told");
+  svg.innerHTML = s; };
+new ResizeObserver(drawW).observe(svg);
+const dose = h => h < day(26, 21) ? "–" : h < day(27, 7) ? "14–140" : h < day(27, 17) ? "180–600" : "360–1,000";
+film($("#hfilm"), {name: "The first two weeks", length: Math.ceil((Math.log10(day(9 + 30, 0)) - L0) * 100) / 100 + .02, rate: .1, stops: EV.map(e => Math.log10(e[0]) - L0), read: () => $("#hsay").textContent, auto: true, still: Math.log10(day(27, 14)) - L0, watch: svg,
+  say: u => { const h = 10 ** (u + L0); return h < 48 ? h.toFixed(h < 10 ? 1 : 0) + " hours" : (h / 24).toFixed(1) + " days"; },
+  draw: u => { hc = 10 ** (u + L0) * 1.0001; drawW(); const e = EV.filter(a => a[0] <= hc).at(-1) ?? EV[0]; $("#hsay").innerHTML = `<b>${e[1]}</b>${e[2]}`;
+    $("#gR").textContent = hc < day(26, 5) ? "burning" : "out"; $("#gRb").style.setProperty("--v", hc < day(26, 5) ? 1 : 0);
+    $("#gC").textContent = hc < day(26, 5) ? "–" : hc < day(9 + 30, 0) ? "burning" : "out"; $("#gCb").style.setProperty("--v", hc >= day(26, 5) && hc < day(9 + 30, 0) ? 1 : 0);
+    $("#gP").textContent = hc >= day(27, 17) ? "evacuated" : dose(hc); $("#gPb").style.setProperty("--v", hc < day(26, 21) ? 0 : hc < day(27, 7) ? .14 : hc < day(27, 17) ? .6 : 1); }});
+
+// Pripyat's dose rates, ranges on a log scale
+const ds = $("#dosesvg");
+const drawDose = () => { const W = ds.clientWidth || 600, H = 230, l = 10, r = W - 10, Y = v => 20 + (3 - Math.log10(v)) / 2 * (H - 60);
+  const rows = [["Up to 21:00, 26 April", "some streets", 14, 140], ["07:00, 27 April", "other streets", 180, 300], ["07:00, 27 April", "nearest the plant", 180, 600], ["17:00, 27 April", "the town", 360, 540], ["17:00, 27 April", "nearest the plant", 720, 1000]];
+  const cw = (r - l - 60) / rows.length, X = i => l + 60 + cw * (i + .5);
+  let s = [10, 100, 1000].map(v => `<line x1="${l + 50}" x2="${r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l + 44}" y="${Y(v) + 4}" text-anchor="end">${v.toLocaleString("en")}</text>`).join("");
+  s += rows.map(([w, n, lo, hi], i) => `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(hi)}" y2="${Y(lo)}" stroke="var(--alarm)" stroke-width="8" stroke-linecap="round"/><text class="strong" x="${X(i)}" y="${H - 22}" text-anchor="middle">${W < 600 ? w.slice(0, 5) : w}</text><text x="${X(i)}" y="${H - 6}" text-anchor="middle">${W < 600 ? "" : n}</text>`).join("");
+  s += `<text x="${l}" y="12">mR/h</text>`;
+  ds.setAttribute("viewBox", `0 0 ${W} ${H}`); ds.setAttribute("height", H); ds.setAttribute("role", "img"); ds.setAttribute("aria-label", "Dose rates in Pripyat, from 14 to 140 milliroentgen an hour on the evening of 26 April to 720 to 1,000 at the end of the evacuation"); ds.innerHTML = s; };
+new ResizeObserver(drawDose).observe(ds);
+
+// the helicopters' loads
+const dp = $("#dropsvg");
+const drawDrop = () => { const W = dp.clientWidth || 600, rows = [["Boron carbide", 40, "to stop the chain reaction restarting"], ["Dolomite", 800, "to give off carbon dioxide"], ["Clay and sand", 1800, "to filter, and smother the fire"], ["Lead", 2400, "to absorb heat as it melted"]], H = rows.length * 50 + 6, R = W - 90;
+  dp.setAttribute("viewBox", `0 0 ${W} ${H}`); dp.setAttribute("height", H); dp.setAttribute("role", "img"); dp.setAttribute("aria-label", "Boron carbide 40 tonnes, dolomite 800, clay and sand 1,800, lead 2,400");
+  dp.innerHTML = rows.map(([n, t, why], i) => { const y = i * 50; return `<text class="strong" x="0" y="${y + 14}">${n}</text><text x="${W < 600 ? 0 : 130}" y="${y + (W < 600 ? 46 : 14)}">${W < 600 ? "" : why}</text><rect x="0" y="${y + 22}" width="${Math.max(3, t / 2400 * R)}" height="14" rx="4" fill="var(--muted)"/><text x="${Math.max(3, t / 2400 * R) + 8}" y="${y + 34}">${t.toLocaleString("en")} t</text>`; }).join(""); };
+new ResizeObserver(drawDrop).observe(dp);
+listen(856.63, () => {});
+}</script>
+</body></html>

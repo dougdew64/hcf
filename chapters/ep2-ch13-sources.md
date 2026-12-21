@@ -8,7 +8,7 @@ INSAG-7 says almost nothing about the hours after the explosion, so this chapter
 - **Ilyin 1987**: L.A. Ilyin and O.A. Pavlovskij (Institute of Biophysics, USSR Ministry of Public Health), "Radiological consequences of the Chernobyl accident in the Soviet Union and measures taken to mitigate their impact", *IAEA Bulletin* 4/1987, pp. 17-19, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf. A Soviet-authored account.
 - **Salo 1986**: Anneli Salo, "Information exchange after Chernobyl", *IAEA Bulletin*, Autumn 1986, p. 18, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf
 - **NEA 2002 ch. I / ch. III / ch. IV**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002 update), chapter pages https://oecd-nea.org/jcms/pl_28271 (I, site and accident sequence), https://oecd-nea.org/jcms/pl_28303 (III, reactions of national authorities), https://oecd-nea.org/jcms/pl_28312 (IV, dose estimates). The NEA site refused direct download; these were read through a fetch tool that returns short quotations, so the wording below is as quoted by that tool, not checked against the PDF.
-- **Legacy**: The Chernobyl Forum, *Chernobyl's Legacy: Health, Environmental and Socio-Economic Impacts*, second revised version (IAEA, 2006), https://www.iaea.org/sites/default/files/chernobyl.pdf (printed pages 14, 17, 35; it summarizes UNSCEAR 2000).
+- **Chernobyl Forum 2006**: The Chernobyl Forum, *Chernobyl's Legacy: Health, Environmental and Socio-Economic Impacts*, second revised version (IAEA, 2006), https://www.iaea.org/sites/default/files/chernobyl.pdf (printed pages 14, 17, 35; it summarizes UNSCEAR 2000).
 
 | # | Claim | Source |
 |---|---|---|
@@ -45,13 +45,13 @@ INSAG-7 says almost nothing about the hours after the explosion, so this chapter
 | 31 | Began 2:00 p.m., completed by 5:00 p.m. on 27 April | Ilyin 1987, p. 17 |
 | 32 | INSAG-1: started on the morning of 27 April, after evacuation routes set from first monitoring results and transport, escorts and relocation centres ready | INSAG-1, p. 55. **Conflicts** with claims 30-31 on the start time; the narration states all three. |
 | 33 | By the end of the evacuation, 0.36-0.54 R/h in the town, 0.72-1.0 R/h at Kurchatov Street | Ilyin 1987, p. 17 |
-| 34 | About 50 000 Pripyat residents evacuated within 40 hours | Legacy, p. 17 |
+| 34 | About 50 000 Pripyat residents evacuated within 40 hours | Chernobyl Forum 2006, p. 17 |
 | 35 | Same measures applied in following days to other population centres within about 30 km; tens of thousands of cattle evacuated | INSAG-1, p. 55 |
-| 36 | Total evacuees: 115 000 (Ilyin 1987, p. 18); about 135 000 (NEA 2002 ch. III; INSAG-1, p. 6); Legacy gives 116 000 "evacuated immediately after the accident" (p. 35) | as listed. The narration says estimates range from about 115 000 to about 135 000. |
+| 36 | Total evacuees: 115 000 (Ilyin 1987, p. 18); about 135 000 (NEA 2002 ch. III; INSAG-1, p. 6); Chernobyl Forum 2006 gives 116 000 "evacuated immediately after the accident" (p. 35) | as listed. The narration says estimates range from about 115 000 to about 135 000. |
 | 37 | People mostly indoors on 26 and 27 April received gamma doses two to five times lower than outdoor levels | Ilyin 1987, p. 18 |
 | 38 | About 300 hospitalized, 203 with acute radiation syndrome | INSAG-1, Section 9, p. 6 |
 | 39 | 237 persons hospitalized and diagnosed with ARS | NEA 2002 ch. IV |
-| 40 | ARS diagnosed (confirmed) in 134 emergency workers per UNSCEAR 2000; 28 died in 1986 of ARS; two more died at Unit 4 from injuries unrelated to radiation | Legacy, p. 14 |
+| 40 | ARS diagnosed (confirmed) in 134 emergency workers per UNSCEAR 2000; 28 died in 1986 of ARS; two more died at Unit 4 from injuries unrelated to radiation | Chernobyl Forum 2006, p. 14 |
 | 41 | No clinical ARS among the 135 000 evacuated from the 30 km zone | INSAG-1, Section 9, p. 6 |
 | 42 | Helicopter drops: INSAG-1 says the operation began 28 April; NEA says 150 t on 27 April and 300 t on 28 April | INSAG-1, p. 45; NEA 2002 ch. I |
 | 43 | Materials and purposes: boron carbide (recriticality), dolomite (CO2 gas blanket), clay and sand (filtration, quench), lead (absorb heat, seal and shield) | INSAG-1, pp. 45-46 |
@@ -65,7 +65,7 @@ INSAG-7 says almost nothing about the hours after the explosion, so this chapter
 
 ## Less than fully confident
 - All NEA 2002 wording came through a fetch tool limited to short quotations; the NEA PDF could not be downloaded to check it directly. Claim 44's "much of it may not have reached its target" is the tool's paraphrase of NEA's text.
-- UNSCEAR 2000 Annex J and UNSCEAR 2008 Annex D were not reachable (the UNSCEAR site returned an error page); UNSCEAR figures are cited through Legacy.
+- UNSCEAR 2000 Annex J and UNSCEAR 2008 Annex D were not reachable (the UNSCEAR site returned an error page); UNSCEAR figures are cited through Chernobyl Forum 2006.
 
 
 Revised 2026-12-17 after a fact-check: evacuation timing no longer said to be agreed (INSAG-1 p. 55: morning of 27 April); INSAG-1 p. 49 placed in its context (surveys of the damaged unit); beta burns per INSAG-1 pp. 6, 53; INSAG-1 p. 6 count of 29 deaths added beside Legacy p. 14's 28; Ilyin p. 17 "0.36-0.54 R/h" and the single criterion level; NEA "not actually dropped on the target"; the unsourced "popular retellings" removed; both Bulletin articles named. Not adopted: NUREG-1250's noon announcement and 45,000 residents (optional). Note: NEA gives both "the ninth of May" and "after the tenth day" for the graphite fire. Note: the UNSCEAR files in sources/ are HTML error pages, not PDFs; UNSCEAR figures are checked only through Chernobyl's Legacy.

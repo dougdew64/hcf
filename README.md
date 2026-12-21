@@ -18,7 +18,7 @@ It exists for its author's own education. It is public so it can be seen, not as
 | `chapters/` | The twenty-three narration scripts and the introduction, each with its sources table (`*-sources.md`) |
 | `audio/` | The recordings, one per script (not in the repository; rebuilt with `tools/render.sh`) |
 | `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
-| `pages/` | Web pages, one per chapter: the narration's prose with its figures (five so far) |
+| `pages/` | Web pages, one per chapter: the narration's prose with its figures (episodes one and two) |
 | `docs/` | The contents (`CONTENTS.md`), the writing rules (`STYLE.md`), the page standard (`PAGES.md`), and the study ideas (`STUDY.html`) |
 | `tools/` | Checking scripts, rendering recordings, building pages and the site |
 | `sources/` | The local reference library (not in the repository; see `sources/README.md`) |

@@ -1,7 +1,7 @@
 # Chapter pages: the standard
 
-**Purpose:** what every chapter's web page has, and how one is built. **Status:** live; the pages of chapters 5, 6, 8, 9 and 12
-set the standard, so change this file when an iteration changes the standard.
+**Purpose:** what every chapter's web page has, and how one is built. **Status:** live; every page of episodes one and two
+meets the standard, so change this file when an iteration changes the standard.
 **Read when:** building or revising a page.
 
 ## What a page has

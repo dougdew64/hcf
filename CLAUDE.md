@@ -54,20 +54,22 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **All 24 recordings are current** (the introduction and chapters 1 to 23).
 - **Reorganized on 2026-12-20:** the old chapter 6 became chapter 8 (the story up to midnight), chapter 5 (the rods and the
   margin) and chapter 6 (why low power is dangerous) in episode one, and chapter 12 (why the shutdown destroyed the reactor).
-  Every later chapter moved up. Pages: chapters 5, 6, 8, 9 (carries Rumoca and the day's model) and 12, with the standard in
-  [docs/PAGES.md](docs/PAGES.md). Old addresses forward. Doug is reading the result.
+  Every later chapter moved up. Old addresses forward.
+- **Episodes one and two are complete as pages (2026-12-20):** the introduction and chapters 1 to 13, each opening with its
+  picture, to the standard in [docs/PAGES.md](docs/PAGES.md). Chapter 9 carries Rumoca and the day's model; chapter 11 shows
+  `Night.mo`'s six cores (`tools/night.py` writes `pages/data/night.json`).
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
 - **`models/WayOut.mo`** (2026-12-19) is chapter 22's way out, one-point: no button, let xenon and cooling graphite shut the
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
-  delayed-neutron groups. Chapters 12 and 15 use it; `tools/night.py` runs and checks it.
-- **Next, agreed with Doug (2026-12-20):** the models as components, each page explaining its component, xenon on chapter 9
-  first. The plan and the check that Rumoca in the browser supports it are in [DECISIONS.md](DECISIONS.md).
-- **Next pages, when Doug chooses:** chapter 11 (has `Night.mo`), chapter 4 (the positive scram; needs a
-  two-axial-zone model with each rod's water column tracked, which would also make chapter 22's question
-  computable). Page design notes go in `docs/pages/`.
+  delayed-neutron groups. Chapters 11, 12 and 15 use it; `tools/night.py` runs and checks it.
+- **Next, agreed with Doug (2026-12-20):** the models as components, each page explaining its component. Done: `Day.mo`, and
+  xenon on chapter 9. Still to do: `Night.mo`, `Push.mo` and `WayOut.mo` on the same components (the night needs a dynamic fuel
+  and steam), and chapter 11's page explaining them. The plan and the check that Rumoca in the browser supports it are in [DECISIONS.md](DECISIONS.md).
+- **Next pages, when Doug chooses:** episode three. A two-axial-zone model with each rod's water column tracked would
+  sharpen chapters 4 and 11 and make chapter 22's question computable. Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
   *VVUQ in Context*, the narrated accident-report tool (learning first from the US Chemical Safety
   Board's videos), and closing a VVUQ experience gap. Doug will consolidate them soon.
