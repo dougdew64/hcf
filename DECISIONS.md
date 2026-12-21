@@ -125,6 +125,13 @@ Doug can overrule.
   (Doug chose that over adding it to chapter 2), old addresses forward, and chapters 1, 2, 4, 6 and 7 now point to it. Chapter
   7 no longer calls one beta "a line that changes everything": the DOE handbook says nothing sudden happens at one beta, only
   that the time scale changes there (Claude). Chapter numbers in the entries above are the numbers of their dates.
+- **Reactivity is taught as a measure of the core's condition that predicts what the power will do** (Doug, 2026-12-21). Not
+  as "the fractional change in the number of neutrons per generation": that is a mathematical convenience, true only of an
+  idealized chain, and it makes reactivity look like an after-the-fact record of what the power did. Chapter 3 reasons from
+  the core's physical condition (materials, their temperatures and densities, the rods' positions) to the odds of each
+  neutron's end, the multiplication factor and reactivity; keeps parts, their properties and the rods' configuration
+  distinct; states the balance against the core with every rod withdrawn; and says throughout that the regulators and the
+  operators move the rods. Chapter 3 was rewritten the same day.
 - **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
   is the day's xenon and margin.
 

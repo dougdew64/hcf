@@ -7,7 +7,7 @@ the later episodes tell the night and its meaning, and remind the listener of ep
 - 0. Introduction (`ep1-intro.txt`)
 - 1. Why it was built that way: a large reactor from standard parts, refueled while running, two purposes, and the 1973 safety rules (GSP-73)
 - 2. How it makes heat: graphite, about 1,660 pressure tubes with water boiling in them, steam drums; compared with a pressurized-water reactor
-- 3. Reactivity: the neutrons counted by generations; what reactivity is, and why it sets which way the power goes, not how high; percent, beta and rods; where it comes from (rods, water and steam, fuel and graphite temperature, xenon, burnup); coefficients; the balance that the rods make up; feedback and the power coefficient
+- 3. Reactivity: a neutron's possible ends, and how the core's condition sets their odds (rod positions, steam, fuel and graphite temperature, xenon, burnup); the multiplication factor; reactivity as a measure of that condition, which predicts what the power will do; delayed neutrons and prompt criticality; percent, beta and rods; contributions and coefficients; who moves the rods; the balance; feedback
 - 4. The void coefficient: steam adds reactivity; why low power is the dangerous place; the operational reactivity margin, and why the control room couldn't see it
 - 5. The control rods: the graphite displacers, the water gap below them, and the positive scram
 - 6. The rods and the margin: why lowering the power makes the operators withdraw rods; xenon; why fifteen rods; the total and the arrangement

@@ -267,9 +267,9 @@ test("chapter 3's film: the shares add to zero at every moment, the rods' bar is
     expect(v.length).toBe(5); expect(Math.abs(v.reduce((a, b) => a + b, 0))).toBeLessThan(.3);
     const m = +(await page.locator("#gM").textContent()).replace(" rods", "").replace("\u2212", "-"); expect(Math.abs(31 - v[4] - m)).toBeLessThan(.15);
   }
-  await expect(page.locator("#hsay")).toContainText("The total is still zero");
+  await expect(page.locator("#hsay")).toContainText("The reactivity is still zero");
   expect(await page.locator("#marginmodel .code").textContent()).toBe(component("Rbmk", "Margin"));
-  for (const [id, after] of [["generations", "The handbook gives an example."], ["states", "The handbook adds a caution."], ["scale", "Some amounts on one scale."], ["onebeta", "In beta, those numbers"], ["marginmodel", "So the rods' share"], ["loop", "There is a loop"]])
+  for (const [id, after] of [["fates", "So the multiplication factor is a property"], ["whomoves", "An American government report"], ["states", "The handbook adds a caution."], ["scale", "Some amounts on one scale."], ["onebeta", "In beta, those numbers"], ["marginmodel", "The negative reactivity that the rods"], ["loop", "There is a loop"]])
     expect((await page.evaluate(i => document.getElementById(i).previousElementSibling.textContent, id)).replace("\u2019", "'")).toContain(after);
   expect(errors).toEqual([]);
 });
