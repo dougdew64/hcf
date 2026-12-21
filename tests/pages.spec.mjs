@@ -273,3 +273,14 @@ test("chapter 3's film: the shares add to zero at every moment, the rods' bar is
     expect((await page.evaluate(i => document.getElementById(i).previousElementSibling.textContent, id)).replace("\u2019", "'")).toContain(after);
   expect(errors).toEqual([]);
 });
+test("a film's narration keeps one height, so nothing below it moves as the film plays", async ({page}) => {
+  for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900});
+    for (const n of PAGES) { const errors = await open(page, n); await page.waitForTimeout(150);
+      for (const f of await page.locator(".film").evaluateAll(a => a.map(e => "#" + e.id))) {
+        const tops = new Set();
+        for (let i = 0; i <= 40; i++) tops.add(await page.evaluate(([f, i]) => { const r = document.querySelector(f + " input"); r.value = r.max * i / 40; r.dispatchEvent(new Event("input"));
+          return [...document.querySelectorAll(".film")].map(e => Math.round(e.getBoundingClientRect().top + scrollY)).join(","); }, [f, i]));
+        expect.soft([...tops], `${n} ${f} at ${w}`).toHaveLength(1);
+      }
+      expect(errors).toEqual([]); } }
+});
