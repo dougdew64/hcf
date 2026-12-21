@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test"; import fs from "node:fs";
 const url = n => new URL(`../pages/${n}.html`, import.meta.url).href;
-const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", HEAT = "ep1-ch02-how-it-makes-heat", VOID = "ep1-ch03-void-coefficient", ROD = "ep1-ch04-control-rods", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, HEAT, VOID, ROD, RODS, LOWP, STORY, DAY, SHUT];
+const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", HEAT = "ep1-ch02-how-it-makes-heat", VOID = "ep1-ch03-void-coefficient", ROD = "ep1-ch04-control-rods", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", CONTRAST = "ep1-ch07-contrasts", STORY = "ep2-ch08-the-test", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, HEAT, VOID, ROD, RODS, LOWP, CONTRAST, STORY, DAY, SHUT];
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
 const open = async (page, name, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(url(name)); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
@@ -66,7 +66,7 @@ test("the rods' film passes through the recorded rod positions", async ({page}) 
 });
 test("every page begins with its picture, before any text, and the night repeats chapter 5's film", async ({page}) => {
   const first = []; for (const n of PAGES) { await open(page, n); expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.id)).toBe("hero"); await expect(page.locator("#hero svg, #hero table").first()).toBeVisible(); first.push(await page.evaluate(() => document.querySelector("#hero svg")?.id ?? "")); }
-  expect(first).toEqual(["hpow", undefined, "hloop", "hchan", "hrod", "hcore", "upow", "hday", "hcore", "hcore"].map(x => x ?? ""));
+  expect(first).toEqual(["hpow", undefined, "hloop", "hchan", "hrod", "hcore", "upow", undefined, "hday", "hcore", "hcore"].map(x => x ?? ""));
 });
 test("the channel follows its clock", async ({page}) => {
   const errors = await open(page, RODS); await page.locator("#channel").scrollIntoViewIfNeeded();
@@ -160,7 +160,7 @@ test("no row of chapter links at the top, and every link inside the site leads s
     for (const h of own) { const [f, id] = h.split("#"), to = f ? f.replace(".html", "") : n; expect(PAGES).toContain(to); if (id) expect(ids[to]).toContain(id); } }
 });
 test("the voice stops at every figure, and each figure follows the words it explains", async ({page}) => {
-  for (const [n, want] of [[INTRO, 0], [WHY, 1], [HEAT, 1], [VOID, 1], [ROD, 0], [RODS, 3], [LOWP, 3], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
+  for (const [n, want] of [[INTRO, 0], [WHY, 1], [HEAT, 1], [VOID, 1], [ROD, 0], [RODS, 3], [LOWP, 3], [CONTRAST, 2], [STORY, 1], [DAY, 5], [SHUT, 5]]) { await open(page, n); expect(await page.locator("main p + figure, main figure + figure").count()).toBe(want); }
 });
 test("the contents are a vertical list with nothing to scroll sideways", async ({page}) => {
   for (const n of PAGES) for (const w of [390, 1280]) { await page.setViewportSize({width: w, height: 900}); await open(page, n);
@@ -204,6 +204,13 @@ test("the introduction's film: the power the shutdown should give, and the power
 test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", async ({page}) => {
   const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
   expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
+});
+test("chapter 7 opens with the four reactors: the RBMK shares every feature and has none of the defences", async ({page}) => {
+  const errors = await open(page, CONTRAST), t = page.locator("#hcompare");
+  for (const r of await t.locator("tr").all()) { const c = r.locator("td"); if (await c.count() < 5) continue; expect(await c.nth(1).getAttribute("class")).not.toBe("df"); }
+  expect(await t.locator("td.rf").count()).toBeGreaterThan(5); expect(await t.locator("td.df").count()).toBeGreaterThan(5);
+  await page.locator("#speed").scrollIntoViewIfNeeded(); await expect(page.locator("#speedsvg")).toContainText("1.5 s"); await expect(page.locator("#speedsvg")).toContainText("18 s");
+  await page.locator("#enclosure").scrollIntoViewIfNeeded(); await expect(page.locator("#encsvg")).toContainText("The cover plate lifts"); expect(errors).toEqual([]);
 });
 test("a film holds at each new segment long enough to read the segment's text, then goes on", async ({page}) => {
   const errors = await open(page, INTRO); await page.locator("#hfilm").scrollIntoViewIfNeeded();
