@@ -1,0 +1,95 @@
+How Chernobyl Failed. Episode one. Chapter three. Reactivity.
+
+In the last chapter, we went inside the RBMK. Graphite slows the neutrons. Water boils in about sixteen hundred and sixty channels and carries the heat away. And the design tables gave the fuel and the graphite each a coefficient, one negative and one positive. Every chapter from here on speaks of reactivity. Steam adds reactivity. Rods put negative reactivity into the core. The margin is counted in reactivity. So this chapter says what reactivity is. How the neutrons in a core are counted. Where reactivity comes from, and how it is measured. And why the power of a reactor follows the reactivity.
+
+Counting neutrons.
+
+Start with one fission. A German reactor safety report describes the process for the RBMK. Each fission of a uranium atom releases two to three fast neutrons. The graphite slows the neutrons down, and a slow neutron can cause the next fission. But not every neutron causes a fission. Some neutrons are absorbed by atoms that do not split. Some neutrons escape from the core.
+
+So each neutron ends in one of three ways. A neutron can cause a fission. A neutron can be absorbed without causing a fission, in the water, in the graphite, in a control rod, in xenon, or in the uranium itself. Or a neutron can leak out of the core.
+
+The American Department of Energy's handbook of reactor theory, from nineteen ninety-three, counts the neutrons by generations. Count the neutrons that fission produces in one generation. Divide that count by the number of neutrons that were absorbed or leaked out in the generation before. The handbook calls the result the effective multiplication factor.
+
+If the multiplication factor is exactly one, each generation is the same size as the one before. The chain reaction sustains itself, and the handbook calls the reactor critical. If the multiplication factor is greater than one, each generation is larger than the last, and the reactor is supercritical. If the multiplication factor is less than one, each generation is smaller, and the reactor is subcritical. So critical is the word for a reactor whose chain reaction is steady. Critical is not a word for danger.
+
+What reactivity is.
+
+Reactivity comes from the same count. Take the change in the number of neutrons from one generation to the next. Divide that change by the number of neutrons in the newer generation. The handbook calls that fraction the reactivity. Reactivity is the fractional change in the number of neutrons, per generation. The German report gives the same definition, for the RBMK. Reactivity is the multiplication factor minus one, divided by the multiplication factor.
+
+The handbook gives an example. Suppose the multiplication factor is one point zero zero two. The reactivity is then about zero point zero zero two, two tenths of one percent. Start with one thousand neutrons. After fifty generations, there are about one thousand one hundred and five.
+
+So reactivity has a sign. Positive reactivity means each generation is larger than the one before, and the power rises. Zero reactivity means the power holds steady. Negative reactivity means the power falls. Chapter one gave that rule from the German report. This chapter adds where the number comes from. The condition of the core decides how each neutron ends. Where the rods are, how hot the fuel is, how much steam is in the channels. So reactivity is a number calculated from the condition of the core.
+
+The rate, not the level.
+
+Reactivity says what the power is doing, not how large the power is. The handbook says the amount of reactivity in a core determines what the neutron population, and so the reactor's power, is doing at any given time. The same reactor running steadily at three thousand two hundred megawatts, and running steadily at two hundred megawatts, has zero reactivity both times. At zero reactivity, each generation of neutrons is the same size as the last, whatever that size is.
+
+So to move a reactor from one steady power to another, reactivity must be added and then taken away again. The operators add positive reactivity by withdrawing rods, and the power begins to rise. As the power rises, the reactivity must come back to zero, or the power goes on rising. Either the operators insert rods again, or the reactor's own changes, such as its fuel growing hotter, put the negative reactivity in. The added reactivity is needed only while the power is changing.
+
+Because reactivity follows the condition of the core, this series never speaks of reactivity as something stored. Nothing in the core holds a quantity of reactivity. When the condition of the core changes back, the reactivity changes back with it.
+
+How reactivity is counted.
+
+Reactivity is a pure number, and usually a small one, so reactor engineers give it units. The handbook lists several. The simplest is the percent. A reactivity of zero point zero zero two is two tenths of one percent. The Soviet design table in the main report gives the worth of the rods in percent. This series uses three units. Percent is the first. The second unit is beta, and beta needs an explanation of its own.
+
+Delayed neutrons.
+
+Nearly all the neutrons from a fission appear at once. The German report says more than ninety-nine percent of them do. The neutrons that appear at once are the prompt neutrons. A small share appear later. Some of the fragments left by fission are unstable, and when one of those fragments decays, a neutron is released. The neutrons released that way are the delayed neutrons. The handbook gives their half lives, from about a quarter of a second to almost a minute.
+
+The share of neutrons that are delayed is called beta. Beta depends on the fuel. For uranium two thirty-five, the handbook gives zero point zero zero six five, about two thirds of one percent. For plutonium two thirty-nine, zero point zero zero two, a fifth of one percent. As fuel burns, plutonium is made from uranium two thirty-eight, and the plutonium fissions too. So, the handbook says, the average share of delayed neutrons falls as the fuel burns. For the fuel in Chernobyl Unit Four at the time of the accident, the American government's analysts calculated beta as zero point zero zero four eight, just under half of one percent.
+
+Why make the delayed share a unit? Because the delayed neutrons set how fast the power can change. In the RBMK, the American analysts calculated, one generation of prompt neutrons follows another in about three quarters of a thousandth of a second. The delayed neutrons wait for a fragment to decay, a quarter of a second to a minute. While the reactivity is less than beta, the prompt neutrons alone cannot keep the chain reaction going, so each rise in power waits on the delayed neutrons. The handbook says the reliance of the chain reaction on delayed neutrons makes the rate of change of reactor power controllable.
+
+When the reactivity reaches beta, the prompt neutrons alone are enough. The handbook calls that condition prompt critical. For prompt critical, the handbook defines a unit, the dollar, equal to beta. The main report counts in beta instead of dollars, and so does this series. One beta and one dollar are the same amount.
+
+The handbook adds a caution. Nothing sudden happens to the neutrons at exactly one beta. The power rises faster as the reactivity grows, smoothly, on both sides of the line. But one beta marks where the time scale changes, from the delayed neutrons' seconds to the prompt neutrons' thousandths of a second. And the handbook warns that a reactor whose reactivity even approaches prompt critical is likely to be damaged. Chapter seven says what that means for the RBMK, and for its rods.
+
+Rods' worth.
+
+The third unit is the rod. The RBMK's operators counted reactivity in rods. The Soviet design table gives the total worth of the control and protection rods as at least ten and a half percent. There were two hundred and eleven rods. Divide one number by the other, and one rod's worth is about five hundredths of one percent. One rod's worth is about a tenth of a beta. So ten rods' worth is about one beta.
+
+Some amounts on one scale. These comparisons are the series' own arithmetic. Replacing one spent fuel assembly with a fresh one, the design table says, changed the reactivity by two hundredths of one percent. Two hundredths of one percent is less than half of one rod's worth. One rod's worth is about a tenth of a beta. And replacing all the water in the channels with steam, in a core settled into steady refueling, adds four to five beta, the main report says. Four to five beta is roughly forty to fifty rods' worth.
+
+Where reactivity comes from.
+
+Every part of the core changes how the neutrons end, so every part of the core has a share in the reactivity. Here are the parts that matter in this series.
+
+The rods. Each rod absorbs neutrons where the rod sits. A rod lowered further into the core absorbs more neutrons, and puts more negative reactivity into the core. The rods are the part of the core that the automatic regulators and the operators move.
+
+The water. In the RBMK, the graphite slows the neutrons, and the water in the channels mostly absorbs them. When water boils, steam takes the water's place, and steam absorbs far fewer neutrons. So in the RBMK, steam adds reactivity. The next chapter is about that steam.
+
+The fuel's temperature. The handbook explains the mechanism. Uranium two thirty-eight captures neutrons strongly at particular energies, called resonances, as the neutrons slow down. In hotter fuel, the uranium atoms vibrate faster, so the uranium captures neutrons over a wider range of energies around each resonance. More neutrons are captured without fission, and the reactivity falls. The handbook calls this the Doppler effect. Hotter fuel puts negative reactivity into the core. And the fuel heats as soon as the power rises. The handbook says heat takes seconds to reach the moderator, so the fuel's effect acts first.
+
+The graphite's temperature. The Soviet design table gives the graphite a positive coefficient. Hotter graphite adds reactivity, and cooler graphite puts negative reactivity into the core. As chapter two said, graphite temperatures change slowly, over hours.
+
+Xenon. Fission makes iodine one thirty-five, which decays into xenon one thirty-five, and xenon absorbs neutrons very strongly. The German report calls xenon a neutron poison particularly important for running a reactor. Chapter six explains xenon, and chapter ten follows xenon through the day before the accident.
+
+The fuel's age. As the fuel burns, uranium two thirty-five is used up and fission products build up, and both put negative reactivity into the core. So, the German report says, a new core is loaded with more fuel than it needs at first, and the extra is balanced by extra absorbers, which are removed over time. In the RBMK, those extra absorbers were fixed in some of the channels, and chapter one told how they were taken out.
+
+Coefficients.
+
+How strongly each part of the core changes the reactivity is given by a coefficient. The handbook defines a reactivity coefficient as the change in reactivity for each unit change in some property of the core. Each degree of temperature. Each percent of steam. If the property rises and reactivity is added, the coefficient is positive. If the property rises and negative reactivity is put in, the coefficient is negative. The total change is the coefficient times the size of the change.
+
+The RBMK's design table gives its coefficients, at the normal working point. For the fuel's temperature, minus one point two times ten to the minus five, for each degree. For the graphite's temperature, plus six times ten to the minus five, for each degree. For steam, plus two times ten to the minus four, for each percent of the coolant's volume that is steam.
+
+In beta, those numbers are easier to hear. This is the series' own arithmetic. To put in one beta of negative reactivity, the fuel must become about four hundred degrees hotter. To add one beta, the graphite must become about eighty degrees hotter. And at the working point, one beta comes from steam when the steam's share of the coolant's volume rises by about twenty-four percentage points.
+
+The balance.
+
+In a steady reactor, all these shares add up to zero. A total of zero is what steady means. The rods put in negative reactivity. Everything else in the core puts in the rest. The total is zero.
+
+Now suppose something in the core changes. The operators lower the power. At the lower power, the graphite slowly cools, and the cooler graphite puts negative reactivity into the core. If nothing else changes, the total falls below zero, and the power falls further. To hold the power, the automatic regulators or the operators withdraw rods, until the rods put in less negative reactivity by the same amount. The total is zero again. Even while the operators lower the power, the total is very close to zero. In the series' own calculation, in chapter six, a reduction as slow as the one before the accident needed less than a tenth of one rod's worth.
+
+So the rods' share of the reactivity is whatever makes the total zero. In the RBMK, the rods' share had a name, the operational reactivity margin, and the next chapter explains it. When the rest of the core puts in negative reactivity, the regulators or the operators withdraw rods, and the margin falls. The series' model of the day before the accident, in chapter ten, does exactly this sum. Xenon, steam, the fuel and the graphite each put in their share, and the rods make up the difference.
+
+Feedback.
+
+There is a loop in all of this. Reactivity changes the power. The power changes the temperatures and the steam. The temperatures and the steam change the reactivity. The German report gives the loop as a whole its own coefficient. The power coefficient is the change in reactivity divided by the change in power that caused it. When reactivity is added, the report says, the power rises at first. If the power coefficient is negative, the reactor settles at a new steady state by itself. If the power coefficient is positive, the rise in power can be stopped short of destroying the core only by active measures, such as inserting control rods. The report calls sufficiently negative feedback an essential precondition for the safe operation of nuclear reactors.
+
+The handbook says the same of the reactors it describes. A negative temperature coefficient is desirable, the handbook says, because it makes the reactor more self regulating. Chapter one told how the Soviet rules of nineteen seventy-three said the same thing, as a wish. It is desirable, the rules said, that the power coefficient not be positive.
+
+Recap.
+
+So here is reactivity. Count the neutrons in one generation and the next. Reactivity is the fractional change, positive if the chain reaction is growing, zero if it is steady, negative if it is dying away. Reactivity says which way the power is going and how fast, not how high the power is. Every part of the core puts in its share. The rods, the water and the steam, the fuel's temperature, the graphite's temperature, xenon, and the fuel's age. A coefficient says how much each share changes. In a steady reactor the shares add up to zero, and the rods make up whatever the rest of the core does not. Reactivity is counted in percent, in rods, and in beta, the share of neutrons that are delayed. Ten rods' worth is about one beta. And at one beta, the delayed neutrons stop setting the pace.
+
+In the next chapter, the share that matters most in the RBMK. What happens when the water in the channels turns to steam. The void coefficient, why low power is the dangerous place, and the margin that the control room could not see.

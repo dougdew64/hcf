@@ -1,79 +1,66 @@
-# Chapter 22, No safe way out: sources
+# Chapter 22, Containment and defense in depth: sources
 
 Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
-Written 2026-12-18. Page numbers in INSAG-7 are printed page numbers in `sources/insag7.txt` (a bare number in the OCR text is the footer of the page before it). Annex I is the Soviet commission (SCSSINP, 1991).
+Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.
 
-- **INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`.
-- **NUREG-1251**: US NRC, *Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States*, Vol. 1, April 1989, `sources/us/nureg-1251-vol1.txt`.
-- **Leveson**: *Engineering a Safer World*, MIT Press 2011, open-access text at https://archive.org/details/oapen-20.500.12657-26043 (read 2026-12-18; quotations checked against the OCR text, pages from its running heads).
-- **Ames et al.**: A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath, P. Tabuada, "Control Barrier Functions: Theory and Applications", arXiv:1903.11199 (submitted 27 March 2019; venue not stated on the arXiv record), read 2026-12-18.
-- **Bansal et al.**: S. Bansal, M. Chen, S. Herbert, C. Tomlin, "Hamilton-Jacobi Reachability: A Brief Overview and Recent Advances", arXiv:1709.07523, "presented in the proceedings of CDC 2017" (arXiv comments), read 2026-12-18.
+Sources used (all checked 2026-12-17):
 
-| # | Claim | Source |
+- **INSAG-10**: International Nuclear Safety Advisory Group, *Defence in Depth in Nuclear Safety*, INSAG-10, IAEA, Vienna, 1996 (© IAEA 1996), https://www-pub.iaea.org/MTCD/publications/PDF/Pub1013e_web.pdf. Cited by paragraph number.
+- **INSAG-7**: `sources/insag7.txt`, printed page numbers.
+- **Leveson**: *Engineering a Safer World* (MIT Press, 2011), open-access text, https://archive.org/details/oapen-20.500.12657-26043. Printed page numbers.
+- **Kemeny**: *Report of the President's Commission on the Accident at Three Mile Island* (1979), https://www.ans.org/file/6651/1/Kemeny%20Commission%20Report.pdf. Printed page numbers.
+
+| # | Claim in the script | Source |
 |---|---|---|
-| 1 | Margin reminder (partly inserted rods summed, counted in rods' worth) | INSAG-7 §2.5, p. 6; §4.2, p. 14 (as chapter 3) |
-| 2 | 01:22:30 record; margin from it computed after the accident; 8 rods or fewer | Annex I chronology; Annex II §II-2.5 (as chapter 10) |
-| 3 | Xenon in the middle of the core; inlet about 3 °C below boiling; rods at the top with displacers mid-core | INSAG-7 §2.6, p. 6; Annex I (as chapters 4, 9, 10) |
-| 4 | At 15 rods, shut down immediately | Annex II §II-1, pp. 105–106 (Operating Procedures, Units 3 and 4), as chapter 3 |
-| 5 | Margin ~30: strong negative; ~15: under one beta negative in 6 s; 7: positive for 8 s | Annex I §I-3.4, p. 39 (research ref. [20]) |
-| 6 | "could no longer guarantee the termination of the nuclear reaction" | Annex I §I-4.6.1, p. 64 |
-| 7 | "not only did not function, but itself initiated a reactor runaway" (for a number of operating modes) | Annex I §I-3.4, p. 39 |
-| 8 | No report analyzes a safe shutdown path from that state; the path is the series' own reasoning and calculation, labeled so in the narration (revised 2026-12-19, below) | Search of INSAG-7, INSAG-1, NUREG-1250/1251, GRS-121 texts for shutdown-path analysis: none found |
-| 9 | A rod already partly in has no water column below the displacer; the positive effect comes from rods leaving the top stop | INSAG-7 §2.2, p. 4; §2.6, p. 6 (as chapter 4); the post-accident 1.2 m stop and the 1983 recommendation are the designers' own use of this |
-| 10 | 1983: no more than 150 rods fully withdrawn, the rest at least 0.5 m in | Annex I §I-3.8, p. 44 (ref. [22]) |
-| 11 | After the accident: all rods except the shortened ones inserted 1.2 m (upper stop readjusted); minimum ORM 15 → 30; extra absorbers (30, later 80); ORM recalculated every 5 min instead of 15 | Annex I §I-3.12, p. 49 |
-| 12 | Steam reactivity during the rundown negligible; could be offset by EPS rods up to 1.4 m | Annex I §I-4.6.2, p. 65 |
-| 13 | ORM computer about 50 m from the console; 10–15 min cycle | INSAG-7 §2.5, p. 6 |
-| 14 | ORM not conveniently available to the operator, not incorporated into the protection system | INSAG-7 §4.2, p. 14 |
-| 15 | No alarm or trip on the ORM | Annex I §I-3.3, p. 38 (as chapter 3) |
-| 16 | Low-power detectors all at mid height; core divided into upper and lower halves | INSAG-7 Annex I (as chapter 9); INSAG-7 §2.6, p. 6 |
-| 17 | Positive scram found at Ignalina 1983, never reached operators in a form that changed practice | INSAG-7 §4.1, p. 13; Annex I §I-3.8 (as chapters 4, 16) |
-| 18 | Most of a day at half power, more than nine hours waiting at the grid controller's request; rods withdrawn for xenon; eight pumps per the test program | Chapters 8, 9, 10 and their sources (Annex I §1-4; INSAG-7 §4) |
-| 19 | Test attempted since 1982 | Chapter 8 (Annex I) |
-| 20 | "Systems will tend to migrate toward states of higher risk. Such migration is predictable and can be prevented by appropriate system design" | Leveson §2.6, p. 52 (New Assumption 6) |
-| 21 | Rasmussen: "a systematic migration of organizational behavior to the boundaries of safe behavior under pressure toward cost-effectiveness" | Leveson §2.6, p. 52, citing Rasmussen |
-| 22 | "safety can be framed in the context of enforcing invariance of a set, i.e., not leaving a safe set" | Ames et al., §II-B; Definition 1 (forward invariance) |
-| 23 | "A state is safe only if some available control can keep the system from leaving the safe set": plain restatement of controlled invariance, the series' explanation | Ames et al. §II-B (framing); series' wording |
-| 24 | Backward reachable set: "the set of states ... from which the system can be driven into some set"; used for safety against unsafe states | Bansal et al. §II; §V-B (backward reachable tube for safety) |
-| 25 | "an important formal verification method"; main challenge exponential complexity in the number of state variables | Bansal et al., abstract |
-| 26 | NRC 1989: accident sequences beginning at low power and under shutdown conditions should be reviewed | NUREG-1251 Vol. 1, summary item (3), p. 4 |
-| 27 | No calculations or measurements of the void coefficient below 50% power | Annex I (as chapter 3, item 17 there) |
-| 28 | "grounds to think that the reactor designers did not assess the effectiveness of the EPS in the possible operating modes" | Annex I §I-3.4, p. 39 |
-| 29 | Numerical display of the margin in the control room after the accident | As chapter 18 (INSAG-7 measures at all RBMKs) |
-| 30 | INSAG-1: automatic safety systems must act as soon as safety is seriously threatened; fast positive power coefficient depended on quick operator action, "in unacceptable conflict with this fundamental design tenet" | INSAG-7 §5.1, p. 16 |
+| 1 | TMI core partly melted; almost all radioactive iodine retained in the plant | NRC backgrounder (partial meltdown); Kemeny Findings A.13.a, p. 31. |
+| 2 | Chernobyl's core enclosure failed when its cover plate was lifted; no containment building | INSAG-7 §2.10, p. 9; Annex I §1-3.11, pp. 46 to 47. |
+| 3 | INSAG-10, *Defence in Depth in Nuclear Safety*, 1996, by the same advisory group (INSAG) | INSAG-10 title page and copyright. |
+| 4 | Defence in depth: hierarchical deployment of levels of equipment and procedures to keep physical barriers effective between radioactive material and workers, public, environment | INSAG-10 ¶15. |
+| 5 | Strategy twofold: prevent accidents; if prevention fails, limit consequences and prevent evolution to more serious conditions; prevention first, because staying in well known operating conditions is more effective and predictable than mitigation | INSAG-10 ¶18. |
+| 6 | Four barriers for water reactors: fuel matrix, fuel cladding, reactor coolant system boundary, containment system | INSAG-10 ¶32. |
+| 7 | Containment is the fourth barrier | INSAG-10 ¶32 (fourth in the list); INSAG-7 Annex I §1-3.11, p. 47 ("the containment shell is the fourth barrier according to this philosophy"); CNSC page (ch. 17 sources) uses the same phrase. |
+| 8 | Five levels and their objectives and means: (1) prevention, conservative design, high quality; (2) control of abnormal operation, control, limiting and protection systems; (3) control of design basis accidents, engineered safety features and accident procedures; (4) control of severe conditions, accident management, protection of the containment; (5) off-site emergency response | INSAG-10 ¶19, Table I, ¶45 to ¶46. |
+| 9 | Should one level fail, the subsequent level comes into play | INSAG-10 ¶19. |
+| 10 | Objectives: compensate for potential human and component failures; protect public and environment if barriers are not fully effective | INSAG-10 ¶17. |
+| 11 | "There can be no guarantee that conditions that exceed design basis accident conditions will not occur" | INSAG-10 ¶30. |
+| 12 | Design basis defined as the set of accidents designers chose to plan for | Plain-language gloss of INSAG-10 ¶26 ("well defined postulated incidents and accidents"). |
+| 13 | "In plain words, the designers cannot anticipate every failure" | The script's own summary of INSAG-10 ¶17 and ¶30, labeled as plain words. INSAG-10 does not use this sentence. |
+| 14 | Single failure, even combinations at more than one level, should not propagate; independence of levels is a key element | INSAG-10 ¶22. |
+| 15 | Several elements of defence in depth do not justify continued operation in the absence of one element | INSAG-10 ¶23. |
+| 16 | Passive controls maintain safety by their presence; examples "shields or barriers such as containment vessels"; active controls require detection, measurement, interpretation, response, all before a loss | Leveson §4.1, pp. 76 to 77. |
+| 17 | "A containment wall does not have to decide anything" | The script's own restatement of row 16. |
+| 18 | Design precedence: eliminate the hazard; reduce its likelihood; reduce likelihood of it leading to an accident; at the lowest precedence reduce damage; the higher the level the more effective and less costly | Leveson §9.3.1, p. 264 (from *Safeware*). |
+| 19 | Defence in depth's first priority is prevention | INSAG-10 ¶18 ("Accident prevention is the first priority"). |
+| 20 | TMI licensing concentrated on large-break LOCAs; utility and NRC agreed hydrogen in containment not significant for weeks; TMI a small break; within first 10 hours enough hydrogen from steam and zirconium reaction for a burn or explosion raising containment pressure 28 psi; NRC emphasis on large breaks did not cover effects in a smaller accident | Kemeny, Findings A.10, p. 30. |
+| 21 | Almost all iodine retained | Kemeny, Findings A.13.a, p. 31. |
+| 22 | What-if analysis: high probability containment and the hard rock beneath would prevent escape of large radioactivity; "We cannot be absolutely certain" | Kemeny, Overview, pp. 13 to 14. |
+| 23 | RBMK localized containments; separate enclosures each protecting against rupture within its own space; vented to bubbler pools serving as pressure suppression pools | INSAG-7 §2.10, pp. 8 to 9. |
+| 24 | Cover plate 2,000 tonnes; cavity withstands steam of two simultaneous channel ruptures; limit set by relief pipe size; more would lift the cover plate, severing the remaining channels | INSAG-7 §2.10, p. 9. |
+| 25 | "On the night, that is what happened" | INSAG-7 Annex I §1-3.11, p. 47 ("as happened on 26 April 1986"). |
+| 26 | Unit 4 designed under GSP-73; Article 2.7.1 and 2.7.4 allowed main circuit outside leaktight buildings with design features to protect public | INSAG-7 Annex I §1-3.11, p. 46. |
+| 27 | 70 mm and 300 mm pipelines outside leaktight buildings; estimated 2.1 rem (21 mSv) to a child's thyroid; the grounds for not having a proper accident localization system | INSAG-7 Annex I §1-3.11, pp. 46 to 47. |
+| 28 | "The possibility of more serious initial events was disregarded", including multiple channel ruptures lifting the upper reactor cover, as happened on 26 April 1986 | INSAG-7 Annex I §1-3.11, p. 47. |
+| 29 | "Not sufficient grounds" to discuss whether a containment shell would have markedly reduced consequences, "since no serious research has been done" | INSAG-7 Annex I §1-3.11, p. 47. |
+| 30 | Defence in depth principle, containment shell the fourth barrier, "already widely developed and applied abroad in the 1960s-1970s, was ignored"; disaster "tragically confirmed the cost of violating the multiple containment barrier principle" | INSAG-7 Annex I §1-3.11, p. 47. |
+| 31 | Plant fell well short of safety standards in effect when designed | INSAG-7 §6 (8), p. 24. |
+| 32 | Protection worsened the transient as rods first moved (positive scram) | INSAG-7 §6 (4), p. 23; Annex I §1-3.8, p. 43. |
+| 33 | ECCS blocked for the test | INSAG-7 §3 (1), p. 10. |
+| 34 | The five-level reading of Chernobyl | The script's own interpretation, labeled "our reading, not a finding of either report". |
+| 35 | Leveson: Reason's Swiss cheese model, based on defence in depth, assumes independence; most accidents show failures related to engineering and management decisions from common systemic factors | Leveson §2.3, p. 34. |
+| 36 | Regulator not independent | INSAG-7 §5.6.1, p. 21; Annex I §1-5.3, p. 88. |
+| 37 | Poor protection system "does not fit in with the defence in depth principle on which the development of nuclear power in the rest of the world has been based" | INSAG-7 Annex I §1-5.1, p. 85. |
 
-## Less than fully confident
-- Item 8 and the "a path probably existed" passage: inference and our own calculation, said so in the narration.
-- Item 23 restates controlled invariance in plain words; Ames et al.'s definition is forward invariance of the closed-loop system.
-- Item 2: the margin figures differ by source (1.9 rods with an assumed power shape, 6–8 or 8 with the measured one); "eight rods or fewer" follows chapter 10.
-- Length about 2,000 words, above the style guide's 1,800: kept, at Doug's direction that this chapter carries the most lessons.
+Notes:
+- Leveson does not discuss Chernobyl or nuclear containment specifically; rows 16 to 18 and 35 are her general statements.
+- Figure 9.6 in Leveson lists "Isolation and containment" in her design precedence, but the OCR of the figure does not make clear which tier it belongs to, so **the script does not place containment in a tier**.
+- INSAG-10 uses British spelling, "Defence"; the script says "defense", which sounds the same.
 
-## Revised 2026-12-19: the way out, worked through
-The sequence is Doug's: don't press the button, let the reactor shut itself down, insert the rods, then press the button. The old text had rods inserted slowly while the reactor was still running, and said a rod's push would be taken away once it was past its first meter. The GRS curve says otherwise (claim 40), so each group now goes all the way in. Also corrected: the rods were withdrawn for the xenon, the lost steam and the cooling graphite, not for the xenon alone (chapter 8).
 
-| # | Claim | Source |
-|---|---|---|
-| 31 | From 00:30 "it would have been impossible to use the emergency protection system ... either in response to emergency signals or manually after completion of the tests, without damaging the core. This will have to be confirmed by further studies" | INSAG-7, Annex I, 1-4.6.1, p. 65 |
-| 32 | At 00:28 the regulators dropped out and, the commission presumes, "as a result of the continued 'poisoning', the reactor power started to fall"; 30 MW; zero neutron power for about 5 min | Annex I, 1-4.7.3, pp. 73-74 |
-| 33 | The operators withdrew rods to bring the power back | Chapter 9 and its sources |
-| 34 | Twelve automatic rods have no displacers | INSAG-7, 2.2, p. 4 |
-| 35 | The "fast power reduction" button lowers the regulators' set points | Annex I, 1-4.7.3, p. 73 |
-| 36 | Waiting at 200 MW: a steady push of about 0.001 to 0.005 beta sends the power up | **The series' own calculation**, `models/WayOut.mo`, Drift, with no regulator. The size depends heavily on the inlet water: with 4 degrees of subcooling instead of 3 it takes about 0.05 beta. The narration says "most of our runs". |
-| 37 | Xenon and graphite after the power goes to zero at 01:23: net -0.8 beta at 1 h (90% of runs -0.6 to -1.0), -2.1 at 4 h (-1.4 to -2.5), given back after about 18 to 26 h; graphite takes more than xenon at 1 h in every run | **The series' own calculation**, `models/WayOut.mo`, Quiet; `tools/wayout.py`, 1,000 runs, agrees with a separate solver to 0.0001 beta. Net includes the fuel's +0.09. Steam lost is counted as nothing, which understates the effect. |
-| 38 | Power at zero from 00:28 instead: net about -1.2 beta at 1 h (-0.9 to -1.3) | The same (not in the narration) |
-| 39 | Cooler graphite means less reactivity | Annex II, Table II-I, p. 105 (as chapter 8) |
-| 40 | All rods together: still rising at 1.25 m (+0.35 beta), highest near 2 m (+0.63), zero at about 3.6 m | GRS-121, Fig. 7-4, margin 7, read by eye (`models/Night.mo`, grsScram), with rods at 0.4 m/s (Annex II, II-1, p. 103). The Soviet curve as the US Department of Energy read it is higher, 0.94 beta. |
-| 41 | Groups of four, all the way in: largest push 0.015 beta, about 12 min. Stopped at 1.25 m: the pushes add to 0.35 beta | **The series' own calculation**, `models/WayOut.mo`, RodsIn. Assumes each rod has an equal share; that four rods can move together is assumed too. |
-| 42 | 164 rods fully withdrawn | Annex II, Fig. II-6, p. 119 (as chapter 8) |
-| 43 | A part of the core 0.7 to 2.0 m tall could be critical | Annex I, 1-3.8, p. 43 |
-| 44 | "The experiment should have been terminated under these conditions" | INSAG-1, p. 29, on the power falling below 700 MW. The same page says the disabled trips would have shut the reactor down "regardless of all other circumstances"; INSAG-7 no longer holds that, and claim 31 contradicts it. |
-| 45 | Operating "blindly", relying "more on experience and intuition"; "risk of large field distortions" when a non-uniformly poisoned reactor is being shut down | Annex I, 1-3.4, p. 40 |
-| 46 | The procedures allowed power to be restored after a partial reduction; no clear definitions of "minimum controllable power level" and "shutdown reactor" | Annex I, 1-4.7.3, p. 74 |
+Revised 2026-12-17 after a fact-check: cover plate mass given as disputed (INSAG-7 §2.10, 2000 t; INSAG-1, 1000 t); "no serious research" (Annex I p. 47); the enclosure called a barrier, not a level (INSAG-10 ¶32 and Table I); Leveson's criticism attributed to her discussion of Reason's Swiss Cheese model (§2.3, p. 34); the recap follows GSP-73 Art. 2.7.1 (Annex I p. 46) and INSAG-7 §2.10 for the two-channel limit. Still to cite: "the building held" (Kemeny, Pigford's supplemental views, as in ep1-ch08); "the same organizations stood behind every layer" is the series' reading of Annex I §I-5.3.
 
-Left out now: the commission's statement that the steam's reactivity in the test could have been offset by emergency rods inserted up to 1.4 m (claim 12). It answers a different question, and doesn't fit the GRS curve, on which rods starting from the top are still adding reactivity at 1.4 m.
+## Revised 2026-12-18
+Closing pointer changed to the new chapter 19 (No safe way out); the former chapter 19 is now chapter 20.
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
-
-Revised 2026-12-20: `models/WayOut.mo`'s Drift was rebuilt on the night's corrected components (`models/Rbmk.mo`): the steam now follows the heat leaving the fuel, with six groups of delayed neutrons. The smallest push that sends the power up grew from 0.001 to 0.003 beta to 0.001 to 0.005 beta in six of the seven runs (nominal 0.0015 to 0.0023), and 0.05 beta with 4 degrees of subcooling, as before. A push of 0.003 beta now passes 900 MW after 85 s, not 32 s. The narration's "a few thousandths of one beta" in "most of our runs" still holds, so the script is unchanged.

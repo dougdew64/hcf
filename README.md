@@ -1,6 +1,6 @@
 # How Chernobyl Failed
 
-**[▶ Open the site](https://dougdew64.github.io/hcf/)**: chapters 5, 6, 8, 9 and 12, from the machine to why the
+**[▶ Open the site](https://dougdew64.github.io/hcf/)**: chapters 6, 7, 9, 10 and 13, from the machine to why the
 emergency shutdown destroyed the reactor. Read them or listen to them, watch the control rods move, then change the inputs and run the
 day again in your browser. Nothing to install.
 
@@ -15,7 +15,7 @@ It exists for its author's own education. It is public so it can be seen, not as
 
 | Folder | What it holds |
 |---|---|
-| `chapters/` | The twenty-three narration scripts and the introduction, each with its sources table (`*-sources.md`) |
+| `chapters/` | The twenty-four narration scripts and the introduction, each with its sources table (`*-sources.md`) |
 | `audio/` | The recordings, one per script (not in the repository; rebuilt with `tools/render.sh`) |
 | `models/` | Modelica models of the night, with what they show (`models/README.txt`) |
 | `pages/` | Web pages, one per chapter: the narration's prose with its figures (episodes one and two) |
@@ -44,9 +44,9 @@ The pages open straight from `pages/`. Their live figures need the simulator, ma
 `npm install && npm run vendor`; `docs/PAGES.md` says how a page is built and tested.
 
 ```sh
-python3 tools/check.py chapters/ep1-ch03-void-coefficient.txt    # writing rules a voice can trip on
-tools/render.sh chapters/ep1-ch03-void-coefficient.txt \
-  "How Chernobyl Failed. Episode one. Chapter three. The void coefficient"
+python3 tools/check.py chapters/ep1-ch04-void-coefficient.txt    # writing rules a voice can trip on
+tools/render.sh chapters/ep1-ch04-void-coefficient.txt \
+  "How Chernobyl Failed. Episode one. Chapter four. The void coefficient"
 tools/stale.sh                                                   # recordings older than their scripts
 ```
 

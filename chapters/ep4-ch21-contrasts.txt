@@ -1,0 +1,59 @@
+How Chernobyl Failed. Episode four. Chapter twenty-one. The contrasts side by side.
+
+In the last chapter, we described Chernobyl as a structure of controllers. Ministries, a regulator, designers, plant managers, operators, and automated systems, each acting on its own picture of the reactor. In this chapter, we set Chernobyl beside the other accidents and reactors that have appeared in this series. Three Mile Island. The space shuttle Challenger. Hanford's N Reactor. And Canada's CANDU reactors. Each was told earlier in its own place. Here those accidents and reactors are side by side, so that we can see what each one isolates.
+
+We will ask the same three questions of each. Did the design hold? Where did the control fail? And what did the people in the loop know?
+
+Begin with Three Mile Island. Unit Two, near Middletown, Pennsylvania. The accident began at about four in the morning on the twenty-eighth of March, nineteen seventy-nine.
+
+Did the design hold? Largely, yes, though the plant was badly damaged and the core partly melted. The President's commission on the accident, known by its chairman's name as the Kemeny Commission, found that almost all of the radioactive iodine released from the fuel was retained in the primary system, the containment building, and the auxiliary building. The United States Nuclear Regulatory Commission estimates that the roughly two million people around the plant received an average dose of only about one millirem above their usual background.
+
+Where did the control fail? In the control room. A relief valve at the top of the pressurizer opened as designed when pressure rose, and then failed to close. The commission found that the valve's indicator light showed only that a signal had been sent to close the valve, not that the valve had closed. The operators, relying on that light, believed the valve was shut. The leak continued for over two hours. The operators also cut back the high pressure injection, the emergency cooling, from about one thousand gallons a minute to less than one hundred. The operators were conditioned, the commission says, to keep the pressurizer from filling solid with water. The commission states that if the injection had not been throttled, core damage would have been prevented, even with the valve stuck open.
+
+What did the operators know? The operators had a wrong picture of the plant, built from an indicator that reported a command instead of a position, and from their training. Nancy Leveson, whose model we met in the last chapter, writes that one of the major mistakes made by the operators at Three Mile Island was following the procedures provided to them by the utility, and that the instrumentation did not give them the information they needed.
+
+The Kemeny Commission drew a conclusion that matters for everything that follows. The commission wrote that the equipment was good enough that, except for human failures, the accident would have been a minor incident. But the commission did not stop at the operators. The commission found problems with the people who operate the plant, with the management that runs the key organization, and with the agency charged with assuring safety. The commission called the fundamental problems people related, and it meant the whole system that manufactures, operates, and regulates nuclear plants.
+
+So, at Three Mile Island, the design held and the control failed. The operators acted on the plant they believed they had.
+
+Now Challenger. The shuttle was launched on the twenty-eighth of January, nineteen eighty-six, three months before Chernobyl, and began to break apart about seventy-three seconds after launch.
+
+Did the design hold? No. The presidential commission on the accident, known as the Rogers Commission, wrote that the booster problem began with the faulty design of its joint, and that NASA and its contractor first failed to recognize the faulty joint, then failed to fix the faulty joint, and finally treated the faulty joint as an acceptable risk. The commission also found that those who made the launch decision were unaware of the recent history of problems with the joint seals, the O-rings.
+
+Where did the control fail? In management, in a single decision. There was no operator in a fast loop. The engineers at the booster's contractor, Morton Thiokol, recommended against launching below fifty-three degrees Fahrenheit. According to testimony in the commission's record, a Thiokol senior vice president asked the company's vice president of engineering to take off his engineering hat and put on his management hat. The commission concluded that Thiokol's management reversed its position and recommended the launch at the urging of NASA's Marshall Space Flight Center. And the commission found that the people who made the final decision did not know of the engineers' written recommendation, or of their continued opposition.
+
+What did the people in the loop know? The engineers knew. The engineers objected, and were overruled. The managers who decided did not have the whole picture.
+
+So, at Challenger, the design failed, and the people who knew were overruled.
+
+Now two reactors that never had an accident like Chernobyl. Those two reactors matter because each shares one of Chernobyl's features.
+
+Hanford's N Reactor, in Washington State, shared the most. In August nineteen eighty-six, the United States General Accounting Office compared it with Chernobyl. Like the RBMK, the N Reactor was moderated by graphite. Unlike the RBMK, which the office lists as a plant for generating electricity, the N Reactor had two purposes. The N Reactor produced plutonium for nuclear weapons, and steam that was sold to the local utility to make electricity.
+
+Did the N Reactor's design differ? In the place that mattered most. The office reported that at Chernobyl, a rise in coolant temperature made the reactor's power rise. At the N Reactor, a rise in coolant temperature made the fission rate fall. The office's table lists the void coefficient as positive in most operating regimes at Chernobyl, and negative at the N Reactor. The N Reactor's safety analysis concluded that the chain reaction tends to shut itself down when any event causes temperatures to rise.
+
+The N Reactor's shutdown systems differed too. The office reported that the N Reactor's rods reached three quarters of their travel, and nearly full shutdown, within about one and a half seconds. The office said the same degree of insertion at Chernobyl appeared to take about ten seconds. The Soviet commission's own report gives eighteen to twenty-one seconds for full insertion of the RBMK's rods. And the N Reactor had a second, independent shutdown system. Boron balls that fall by gravity into channels through the core, with no dependence on any mechanical component acting. The office found no indication in the literature that Chernobyl had a second system.
+
+For holding in radioactive material after an accident, the office found that the N Reactor's safety relied heavily on a different type of system, which it called a reactor confinement system. The confinement system vented steam pressure, and filtered radioactive material from the air. And the office was not uncritical. The office noted that the N Reactor's metal fuel could produce more hydrogen than oxide fuel in an accident, and that after Chernobyl, the N Reactor's operator was analyzing accident scenarios that had not previously been considered credible.
+
+So the N Reactor isolates graphite. The N Reactor had graphite, and its physics pushed power down instead of up.
+
+Canada's CANDU reactors isolate another feature. Refuelling while running. A paper from Atomic Energy of Canada, in nineteen ninety-two, describes refuelling at full power as a routine daily operation on CANDU reactors. The RBMK, too, was refuelled while running at power, as the Soviet experts' report describes. But Canada's regulator, the Canadian Nuclear Safety Commission, states today that every power reactor in Canada has two independent, fast acting shutdown systems, and that the fourth barrier against release is a containment building that houses the reactor. So refuelling while running, by itself, is not the danger.
+
+Now Chernobyl, asked the same three questions.
+
+Did the design hold? No. Under the conditions of that night, the main report says, the void coefficient was strongly positive. And the protection itself was flawed. When the rods began to fall, their graphite tips first pushed water out of the bottom of the channels, adding reactivity in the lower core. The protective action made things worse before it could make them better. Around the core, the confinement was sized for the steam of two burst channels.
+
+Where did the control fail? At every level we described in the last chapter. The operators, the test's management, the designers, the ministries, and a regulator that was not independent.
+
+And what did the people in the loop know? Here is the sharpest contrast. At Three Mile Island, the operators were misled by an indicator. At Challenger, the engineers knew and were overruled. At Chernobyl, the operators did not know. The positive scram effect had been found in nineteen eighty-three. The main report says that the spreading of that information to the operating organizations was not followed up. The Soviet commission says the personnel were unaware of some of the dangerous features of the reactor, and did not realize the consequences of their violations.
+
+The Soviet commission made one more comparison itself, and the comparison points straight at Three Mile Island. The commission wrote that after Three Mile Island, the American designers did not seek to blame the personnel. The commission quoted an American account noting that engineers may analyze the first minute of an accident for hours or weeks, while an operator has to deal with hundreds of thoughts, decisions and actions during the transient. The commission offered that account as another way to judge the part operators play in an accident.
+
+Put the five side by side, and a pattern appears. Graphite moderation existed at the N Reactor, without a Chernobyl. Refuelling while running existed in Canada, without a Chernobyl. Operators with a wrong picture of their plant existed at Three Mile Island, and the containment held. Managers overruling what engineers knew existed at Challenger, under a very different political system. No single one of these features destroyed Unit Four.
+
+The main report says the same in its own words. The main report describes the accident as the result of a concurrence of major factors. The specific physical characteristics of the reactor. The specific design features of its control elements. And the fact that the reactor was brought to a state not specified by procedures or investigated by an independent safety body.
+
+Let's recap. At Three Mile Island, the design held and the control failed. At Challenger, the design failed, and the people who knew were overruled. At Chernobyl, the design failed, the protection made things worse, and the people at the controls had never been made to understand the danger. The N Reactor and CANDU show that the RBMK's separate features were not, by themselves, fatal. What was fatal was the combination, and the organization around it.
+
+In the next chapter, we turn to the last line of defense, and why the rest of the world built containment around its reactors.

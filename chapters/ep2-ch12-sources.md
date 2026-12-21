@@ -1,106 +1,106 @@
-# Episode 2, chapter 12 (Why the shutdown destroyed the reactor): sources
+# Episode 2, chapter 12 (The last minute): sources
 
-**INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`; page numbers are the report's printed page numbers. **Annex I**: the SCSSINP commission report reprinted in INSAG-7. **Annex II**: the Abagyan working group report reprinted in INSAG-7. **INSAG-1**: IAEA Safety Series No. 75-INSAG-1 (1986), downloaded 2026-12-17 from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). **NEA 2002**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002), Chapter I, https://oecd-nea.org/jcms/pl_28271 (read 2026-12-17 through a fetch tool that returned short quotations; the full PDF was blocked to direct download). **GRS-121**, **GRS-S-40**: the German reactor safety organization's reports of 1996 and 1987. **NUREG-1250**, **NUREG-1251**: US Nuclear Regulatory Commission, 1987 and 1989. **DOE/NE-0076**: US Department of Energy, 1986. All are listed in `sources/README.md`.
+Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
-Made on 2026-12-20 from the night's half of an explanation that had been split from chapter 8 (then chapter 6) the same day. Dates and claim numbers below are that chapter's.
+Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.
 
-| # | Claim | Source |
-|---|---|---|
-| 4 | About three quarters (75%) of the fuel assemblies from the first core charge | Annex II, II-1, p. 107 |
-| 33 | When the prescribed test power could not be restored, staff "did not stop and think" and modified test conditions on the spot | INSAG-7, 5.2.2, p. 19 |
-| 34 | Power reduction on 25 April and continued reduction after 00:00 on 26 April "did not play an initiating role in the accident" | Annex I, 1-4.6.1, p. 63 |
-
-## Revised 2026-12-19
+Abbreviations as in `ep2-ch09-sources.md`. Page numbers are printed page numbers.
 
 | # | Claim | Source |
 |---|---|---|
-| 39 | Steam adds reactivity; hot graphite adds it; cooler fuel gives it back | Annex II, Table II-I, p. 105: void +2.0e-4 per %, graphite +6e-5 per degree, fuel -1.2e-5 per degree |
-| 44 | ORM 6 to 8 rods at 01:22:30 | Annex II, Table II-III, p. 113; Annex I, p. 65 (8 rods) |
-| 47 | The designers "did not inform the operating personnel" of the danger of a low ORM | Annex I, 1-4.8, p. 81 |
+| 1 | Parameters "close to stable values" before the test | Annex I, 1-4.6.1, p. 65 |
+| 2 | Shift supervisors considered preparations complete, switched on the oscilloscope, ordered the stop valves closed; closed at 01:23:04 | Annex I, 1-4.6.1, p. 65; Table I-I, p. 54 |
+| 3 | Rundown of four MCPs (Nos 13 and 23, 14 and 24), two per side | Annex I, Table I-I, p. 54; 1-4.1, p. 51 (1986 programme: two MCPs per side) |
+| 4 | Two-turbine trip blocked earlier, about 00:43 | INSAG-7, Section 3 item (4), p. 11 |
+| 5 | 01:23:10 DBA button pressed, 6.6 s after stop valve closure; button simulated a DBA signal, to start diesel generator No. 6 and connect the TG 8 rundown unit | Annex I, Table I-I, p. 55; 1-4.3.3, p. 57 and note |
+| 6 | Exact times of the DBA button and oscillograph start not known | Annex II, Table II-III, p. 113 |
+| 7 | Rundown MCPs operated for 36.2 s per the oscillograph | Annex II, Table II-III, p. 113 |
+| 8 | Rundown pumps slowed, other four slightly increased; total flow fell 10-15% by 35 s | Annex I, 1-4.6.2, p. 65 |
+| 9 | Pressure rise from valve closure offset the steam increase "to some (small) extent" | Annex I, 1-4.6.2, p. 65 |
+| 10 | USSR and USA calculations: released void reactivity negligible; could be compensated by inserting EPS rods a short distance (up to 1.4 m) | Annex I, 1-4.6.2, p. 65 |
+| 11 | No power increase during rundown per DREG; 'One overcompensation upwards' signal 01:19:57 to 01:23:30, when automatic rods could not move into the core | Annex I, 1-4.6.2, p. 65; Table I-I, pp. 54-55 |
+| 12 | Nothing required intervention until the button; commission detected no hidden runaway | Annex I, 1-4.6.2, p. 66 |
+| 13 | INSAG-7 conclusion: "Some positive reactivity is likely to have been generated from the growth in voids as the coolant flow rate fell" | INSAG-7, Section 6 (4), p. 23 |
+| 14 | INSAG-1's chronology: 01:23:31 net reactivity increasing, slow power rise | INSAG-1, Table I, entry 01:23:31 |
+| 15 | End of INSAG-1's table relied on 1986 computer modelling since superseded | INSAG-7, Section 3, p. 10 |
+| 16 | 01:23:40 senior reactor control engineer pressed EPS-5; 01:23:39 on teletape | Annex I, 1-4.6.3, p. 66; Table I-I, p. 55 |
+| 17 | "The Commission was unable to establish why the button was pressed" | Annex I, 1-4.6.3, p. 66 |
+| 18 | 1986 Vienna account: "The increase in power might have prompted the personnel to press the EPS-5 button" | Annex I, 1-4.5, p. 61 (quoting the USSR report, p. 311) |
+| 19 | Procedures for planned shutdown named the EPS-5 button as a means of completing power reduction | Annex I, 1-4.7.1 notes, p. 71 (Section 12 of the Operating Procedures) |
+| 20 | EPS and manual control rods started down | Annex I, Table I-I, p. 55 |
+| 21 | Graphite displacer on a 'telescope', 1.25 m of water at either end when fully withdrawn; water displaced from the lower channel gives local positive reactivity; 'positive scram' | INSAG-7, 2.2, p. 4 |
+| 22 | Displacer absorbs less than the water it displaces | Annex I, 1-3.8, p. 43; Annex II, II-2.5.3, p. 121 |
+| 23 | Full insertion from the top took 18 s | INSAG-7, 2.3, p. 4; Annex I, 1-3.4, p. 39 |
+| 24 | ORM 30: strong negative; ORM 15: less than beta-eff in first 6 s; ORM 7: positive in first 8 s, "the chain reaction is being accelerated rather than terminated" | Annex I, 1-3.4, p. 39 |
+| 25 | Flux fell in upper layers, rose in lower; practically all power shifted to lower core at about 2 m | Annex I, 1-4.6.3, p. 66 |
+| 26 | 01:23:43 power excursion rate signals, period less than 20 s; power protection; power exceeded 530 MW | Annex I, Table I-I, p. 55 |
+| 27 | Events too fast for the recording devices; analysis only by theory | Annex I, 1-4.6.3, p. 66 |
+| 28 | Calculation [28]: integral power rose several tens of times in about 5 s; about 30 times | Annex I, 1-4.6.3, pp. 67 |
+| 29 | 20% variation in initial power density: 31 or 64 times after 6.5 s | Annex I, 1-4.6.3, p. 70 |
+| 30 | Three models: 3.5 times (Model 2), about 9 (Model 3), about 80 (Model 1); none reproduces the runaway 3 s after EPS-5 | Annex II, II-2.5.3, p. 121 |
+| 31 | INSAG-1: Soviet calculation, first peak 100 times nominal within four seconds | INSAG-1, Section 5, p. 4 |
+| 32 | Japanese experiments: disintegration at 220 cal/g UO2, rupture 285, explosion and dispersal 320; RBMK fuel not identical but mechanism holds; critical enthalpy reached in some lower-core channels | Annex I, 1-4.6.3, p. 67 |
+| 33 | Following scenario "no longer based on calculations"; fuel ruptures, steam, channel destruction; mass steam generation over the whole core; three or four assemblies enough to destroy the reactor | Annex I, 1-4.6.3 note, pp. 68-69 |
+| 34 | Reactor space withstands two simultaneous channel ruptures; more lifts the 2000 tonne cover plate, severing the remaining channels | INSAG-7, 2.10, pp. 8-9. **Note:** INSAG-1, p. 4, says "1000 tonne reactor cover plate". The narration uses INSAG-7. |
+| 35 | 01:23:46 and 01:23:46.5 disconnection of the two pairs of rundown MCPs | Annex I, Table I-I, p. 55. **Note:** the text of 1-4.3.3, p. 57, gives "01:22:46", evidently a misprint, since it also says these events were 6.00 to 6.45 s after EPS-5. |
+| 36 | 01:23:47 flow down 40% in non-rundown MCPs; drum pressure and level up sharply; both automatic controllers report measuring-system failures | Annex I, Table I-I, p. 55 |
+| 37 | 01:23:48 drum pressure left 75.2, right 88.2 kg/cm2 | Annex I, Table I-I, p. 55 |
+| 38 | Non-uniform pressure growth confirms local start of the runaway | Annex I, 1-4.6.3 note, p. 69 |
+| 39 | 01:23:49 reactor-space pressure signal (fuel channel rupture); no 48 V power to EPS servodrives | Annex I, Table I-I, p. 55 |
+| 40 | Log: "01:24: Severe shocks; the RCPS rods stopped moving before they reached the lower limit stop switches; power switch of clutch mechanisms is off" | Annex I, Table I-I, p. 55 |
+| 41 | Rods jammed "only half-way down" | Annex I, 1-4.6.3 note, p. 69 |
+| 42 | Most people reported two explosions; some staff accounts highly inaccurate | Annex II, II-2.3.4, pp. 115-116 |
+| 43 | Second explosion after two to three seconds; role of hydrogen uncertain | INSAG-1, Section 5, p. 4 |
+| 44 | "It is not known for certain what started the power excursion"; void growth likely; rod insertion "probably a decisive contributory factor" | INSAG-7, Section 6 (4), p. 23 |
+| 45 | NIKIET calculation [17]: confirms shift but local surges insufficient to damage fuel; suggests other factors incl. MCP cavitation; commission cannot accept (accuracy not guaranteed) | Annex I, 1-4.6.3, pp. 69-70 |
+| 46 | Recap: 01:23:49 is nine seconds after 01:23:40 | Arithmetic |
+| 47 | NRC (NUREG-1250, 1987): 200 MW at 01:23:21; power "Increasing" from 01:23:31; "Control rods were unable to balance reactivity additions" | NUREG-1250 Table 4.1, p. 4-18 (PDF page 140; read from the page image). Added 2026-12-17. |
+| 48 | GRS (1987): slow rise from 01:23:31, which the automatic control could no longer compensate; about 10–11% of full power at 01:23:40 | GRS-S-40 (Feb 1987), p. 27 chronology: "1.23.31 Langsamer Anstieg der Reaktorleistung ... die automatische Regelung ... nicht mehr in der Lage war ... zu kompensieren"; "1.23.40 Ca. 10 % - 11 % Leistung". Translated. |
+| 49 | 10–11% is well over 300 MW | Arithmetic: 0.10 × 3200 MW = 320 MW |
 
-## Revised 2026-12-19, third time
+## Less than fully confident
+- Claims 11-13: INSAG-7's own pages differ on whether reactivity rose before the button (Annex I says no rise and negligible void reactivity; the main conclusions say some void reactivity was likely). The narration presents both and does not resolve it.
+- Claim 28's "about 30 times" is from the calculation in Ref. [28] as reported by the commission; it is one model among several (claims 29-31) whose results range from 3.5 to about 100 times.
+- "Most of the rods were fully withdrawn" restates INSAG-7 5.1 ("raising almost all the rods to extreme positions", p. 17) and Annex I 1-4.6.1 ("almost all control rods in the upper position", p. 64).
 
-| # | Claim | Source |
-|---|---|---|
-| 52 | A new core starts with about 240 extra absorbers; one was left in Unit 4; three quarters of the fuel at 10 to 15 MWd/kg | Annex II, II-1, pp. 106-107 |
-| 53 | Removing the absorbers shifted the void coefficient "significantly in the positive direction and also made [it] crucially sensitive to the extent of insertion of the control and protection rods" | INSAG-7, 4.2, p. 14 |
-| 58 | Power coefficient positive under the conditions of the accident | INSAG-7, 4.2, p. 14 |
-| 59 | The designers had "realized the full extent of the danger of reducing the ORM in terms of the ability of the EPS to perform its functions" and did not inform the staff | Annex I, 1-4.8, p. 81. The same report (p. 50) says the designers did not understand that the deficiencies could lead to a disaster. |
 
-## Added 2026-12-19: the water below the displacers, and the excursion
+Revised 2026-12-17 after a fact-check: the commission identified as the Soviet commission INSAG-7 reprints; GRS-121 (1996) chronology pp. 163–164 on power rising from 01:23:04 and AR rods inserted from 01:23:10; the excursion calculations separated (Refs [21], [35]: several tens of times in about 5 s; Ref. [28]: about 30 times; Annex I pp. 66–67); GRS-121 p. 165 on the drum pressure difference; "chief reactor control engineer" (Annex I Table I-I p. 55); cover plate mass given as disputed (INSAG-1 p. 4, 1000 t); p. 39 "less than βeff of negative reactivity"; p. 66 "at a height of about 2 m".
+
+## Restored 2026-12-19
+Material cut earlier only to meet a word limit that no longer exists.
 
 | Claim | Source |
 |---|---|
-| Every rod's position at 01:22:30; 164 of 211 marked zero | Annex II, Fig. II-6, p. 119 (transcribed by eye; the count of entries, 211, checks) |
-| Reactivity dips in the first second, then rises; the flux maximum shifts to the bottom | Annex II, II-2.5.3, pp. 119-121 (all three models); Fig. II-11, p. 124 |
-| At 4 s the flux peaks about 1.25 m above the bottom, and is near zero at the top | Annex II, Fig. II-9, p. 122 (read by eye: 575 cm from the top) |
-| Water about 3 degrees below boiling; a small power rise could make much more steam in the lower core than in the upper | Annex I, 1-4.6.1, p. 64 |
-| The void coefficient "significantly enhanced" the power rise, because the inlet water was so near boiling | Annex II, II-2.5.3, p. 121 |
-| That none of the three models reproduced the real excursion | Annex II, II-2.5.3, p. 121 (on the page, not in the narration) |
+| The Japanese test fuel was "not entirely identical"; the critical enthalpies may differ, the mechanism does not | Annex I §1-4.6.3, p. 67 (Note) |
 
-## Added 2026-12-19: why low power was dangerous
-
+## Added 2026-12-20: prompt criticality, and why low power made it worse
 | Claim | Source |
 |---|---|
-| Holding 700 MW would have left about six more rods' worth | **The series' own calculation**, `models/Day.mo` (DayWhatIf.no_fall): 13.2 rods against 7.1 |
-| At 700 MW "the accident might not have happened. However, this theory needs to be tested by studies which have not yet been carried out" | Annex I, 1-4.7.9, p. 79 |
-| The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; several times full power from all four | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all eight variations tried, and the peak passes three times full power in every one. The model passes one beta from 200 MW in all eight, and from 3200 MW in none. Corrected 2026-12-20 with the model. |
-
-## Added 2026-12-19: from the hot inlet water to prompt criticality
-
-| Claim | Source |
-|---|---|
-| Steam condensed after the turbines returns as cooler feedwater; with less power there is less feedwater and the core inlet is hotter | INSAG-7, 2.9, p. 7 |
+| Delayed neutrons come from the decay of fission fragments; half-lives from 0.23 to 55.6 seconds | DOE-HDBK-1019/2-93, module 4, Table 1, p. 12 |
+| Beta about half of one percent (0.0048); a neutron generation in 0.77 thousandths of a second | DOE/NE-0076, Appendix F, p. F-3 (PDF page 165) |
+| Below one beta growth can be controlled; above one beta it "cannot be controlled by active countermeasures, like the insertion of control rods"; the size depends on the reactivity and on the fast-acting feedback | GRS-121, section 1.4, pp. 24-25 |
+| Tenfold growth in 15, 1.9, 0.63 and 0.35 seconds at 0.5, 1, 1.5 and 2 beta | **The series' own calculation**, `tools/push.py`: constant reactivity, no feedback, the six delayed groups of DOE/NE-0076, Table 8, p. 6-39 (PDF page 82) |
+| Rods at 0.4 meters per second | INSAG-7, Annex I, 1-3.6, p. 41. The distances are arithmetic: 0.4 times 15 and 0.63 seconds |
+| Faster instruments would not have helped | **The series' own reasoning** from those distances |
+| The rods added about 0.6 beta at most on that night | GRS-121, Fig. 7-4, the curve for 26.4.1986, read by eye (0.63; also in `models/Night.mo`). Other estimates differ: the Soviet curve reaches about 0.9 beta, the DOE team's 0.1 |
 | "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
-| "The accident ended with a prompt neutron runaway" | INSAG-7, Annex I, 1-4.5, p. 63 (quoting its Ref. [36]), which names the low margin, the slightly subcooled inlet water, the void coefficient and the rod design as the conditions |
-| Not known for certain what started the excursion; the rod insertion "probably a decisive contributory factor" | INSAG-7, section 6 (4), p. 23 |
-| In the Soviet experts' calculation the reactivity reaches one beta at about 7 s (on the page) | Annex II, Fig. II-11, p. 124 |
+| Already prompt critical at 01:23:43 | DOE/NE-0076, Appendix C, p. C-4 (PDF page 126) |
+| One beta about seven seconds after the button | INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye; that no model reproduced the early signals, p. 121 |
 
-## Added 2026-12-19: the cooled graphite, and many failures at once
+Revised 2026-12-20: the two sections above ("Prompt criticality" and "Why low power made the danger greater"), and a sentence in the recap.
 
-| Claim | Source |
-|---|---|
-| Steam and hotter graphite add reactivity; the fuel temperature coefficient is the only negative one | INSAG-7, Annex II, Table II-I, p. 105; NUREG-1250, 2.3.2.3 ("the only coefficient that is negative") |
-| A smaller margin shifts all the coefficients in the positive direction except the fuel's | Annex I, 1-3.12, p. 48 (the 1980 study) |
-| The conditions of the final excursion, and "All of these conditions prevailed at the same time" | INSAG-7, 5.1, p. 16 |
-| Rods 18 s; no display or trip on the margin | INSAG-7, 2.3, p. 4; Annex I, 1-3.3, p. 38 |
-| Rod effect found in 1983, not corrected, its significance not passed on | INSAG-7, section 6 (4), p. 23; Annex I, 1-3.8, pp. 43-44; 1-4.8, p. 81 |
-| No rule against low power; designers not required to review the test | INSAG-7, 5.2.1, p. 18; Annex I, 1-4.1, p. 52 |
-| One failure fewer: without steam's reactivity the peak is 0.6 beta and the power 4.7 times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
-| Factors "in the safety features of the design, the actions of the operators, and the general safety and regulatory framework" | INSAG-7, 5.8, p. 22 |
-| The clearest case of a whole system failing | **The series' own view**, labeled so |
+## Revised 2026-12-20: the split of chapter 8
 
-## Corrected 2026-12-19
-
-The GRS-121 passage on reactor states and prompt criticality is in section 1.4, pp. 23-25; this file had said section 2.
-
-## Revised 2026-12-19: how strong the evidence about the rods is
-
-Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam through the fuel, and six groups of delayed neutrons), so two results in the narration changed. Without the steam's reactivity the power reaches almost five times its start, not about three; and from all four starting powers the power climbs to several times full power, where the text had said that it "runs away".
-
-## Added 2026-12-20: how low power let the reactivity build, and why nobody could simply brake
+"Why low power made the danger greater" moved to the explanation that follows (`ep2-ch09a-low-power.txt`). The evidence about the rods moved here from chapter 8:
 
 | Claim | Source |
 |---|---|
-| The losses of the second reduction: graphite, steam, xenon; steam returns in seconds, graphite and xenon over hours | **The series' own calculation**, `models/Day.mo`. The response times are those in the models |
-| Five seconds after the button the fuel has cancelled 0.34 of 1.00 beta from full power, and 0.02 of 0.79 beta from 200 MW | **The series' own calculation**, `models/NightPowers.mo`, best values |
-| The withdrawn rods made the steam's effect stronger | INSAG-7, 4.2, p. 14; Annex I, 1-3.12, p. 48 |
-| One beta passed in 8, 7, 3 and 0 of eight runs, from 200, 700, 1,600 and 3,200 MW | **The series' own calculation**, `tools/lowpower.py`. The eight runs change the steam's response time, the void coefficient, the share of heat made in the water and the rods' curve |
-| Power after the button: 967 MW at 5 s, 2,932 at 6 s, 61,800 at 7 s (19 times full power), 233,000 at 7.4 s (73 times) | **The series' own calculation**, `models/Night.mo`, the grs copy. Rod travel: 1.4 s at 0.4 m/s |
-| The car | An analogy, labeled as one, used for where it fails |
-| The alarms were already on | INSAG-7, Annex I, Table I-I, p. 55: signals for the rate of rise and for excessive power at 01:23:43 |
+| "The most likely final event now seems to have been the insertion of safety rods at a vital moment in the test" | INSAG-7, 5.1, p. 16. The same page adds that whether this version is right "may never be known for certain" |
+| The Kurchatov Institute compared 13 proposed scenarios with the recorded data in 1986; all but the rod displacers contradicted it | INSAG-7, Annex I, 1-4.5, pp. 61-62 |
+| The Scientific Research and Design Institute for Power Technology confirmed the downward shift, found the local surges too small to damage the fuel, and concluded that other factors were needed | INSAG-7, Annex I, 1-4.6.3, pp. 69-70 |
+| The commission could not accept that conclusion; no organization had published proof of the other factors in four years | INSAG-7, Annex I, 1-4.6.3, p. 70 |
 
-## Moved from chapter 9, 2026-12-20: the same push, at two powers
-
-| Claim | Source |
-|---|---|
-| One rod's worth is about a tenth of a beta | INSAG-7, Annex II, Table II-I, p. 105: all the rods, 10.5 percent, over 211 rods, divided by beta |
-
-## Added 2026-12-20, when this became chapter 12
-
-| Claim | Source |
-|---|---|
-| In chapter six, a tenth of a beta started a rise that fed itself at 200 MW; the rods that night added about six times as much | `ep1-ch06-sources.md`, the same push; GRS-121, Fig. 7-4, as in `ep2-ch11-sources.md` |
+Revised 2026-12-20: the full explanation of prompt criticality moved to chapter 6, which is about the machine; this chapter keeps a reminder of it, with the tenfold time at 1.5 beta and the rod's 25 centimeters (rows above). The pointer at the end now names chapter 12.
 
 
-Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.

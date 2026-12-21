@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RBMK: why low power is dangerous</title>
+<meta name="description" content="The same small push given to two copies of one reactor: at full power the rise settles, at 200 megawatts it runs away. Why low power was the RBMK’s most dangerous condition, narrated, with films.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: why low power is dangerous"><meta property="og:description" content="The same small push given to two copies of one reactor: at full power the rise settles, at 200 megawatts it runs away. Why low power was the RBMK’s most dangerous condition, narrated, with films.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-ch07-low-power.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-ch07-low-power.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style><!--css--></style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, chapter seven.</p>
+<h1>Why low power is dangerous</h1>
+<div id="hero">
+<h2>The same small push: full power settles, 200 megawatts runs away</h2>
+<div class="trio"><div><svg id="upow"></svg></div><div><svg id="urho"></svg></div></div>
+<ul class="key"><li><i class="l" style="background:var(--alarm)"></i>Starting from 200 megawatts</li><li><i class="l" style="background:var(--steam)"></i>Starting from 3,200 megawatts, full power</li></ul>
+<div class="film" id="ufilm"></div>
+<p class="say" id="usay" style="min-height:6.2em;margin:0 0 12px"></p>
+<p>Two copies of one reactor, alike in everything but the starting power. Each gets the same reactivity, added in one second. Then no rod moves. One rod’s worth is about 0.1 beta.</p>
+<div class="row" id="uset" role="group" aria-label="Reactivity added, beta"></div>
+</div>
+<p class="small">The series’ own calculation, <code>models/Push.mo</code>. “Settles” means only that the rise stops, not that a third above full power is safe. The lines stop at twice full power. The void coefficient is the design value. On that night, with so few rods inserted, the void coefficient was larger. With the uncertain inputs of the 0.1 beta run drawn at random <span id="un"></span> times, 200 megawatts passed full power within a minute in <span id="ua"></span>, full power settled in <span id="ub"></span>, and the power grew by the larger factor at 200 megawatts in every one.</p>
+<details><summary>The numbers</summary><div class="tw" id="uT"></div></details>
+<div class="leads" style="margin-top:26px"><p class="lead">The steam is the difference. At low power the fuel channels are nearly full of water, so each added megawatt makes much more new steam than at full power. In this reactor steam adds reactivity, and the hotter fuel, the only effect that pushes back, heats too slowly to keep up.</p>
+<p class="lead">Past one beta of added reactivity, the power multiplies faster than any rod can move. And the rods need eighteen seconds to go in, and with most of them fully withdrawn, their first seconds add reactivity at the bottom of the core.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<!--contents-->
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<!--prose from="" to=""-->
+</div></div>
+</main>
+
+<template data-after="Third, at low power"><figure id="lowpower">
+<h3>What one more percent of power does, at full power and at 200 megawatts</h3>
+<div class="film" id="pfilm"></div>
+<p class="say" id="psay" style="min-height:4.8em;margin:0 0 12px"></p>
+<div class="trio"><div><svg id="pchan"></svg></div><div><svg id="pcurve"></svg></div></div>
+<p style="margin-top:16px">Follow the two lines. Hotter fuel takes away the same reactivity for each added megawatt at any power. New steam doesn’t add the same: the less steam the channels already hold, the more room each new bit of steam takes from the water. Where the steam line is above the fuel line, a rise in power adds reactivity, and the rise grows. (A beta is the unit of reactivity from <a href="ep1-ch03-reactivity.html#delayed-neutrons">chapter 3</a>: the share of neutrons that come late, about half a percent.)</p>
+<figcaption>The series’ own calculation, with the steam formula and constants of the day’s model, after the power, the flow and the inlet water have settled. The shape is firmer than the crossing point. The model puts the crossing at about <span id="pcross"></span> megawatts, with a range from <span id="pband"></span> when the uncertain inputs vary. INSAG’s 1986 report puts the crossing at about 20 percent of full power, 640 megawatts. With as few rods inserted as on that night, the void coefficient is larger, and the crossing moves to a higher power. Bubbles are an illustration; the fraction of steam is calculated.</figcaption>
+</figure></template>
+
+<template data-after="The cooled graphite makes that balance worse"><figure id="coefficients">
+<h3>What pushed a rise in power on, and what pushed back</h3>
+<div class="tw"><table class="push"><tr><th>Effect</th><th>When the power rises, reactivity</th><th>How fast</th><th>When the test began</th></tr>
+<tr><td>Steam</td><td class="up">rises</td><td>About a second</td><td>Almost no steam yet, so each added megawatt made the most new steam. Few rods inserted made the effect stronger.</td></tr>
+<tr><td>Graphite temperature</td><td class="up">rises</td><td>Hours</td><td>Too slow to act in the excursion. But the graphite had cooled, and the operators had withdrawn rods to compensate.</td></tr>
+<tr><td>Fuel temperature</td><td class="down">falls</td><td>Seconds</td><td>The only effect pushing back. At 200 megawatts, too weak to outweigh the steam.</td></tr>
+<tr><td>Emergency shutdown</td><td class="down">should fall</td><td>18 seconds for full insertion</td><td class="up">Rose first, because the displacers pushed out the water.</td></tr></table></div>
+<figcaption>Signs: INSAG-7, Table II-I, p. 105. “The fuel temperature coefficient is the only coefficient that is negative”: NUREG-1250, 2.3.2.3. A smaller margin “causes a positive shift of all the coefficients of reactivity except the fuel temperature coefficient”: the 1980 Soviet study, in INSAG-7, p. 48. The response times of the steam and the graphite are the values in the series’ own models.</figcaption>
+</figure></template>
+
+<template data-after="The model is simple, and several"><p class="small">The film at <a href="#hero">the top of this page</a> shows both runs, and four other sizes of push.</p></template>
+
+<template data-after="Here is what that speed does to the power."><figure id="prompt">
+<h3>Past one beta, the power outruns the rods</h3>
+<p>Set the reactivity, and watch the power. A beta is the share of neutrons that come late, about half a percent.</p>
+<label class="row" style="flex-wrap:nowrap"><span class="now" id="nval" style="flex:none;width:6.2em"></span><input type="range" id="nset" min="0.1" max="2" step="0.05" value="0.5" aria-label="Reactivity added, beta"></label>
+<div class="film" id="nfilm"></div>
+<p class="say" id="nsay" style="min-height:4.8em;margin:0 0 12px"></p>
+<div class="trio"><div><svg id="npow"></svg></div><div><svg id="nten"></svg></div></div>
+<svg id="nrod" style="margin-top:14px"></svg>
+<p style="margin-top:16px">Below one beta, the prompt neutrons alone can’t keep the chain reaction going. The chain reaction has to wait for the late neutrons, and that wait is what gives rods and operators time. From one beta up, the prompt neutrons are enough by themselves, and a new generation follows in less than a thousandth of a second. A faster instrument would see the rise sooner, but the rod would still move at 0.4 meters per second. So a reactor with rods this slow can only be controlled by never reaching one beta.</p>
+<figcaption>The series’ own calculation: the reactivity is added at once and held, and nothing pushes back. A real reactor’s fuel would heat and its water would boil. Six groups of delayed neutrons, from the US Department of Energy team’s model of the reactor; a neutron generation of 0.77 thousandths of a second, from the same report. Rod speed: INSAG-7. The power line stops at 100 times full power.</figcaption>
+<details><summary>The numbers</summary><div class="tw" id="nT"></div></details>
+</figure></template>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<!--documents auto-->
+<details><summary>Every claim in the narration</summary><!--sources--></details>
+<details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>Why low power was dangerous</td><td>INSAG-1 (1986), p. 23, for steam volume below 700 MW; pp. 3 and 23, for the power coefficient turning positive below about 20 percent; INSAG-7, 2.1, p. 3, for +4 to 5 beta on losing all the coolant; Annex I, 1-4.7.9, p. 79, for 700 MW. The rest is the series’ own calculation: <code>tools/lowpower.py</code> and <code>models/NightPowers.mo</code>.</td></tr>
+<tr><td>Past one beta</td><td>The series’ own calculation, with beta and the neutron generation time from DOE/NE-0076, p. F-3, and the six groups of delayed neutrons from its Table 8, p. 6-39. That growth above one beta can’t be controlled by inserting rods: GRS-121, section 1.4, pp. 24-25. Rod speed: INSAG-7, Annex I, p. 41.</td></tr>
+<tr><td>The same small push, the opening film</td><td>The series’ own calculation: <code>models/Push.mo</code>, checked and varied by <code>tools/push.py</code>. Coefficients: INSAG-7, Table II-I, p. 105. Heat “must be conducted to the coolant from the fuel”: DOE/NE-0076, p. C-9.</td></tr>
+<tr><td>The void coefficient at a low margin</td><td>INSAG-7, 4.2, p. 14. The margin had no display: Annex I, 1-4.7.1, p. 72.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-ch07-low-power-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script><!--js-->
+<!--code scram--></script>
+<script>{
+<!--data LOW=lowpower.json-->
+<!--data PUSH=push.json-->
+// low power
+{
+  const ch = $("#pchan"), bub = Array.from({length: 420}, (_, i) => ({x: (i * .618034) % 1, z: (i * .7548777) % 1, s: (i * .5698403) % 1})); let p = 3200;
+  const V = q => at(LOW.P, LOW.void, q), ST = q => at(LOW.P, LOW.steam, q) * 1000, FU = -LOW.fuel * 1000;
+  const channel = () => {
+    const W = ch.clientWidth, H = 300, top = 30, h = H - top - 4, w = Math.min(150, W * .4), v = V(p) / 100; let s = `<rect x="0" y="${top}" width="${w}" height="${h}" fill="var(--d-low)" opacity=".55"/>`;
+    for (const b of bub) { const z = b.z, here = Math.max(0, (1 - z - .26) / .74); if (b.s < Math.min(1, v * 1.9 * here * 1.6)) s += `<circle cx="${6 + b.x * (w - 12)}" cy="${top + 5 + z * (h - 10)}" r="${2.4 + 4.6 * b.s}" fill="var(--bg)" stroke="var(--muted)"/>`; }
+    const bx = w + 34, bw = W - bx - 8, k = bw / 28, bar = (y, val, c, n, sign) => `<text class="strong" x="${bx}" y="${y}">${n}</text><rect x="${bx}" y="${y + 8}" width="${val * k}" height="20" rx="3" fill="var(--${c})"/><text class="strong" x="${bx + 2}" y="${y + 46}">${sign}${val.toFixed(0)}</text>`;
+    s += `<text class="strong" x="0" y="14">${Math.round(V(p))}% steam</text>` + bar(52, ST(p), "steam", "New steam adds", "+") + bar(122, FU, "fuel", "Hotter fuel takes", "\u2212");
+    const net = ST(p) - FU; s += `<text class="strong" x="${bx}" y="204">Together</text><text x="${bx}" y="230" style="font-size:21px;font-weight:700;fill:${net > 0 ? "var(--alarm)" : "var(--ink)"}">${net > 0 ? "+" : "\u2212"}${Math.abs(net).toFixed(0)}</text><text x="${bx}" y="254">thousandths of a beta,</text><text x="${bx}" y="271">for 32 megawatts more</text>`;
+    ch.setAttribute("viewBox", `0 0 ${W} ${H}`); ch.setAttribute("height", H); ch.setAttribute("role", "img"); ch.setAttribute("aria-label", `A fuel channel at ${Math.round(p)} megawatts, ${Math.round(V(p))} percent steam. Thirty-two more megawatts: steam adds ${ST(p).toFixed(0)} and fuel takes ${FU.toFixed(0)} thousandths of a beta`); ch.innerHTML = s;
+  };
+  new ResizeObserver(channel).observe(ch);
+  const curve = chart($("#pcurve"), () => ({x: [0, 3200], xt: [[200, "200"], [1000, "1,000"], [2000, "2,000"], [3200, "3,200"]], y: [0, 29], yt: [0, 10, 20], h: 300, fx: x => Math.round(x).toLocaleString("en") + " megawatts", fv: v => v.toFixed(0), cursor: p, pick: x => pf.show(3200 - Math.max(200, x)), title: "Thousandths of a beta, by starting power, MW",
+    spans: [{x: [0, LOW.cross], label: "a rise grows"}], series: [{name: "New steam adds", c: "var(--steam)", xs: LOW.P, ys: LOW.steam.map(v => v * 1000), label: [3150, 24, "end"]}, {name: "Hotter fuel takes", c: "var(--fuel)", xs: [0, 3200], ys: [FU, FU], label: [2000, -9]}]}));
+  $("#pcross").textContent = (Math.round(LOW.cross / 100) * 100).toLocaleString("en"); $("#pband").textContent = LOW.crossBand.map(v => (Math.round(v / 100) * 100).toLocaleString("en")).join(" to ");
+  const pf = film($("#pfilm"), {name: "Power, from full power down to 200 megawatts", length: 3000, rate: 430, stops: [0, 3200 - LOW.cross, 2995], read: () => $("#psay").textContent, auto: true, still: 3000, watch: $("#lowpower"), say: v => Math.round(3200 - v) + " megawatts", draw: v => { p = 3200 - v; if (typeof curve === "function") curve(); channel();
+    const n = ST(p) - FU; $("#psay").innerHTML = `<b>${(Math.round(p / 10) * 10).toLocaleString("en")} megawatts${p > 3190 ? ", full power" : p < 206 ? ", when the test began" : ""}.</b> Steam fills about ${Math.round(V(p))} percent of the fuel channels. If the power rises by 32 megawatts, one percent of full power, ${n > .5 ? "the new steam adds more reactivity than the hotter fuel takes away, and the rise grows." : n < -.5 ? "the hotter fuel takes away more reactivity than the new steam adds, and the rise dies out." : "the new steam and the hotter fuel cancel."}`; }});
+}
+// prompt criticality: the power after a step of reactivity, with no feedback
+{
+  const B = PUSH.beta, L = PUSH.Lambda, a = PUSH.share, l = PUSH.lam, TOP = 320000, LEN = 10; let r = .5, te = 0, line;
+  const tenfold = d => { let lo = 1e-9, hi = 1e5; for (let i = 0; i < 90; i++) { const w = Math.sqrt(lo * hi); if (w * L / B + a.reduce((s, q, j) => s + q * w / (w + l[j]), 0) < d) lo = w; else hi = w; } return Math.log(10) / lo; };
+  const rise = d => { const h = .0005, C = a.map((q, i) => q * B / (L * l[i])), k = l.map(q => 1 / (1 + q * h)), sb = a.reduce((s, q, i) => s + q * B / L * l[i] * h * k[i], 0); let n = 1; const xs = [0], ys = [200];
+    for (let i = 1; i <= LEN / h && n * 200 < TOP; i++) { let s = 0; for (let j = 0; j < 6; j++) s += l[j] * C[j] * k[j]; n = (n + h * s) / (1 - h * ((d - 1) * B / L + sb)); for (let j = 0; j < 6; j++) C[j] = (C[j] + h * a[j] * B / L * n) * k[j]; if (i % 40 === 0 || n * 200 >= TOP) { xs.push(i * h); ys.push(Math.min(TOP, n * 200)); } }
+    return [xs, ys]; };
+  line = rise(r);
+  const g = Math.log10, big = v => v >= 1e4 ? (Math.round(v / 1000) * 1000).toLocaleString("en") : v >= 1000 ? (Math.round(v / 10) * 10).toLocaleString("en") : String(Math.round(v)), secs = t => t >= 10 ? Math.round(t) + " seconds" : t >= 1.95 ? t.toFixed(1) + " seconds" : t.toFixed(2) + " seconds";
+  const grid = Array.from({length: 39}, (_, i) => .1 + i * .05), tens = grid.map(d => g(tenfold(d)));
+  const power = chart($("#npow"), () => { const k = line[0].filter(t => t < te), x = Math.min(te, line[0].at(-1)), y = line[1].map(g); return {x: [0, LEN], xt: [0, 2, 4, 6, 8, 10].map(v => [v, v + (v === 10 ? " s" : "")]), y: [g(200), g(TOP)], yt: [g(200), g(3200), g(32000), g(TOP)], left: 62, top: 30, h: 260, fy: v => Math.round(10 ** v).toLocaleString("en"), fv: v => big(10 ** v) + " MW", fx: x => x.toFixed(1) + " seconds", title: "Power, megawatts", value: big(10 ** at(line[0], y, x)), cursor: x, pick: v => nf.show(v),
+    refs: [{y: g(3200), label: "full power", left: true}], series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: line[0], ys: y}, {name: "Power", c: "var(--alarm)", xs: [...k, x], ys: [...y.slice(0, k.length), at(line[0], y, x)]}]}; });
+  const ten = chart($("#nten"), () => ({x: [.1, 2], xt: [[.5, "0.5"], [1, "1"], [1.5, "1.5"], [2, "2 beta"]], y: [g(.2), g(300)], yt: [g(1), g(10), g(100)], top: 30, right: 22, h: 260, fy: v => Math.round(10 ** v) + " s", fv: v => secs(10 ** v), fx: x => x.toFixed(2) + " beta", title: "Time for the power to grow tenfold", cursor: r, pick: v => set(Math.round(v * 20) / 20), spans: [{x: [1, 2], label: "prompt critical"}], series: [{name: "Tenfold in", c: "var(--ink)", xs: grid, ys: tens}]}));
+  const rod = $("#nrod"), rodDraw = () => { const W = rod.clientWidth, w = W - 2, m = Math.min(7, .4 * tenfold(r)), X = v => 1 + v / 7 * w; if (!W) return;
+    rod.setAttribute("height", 74); rod.setAttribute("viewBox", `0 0 ${W} 74`); rod.setAttribute("role", "img"); rod.setAttribute("aria-label", `A rod travels ${m.toFixed(2)} of 7 meters`);
+    rod.innerHTML = `<text class="strong" x="0" y="13">How far a rod goes in while the power grows tenfold</text><rect x="1" y="24" width="${w}" height="20" rx="3" fill="var(--d-core)"/><rect x="1" y="24" width="${Math.max(2, X(m) - 1)}" height="20" rx="3" fill="var(--d-rod)"/><text x="0" y="64">top of the core</text><text x="${W}" y="64" text-anchor="end">7 meters</text>`; };
+  new ResizeObserver(rodDraw).observe(rod);
+  const say = () => { const t = tenfold(r), m = .4 * t, x = Math.min(te, line[0].at(-1)), P = at(line[0], line[1], x);
+    $("#nsay").innerHTML = `<b>${x.toFixed(1)} seconds: ${big(P)} megawatts${P >= TOP ? ", 100 times full power" : ""}.</b> With ${r.toFixed(2)} beta, the power grows tenfold every ${secs(t)} once the growth is steady. In that time a rod travels ${m >= 7 ? "the whole 7 meters of the core" : m >= 1 ? m.toFixed(1) + " meters" : Math.round(m * 100) + " centimeters"}. ${r < .995 ? "The chain reaction still waits for the late neutrons." : "The chain reaction no longer waits for the late neutrons."}`; };
+  const load = () => { line = rise(r); $("#nval").textContent = r.toFixed(2) + " beta"; $("#nset").value = r; $("#nset").setAttribute("aria-valuetext", r.toFixed(2) + " beta"); };
+  load();
+  const nf = film($("#nfilm"), {name: "Seconds after the reactivity is added", length: LEN, rate: 1.6, auto: true, still: LEN, watch: $("#prompt"), say: v => v.toFixed(1) + " seconds", draw: v => { te = v; power(); say(); }});
+  const set = v => { r = Math.max(.1, Math.min(2, v)); load(); nf.stop(); nf.show(LEN); ten(); rodDraw(); };
+  $("#nset").oninput = e => set(+e.target.value);
+  $("#nT").innerHTML = "<table><tr><th class=n>Beta</th><th class=n>Tenfold in, s</th><th class=n>A rod travels, m</th></tr>" + [.1, .25, .5, .75, .9, 1, 1.1, 1.25, 1.5, 2].map(d => { const t = tenfold(d); return `<tr><td class=n>${d}</td><td class=n>${t.toPrecision(3)}</td><td class=n>${t * .4 > 7 ? "7, all the way" : (t * .4).toFixed(2)}</td></tr>`; }).join("") + "</table>";
+}
+
+// the same push at two powers
+{
+  let k = 1, te = 0; const two = [["low", "200 MW", "var(--alarm)"], ["full", "3,200 MW", "var(--steam)"]], MW = v => (Math.round(v / 10) * 10).toLocaleString("en"), b2 = v => (v < 0 ? "\u2212" : "+") + Math.abs(v).toFixed(2);
+  const upto = (q, key) => { const n = q.t.filter(v => v < te).length, x = Math.min(te, q.t.at(-1)); return [[...q.t.slice(0, n), x], [...q[key].slice(0, n), at(q.t, q[key], x)]]; };
+  const lines = (key, label) => two.flatMap(([n, name, c]) => { const q = PUSH.runs[k][n], u = upto(q, key); return [{name: name + ", all of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: q.t, ys: q[key]}, {name: "From " + name, c, xs: u[0], ys: u[1]}]; });
+  const common = () => ({x: [0, 60], xt: [0, 15, 30, 45, 60].map(v => [v, v + (v === 60 ? " s" : "")]), h: 270, top: 30, right: 14, cursor: te, pick: v => uf.show(v), fx: x => x.toFixed(0) + " seconds"});
+  const pw = chart($("#upow"), () => ({...common(), left: 48, y: [0, 6400], yt: [0, 3200, 6400], fy: v => v.toLocaleString("en"), fv: v => MW(v) + " MW", title: "Power, megawatts", refs: [{y: 3200, label: "full power", dy: 16}], series: lines("P")}));
+  const rh = chart($("#urho"), () => ({...common(), y: [-.05, .8], yt: [0, .2, .4, .6, .8], fv: v => v.toFixed(2) + " beta", title: "Reactivity, beta", series: lines("rho")}));
+  const now = (n, key) => at(PUSH.runs[k][n].t, PUSH.runs[k][n][key], te), draw = () => { pw(); rh();
+    $("#usay").innerHTML = `<b>${Math.round(te)} seconds after the push.</b> ` + two.map(([n, name]) => { const q = PUSH.runs[k][n], gone = te >= q.t.at(-1) && q.off, P = now(n, "P"); return `<span style="display:block">From ${name}: ${gone ? `past twice full power after ${Math.round(q.t.at(-1))} seconds` : `${MW(P)} megawatts, ${(P / q.P[0]).toFixed(P / q.P[0] < 10 ? 1 : 0)} times the start`}. ${gone ? "By then, steam" : "Steam"} ${b2(now(n, "steam"))} beta, hotter fuel ${b2(now(n, "fuel"))}.</span>`; }).join(""); };
+  $("#uset").innerHTML = PUSH.runs.map((q, i) => `<button class="btn" type="button" aria-pressed="${i === k}">${q.push} beta</button>`).join("");
+  const uf = film($("#ufilm"), {name: "Seconds after the push", length: 60, rate: 6, auto: true, still: 60, watch: $("#hero"), say: v => Math.round(v) + " seconds", draw: v => { te = v; draw(); }});
+  $$("#uset button").forEach((b, i) => b.onclick = () => { k = i; $$("#uset button").forEach((q, j) => q.setAttribute("aria-pressed", j === i)); uf.stop(); uf.show(60); });
+  $("#un").textContent = PUSH.draws[3]; $("#ua").textContent = PUSH.draws[0]; $("#ub").textContent = PUSH.draws[1];
+  $("#uT").innerHTML = "<table><tr><th class=n>Push, beta</th><th>Start</th><th class=n>After 5 s, MW</th><th class=n>15 s</th><th class=n>30 s</th><th class=n>60 s</th></tr>" + PUSH.runs.flatMap(q => two.map(([n, name]) => `<tr><td class=n>${q.push}</td><td>${name}</td>${[5, 15, 30, 60].map(t => `<td class=n>${q[n].off && t > q[n].t.at(-1) ? "past 6,400" : MW(at(q[n].t, q[n].P, t))}</td>`).join("")}</tr>`)).join("") + "</table>";
+}
+
+listen(<!--total-->, () => {});
+}</script>
+</body></html>

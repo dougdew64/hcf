@@ -1,5 +1,5 @@
-// The day's film of the control rods, for chapters 9 and 12, the night's version of chapter 5's film. With BUTTON (chapter 12) the film
-// goes on past the emergency button; without it (chapter 9), the film stops when the operators are ready to start the test. Needs day.js and scram.js.
+// The day's film of the control rods, for chapters 10 and 13, the night's version of chapter 6's film. With BUTTON (chapter 13) the film
+// goes on past the emergency button; without it (chapter 10), the film stops when the operators are ready to start the test. Needs day.js and scram.js.
 const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true});
 const LEG = [[0, 0], [1.5, 0], [8, 6.6], [14, 12.9], [19, 22.067], [23.5, 23.367], [25, 23.5], [29, END], [33, END]], PRESS = 33, SLOW = .55, DAYLEN = BUTTON ? PRESS + 7 / SLOW + 3 : PRESS;
 const dayAt = f => at(LEG.map(q => q[0]), LEG.map(q => q[1]), f);

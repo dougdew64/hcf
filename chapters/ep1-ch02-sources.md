@@ -59,3 +59,5 @@ Source key (as in chapter 1):
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+
+Revised 2026-12-21: the coefficients paragraph and the closing pointer now lead to the new chapter 3, on reactivity, before the void coefficient in chapter 4. No fact changed.

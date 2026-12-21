@@ -34,7 +34,7 @@ Source key:
 | 23 | RBMK units intended for base load (constant power) operation | Annex II §II-1, p. 105 |
 | 24 | Initial core held fixed additional absorbers; designers allowed their removal as fuel burned; void coefficients shifted significantly positive | INSAG-7 §4.2, p. 14; Annex II §II-1, p. 106 (about 240 additional absorbers in initial loading) |
 | 25 | Commission: design foresaw a high positive void coefficient in steady-state refuelling, from a desire for large burnups (economic efficiency) | Annex I §I-3.2, p. 35 |
-| 26 | "The two reports describe the design documents differently" | INSAG-7 §2.1, p. 3 says the design documentation stated the void coefficient to be negative for initial and steady state conditions (citing Annex II §II-3); Annex I §I-3.2, p. 35 says a high positive value was "originally foreseen in the design". Genuine disagreement between sources; flagged in narration and taken up in chapter 3. |
+| 26 | "The two reports describe the design documents differently" | INSAG-7 §2.1, p. 3 says the design documentation stated the void coefficient to be negative for initial and steady state conditions (citing Annex II §II-3); Annex I §I-3.2, p. 35 says a high positive value was "originally foreseen in the design". Genuine disagreement between sources; flagged in narration and taken up in chapter 4. |
 | 27 | Design documents quote: grid share makes the traditional principle (rapid insertion) unacceptable; controlled reduction instead; complete shutdown by dropping all rods foreseen only for total loss of power | Annex I §I-3.9, pp. 45–46 (quoting the Technical Design Documentation of the RBMK Reactor Control and Protection System, Ref. [19]). Script quotation is slightly shortened ("traditional principle for the design of the RCPS" → "traditional principle"). |
 | 28 | Commission: designers analysed the EPS in terms of efficiency in the power supply system rather than nuclear safety | Annex I §I-3.9, p. 46 (verbatim) |
 | 29 | Conflicting requirements on the control/shutdown system | INSAG-7 §5.1, p. 17 ("The design introduces conflicting requirements on the control/shutdown system") |
@@ -75,3 +75,5 @@ Material cut earlier only to meet a word limit that no longer exists.
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+
+Revised 2026-12-21: the definition of reactivity now ends by pointing to chapter 3, which explains it in full. No fact changed.

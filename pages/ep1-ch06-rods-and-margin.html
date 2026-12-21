@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RBMK: the rods and the margin</title>
+<meta name="description" content="What the RBMK’s margin counted, and what it left out: as the operators withdraw rods, water collects below the rods’ graphite, ready for an emergency shutdown to push out. Narrated, with films.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the rods and the margin"><meta property="og:description" content="What the RBMK’s margin counted, and what it left out: as the operators withdraw rods, water collects below the rods’ graphite, ready for an emergency shutdown to push out. Narrated, with films.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-ch06-rods-and-margin.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-ch06-rods-and-margin.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>/* Shared by every chapter page. tools/page.py puts it inside each page. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#15181b);--ink:light-dark(#1b1f22,#eceeee);--muted:light-dark(#596167,#a3abb0);
+ --line:light-dark(#d9dddf,#343a3f);--wash:light-dark(#f1f3f3,#1d2125);--link:light-dark(#0a5fb0,#79b8f2);
+ --hero:light-dark(#262b2e,#0e1012);--mark:light-dark(#d5ebfa,#1d3f58);--alarm:light-dark(#c8321f,#f0745f);
+ --xenon:light-dark(#6a4ce2,#9887ef);--steam:light-dark(#257de0,#338ced);--graphite:light-dark(#00b894,#00a888);--fuel:light-dark(#f47230,#e76624);
+ --d-rod:light-dark(#b3261e,#e0604f);--d-water:light-dark(#b5d5e6,#35586b);--d-low:light-dark(#0090e6,#2fb4ff);--d-heat:light-dark(#ff9d00,#ffb21f);--d-gr:light-dark(#8b9296,#70777b);--d-core:light-dark(#e3e6e7,#262b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--steam);outline-offset:2px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:.1em 0 .3em;font-weight:700}
+h2{font-size:27px;line-height:1.2;margin:1.9em 0 .5em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:1.6em 0 .3em}
+p{margin:0 0 1em}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:13px}svg .strong{fill:var(--ink);font-weight:600}
+
+/* opening */
+header{background:var(--hero);color:#f2f4f4;color-scheme:dark;padding:26px 0 34px}
+header .where{color:#b9c0c4;margin:0}header .where a{color:inherit}
+#hero h2{margin:.4em 0 .3em;font-size:26px}
+header .lead{font-size:20px;line-height:1.5;max-width:44em;margin-bottom:1.1em}
+
+.film{display:flex;gap:14px;align-items:center;margin:10px 0}.film input{flex:1}.film .btn{min-width:106px}
+@media(min-width:980px){.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-bottom:.6em}.leads.three{grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}header .leads .lead{font-size:17px;line-height:1.48;margin:0 0 .7em}}
+header .film .btn{background:#f2f4f4;color:#1b1f22;border:0;font-weight:700}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 34px;align-items:end;margin:0 0 12px}
+.scene .say{font-size:18px;line-height:1.45;min-height:7.7em;margin:0;max-width:40em}.scene .say b{display:block;font-size:26px;line-height:1.25}
+.gauges{display:flex;align-items:end;gap:22px;margin:0}.gauges div{width:116px}.gauges dt{font-size:14px;color:var(--muted)}.gauges dd{margin:0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauges i{display:block;height:6px;border-radius:3px;background:#454c50;margin-top:4px;overflow:hidden}.gauges i::before{content:"";display:block;height:100%;width:calc(var(--v)*100%);background:var(--c)}
+@media(max-width:820px){.scene{grid-template-columns:minmax(0,1fr)}.scene .say{min-height:7.4em}.gauges div{flex:1;width:auto}}
+.zoom{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:26px;align-items:start}.zoom canvas{display:block;width:100%;border-radius:4px}
+@media(max-width:620px){.zoom{grid-template-columns:118px minmax(0,1fr);gap:14px}}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px 20px;grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}
+.steps li{border-top:3px solid var(--line);padding-top:8px;font-size:16px;line-height:1.45;color:var(--muted)}.steps li.on{border-color:var(--alarm);color:var(--ink)}.steps b{display:block}
+.trio{display:grid;gap:18px 30px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.key i{display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.key i.l{height:3px;width:18px;vertical-align:4px}
+.small{font-size:15px;line-height:1.5;color:var(--muted)}header .small{color:#b9c0c4;max-width:52em;margin:12px 0 0}
+
+/* contents */
+nav.toc{border-bottom:1px solid var(--line);padding:22px 0 24px}nav.toc h2{margin:0 0 .4em;font-size:21px}
+main{padding-top:24px}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc a{display:inline-block;text-decoration:none;padding:4px 0}nav.toc a:hover{text-decoration:underline}
+
+/* narration */
+.prose{max-width:38em}
+.s{border-radius:3px;cursor:pointer}.s:hover{background:var(--wash)}.s.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px}
+@media(min-width:1020px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}.split>aside{order:2}
+ .stick{position:sticky;top:14px;max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:thin}.stick figure{margin-top:18px}}
+.split>aside.after{order:2}.wide>p{max-width:38em}.wide figure{max-width:1000px}.wide figure>p,.wide figcaption{max-width:44em}
+p .at{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin:0 8px 0 0;cursor:pointer;vertical-align:1px}
+p .at:hover{background:var(--wash)}
+
+/* figures */
+figure{margin:30px 0 36px;padding:20px 0 0;border-top:3px solid var(--ink)}
+figure.hit{animation:hit 2.2s}@keyframes hit{0%,60%{box-shadow:0 0 0 8px var(--mark);background:var(--mark)}}
+figure>h3{margin:0 0 6px;font-size:21px;line-height:1.25;text-wrap:balance}
+figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.cores b{display:block;font-size:20px}.cores p{font-size:15.5px;line-height:1.45;margin:8px 0 0}
+@media(max-width:620px){.cores{grid-template-columns:1fr}.cores>div{display:grid;grid-template-columns:150px 1fr;gap:4px 14px}.cores b{grid-column:1/3}.cores p{margin:0}h2{font-size:24px}}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+button,input[type=range]{font:inherit}input[type=range]{width:100%;height:30px;accent-color:var(--steam);margin:0}
+.btn{min-height:38px;padding:4px 13px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.now small{font-size:15px;font-weight:400;color:var(--muted)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:7px 10px;border-radius:5px;max-width:270px;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:4px}
+ul.docs{margin:14px 0;padding-left:20px;font-size:15.5px;line-height:1.5;max-width:82ch}ul.docs li{margin:6px 0;overflow-wrap:anywhere}
+details{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;color:var(--link);font-size:15.5px;padding:5px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,"Noto Serif",serif;font-size:17px;margin:.5em 0 .9em;overflow-x:auto;white-space:nowrap}
+.trust{background:var(--wash);padding:8px 0 40px;margin-top:48px}
+.two{display:grid;gap:0 56px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+
+/* listening bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--hero);color:#f2f4f4;color-scheme:dark;border-top:1px solid #454c50}
+.bar .in{display:flex;align-items:center;gap:8px 16px;padding-block:9px}
+.bar button{min-width:46px;height:46px;border:0;border-radius:5px;background:#f2f4f4;color:#1b1f22;font-weight:700;font-size:15px;cursor:pointer;padding:0 14px}
+.bar button.q{background:none;color:#f2f4f4;border:1px solid #626a6e;font-weight:400}
+.bar .mid{flex:1}.bar .sec{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .sec span{color:#b9c0c4}
+.bar input[type=range]{height:22px}.bar label{font-size:15px;display:flex;gap:7px;align-items:center;white-space:nowrap}.bar input[type=checkbox]{width:19px;height:19px}
+.bar .none{padding:10px 0;font-size:15px}
+@media(max-width:700px){.bar .q{display:none}.bar label{font-size:14px;white-space:normal;width:84px;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{.bar,nav.toc{display:none}}
+
+/* live figures: controls that re-run the model */
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:5px 0}
+.ctl label{font-size:16px;line-height:1.35}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl.moved output{color:var(--live)}
+.ctl .track{grid-column:1/3;position:relative}.ctl .track::before{content:"";position:absolute;left:calc(10px + (100% - 20px)*var(--d));top:3px;width:2px;height:26px;margin-left:-1px;background:var(--alarm)}
+.ctl input{position:relative}
+:root{--live:light-dark(#0a5fb0,#79b8f2)}
+.lab{border-top:1px solid var(--line);margin-top:40px;padding-bottom:20px}.lab .split{align-items:start}@media(min-width:1020px){.lab .split>div{position:sticky;top:14px}.lab .result{min-height:9em}}
+.lab .asks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.lab .result{font-size:18px;line-height:1.5}.lab .result b{font-variant-numeric:tabular-nums}
+.status{font-size:15px;color:var(--muted);min-height:1.5em;margin:4px 0 0}
+.ghost{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)!important}
+.three{margin-top:24px}
+.close{margin-top:10px!important;font-size:19px!important;max-width:52em!important}
+.push .up{color:var(--alarm);font-weight:600}.push .down{font-weight:600}.push td:first-child{font-weight:600}
+.lanes{display:grid;gap:6px 30px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}.lanes ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.45}.lanes li{margin:0 0 .5em}.lanes h3{margin:.6em 0 .4em}
+.say,.say b,.result,.tip{font-variant-numeric:tabular-nums}
+.next{max-width:38em;border-top:3px solid var(--ink);margin:40px 0}.next h2{margin-top:.8em}.next b{display:block}
+#sources p,#sources td,#sources a{overflow-wrap:anywhere}
+.code{font:13px/1.5 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:var(--wash);border-radius:4px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre}.code .c{color:var(--muted)}
+.lines{list-style:none;margin:14px 0 0;padding:0;max-width:44em}.lines li{margin:0 0 12px}.lines code{display:block;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;color:var(--xenon);overflow-x:auto;white-space:pre;margin-bottom:2px}
+.lanes2{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:16px;line-height:1.4}.lanes2 th{text-align:left;font-size:15px;color:#b9c0c4;font-weight:600;padding:0 10px 8px}.lanes2 td{padding:8px 10px;vertical-align:top;border-top:1px solid #343a3f}.lanes2 td.yr{font-weight:700;font-variant-numeric:tabular-nums;width:3.2em}.lanes2 td.rf{background:color-mix(in srgb,var(--fuel) 22%,transparent)}.lanes2 td.ri{background:color-mix(in srgb,var(--xenon) 30%,transparent)}
+</style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, chapter six.</p>
+<h1>The rods and the margin</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p>
+<dl class="gauges"><div><dt>Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div><div><dt>Rods fully withdrawn</dt><dd id="gW"></dd><i id="bW" style="--c:#f2f4f4"></i></div><div><dt>Rods with water below</dt><dd id="gL"></dd><i id="bL" style="--c:var(--d-low)"></i></div></dl></div>
+<svg id="hcore"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water above the displacer</li><li><i style="background:var(--d-low)"></i>Water below the displacer</li><li><i style="background:var(--xenon);opacity:.5"></i>More xenon, deeper violet</li></ul>
+<p class="small">The core from the side, 7 meters tall, at any time, not on one day. Each column stands for six of the 211 rods. Two states are published. The Soviet commission describes a margin of about 30 as roughly 100 rods, each 1.4 meters in. And Unit Four’s plant computer recorded every rod at a margin of about 7, on the night of the accident, which the drawing uses as its example of a low margin. Between the two, the drawing interpolates. A rod inserted less than 1.25 meters still has some water below it, so more rods have water below than are fully withdrawn. That count is rounded to 5, because the drawing moves rods in columns of six. Not every rod had a displacer of this kind: 24 rods entered from below, and 12 had no displacer.</p>
+<div class="leads" style="margin-top:26px"><p class="lead">The operators lower the power. At the lower power, xenon builds up for hours, less water boils, and the graphite cools. Each change puts negative reactivity into the core. To hold the lower power, the operators withdraw rods, adding the same amount of positive reactivity, and the margin falls. The margin counts the total worth of the rods in the core, and the rules limited only that total.</p>
+<p class="lead">What the total leaves out is where the rods are. Under every fully withdrawn rod stands a column of water, and an emergency shutdown pushes that water out of the bottom of the core. At a low margin, nearly every rod is fully withdrawn. Watch the bright blue at the bottom of the core.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<li><a href="#what-the-margin-counts">What the margin counts</a></li>
+<li><a href="#where-the-rods-go">Where the rods go</a></li>
+<li><a href="#what-waiting-does">What waiting does</a></li>
+<li><a href="#why-fifteen-rods-meant-a-shutdown">Why fifteen rods meant a shutdown</a></li>
+<li><a href="#the-water-below-the-rods">The water below the rods</a></li>
+<li><a href="#which-rods-not-how-many">Which rods, not how many</a></li>
+<li><a href="#recap">Recap</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<p><span class="s" data-t="9.05">In the last chapter, we heard how the rods were built, and how a rod sent down to stop the reactor could first add reactivity at the bottom of the core.</span> <span class="s" data-t="19.26"> This chapter is about how the rods were used, hour by hour.</span> <span class="s" data-t="23.94"> Why lowering the power makes the operators withdraw rods.</span> <span class="s" data-t="27.99"> What the margin counts, and what the margin leaves out.</span> <span class="s" data-t="32.35"> And why the limit of fifteen rods limited only one of the two things that mattered.</span></p>
+<h2 id="what-the-margin-counts" data-h="38.19"><span class="s" data-t="38.19">What the margin counts</span></h2>
+<p><span class="s" data-t="40.54">Recall the operational reactivity margin from chapter four.</span> <span class="s" data-t="45.53"> The margin is the negative reactivity that all the rods in the core are putting in, added up and counted in rods’ worth.</span> <span class="s" data-t="53.94"> A large margin means many rods partly inserted.</span> <span class="s" data-t="58.2"> A small margin means nearly every rod fully withdrawn.</span> <span class="s" data-t="62.56"> The procedures asked for twenty-six to thirty rods at full power.</span></p>
+<p><span class="s" data-t="67.64">How do the operators lower the power?</span> <span class="s" data-t="70.34"> The operators set a lower target for the reactor’s automatic regulators.</span> <span class="s" data-t="75.77"> The regulators then insert control rods.</span> <span class="s" data-t="79.81"> Inserted rods absorb more neutrons, the reactivity becomes slightly negative, and the power falls.</span> <span class="s" data-t="87.43"> When the power reaches the new target, the regulators withdraw rods just far enough to bring the reactivity back to zero, and the power holds steady.</span></p>
+<p><span class="s" data-t="97.39">A slow reduction needs very little of that insertion.</span> <span class="s" data-t="101.74"> In the series’ own calculation, for a reduction as slow as the one on the twenty-fifth of April, the regulators had to insert less than a tenth of one rod’s worth.</span> <span class="s" data-t="112.75"> So the insertion that lowers the power is too small to see in the margin.</span> <span class="s" data-t="117.76"> The large rod movements that follow a reduction have a different cause.</span></p>
+<h2 id="where-the-rods-go" data-h="123.19"><span class="s" data-t="123.19">Where the rods go</span></h2>
+<p><span class="s" data-t="125.06">Why would lowering the power make the operators withdraw rods?</span> <span class="s" data-t="129.28"> As chapter three explained, a reactor holds a steady power only when its total reactivity is zero.</span> <span class="s" data-t="136.65"> If something in the core makes the reactivity negative, the power falls, unless the operators add the same amount of positive reactivity.</span> <span class="s" data-t="145.88"> The operators add that positive reactivity by withdrawing rods.</span></p>
+<p><span class="s" data-t="151.01">When the operators lower the power, four things in the core change, because the power is lower.</span> <span class="s" data-t="157.35"> Three of those changes put negative reactivity into the core.</span></p>
+<p><span class="s" data-t="162.04">The first is xenon.</span> <span class="s" data-t="164.14"> Xenon one thirty-five absorbs neutrons very strongly, so more xenon means more negative reactivity.</span> <span class="s" data-t="171.75"> Most of the xenon comes from the decay of iodine one thirty-five, which fission makes.</span> <span class="s" data-t="178.1"> Two things remove xenon.</span> <span class="s" data-t="180.54"> Neutrons burn xenon away, and xenon decays.</span> <span class="s" data-t="184.66"> At full power, the neutrons do most of the work.</span> <span class="s" data-t="188.75"> When the power drops, fewer neutrons are there to burn the xenon, and that change is immediate.</span> <span class="s" data-t="195.4"> But the iodine made at the old, higher power goes on decaying into xenon for hours.</span> <span class="s" data-t="201.81"> So after a power reduction, the amount of xenon rises for several hours.</span> <span class="s" data-t="207.51"> The amount falls only when the iodine has run down far enough for the burning and the decay to overtake the supply.</span></p>
+<p><span class="s" data-t="215.39">The second is steam.</span> <span class="s" data-t="217.96"> In this reactor, the void coefficient is positive, so steam adds reactivity.</span> <span class="s" data-t="224.58"> At lower power, less water boils.</span> <span class="s" data-t="228.05"> Less steam means less reactivity.</span></p>
+<p><span class="s" data-t="231.13">The third is the graphite.</span> <span class="s" data-t="233.6"> The graphite’s temperature coefficient is positive too, so hotter graphite adds reactivity.</span> <span class="s" data-t="240.43"> At lower power, the graphite cools over several hours, and the reactivity falls as the graphite cools.</span></p>
+<p><span class="s" data-t="247.75">The fuel works the other way.</span> <span class="s" data-t="250.57"> The fuel’s temperature coefficient is negative, so cooler fuel adds reactivity.</span> <span class="s" data-t="256.9"> But in the series’ own calculation of the day before the accident, the cooler fuel put in only about a quarter as much positive reactivity as the negative reactivity that the xenon, the steam and the graphite put in.</span> <span class="s" data-t="270.9"> To hold the power steady, the operators put in the difference by withdrawing rods, and the margin falls.</span></p>
+<h2 id="what-waiting-does" data-h="278.0"><span class="s" data-t="278.0">What waiting does</span></h2>
+<p><span class="s" data-t="280.27">The losses do not all last.</span> <span class="s" data-t="283.08"> The steam comes back as soon as the power rises again.</span> <span class="s" data-t="287.32"> The graphite warms again over hours.</span> <span class="s" data-t="290.55"> And the xenon passes a peak, and then falls.</span> <span class="s" data-t="294.56"> The United States Department of Energy’s reactor theory handbook says that after a cut from full power to half power, xenon keeps rising for roughly seven to eight hours.</span></p>
+<p><span class="s" data-t="306.3">How fast the xenon falls after its peak depends on the power.</span> <span class="s" data-t="311.11"> At half power, neutrons are still plentiful.</span> <span class="s" data-t="314.99"> In the series’ own calculation, the neutrons burn xenon away almost twice as fast as xenon decays.</span> <span class="s" data-t="322.64"> So a reactor held at half power for some hours after the peak burns the extra xenon away, the reactivity rises, and the operators can insert rods again.</span> <span class="s" data-t="333.55"> At very low power, few neutrons are left to burn xenon.</span> <span class="s" data-t="338.21"> The extra xenon can disappear only by decay, and decay takes far longer.</span> <span class="s" data-t="343.77"> In chapter ten, both of these xenon histories happen on the same day.</span></p>
+<h2 id="why-fifteen-rods-meant-a-shutdown" data-h="348.74"><span class="s" data-t="348.74">Why fifteen rods meant a shutdown</span></h2>
+<p><span class="s" data-t="352.05">The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately.</span> <span class="s" data-t="359.18"> Why would the procedures require that shutdown?</span> <span class="s" data-t="362.61"> Part of the answer is documented.</span> <span class="s" data-t="365.61"> The Soviet commission says the procedures treated the margin as a way of controlling how the power was distributed through the core.</span> <span class="s" data-t="374.08"> The core was seven meters high and almost twelve meters across, so large that the main report says the power distribution had to be controlled almost as if there were several independent reactors inside.</span> <span class="s" data-t="387.55"> And xenon made the distribution unstable.</span> <span class="s" data-t="391.07"> Where the power falls, fewer neutrons burn the xenon away, the xenon builds up, and the xenon pushes the power in that region down further.</span></p>
+<p><span class="s" data-t="400.26">The sources we have do not explain the rest, why too few rods should mean a shutdown, or why the limit was fifteen.</span> <span class="s" data-t="407.64"> So here is the series’ own explanation.</span> <span class="s" data-t="411.25"> Treat the explanation as reasonable conjecture.</span> <span class="s" data-t="415.43"> No source we have read documents the explanation.</span></p>
+<p><span class="s" data-t="419.38">To raise the power in a weak region, the operators withdraw rods from that region.</span> <span class="s" data-t="425.22"> To lower the power in a strong region, the operators insert rods there.</span> <span class="s" data-t="430.71"> But inserting rods takes reactivity away from the whole core, so to hold the total power steady, the operators must withdraw rods somewhere else.</span> <span class="s" data-t="440.29"> Both corrections need rods that are still in the core and can be withdrawn.</span> <span class="s" data-t="445.69"> When few such rods are left, the operators can no longer correct the distribution and also hold the total power.</span> <span class="s" data-t="453.65"> The power in one region could then climb until the fuel there overheats, while the total power looks normal.</span> <span class="s" data-t="461.04"> On this reasoning, the limit of fifteen rods meant, shut the reactor down while you can still control the distribution of the power.</span></p>
+<p><span class="s" data-t="469.97">If the rule still seems backward, an analogy may help.</span> <span class="s" data-t="474.46"> The analogy is the series’ own, and it is only an analogy.</span> <span class="s" data-t="479.0"> Think of the rods as brakes.</span> <span class="s" data-t="481.83"> A low margin then looks like a safe condition, because almost every rod is out of the core, and almost every rod can still be inserted.</span> <span class="s" data-t="491.57"> Plenty of braking is left.</span> <span class="s" data-t="494.16"> But controlling the distribution takes more than braking.</span> <span class="s" data-t="498.75"> The operators must also be able to add reactivity where the power sags, and they add reactivity by withdrawing rods.</span> <span class="s" data-t="507.22"> Only a rod that is still in the core can be withdrawn.</span> <span class="s" data-t="511.4"> So the margin does not count the brakes that are left to apply.</span> <span class="s" data-t="515.99"> The margin counts the brakes that are already applied, and can still be released.</span></p>
+<p><span class="s" data-t="521.92">That reason is about control.</span> <span class="s" data-t="524.81"> The commission says the procedures did not present the margin as a measure of whether the emergency shutdown would work.</span> <span class="s" data-t="532.45"> In fact a low margin strongly affected whether the shutdown would work as well, and the operators had not been told.</span> <span class="s" data-t="540.58"> But the margin was only a rough guide to whether the shutdown would work, for a reason we come to now.</span></p>
+<h2 id="the-water-below-the-rods" data-h="547.09"><span class="s" data-t="547.09">The water below the rods</span></h2>
+<p><span class="s" data-t="549.74">Now look at the bottom of the core.</span> <span class="s" data-t="552.63"> Recall the parts of a rod from the last chapter.</span> <span class="s" data-t="556.44"> Under the absorber hangs a graphite displacer, four and a half meters long.</span> <span class="s" data-t="561.85"> The core is seven meters tall.</span> <span class="s" data-t="564.37"> So when a rod is fully withdrawn, and the rod’s absorber is above the core, the displacer hangs in the middle of the core and does not reach the bottom.</span> <span class="s" data-t="573.44"> The channel is cooled by water, and water fills the space that is left.</span> <span class="s" data-t="578.72"> Below each displacer, at the bottom of the core, stands a column of water one and a quarter meters long.</span></p>
+<p><span class="s" data-t="585.75">The water below the displacer matters because water absorbs neutrons.</span> <span class="s" data-t="590.82"> As long as the water is there, the water helps to hold down the chain reaction at the bottom of the core.</span></p>
+<p><span class="s" data-t="598.1">When an operator presses the emergency button, the rods that enter from the top start down together, at about forty centimeters a second.</span> <span class="s" data-t="607.32"> In about three seconds, each displacer pushes the water out of the bottom of the channel and takes the water’s place.</span> <span class="s" data-t="614.88"> Graphite absorbs fewer neutrons than water.</span> <span class="s" data-t="618.64"> So for those three seconds, in every channel whose rod was fully withdrawn, the emergency shutdown is taking an absorber out of the bottom of the core.</span></p>
+<figure id="channel">
+<h3>One channel, as the shutdown begins</h3>
+<div class="film" id="cfilm"></div>
+<p class="say" id="csay" style="min-height:3.2em;margin:0 0 12px"></p>
+<div class="zoom"><div><svg id="cwhole"></svg></div><div><canvas id="clens"></canvas><p class="small" id="clab" style="margin:8px 0 0"></p></div></div>
+<p style="margin-top:16px"><strong>Why the water is there.</strong> The displacer exists to keep water out. Without a displacer, water would fill the channel as the absorber left, and the water would go on absorbing neutrons, so withdrawing a rod would change the reactivity less. But the displacer is 4.5 meters long in a core 7 meters tall. When the rod is fully withdrawn, 1.25 meters of water stand above the displacer, and another 1.25 meters stand below the displacer.</p>
+<p><strong>Why removing the water matters.</strong> Follow the three marks beside the channel. At the top, absorber replaces water: fewer neutrons survive, and reactivity falls. Just below, water replaces graphite: reactivity falls again. At the bottom, graphite replaces water: more neutrons survive, and reactivity rises. The three changes are in different parts of the core. When the neutrons are plentiful at the bottom, the change at the bottom counts for more.</p>
+<figcaption>Dimensions and speed: INSAG-7, pp. 4, 5 and 103. The three marks follow INSAG-7’s Fig. II-10, redrawn. The neutrons in the close-up are an illustration: the share absorbed is exaggerated so that you can see the difference.</figcaption>
+</figure>
+<p><span class="s" data-t="628.44">As we heard in the last chapter, the Soviet commission cites research, done after the accident, on the total effect over the whole core.</span> <span class="s" data-t="638.01"> With a margin of about thirty rods, the emergency shutdown adds strong negative reactivity.</span> <span class="s" data-t="644.68"> With about fifteen, the shutdown adds less than one beta of negative reactivity in the first six seconds.</span> <span class="s" data-t="652.78"> With seven, the reactivity added during the first eight seconds is positive.</span> <span class="s" data-t="658.79"> The emergency shutdown speeds up the very chain reaction that the shutdown is meant to stop.</span></p>
+<figure id="scram">
+<h3>What an emergency shutdown adds, at three margins</h3>
+<div class="cores">
+<div><b>30 rods</b><svg id="c30"></svg><p>The shutdown adds <strong>strong negative reactivity</strong>. The procedures asked for 26 to 30 rods at full power.</p></div>
+<div><b>15 rods</b><svg id="c15"></svg><p>The shutdown adds <strong>less than one beta</strong> of negative reactivity in the first six seconds. At a margin of 15 the procedures required a shutdown.</p></div>
+<div><b>7 rods</b><svg id="c7"></svg><p>The reactivity added is <strong>positive</strong> for the first eight seconds. “The chain reaction is being accelerated rather than terminated.”</p></div>
+</div>
+<p style="margin-top:16px">Compare the bright blue at the bottom of the three cores. Each bright blue column is an absorber that the shutdown takes away. In these three states, the lower the margin, the more bright blue columns there are, and the fewer rods are already inserted far enough to have pushed the water out.</p>
+<p>A low margin also increases the void coefficient, the reactivity added by each percent of steam. INSAG-7 says that in the conditions of the accident the void coefficient outweighed the other feedbacks, so that the power coefficient became positive: a rise in power added reactivity, and the added reactivity raised the power further. No instrument in the control room displayed the margin.</p>
+<figcaption>Results: the Soviet commission, in INSAG-7, p. 39. The 7-rod drawing uses the recorded rod positions; the other two are scaled from the commission’s description of a margin of 30.</figcaption>
+</figure>
+<h2 id="which-rods-not-how-many" data-h="665.32"><span class="s" data-t="665.32">Which rods, not how many</span></h2>
+<p><span class="s" data-t="667.98">Those results make it sound as if the margin decides whether an emergency shutdown will work.</span> <span class="s" data-t="674.28"> The margin does not decide the outcome by itself.</span> <span class="s" data-t="678.18"> The margin is a total.</span> <span class="s" data-t="680.56"> The margin adds together the worth of every rod in the core, and says nothing about where each rod is.</span> <span class="s" data-t="687.55"> What a shutdown does in its first seconds depends on where each rod is.</span></p>
+<p><span class="s" data-t="693.08">Take one rod that is fully withdrawn.</span> <span class="s" data-t="696.23"> When that rod is inserted, its displacer pushes the water out of the bottom of its own channel, and reactivity is added there, next to the fuel channels around it.</span> <span class="s" data-t="707.49"> That push of reactivity happens whatever the margin is.</span> <span class="s" data-t="711.7"> The commission calls the effect a local introduction of positive reactivity in the lower part of the core.</span> <span class="s" data-t="718.67"> The commission says that in some states of the core, the effect could form a local critical mass.</span> <span class="s" data-t="725.27"> A local critical mass is a region at the bottom of the core able to sustain a chain reaction by itself.</span></p>
+<p><span class="s" data-t="732.55">Now take a rod that is already inserted one point four meters.</span> <span class="s" data-t="737.71"> The displacer of that rod already reaches the bottom of the core, and the water below the displacer is already gone.</span> <span class="s" data-t="745.12"> When that rod is inserted further, the rod only takes reactivity away.</span> <span class="s" data-t="750.59"> If that rod stands near a fully withdrawn rod, then, in the series’ own reasoning, the one can offset some of what the other adds.</span> <span class="s" data-t="759.32"> So the question is not only how many rods are in the core.</span> <span class="s" data-t="763.95"> The question is which rods are fully withdrawn, and what stands near them.</span></p>
+<p><span class="s" data-t="768.93">Here are two arrangements with the same margin.</span> <span class="s" data-t="772.85"> The commission describes a margin of about thirty rods as roughly one hundred rods, each inserted one point four meters.</span> <span class="s" data-t="781.64"> But thirty rods inserted all the way, with the other one hundred and eighty-one fully withdrawn, is also a margin of thirty, because the margin is counted in fully inserted rods.</span> <span class="s" data-t="793.54"> In an emergency shutdown, the first arrangement has about one hundred rods that take reactivity away from the start.</span> <span class="s" data-t="801.64"> The second arrangement has none.</span> <span class="s" data-t="804.57"> The second arrangement’s thirty inserted rods have nowhere further to go, and most of the others begin by pushing water out of the bottom of the core.</span> <span class="s" data-t="814.3"> That second arrangement is the series’ own example, chosen to be extreme.</span> <span class="s" data-t="820.28"> We know of no reactor that was run that way, and we have not calculated the shutdown.</span> <span class="s" data-t="826.21"> The example shows only that the total cannot tell the two apart.</span></p>
+<figure id="arrange">
+<h3>The same margin, two arrangements</h3>
+<div class="two"><div><b>About 100 rods, each 1.4 meters in</b><svg id="a1" style="margin-top:8px"></svg><p>A margin of about 30. In a shutdown these partly inserted rods only take reactivity away, and the partly inserted rods stand among the fully withdrawn rods.</p></div>
+<div><b>30 rods all the way in, 181 fully withdrawn</b><svg id="a2" style="margin-top:8px"></svg><p>Also a margin of 30. Most of the rods that can still move begin by pushing water, <b style="color:var(--d-low)">the bright blue</b>, out of the bottom of the core.</p></div></div>
+<p style="margin-top:16px"><strong>The limit of 15 rods was a limit on the total.</strong> INSAG-7 says the staff apparently believed that above the limit the demands of safety were met, “no matter what the actual rod configuration was”, and answers: “This is far from true.”</p>
+<div class="tw"><table><tr><th></th><th>Limit on the total</th><th>Limit on the arrangement</th></tr>
+<tr><td>Before the accident</td><td>Shut down at 15 rods</td><td>None found in the sources</td></tr>
+<tr><td>Recommended, never imposed</td><td></td><td>At most 150 rods fully withdrawn, the rest at least 0.5 meters in</td></tr>
+<tr><td>The night, 01:22:30</td><td>6 to 8 rods</td><td>164 rods fully withdrawn</td></tr>
+<tr><td>After the accident</td><td>Shut down at 30 rods</td><td>Every rod except the shortened ones at least 1.2 meters in</td></tr></table></div>
+<figcaption>Each column stands for six rods. A few of the 211 are shortened rods that enter from below, which the drawing doesn’t show separately. The left arrangement is the Soviet commission’s description of a margin of 30. The right arrangement is the series’ own example, chosen to be extreme: no reactor is known to have run that way, and the shutdown from that arrangement has not been calculated. Sources: INSAG-7, 4.2, pp. 14-15; Annex I, pp. 39, 44, 49 and 79; Annex II, pp. 105 and 119.</figcaption>
+</figure>
+<p><span class="s" data-t="831.44">INSAG seven makes the same point.</span> <span class="s" data-t="834.59"> The staff of Unit Four, INSAG seven says, apparently believed that as long as the margin was above the limit of fifteen rods, the demands of safety were met, no matter what the actual rod configuration was.</span> <span class="s" data-t="848.9"> INSAG seven’s answer is, this is far from true.</span> <span class="s" data-t="853.01"> INSAG seven goes on to question the margin itself, as a measure inappropriate for complete assurance that the configuration of the rods protects the reactor.</span></p>
+<p><span class="s" data-t="863.81">Then why did a low margin matter to the shutdown at all?</span> <span class="s" data-t="867.62"> For two reasons.</span> <span class="s" data-t="869.74"> First, a low margin leaves few good arrangements to choose from.</span> <span class="s" data-t="874.54"> At a margin of seven, nearly every rod has to be fully withdrawn, wherever the remaining rods are.</span> <span class="s" data-t="881.45"> So a low margin makes a bad arrangement almost certain, but a high margin does not guarantee a good one.</span> <span class="s" data-t="888.4"> That conclusion is the series’ own reasoning.</span> <span class="s" data-t="892.03"> Second, a low margin makes the void coefficient more positive.</span> <span class="s" data-t="897.17"> The same displaced water, followed by the same boiling, then adds more reactivity.</span></p>
+<p><span class="s" data-t="903.74">So what was missing was a rule about the arrangement.</span> <span class="s" data-t="907.82"> The stops let every rod be withdrawn all the way.</span> <span class="s" data-t="911.64"> The commission says that full withdrawal was not prohibited in other reactors, but was unacceptable in this one, because of the design of its rods.</span> <span class="s" data-t="921.86"> INSAG seven says that no policy for proper rod positioning seemed to have applied during the test.</span> <span class="s" data-t="928.57"> In the sources we have read, the only limit in force on how far the operators could withdraw the rods was the limit on the total.</span></p>
+<p><span class="s" data-t="937.0">Such a rule had been proposed.</span> <span class="s" data-t="940.14"> After the effect was discovered, the chief design engineer recommended that no more than one hundred and fifty rods be fully withdrawn, and that the rest be inserted at least half a meter.</span> <span class="s" data-t="952.79"> The restriction was never imposed.</span> <span class="s" data-t="955.67"> On the night of the accident, as we will hear, one hundred and sixty-four rods were not inserted at all.</span> <span class="s" data-t="962.94"> The commission did not think the recommendation was good enough, because the recommendation would still have let a shutdown add reactivity at the bottom of the core.</span> <span class="s" data-t="972.97"> And the commission noticed something else.</span> <span class="s" data-t="976.38"> A reactor could have obeyed the recommendation with a margin of only three to five rods, far below the limit of fifteen.</span> <span class="s" data-t="984.27"> A rule about the arrangement and a rule about the total are two different rules.</span> <span class="s" data-t="990.45"> This reactor needed both.</span></p>
+<p><span class="s" data-t="993.16">After the accident, the reactors were given both.</span> <span class="s" data-t="997.11"> The minimum margin was raised from fifteen rods to thirty.</span> <span class="s" data-t="1001.82"> And the upper stops were moved, so that every rod except the shortened ones stayed at least one point two meters in the core.</span> <span class="s" data-t="1010.39"> The second change is the one that deals with the water.</span> <span class="s" data-t="1014.65"> No operator has to remember the second change, and no computer has to calculate it.</span></p>
+<h2 id="recap" data-h="1020.93"><span class="s" data-t="1020.93">Recap</span></h2>
+<p><span class="s" data-t="1022.49">So, to recap.</span> <span class="s" data-t="1024.7"> To lower the power, the regulators insert very little.</span> <span class="s" data-t="1028.94"> What follows takes much more.</span> <span class="s" data-t="1031.51"> At the lower power, xenon builds up for hours, the steam collapses and the graphite cools.</span> <span class="s" data-t="1038.32"> Each of those changes puts negative reactivity into the core, and the operators withdraw rods to put in the same amount of positive reactivity, so that the power stays steady.</span> <span class="s" data-t="1049.95"> Waiting at half power lets the reactor burn the extra xenon away.</span> <span class="s" data-t="1055.16"> At very low power, only decay removes the extra xenon, and decay is slow.</span></p>
+<p><span class="s" data-t="1061.05">The margin counts the worth of all the rods in the core.</span> <span class="s" data-t="1065.12"> The margin does not say which rods are fully withdrawn, and below every fully withdrawn rod stands a column of water that an emergency shutdown pushes out of the core.</span> <span class="s" data-t="1076.18"> The rules limited the total, and nothing limited the arrangement.</span> <span class="s" data-t="1081.28"> This reactor needed both limits.</span></p>
+<p><span class="s" data-t="1084.42">In the next chapter, the other half of the danger.</span> <span class="s" data-t="1088.38"> Why low power is dangerous in this reactor, and why, once the power begins to rise, nobody can simply brake.</span></p>
+</div></div>
+</main>
+
+
+
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<ul class=docs><li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7, The Chernobyl Accident: Updating of INSAG-1</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-7, 1992. Reprints the two Soviet reports of 1991: Annex I, by the commission to the State Committee for the Supervision of Safety in Industry and Nuclear Power, and Annex II, by a working group of Soviet experts.</li><li><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1, Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident</a>. International Atomic Energy Agency, Safety Series No. 75-INSAG-1, 1986. The link opens the report’s record, where the PDF can be downloaded. Page 1 is the PDF’s page 13. INSAG-7 corrected parts of it.</li><li><a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf" target="_blank" rel="noopener">GRS-121, The Accident and the Safety of RBMK-Reactors</a>. Gesellschaft für Anlagen- und Reaktorsicherheit, 1996.</li><li><a href="https://www.grs.de/sites/default/files/publications/GRS-S-40_0.pdf" target="_blank" rel="noopener">GRS-S-40, Neuere Erkenntnisse zum Unfall im Kernkraftwerk Tschernobyl</a>. Gesellschaft für Reaktorsicherheit, February 1987. In German.</li><li><a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250, Report on the Accident at the Chernobyl Nuclear Power Station</a>. US Nuclear Regulatory Commission, 1987.</li><li><a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener">NUREG-1251, Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States, volume I</a>. US Nuclear Regulatory Commission, 1989. Page 2-2 opens at that page; other cited pages open the report, with the page named.</li><li><a href="https://www.osti.gov/servlets/purl/7037704" target="_blank" rel="noopener">DOE/NE-0076, Report of the US Department of Energy’s Team Analyses of the Chernobyl-4 Atomic Energy Station Accident Sequence</a>. US Department of Energy, 1986.</li><li><a href="https://www.osti.gov/servlets/purl/10144945" target="_blank" rel="noopener">DOE-HDBK-1019/2-93, Nuclear Physics and Reactor Theory, volume 2</a>. US Department of Energy, 1993. Pages are those of module 3.</li><li><a href="https://www.osti.gov/servlets/purl/10144945" target="_blank" rel="noopener">DOE-HDBK-1019/2-93, Nuclear Physics and Reactor Theory, volume 2, module 4, Reactor Theory (Reactor Operations)</a>. US Department of Energy, 1993. Module 4 numbers its pages from 1 again; its page 21 is page 109 of the PDF.</li><li><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">Chernobyl: Assessment of Radiological and Health Impacts, chapter I</a>. OECD Nuclear Energy Agency, 2002.</li></ul>
+<details><summary>Every claim in the narration</summary><p>Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.</p>
+<p><b><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf" target="_blank" rel="noopener">INSAG-7</a></b>: IAEA Safety Series No. 75-INSAG-7 (1992), <code>sources/insag7.txt</code>; page numbers are the report's printed page numbers. <b>Annex I</b>: the SCSSINP commission report reprinted in INSAG-7. <b>Annex II</b>: the Abagyan working group report reprinted in INSAG-7. <b><a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a></b>: IAEA Safety Series No. 75-INSAG-1 (1986), downloaded 2026-12-17 from INIS, <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">https://inis.iaea.org/records/8e700-gms57</a> (file 53074791.pdf). <b><a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">NEA 2002</a></b>: OECD Nuclear Energy Agency, <i>Chernobyl: Assessment of Radiological and Health Impacts</i> (2002), Chapter I, <a href="https://oecd-nea.org/jcms/pl_28271" target="_blank" rel="noopener">https://oecd-nea.org/jcms/pl_28271</a> (read 2026-12-17 through a fetch tool that returned short quotations; the full PDF was blocked to direct download). <b><a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf" target="_blank" rel="noopener">GRS-121</a></b>, <b><a href="https://www.grs.de/sites/default/files/publications/GRS-S-40_0.pdf" target="_blank" rel="noopener">GRS-S-40</a></b>: the German reactor safety organization's reports of 1996 and 1987. <b><a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf" target="_blank" rel="noopener">NUREG-1250</a></b>, <b><a href="https://www.nrc.gov/docs/ML0820/ML082030501.pdf" target="_blank" rel="noopener">NUREG-1251</a></b>: US Nuclear Regulatory Commission, 1987 and 1989. <b><a href="https://www.osti.gov/servlets/purl/7037704" target="_blank" rel="noopener">DOE/NE-0076</a></b>: US Department of Energy, 1986. All are listed in <code>sources/README.md</code>.</p>
+<p>Made on 2026-12-20 from an explanation that had been split from chapter 8 (then chapter 6) the same day. What the delay did, and the rods at 01:22:30, went to chapter 9. Dates and claim numbers below are that chapter's.</p>
+<div class="tw"><table><tr><th>#</th><th>Claim</th><th>Source</th></tr><tr><td>22</td><td>At ORM of 15 rods the reactor should be shut down immediately</td><td>Annex I, 1-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=89" target="_blank" rel="noopener">79</a>; 1-4.7.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=81" target="_blank" rel="noopener">71</a></td></tr></table></div>
+<h3>Revised 2026-12-19</h3>
+<p>The chapter now explains why the margin fell and recovered, and what "setting the stage" means for the rods. A sentence that repeated the one before it (on the emergency cooling) was removed. Claim 32 is replaced by 38.</p>
+<p>The old text said the delay left a reactor "whose neutron absorbers were still moving". The margin record says otherwise: it was recovering through the delay.</p>
+<div class="tw"><table><tr><th>#</th><th>Claim</th><th>Source</th></tr><tr><td>37</td><td>At steady power, reactivity lost must be given back by withdrawing rods</td><td><a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf" target="_blank" rel="noopener">GRS-121</a>, "Operational Reactivity Margin" (rods withdrawn "upon changes of the load, e.g. for compensating xenon poisoning")</td></tr><tr><td>38</td><td>Iodine-135 decays into xenon-135; about 95% of xenon comes that way; after a power cut xenon rises, then falls</td><td>DOE-HDBK-1019/2-93, module 3, pp. <a href="https://www.osti.gov/servlets/purl/10144945#page=56" target="_blank" rel="noopener">35-36</a>, <a href="https://www.osti.gov/servlets/purl/10144945#page=61" target="_blank" rel="noopener">40-41</a></td></tr><tr><td>39</td><td>Steam adds reactivity; hot graphite adds it; cooler fuel gives it back</td><td>Annex II, Table II-I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a>: void +2.0e-4 per %, graphite +6e-5 per degree, fuel -1.2e-5 per degree</td></tr><tr><td>40</td><td>Three causes, not one; xenon peaked in the morning and decayed through the delay</td><td><b>The series' own calculation</b>, <code>models/Day.mo</code>, checked by <code>tools/day.py</code>; labeled so in the narration</td></tr><tr><td>43</td><td>In the second reduction xenon rose, steam almost vanished, graphite cooled</td><td>Annex I, 1-4.6.1, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=73" target="_blank" rel="noopener">63-64</a> (xenon); <a href="https://inis.iaea.org/records/8e700-gms57" target="_blank" rel="noopener">INSAG-1</a> Table I ("Calculated core average void is now zero", 01:19:30); NUREG-1250 <a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf#page=145" target="_blank" rel="noopener">section 5</a> (steam collapse); DOE/NE-0076, p. <a href="https://www.osti.gov/servlets/purl/7037704#page=16" target="_blank" rel="noopener">3-2</a> ("cooling of the reactor core"). That the graphite was what cooled is <b>the series' own reasoning</b>.</td></tr><tr><td>45</td><td>30 rods is about 100 rods each lowered to 1.4 m; the scram at 30, 15 and 7 rods</td><td>Annex I, 1-3.3, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=49" target="_blank" rel="noopener">39</a></td></tr><tr><td>46</td><td>Water column under the displacer of a withdrawn rod</td><td>INSAG-7, 2.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a></td></tr></table></div>
+<h3>Revised 2026-12-19, third time</h3>
+<div class="tw"><table><tr><th>#</th><th>Claim</th><th>Source</th></tr><tr><td>55</td><td>In the calculation the fuel gave back about a quarter of what the other three took</td><td><b>The series' own calculation</b>, <code>tools/day.py</code>: +8 against -30 rods' worth by 07:10</td></tr><tr><td>57</td><td>Positions of absorber, displacer and water; graphite absorbs less than water; the rise at the bottom of the core</td><td>INSAG-7, 2.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a> and Fig. 1; chapter 5's sources</td></tr></table></div>
+<h3>Restored 2026-12-19</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>Neutrons, and then decay, remove xenon; at half power neutrons still remove more</td><td>DOE-HDBK-1019/2-93, module 3, pp. <a href="https://www.osti.gov/servlets/purl/10144945#page=57" target="_blank" rel="noopener">36</a>, <a href="https://www.osti.gov/servlets/purl/10144945#page=61" target="_blank" rel="noopener">40-41</a>, for the two removal terms; <b>the series' own calculation</b> for the ratio: burnup over decay about 3.7 at full power, 1.7 at 1500 MW, 0.2 at 200 MW (<code>models/Day.mo</code>)</td></tr></table></div>
+<h3>Added 2026-12-19: the water below the displacers, and the excursion</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>Displacer 4.5 m, core 7 m, 1.25 m of water at either end</td><td>INSAG-7, 2.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a>; Fig. 1(a), p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=15" target="_blank" rel="noopener">5</a></td></tr><tr><td>Rods move at 0.4 m/s, so 1.25 m takes about three seconds</td><td>Annex II, II-1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=113" target="_blank" rel="noopener">103</a>; arithmetic</td></tr></table></div>
+<h3>Added 2026-12-19: how the power was lowered</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>The operators lower the regulators' target; the regulators insert rods</td><td>Annex I, 1-4.7.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=81" target="_blank" rel="noopener">71</a>, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=113" target="_blank" rel="noopener">103</a> (the control system "automatically maintains the preset power level"); NUREG-1250, <a href="https://www.nrc.gov/docs/ML0716/ML071690245.pdf#page=42" target="_blank" rel="noopener">section 2.4</a> (the automatic regulating rods hold the power)</td></tr><tr><td>Less than a tenth of one rod's worth</td><td><b>The series' own calculation:</b> a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and a mean lambda of 0.08 per second (<a href="https://www.osti.gov/servlets/purl/10144945" target="_blank" rel="noopener">DOE-HDBK-1019/2-93, module 4</a>), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded.</td></tr></table></div>
+<h3>Revised 2026-12-20: why the procedures required a shutdown at fifteen rods</h3>
+<p>Added because the chapter stated the rule and gave no reason for it.</p>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>The procedures treated the margin as a way of controlling the power distribution, and not as an indicator of whether the emergency protection could do its job</td><td>Annex I, 1-4.8, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=90" target="_blank" rel="noopener">80-81</a> ("unambiguously treat the ORM as a way of controlling the power density field")</td></tr><tr><td>Core 7 m high, 11.8 m across; controlled "almost as if there were several independent reactors within the core volume"</td><td>INSAG-7, 2.6, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=16" target="_blank" rel="noopener">6</a></td></tr><tr><td>The tendency to xenon instability in a large, loosely coupled core, as the reason operators knew for the margin</td><td>INSAG-7, 4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a></td></tr><tr><td>The personnel had not been told that the margin determined whether the emergency protection worked</td><td>Annex I, 1-4.8, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=91" target="_blank" rel="noopener">81-82</a></td></tr><tr><td>Why too few rods should mean a shutdown: both corrections need rods that can be withdrawn, and without them a region's fuel could overheat at a normal total power</td><td><b>Conjecture, the series' own reasoning. Not documented</b> in any source read. The narration says so.</td></tr><tr><td>Why the limit was fifteen and not another number</td><td><b>Not found</b> in any source read. The narration says so.</td></tr><tr><td>Rods as brakes: the margin counts the brakes already applied, which can still be released</td><td><b>The series' own analogy</b>, labeled as one in the narration. That the margin is the reactivity that would arise if all the rods were withdrawn: INSAG-7, 2.5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=16" target="_blank" rel="noopener">6</a></td></tr></table></div>
+<h3>Revised 2026-12-20: which rods, not how many</h3>
+<p>Doug pointed out that a fully withdrawn rod adds reactivity near its own channel at any margin, and that the rules limited only the total. The chapter had said the margin "decided" whether the shutdown worked; that was too strong.</p>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>"local introduction of positive reactivity in the lower part of the core"; "could cause the formation of a local critical mass" at "a particular core composition and power density field profile"</td><td>Annex I, 1-3.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=53" target="_blank" rel="noopener">43</a></td></tr><tr><td>A rod at 1.4 m has no water left below its displacer</td><td>Geometry: INSAG-7, 2.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a> (1.25 m)</td></tr><tr><td>A partly inserted rod can offset some of what a withdrawn neighbor adds</td><td><b>The series' own reasoning</b></td></tr><tr><td>A margin of 30 as about 100 rods at 1.4 m; the results at 30, 15 and 7</td><td>Annex I, 1-3.3, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=49" target="_blank" rel="noopener">39</a></td></tr><tr><td>The margin is counted in "equivalent fully inserted RCPS rods"</td><td>Annex II, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a></td></tr><tr><td>30 rods fully in and 181 fully withdrawn</td><td><b>The series' own example</b>, from that definition; the shutdown is not calculated</td></tr><tr><td>The staff apparently believed 15 rods was enough "no matter what the actual rod configuration was"; "This is far from true"; "No policy for proper rod positioning seemed to have applied during the test"</td><td>INSAG-7, 4.2, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14-15</a></td></tr><tr><td>The margin's definition "is inappropriate for complete assurance that the control rod configuration secures fully adequate reactor protection"</td><td>INSAG-7, section 5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=27" target="_blank" rel="noopener">17</a></td></tr><tr><td>A low margin makes a bad arrangement almost certain; a high margin doesn't guarantee a good one</td><td><b>The series' own reasoning</b></td></tr><tr><td>A low margin makes the void coefficient more positive</td><td>INSAG-7, 4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a>; Annex I, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=58" target="_blank" rel="noopener">48</a></td></tr><tr><td>Full withdrawal "is not prohibited in other reactors", and "was unacceptable for the RBMK reactor, owing to the design of the manual control rods"</td><td>Annex I, 1-4.7.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=82" target="_blank" rel="noopener">72</a></td></tr><tr><td>No limit in force other than the total</td><td>Not stated outright by a source. Supported by INSAG-7, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14-15</a> (no policy; restrictions "never imposed") and by the procedures as quoted in Annex I, 1-4.8, pp. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=89" target="_blank" rel="noopener">79-80</a>. The procedures themselves have not been read, so the narration says "in the sources we have read"</td></tr><tr><td>At most 150 rods fully withdrawn, the rest at least 0.5 m in; the commission's objection; a margin of 3 to 5 would have been possible</td><td>Annex I, 1-3.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=54" target="_blank" rel="noopener">44</a>; also 1-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=91" target="_blank" rel="noopener">81</a></td></tr><tr><td>Afterward: minimum margin 30, and all rods but the shortened ones at least 1.2 m in</td><td>Annex I, 1-3.12, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=59" target="_blank" rel="noopener">49</a></td></tr></table></div>
+<h3>Added 2026-12-20, when this became chapter 5</h3>
+<div class="tw"><table><tr><th>Claim</th><th>Source</th></tr><tr><td>The procedures asked for 26 to 30 rods at full power</td><td>Annex I, 1-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=89" target="_blank" rel="noopener">79</a></td></tr><tr><td>After a cut from full power to half, xenon keeps rising for roughly 7 to 8 hours</td><td>DOE-HDBK-1019/2-93, module 3, p. <a href="https://www.osti.gov/servlets/purl/10144945#page=61" target="_blank" rel="noopener">40</a></td></tr><tr><td>164 rods not inserted on the night</td><td>Annex II, Fig. II-6, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=129" target="_blank" rel="noopener">119</a></td></tr></table></div>
+<p>Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The sentences that spoke of reactivity being lost or replaced now say what puts negative reactivity into the core and what balances it.</p>
+<p>Revised 2026-12-21: "a reactor holds a steady power only when its total reactivity is zero" now points to chapter 3. No fact changed.</p></details>
+<details open><summary>What the figures rest on</summary><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>One channel</td><td>INSAG-7, 2.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=14" target="_blank" rel="noopener">4</a>, for why the displacer is there; Annex I, 1-3.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=53" target="_blank" rel="noopener">43</a>, for graphite absorbing less than water; Annex II, Fig. II-10, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=133" target="_blank" rel="noopener">123</a>, for where reactivity rises and falls; rod speed, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=113" target="_blank" rel="noopener">103</a>.</td></tr>
+<tr><td>Why a margin of 15 required a shutdown</td><td>That the procedures treated the margin as a way of controlling the power distribution: INSAG-7, Annex I, 1-4.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=90" target="_blank" rel="noopener">80</a>. The large, loosely coupled core: INSAG-7, 2.6. The tendency to xenon instability: 4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a>. <strong>Why too few rods should mean a shutdown is the series’ own explanation: reasonable conjecture, not documented.</strong> No source read for this page says why the limit was 15.</td></tr>
+<tr><td>The same margin, two arrangements</td><td>A fully withdrawn rod’s “local introduction of positive reactivity”, and the “local critical mass”: INSAG-7, Annex I, 1-3.8, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=53" target="_blank" rel="noopener">43</a>. The recommended limit of 150 rods, and that it would have allowed a margin of 3 to 5: p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=54" target="_blank" rel="noopener">44</a>. Never imposed, no policy for rod positioning, and “far from true”: INSAG-7, 4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=25" target="_blank" rel="noopener">15</a>. The margin’s definition as “inappropriate for complete assurance”: INSAG-7, section 5, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=27" target="_blank" rel="noopener">17</a>. Full withdrawal “unacceptable for the RBMK reactor”: Annex I, 1-4.7.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=82" target="_blank" rel="noopener">72</a>. The margin counted in fully inserted rods: Annex II, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=115" target="_blank" rel="noopener">105</a>. The changes afterward: Annex I, 1-3.12, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=59" target="_blank" rel="noopener">49</a>. That a rod partly in can offset a withdrawn neighbor is the series’ own reasoning. The plant’s operating procedures themselves were not available; INSAG-7 quotes them.</td></tr>
+<tr><td>The void coefficient at a low margin</td><td>INSAG-7, 4.2, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=24" target="_blank" rel="noopener">14</a>. The margin had no display: Annex I, 1-4.7.1, p. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub913e_web.pdf#page=82" target="_blank" rel="noopener">72</a>.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-ch06-rods-and-margin-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script>// Shared by every chapter page: charts, the drawing of the core, and the listening bar.
+// tools/page.py puts it inside each page. No libraries.
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const minus = s => String(s).replace(/(^|[\s>e+])-(?=\d)/g, "$1\u2212");  // a minus before a number, not a hyphen
+
+// value of a series at x, by straight line between its points
+function at(xs, ys, x) {
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs.at(-1)) return ys.at(-1);
+  let a = 0, b = xs.length - 1;
+  while (b - a > 1) { const m = (a + b) >> 1; if (xs[m] <= x) a = m; else b = m; }
+  return ys[a] + (ys[b] - ys[a]) * (x - xs[a]) / (xs[b] - xs[a] || 1);
+}
+
+const tip = document.body.appendChild(Object.assign(document.createElement("div"), {className: "tip", hidden: true}));
+function showTip(html, e) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, e.clientX + 14)) + "px";
+  tip.style.top = Math.max(8, e.clientY - r.height - 14) + "px";
+}
+
+// A line chart drawn at its real width. o: {x:[lo,hi], y:[lo,hi], xt:[[x,label]], yt:[values], h, series, band, dots,
+// refs:[{y,label}], title, fx, fy, cursor, pick(x)}; a series is {name, c, xs, ys, dash, label:[x,dy,anchor]}
+function chart(svg, get) {
+  let o, X, W;
+  const draw = () => {
+    o = get(); W = svg.clientWidth; if (!W) return;
+    const H = o.h, l = o.left ?? 40, r = o.right ?? 8, t = o.top ?? 24, b = o.bottom ?? 24;
+    X = x => l + (x - o.x[0]) / (o.x[1] - o.x[0]) * (W - l - r);
+    const Y = y => t + (o.y[1] - y) / (o.y[1] - o.y[0]) * (H - t - b);
+    const inX = x => x >= o.x[0] - 1e-9 && x <= o.x[1] + 1e-9;
+    const path = (xs, ys) => {
+      const p = []; if (xs[0] < o.x[0]) p.push([o.x[0], at(xs, ys, o.x[0])]);
+      xs.forEach((x, i) => inX(x) && p.push([x, ys[i]]));
+      if (xs.at(-1) > o.x[1]) p.push([o.x[1], at(xs, ys, o.x[1])]);
+      return p.map(([x, y], i) => (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], y))).toFixed(1)).join("");
+    };
+    let s = "";
+    for (const v of o.yt) s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end">${minus((o.fy || String)(v))}</text>`;
+    if (b > 10) for (const [x, n] of o.xt) if (inX(x)) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${H - b}" y2="${H - b + 5}" stroke="var(--muted)"/><text x="${X(x)}" y="${H - b + 18}" text-anchor="middle">${n}</text>`;
+    for (const z of o.spans || []) { const a = Math.max(o.x[0], z.x[0]), c = Math.min(o.x[1], z.x[1]); if (c > a) s += `<rect x="${X(a)}" y="${t}" width="${X(c) - X(a)}" height="${H - t - b}" fill="var(--wash)"/>` + (z.label && X(c) - X(a) > 90 ? `<text x="${(X(a) + X(c)) / 2}" y="${t + 14}" text-anchor="middle">${z.label}</text>` : ""); }
+    if (o.band) {
+      const k = o.band.filter(d => inX(d[0]));
+      s += `<path d="${k.map((d, i) => (i ? "L" : "M") + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], Math.min(o.y[1], d[3]))).toFixed(1)).join("")}${k.slice().reverse().map(d => "L" + X(d[0]).toFixed(1) + " " + Y(Math.max(o.y[0], d[1])).toFixed(1)).join("")}Z" fill="${o.bandc || "var(--steam)"}" opacity=".16"/>`;
+    }
+    for (const f of o.refs || []) s += `<line x1="${l}" x2="${W - r}" y1="${Y(f.y)}" y2="${Y(f.y)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${f.x != null ? X(f.x) : f.left ? l + 5 : W - r}" y="${Y(f.y) + (f.dy || -6)}" text-anchor="${f.left || f.x != null ? "start" : "end"}">${f.label}</text>`;
+    for (const q of o.series) {
+      s += `<path d="${path(q.xs, q.ys)}" fill="none" stroke="${q.c}" stroke-width="${q.w || 2.2}" stroke-linejoin="round" stroke-linecap="round"${q.dash ? ` stroke-dasharray="${q.dash}"` : ""}/>`;
+      if (q.label && inX(q.label[0])) s += `<text class="strong" x="${X(q.label[0])}" y="${Y(at(q.xs, q.ys, q.label[0])) + q.label[1]}" text-anchor="${q.label[2] || "start"}">${q.name}</text>`;
+    }
+    for (const d of o.dots || []) if (inX(d.x)) {
+      if (d.lo !== d.hi) s += `<line x1="${X(d.x)}" x2="${X(d.x)}" y1="${Y(d.lo)}" y2="${Y(d.hi)}" stroke="var(--alarm)" stroke-width="5" stroke-linecap="round"/>`;
+      else s += `<circle cx="${X(d.x)}" cy="${Y(d.lo)}" r="5" fill="var(--alarm)" stroke="var(--bg)" stroke-width="2"/>`;
+      if (d.label) s += `<text class="strong" x="${X(d.x) + (d.dx ?? 9)}" y="${Y(d.lo) + (d.dy ?? 4)}" text-anchor="${d.a || "start"}">${d.label}</text>`;
+    }
+    if (o.title) s += `<text class="strong" x="0" y="13">${o.title}</text>`;
+    if (o.value) s += `<text class="strong" x="${W - r}" y="13" text-anchor="end">${o.value}</text>`;
+    if (o.cursor != null && inX(o.cursor)) {
+      s += `<line x1="${X(o.cursor)}" x2="${X(o.cursor)}" y1="${t - 3}" y2="${H - b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      for (const q of o.series) if (!q.dash && o.cursor <= q.xs.at(-1) + 1e-6) s += `<circle cx="${X(o.cursor)}" cy="${Y(at(q.xs, q.ys, o.cursor))}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`;
+    }
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+    svg._x = e => { const q = svg.getBoundingClientRect(); return Math.max(o.x[0], Math.min(o.x[1], o.x[0] + (e.clientX - q.left - l) / (W - l - r) * (o.x[1] - o.x[0]))); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  const move = e => {
+    if (!svg._x) return; const x = svg._x(e);
+    if (o.pick && (e.buttons || e.type === "pointerdown")) { o.pick(x); tip.hidden = true; return; }
+    showTip(`<b>${o.fx(x)}</b>` + o.series.map(q => x < q.xs[0] - .05 || x > q.xs.at(-1) + .05 ? "" : `<br><i style="background:${q.c}"></i>${q.name}: ${minus((q.f || o.fv || (v => v.toFixed(1)))(at(q.xs, q.ys, x)))}`).join("")
+      + (o.refs || []).map(f => `<br>${f.label}`).join(""), e);
+  };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+  if (get().pick) svg.style.cssText = "cursor:ew-resize;touch-action:pan-y";
+  return draw;
+}
+
+// Horizontal bars about zero, with a range. rows: [{name, c, v:[lo, mid, hi]}]
+function bars(svg, rows, [lo, hi], ticks, o = {f: 0, unit: "rods", of: "90% of runs", sign: "+"}) {
+  const draw = () => {
+    const W = svg.clientWidth, l = 78, r = 12, rh = 38, H = rows.length * rh + 26, X = v => l + (v - lo) / (hi - lo) * (W - l - r);
+    let s = ticks.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 24}" stroke="${v ? "var(--line)" : "var(--ink)"}"/><text x="${X(v)}" y="${H - 7}" text-anchor="middle">${v > 0 ? (o.sign ?? "") + v.toLocaleString("en") : minus(v)}</text>`).join("");
+    if (o.ref) s += `<line x1="${X(o.ref.x)}" x2="${X(o.ref.x)}" y1="0" y2="${H - 24}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="strong" x="${X(o.ref.x)}" y="-8" text-anchor="middle">${o.ref.label}</text>`;
+    rows.forEach((q, i) => {
+      const y = i * rh + 9, [a, m, b] = q.v, x0 = X(Math.min(0, m));
+      s += `<text class="strong" x="0" y="${y + 14}">${q.name}</text><rect x="${x0}" y="${y}" width="${Math.abs(X(m) - X(0))}" height="20" rx="3" fill="${q.c}"/><line x1="${X(a)}" x2="${X(b)}" y1="${y + 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="1.5"/>`
+        + [a, b].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${y + 5}" y2="${y + 15}" stroke="var(--ink)" stroke-width="1.5"/>`).join("")
+        + `<text class="strong" x="${m < 0 ? X(0) + 7 : X(0) - 7}" y="${y + 14}" text-anchor="${m < 0 ? "start" : "end"}">${m > 0 ? o.sign ?? "" : ""}${minus(m.toFixed(o.f))}</text>`;
+    });
+    svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  svg.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - svg.getBoundingClientRect().top) / 38), q = rows[i]; if (q) showTip(`<b>${q.name}</b><br>${minus(q.v[1].toFixed(1))} ${o.unit}<br>${o.of}: ${minus(q.v[0].toFixed(1))} to ${minus(q.v[2].toFixed(1))}`, e); else tip.hidden = true; });
+  svg.addEventListener("pointerleave", () => tip.hidden = true);
+}
+
+// Listening: the sentence being spoken is marked, a click on a sentence plays from it, and the voice can stop at each figure.
+// onCue(paragraph) runs when the voice or the reader reaches a paragraph that has a moment attached (data-cue).
+function listen(total, onCue) {
+  const a = $("audio"), S = $$(".s"), T = S.map(s => +s.dataset.t), play = $("#play"), pos = $("#pos"), sec = $("#sec"), stop = $("#stopfig");
+  const heads = $$("[data-h]"), mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  let cur = -1, wait = null;
+  try { stop.checked = localStorage.hcfStop !== "0"; } catch {}
+  stop.onchange = () => { try { localStorage.hcfStop = stop.checked ? "1" : "0"; } catch {} };
+  a.addEventListener("error", () => { $(".bar .in").innerHTML = '<p class="none" style="margin:0">The recording can\u2019t be played here. If its file is missing, tools/render.sh rebuilds it. The text and figures work without it.</p>'; document.body.dataset.silent = 1; }, true);
+  const idx = t => { let i = T.length - 1; while (i > 0 && T[i] > t + .05) i--; return i; };
+  const label = t => { const h = heads.filter(h => +h.dataset.h <= t + .05).at(-1); sec.innerHTML = `${h ? esc(h.textContent) : "Opening"} <span>${mmss(t)} of ${mmss(total)}</span>`; };
+  const seek = (t, go) => { a.currentTime = t + .01; cur = -1; tick(); if (go) a.play().catch(() => {}); };
+  function tick() {
+    const t = a.currentTime, i = idx(t); pos.value = t; label(t);
+    if (i === cur) return;
+    const was = cur; cur = i;
+    S.forEach((s, k) => s.classList.toggle("on", k === i && (t > 0 || !a.paused)));
+    const p = S[i].closest("p,h2"), before = was >= 0 && S[was].closest("p,h2");
+    if (!a.paused && before && before !== p && i === was + 1 && stop.checked) {
+      const f = before.nextElementSibling;
+      if (f && f.matches("figure")) { a.pause(); cur = was; wait = T[i]; a.currentTime = T[i] - .2; f.scrollIntoView({behavior: "smooth", block: "center"}); f.classList.remove("hit"); void f.offsetWidth; f.classList.add("hit"); sec.innerHTML = "Stopped at a figure. <span>Press Play to go on.</span>"; return; }
+    }
+    if (!a.paused && before !== p) { const r = p.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 100) p.scrollIntoView({behavior: "smooth", block: "center"}); }
+    if (p.dataset.cue) onCue(p);
+  }
+  a.addEventListener("timeupdate", () => { if (wait == null) tick(); });
+  a.addEventListener("play", () => { if (wait != null) { const w = wait; wait = null; a.currentTime = w + .01; cur = -1; } play.textContent = "Pause"; });
+  a.addEventListener("pause", () => play.textContent = "Play");
+  play.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause();
+  $("#back").onclick = () => { wait = null; seek(Math.max(0, a.currentTime - 15)); };
+  pos.max = total; pos.oninput = () => { wait = null; seek(+pos.value); };
+  S.forEach((s, i) => s.addEventListener("click", () => { if (document.body.dataset.silent || String(getSelection())) return; wait = null; seek(T[i], true); }));
+  label(0);
+  // reading without listening: the paragraph nearest the middle of the window sets the moment
+  const cues = $$("p[data-cue]"); let last = null, q = 0;
+  addEventListener("scroll", () => { if (!a.paused || q) return; q = requestAnimationFrame(() => { q = 0; const mid = innerHeight * .48; let best = null, d = 1e9;
+    for (const p of cues) { const r = p.getBoundingClientRect(), e = Math.abs((r.top + r.bottom) / 2 - mid); if (e < d) { d = e; best = p; } }
+    if (best && best !== last && d < innerHeight * .4) { last = best; onCue(best); } }); }, {passive: true});
+}
+
+// Shared: the control rods, drawn and moving. Used by chapters 6, 9, 10 and 13; meant for 4 and 11 too.
+// Geometry: INSAG-7, 2.2, p. 4 and Fig. 1: core 7 m; fully withdrawn, a rod leaves 1.25 m of water, a 4.5 m graphite
+// displacer and 1.25 m of water in the core. Speed 0.4 m/s: Annex II, p. 103.
+
+// INSAG-7 Annex II, Fig. II-6, p. 119: insertion of each of the 211 rods at 01:22:30, cm, row by row. A check: 211 entries.
+const DEPTHS = [[0,0,0,0],[0,0,86,0,20,0,0],[0,0,240,0,0,0,0,0],[0,0,0,110,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,30,0,140,0,0,0,0,0],[0,0,0,0,0,0,120,0,0,0],
+ [0,70,160,0,0,160,30,0],[0,0,120,0,0,100,0,30,0,20,140,0],[0,0,0,0,0,20,0,80,120,0,190],[0,0,0,0,20,0,0,0,140,0,0,180],[0,0,140,20,0,20,140,0,0],[0,0,0,0,0,0,90,0,0,0,0,0],
+ [180,0,0,0,0,20,20,0,100,170,0],[20,120,0,0,20,260,0,0,40,0,20,0],[0,0,160,0,0,160,0,0],[0,0,0,0,0,0,0,0,30,0,0],[0,20,0,0,0,140,0,0,0,0,0],[0,0,0,0,0,0,0,80,0,0],
+ [0,0,0,20,0,0,0],[0,0,0,0,0,30,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0]].flat();
+if (DEPTHS.length !== 211) throw new Error("Fig. II-6 should have 211 rods");
+// Annex II, Fig. II-9, p. 122, read by eye: neutron flux (relative) by distance from the core top, cm, at 0, 4, 6 and 7 s
+const FLUX = [[0, [0,15,37,88,130,172,210,257,310,350,400,440,493,545,590,625,665,685,700], [.45,.62,.8,1.18,1.38,1.47,1.43,1.26,1.07,.97,.92,.91,.95,.96,.9,.8,.58,.4,.28]],
+ [4, [0,50,160,270,335,385,430,473,518,550,575,600,618,648,670,700], [.05,.08,.16,.36,.63,.96,1.42,1.79,2.14,2.38,2.49,2.42,2.28,1.89,1.42,.8]],
+ [6, [0,60,120,185,245,307,358,400,430,470,512,545,576,600,625,648,667,700], [.01,.02,.06,.11,.18,.34,.68,1.1,1.43,1.9,2.24,2.5,2.67,2.6,2.45,2.18,1.79,.95]],
+ [7, [0,65,160,235,293,353,400,430,470,495,540,583,610,635,655,666,680,700], [.02,.04,.05,.1,.2,.53,1.06,1.45,1.95,2.17,2.57,2.81,2.72,2.54,2.25,2.13,1.65,1]]];
+// Annex II, Fig. II-11, p. 124 (Model 1), read by eye: reactivity in beta, and power as a multiple of full power
+const RHO = [[0,.55,1,2,2.37,2.77,3.5,4.55,5.2,5.55,6.6,7.1], [0,-.14,-.12,.09,.3,.52,.72,.89,.88,.9,.98,1]];
+// The first second can't be read closely from the figure; the small dip is the one the plant's recorder showed (Annex I, p. 66).
+const POW = [[0,1,1.6,2.7,3.65,4.6,5.5,6.05,6.55,6.7,6.83,7], [.0625,.055,.07,.17,.29,.49,.8,1.23,1.78,2.22,2.9,3.54]];
+const flux = (cm, t) => { let i = 0; while (i < FLUX.length - 2 && t > FLUX[i + 1][0]) i++; const [a, b] = [FLUX[i], FLUX[i + 1]], f = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return at(a[1], a[2], cm) * (1 - f) + at(b[1], b[2], cm) * f; };
+
+// The core from the side: 35 columns, each six of the 211 rods. Two published states fix it: about 100 rods at 1.4 m for a margin
+// of 30 (Annex I, p. 39), and Fig. II-6 for a margin of about 7. Between and beyond them the drawing interpolates.
+// The rightmost column is last in the order, so it stays fully withdrawn and the labels beside it point at what they name.
+const COLS = 35, colOrder = [...[...Array(COLS - 1).keys()].sort((a, b) => (a * .618034) % 1 - (b * .618034) % 1), COLS - 1];
+const recorded = (() => { const s = DEPTHS.slice().sort((a, b) => b - a), o = []; for (let i = 0; i < 48; i += 6) o.push(s.slice(i, i + 6).reduce((a, b) => a + b) / 600); return o; })();  // meters
+const partway = m => Math.max(0, m >= 7 ? 47 + (m - 7) * (103 - 47) / 24 : 47 * m / 7);   // rods at least partly inserted
+function depths(m) { const n = partway(m) / 6, d = Array(COLS).fill(0); colOrder.forEach((c, j) => { const k = Math.max(0, Math.min(1, n - j + (m >= 7 ? 1 / 6 : 0))); d[c] = (j < 8 ? recorded[j] : 1.4) * k; }); return d; }
+
+// A drawing that can be redrawn many times a second. o.labels: name the parts at the side when there's room.
+function rodView(svg, o = {}) {
+  const N = "http://www.w3.org/2000/svg", make = (n, a, p = svg) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+  let parts = null, last = null;
+  function build() {
+    const W = svg.clientWidth || 420, H = typeof o.h === "function" ? o.h(W) : o.h ?? 150, gut = o.labels && W > 720 ? 206 : 0, cw = W - gut, top = Math.round(H * .13), k = (H - top) / 7, w = cw / COLS, pad = w * .17;
+    svg.textContent = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--d-core)"});
+    const haze = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: "var(--xenon)", opacity: 0});
+    const cols = Array.from({length: COLS}, (_, i) => ["water", "gr", "low", "rod"].map(c => make("rect", {x: i * w + pad, width: w - 2 * pad, y: 0, height: 0, fill: `var(--d-${c})`})));
+    // after the button: heat where the calculated flux peaks, and steam in the gaps between the rods, which stand for the fuel channels
+    const gid = "heat" + (rodView.n = (rodView.n ?? 0) + 1), def = make("linearGradient", {id: gid, x1: 0, x2: 0, y1: 0, y2: 1}, make("defs", {}));
+    for (const [o2, a] of [[0, 0], [.45, 0], [.62, .45], [.82, 1], [1, .75]]) make("stop", {offset: o2, style: `stop-color:var(--d-heat);stop-opacity:${a}`}, def);
+    const heat = make("rect", {x: 0, y: top, width: cw, height: 7 * k, fill: `url(#${gid})`, opacity: 0});
+    const steam = o.labels ? Array.from({length: 190}, (_, i) => { const z = 1 - .55 * ((i * .7548777) % 1) ** 1.3, c = i % (COLS - 1); return make("circle", {cx: (c + 1) * w + ((i * .5698403) % 1 - .5) * w * .2, cy: top + z * 7 * k - 3, r: Math.max(1, w * (.07 + .09 * ((i * .618034) % 1))), fill: "#fff", class: "bub", opacity: 0}); }) : [];
+    make("line", {x1: 0, x2: cw, y1: top, y2: top, stroke: "var(--ink)", "stroke-width": 1.5});
+    const tags = []; if (gut) for (const [y, a, b] of [[.0, "Absorber", "above the core when withdrawn"], [.63, "Water above the displacer"], [3.4, "Graphite displacer", "4.5 meters long"], [6.2, "Water below the displacer", "pushed out by a shutdown"]]) {
+      const yy = y ? top + y * k : top * .45, g = make("g", {}); tags.push(g); make("line", {x1: cw + 2, x2: cw + 16, y1: yy, y2: yy, stroke: "var(--ink)"}, g);
+      const t = make("text", {x: cw + 22, y: yy + 4, class: "strong"}, g); t.textContent = a; if (b) { const u = make("text", {x: cw + 22, y: yy + 21}, g); u.textContent = b; }
+    }
+    parts = {top, k, cols, haze, heat, steam, tags}; if (last) set(...last);
+  }
+  function set(d, x = {}) {
+    last = [d, x]; if (!parts) return; const {top, k, cols} = parts;
+    const put = (e, a, b) => { a = Math.max(a, -top / k); b = Math.min(b, 7); e.setAttribute("y", top + a * k); e.setAttribute("height", Math.max(0, (b - a) * k)); };
+    cols.forEach(([w, g, l, r], i) => { const v = d[i]; put(r, -2, v); put(w, Math.max(0, v), v + 1.25); put(g, v + 1.25, v + 5.75); put(l, v + 5.75, 7); });
+    // the labels of the moving parts move with a rod that began fully withdrawn; the last one says what is at the bottom now
+    const z = x.down ?? 0, g = parts.tags; if (g.length) { for (const i of [1, 2]) g[i].setAttribute("transform", `translate(0 ${Math.min(z, i === 1 ? 2.8 : 1.6) * k})`);
+      const [a, b] = z >= 1.25 ? ["The power peaks here", "where the water was"] : ["Water below the displacer", z > 0 ? "being pushed out" : "pushed out by a shutdown"], t = g[3].querySelectorAll("text"); t[0].textContent = a; t[1].textContent = b; }
+    parts.haze.setAttribute("opacity", x.haze ?? 0); parts.heat.setAttribute("opacity", x.heat ?? 0); parts.steam.forEach((b, i) => b.setAttribute("opacity", i < (x.steam ?? 0) * parts.steam.length ? .9 : 0));
+  }
+  svg.setAttribute("role", "img"); new ResizeObserver(build).observe(svg); build();
+  return {set, label: s => svg.setAttribute("aria-label", s)};
+}
+const views = new WeakMap();
+function core(svg, m, H = 150) {   // a still of the core at a margin
+  if (!views.has(svg)) views.set(svg, rodView(svg, {h: H}));
+  const v = views.get(svg), n = Math.round(partway(m)); v.set(depths(m)); v.label(`Schematic of the core from the side at a margin of ${Math.round(m)} rods: about ${n} of 211 rods are at least partly inserted, and the rest are fully withdrawn, with water below their graphite`);
+}
+
+// Play, pause and scrub. el gets a button and a slider; draw(s) paints second s of the film. With auto, it plays once when
+// first seen, unless the reader prefers reduced motion; then it stands at o.still. o.stops are the moments where the film's
+// text moves to a new segment: playing, the film holds there for as long as o.read() takes to read, at about 200 words a
+// minute (Doug, 2026-12-20: "pause to permit reading of a segment's text before moving on").
+function film(el, o) {
+  el.innerHTML = `<button class="btn" type="button">Play</button><input type="range" min="0" max="${o.length}" step="0.01" value="0" aria-label="${o.name}">`;
+  const b = el.firstChild, r = el.lastChild, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let s = 0, t0 = 0, on = false, hold = 0;
+  const stops = (o.stops ?? []).slice().sort((a, b) => a - b), words = () => String(o.read?.() ?? "").split(/\s+/).filter(Boolean).length;
+  const wait = now => { hold = now + 1000 * Math.min(14, Math.max(2.5, words() / 3.3)); el.dataset.reading = "yes"; };
+  const show = v => { s = Math.max(0, Math.min(o.length, v)); r.value = s; r.setAttribute("aria-valuetext", o.say?.(s) ?? s.toFixed(1)); o.draw(s); };
+  const step = now => { if (!on) return;
+    if (hold) { if (now < hold) { requestAnimationFrame(step); return; } hold = 0; el.dataset.reading = "no"; t0 = now; }
+    const dt = Math.min(.1, (now - t0) / 1000), next = s + dt * (o.rate ?? 1), at = stops.find(x => x > s + 1e-9 && x <= next); t0 = now;
+    if (at != null) { show(at); wait(now); requestAnimationFrame(step); return; }
+    show(next); if (s >= o.length) stop(); else requestAnimationFrame(step); };
+  const stop = () => { on = false; hold = 0; el.dataset.reading = "no"; b.textContent = s >= o.length ? "Play again" : "Play"; el.dataset.on = "no"; };
+  const play = () => { if (s >= o.length) show(0); on = true; b.textContent = "Pause"; el.dataset.on = "yes"; t0 = performance.now(); if (stops.some(x => Math.abs(x - s) < 1e-6)) wait(t0); requestAnimationFrame(step); };
+  b.onclick = () => on ? stop() : play(); r.oninput = () => { stop(); show(+r.value); };
+  show(calm && o.still != null ? o.still : 0); stop();
+  if (o.auto && !calm) new IntersectionObserver((e, w) => { if (e.some(x => x.isIntersecting)) { w.disconnect(); setTimeout(() => { if (s === 0 && !on) play(); }, 900); } }, {threshold: .35}).observe(o.watch ?? el);
+  // out of sight, a film waits
+  new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
+  return {show, play, stop, stops};
+}</script>
+<script>{
+// the opening film: the machine at any time, with no clock. The margin falls as the operators withdraw rods to hold a lower power.
+const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true}), LEN = 16;
+const mAt = f => f < 2 ? 30 : f < 14 ? 30 - 23 * (f - 2) / 12 : 7;
+const SAY = [[0, "At steady full power, with xenon at its steady level, the operating procedures ask for a margin of 26 to 30 rods. The Soviet commission describes a margin of about 30 as roughly 100 rods, each inserted 1.4 meters, so that their displacers reach the bottom of the core."], [2, "The operators lower the power. At the lower power, xenon builds up for hours, less water boils, and the graphite cools. Each change puts negative reactivity into the core. To hold the lower power, the operators withdraw rods, adding the same amount of positive reactivity, and the margin falls."],
+  [14, "At a margin of about 7, most rods are fully withdrawn. Under each one, 1.25 meters of water stand at the bottom of the core, and an emergency shutdown would push that water out first. The margin is still above zero, and no rule limits how many rods are fully withdrawn."]];
+const draw = f => { const m = mAt(f), d = depths(m), wet = Math.round(6 * d.filter(v => v < 1.25).length / 5) * 5, out = 211 - Math.round(partway(m));
+  hv.set(d); $("#hsay").innerHTML = `<b>Margin ${Math.round(m)} rods</b>${SAY.filter(s => s[0] <= f).at(-1)[1]}`;
+  $("#gM").textContent = Math.round(m) + " rods"; $("#gW").textContent = out; $("#gL").textContent = wet;
+  $("#bM").style.setProperty("--v", m / 30); $("#bW").style.setProperty("--v", out / 211); $("#bL").style.setProperty("--v", wet / 211); };
+hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls from 30 to 7, and the water collect below the withdrawn rods.");
+film($("#hfilm"), {name: "The margin falls from 30 to 7", length: LEN, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent,  draw, auto: true, still: LEN, watch: $("#hcore"), say: f => "Margin " + Math.round(mAt(f))});
+
+for (const [id, m, d] of [["#a1", "about 100 of 211 rods are 1.4 meters in, and the rest are fully withdrawn", c => colOrder.indexOf(c) < 17 ? 1.4 : 0], ["#a2", "30 rods are fully inserted, and 181 are fully withdrawn, with water below their graphite", c => colOrder.indexOf(c) < 5 ? 7 : 0]]) { const v = rodView($(id), {h: 220}); v.set(Array.from({length: COLS}, (_, c) => d(c))); v.label("Schematic of the core from the side at a margin of 30: " + m); }
+core($("#c30"), 30, 220); core($("#c15"), 15, 220); core($("#c7"), 7, 220);
+
+// one channel
+{
+  const w = $("#cwhole"), c = $("#clens"), LO = 4.9, dots = []; let tc = 0, last = 0;
+  const zone = z => z - .4 * tc;                                   // a height in the core, seen from the moving rod
+  const what = z => { const r = zone(z); return r < 0 ? "rod" : r < 1.25 ? "water" : r < 5.75 ? "gr" : "low"; };
+  const drawWhole = () => {
+    const W = w.clientWidth, H = 430, top = 44, k = (H - top) / 7, x = W * .36, cw = Math.min(46, W * .3), dz = .4 * tc, y = z => top + Math.max(-top / k, Math.min(7, z)) * k;
+    const seg = (a, b, f) => b > a ? `<rect x="${x}" y="${y(a)}" width="${cw}" height="${Math.max(0, y(b) - y(a))}" fill="var(--d-${f})"/>` : "";
+    const mark = (a, b, sign, col) => b - a > .02 ? `<rect x="${x + cw + 6}" y="${y(a)}" width="7" height="${y(b) - y(a)}" fill="var(--${col})"/><text class="strong" x="${x + cw + 19}" y="${(y(a) + y(b)) / 2 + 6}" style="font-size:19px">${sign}</text>` : "";
+    const n = Math.min(dz, 1.25);
+    w.setAttribute("viewBox", `0 0 ${W} ${H}`); w.setAttribute("height", H);
+    w.innerHTML = `<rect x="0" y="${top}" width="${W}" height="${7 * k}" fill="var(--d-core)"/>${seg(-2, dz, "rod")}${seg(dz, dz + 1.25, "water")}<rect x="${x + cw / 2 - 2}" y="${y(dz)}" width="4" height="${y(dz + 1.25) - y(dz)}" fill="var(--d-gr)"/>${seg(dz + 1.25, dz + 5.75, "gr")}${seg(dz + 5.75, 7, "low")}
+      ${mark(0, n, "\u2212", "steam")}${mark(1.25, 1.25 + n, "\u2212", "steam")}${mark(5.75, 5.75 + n, "+", "alarm")}
+      <line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x - 7}" y="${y(LO)}" width="${cw + 14}" height="${y(7) - y(LO) - 1}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="2" y="${top - 8}">${W > 170 ? "core top" : "top"}</text><text x="2" y="${y(LO) - 6}">${W > 170 ? "close-up" : ""}</text>`;
+  };
+  const css = v => getComputedStyle(c).getPropertyValue(v);
+  const lens = now => {
+    const W = c.clientWidth, H = Math.min(400, Math.max(300, W * .62)), r = devicePixelRatio || 1; if (!W) return;
+    if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = W * r; c.height = H * r; c.style.height = H + "px"; }
+    const g = c.getContext("2d"), dt = Math.min(.05, (now - last) / 1000 || 0); last = now; g.setTransform(r, 0, 0, r, 0, 0);
+    const col = n => { c.style.color = `var(--${n})`; return getComputedStyle(c).color; }, x0 = W * .34, x1 = W * .66, Z = y => LO + y / H * (7 - LO), Y = z => (z - LO) / (7 - LO) * H;
+    g.fillStyle = col("d-core"); g.fillRect(0, 0, W, H);
+    const yb = Y(Math.min(7, 5.75 + .4 * tc)); g.fillStyle = col("d-gr"); g.fillRect(x0, 0, x1 - x0, yb); g.fillStyle = col("d-low"); g.fillRect(x0, yb, x1 - x0, H - yb);
+    while (dots.length < Math.round(W / 5)) dots.push({x: (Math.random() * 1.6 - 1) * W * .34, y: Math.random() * H, v: 90 + Math.random() * 60, a: (Math.random() - .5) * .5, s: Math.random()});
+    const ink = col("ink"), al = col("alarm");
+    for (const p of dots) {
+      if (p.dead) { p.dead -= dt; g.strokeStyle = ink; g.lineWidth = 2; g.globalAlpha = Math.max(0, p.dead / .5); g.beginPath(); g.moveTo(p.x - 4, p.y - 4); g.lineTo(p.x + 4, p.y + 4); g.moveTo(p.x + 4, p.y - 4); g.lineTo(p.x - 4, p.y + 4); g.stroke(); g.globalAlpha = 1; if (p.dead > 0) continue; p.dead = 0; p.x = -Math.random() * W * .3; p.y = Math.random() * H; }
+      const px = p.x; p.x += p.v * dt; p.y += p.v * p.a * dt; const hit = x0 + (x1 - x0) * p.s;
+      if (px < hit && p.x >= hit && Math.random() < (what(Z(p.y)) === "low" ? .8 : .08)) { p.dead = .5; continue; }
+      if (p.x > W || p.y < 0 || p.y > H) { p.x = -Math.random() * W * .3; p.y = Math.random() * H; p.s = Math.random(); p.a = (Math.random() - .5) * .5; }
+      if (p.x < 0) continue; g.fillStyle = p.x > x1 ? al : ink; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill();
+    }
+    g.font = "600 14px system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = "#fff"; if (yb > 26) g.fillText("graphite", (x0 + x1) / 2, 20); if (H - yb > 26) { g.fillStyle = "#06263a"; g.fillText("water", (x0 + x1) / 2, H - 12); }
+  };
+  new ResizeObserver(drawWhole).observe(w);
+  const draw = v => { tc = v; drawWhole(); const cm = Math.round(Math.min(125, 40 * v)), left = 125 - cm;
+    $("#csay").innerHTML = v === 0 ? "<b>Before the button.</b> The rod is fully withdrawn. At the bottom of its channel, 125 centimeters of water absorb many of the neutrons that cross." : left > 0 ? `<b>${v.toFixed(1)} seconds after the button.</b> The displacer has pushed out ${cm} centimeters of water. ${left} centimeters remain.` : `<b>${v.toFixed(1)} seconds after the button.</b> No water is left under the displacer. Neutrons that the water would have absorbed now cross the channel, and can cause more fissions at the bottom of the core.`;
+    $("#clab").textContent = "The bottom 2.1 meters of the channel. Dots are neutrons crossing the channel. A cross marks a neutron that has been absorbed."; };
+  const fc = film($("#cfilm"), {name: "Seconds after the emergency button", length: 4, rate: .5, stops: [0, 3.13], read: () => $("#csay").textContent, draw, auto: true, still: 0, watch: $("#channel"), say: v => v.toFixed(1) + " seconds"});
+  let seen = false; const still = matchMedia("(prefers-reduced-motion: reduce)").matches, loop = n => { if (!seen) return; lens(n); requestAnimationFrame(loop); };
+  if (still) new ResizeObserver(() => { for (let i = 0; i < 60; i++) lens(last + 45); }).observe(c.parentNode);
+  else new IntersectionObserver(e => { const was = seen; seen = e.at(-1).isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(loop); } }, {rootMargin: "100px"}).observe(c);
+}
+
+listen(1096.15, () => {});
+}</script>
+</body></html>

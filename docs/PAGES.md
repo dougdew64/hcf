@@ -7,8 +7,8 @@ meets the standard, so change this file when an iteration changes the standard.
 ## What a page has
 1. **First, a picture worth a thousand words: the page's argument in one picture** (Doug, 2026-12-20), before any text but the
    title. The summary follows the picture. Test a candidate by naming the page's argument in a sentence: the picture must
-   show that sentence. Episode two may open with episode one's graphics again, set in the night's timeline: chapter 9's
-   film is chapter 5's on the day, and chapter 12's goes on past the button. The repeat is the reminder (Doug, 2026-12-20).
+   show that sentence. Episode two may open with episode one's graphics again, set in the night's timeline: chapter 10's
+   film is chapter 6's on the day, and chapter 13's goes on past the button. The repeat is the reminder (Doug, 2026-12-20).
 2. **The narration's prose, word for word,** taken from the script by the builder. Never typed into a page.
 3. **The recording,** with the spoken sentence marked, a click on any sentence to play from it, and a
    stop at each figure, so the listener can read the explanation and go on.
@@ -43,10 +43,10 @@ meets the standard, so change this file when an iteration changes the standard.
 ```sh
 tools/render.sh chapters/<name>.txt "<title>"     # the recording
 python3 tools/align.py chapters/<name>.txt        # sentence times -> pages/data/<name>.times.json
-python3 tools/day.py                              # the day model -> pages/data/day.json (chapter 9)
-python3 tools/night.py                            # runs and checks models/Night.mo -> pages/data/night.json (chapter 11)
-python3 tools/lowpower.py                         # the low-power results -> pages/data/lowpower.json (chapters 6 and 12)
-python3 tools/push.py                             # the same push at two powers -> pages/data/push.json (chapter 6)
+python3 tools/day.py                              # the day model -> pages/data/day.json (chapter 10)
+python3 tools/night.py                            # runs and checks models/Night.mo -> pages/data/night.json (chapter 12)
+python3 tools/lowpower.py                         # the low-power results -> pages/data/lowpower.json (chapters 7 and 13)
+python3 tools/push.py                             # the same push at two powers -> pages/data/push.json (chapter 7)
 python3 tools/page.py <name>                      # pages/src/<name>.html -> pages/<name>.html
 npm install && npm run vendor                     # Rumoca for the page, and the model's parameters
 npm test                                          # the page's simulator against tools/day.py's solver
@@ -58,7 +58,7 @@ Run `npm run vendor` again after changing a model; `tools/page.py` stops if it's
 figure comes near, and starts a worker that compiles the model. `run(channel, changes, end, done)` sends a request; on
 each channel only the newest one waits, so dragging never builds a queue. `controls(...)` makes the sliders.
 
-**Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film, chapters 9 and 12).
+**Shared code** goes in with `<!--code name-->`: `scram.js` (the rods), `day.js` (the day's record), `rodfilm.js` (the day's film, chapters 10 and 13).
 
 After changing `hcf.css` or any shared `.js`, rebuild every page: the site refuses to publish a committed page that
 doesn't match its source (2026-12-20).

@@ -1,92 +1,140 @@
-# Episode 2, chapter 9 (Xenon): sources
+# Episode 2, chapter 9 (The test): sources
 
 Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
 
-Abbreviations as in `ep2-ch08-sources.md`. **DOE handbook**: US Department of Energy, *DOE Fundamentals Handbook: Nuclear Physics and Reactor Theory*, DOE-HDBK-1019/2-93, Module 3 (NP-03), pp. 38-39, read 2026-12-17 at https://nuclearpowertraining.tpub.com/h1019v2/css/Xenon-135-Response-To-Reactor-Shutdown-62.htm (a mirror; the official DOE PDF could not be downloaded).
+Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.
+
+Abbreviations below are for this file only. **INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`; page numbers are the report's printed page numbers. **Annex I**: the SCSSINP commission report reprinted in INSAG-7. **Annex II**: the Abagyan working group report reprinted in INSAG-7. **INSAG-1**: IAEA Safety Series No. 75-INSAG-1 (1986), downloaded 2026-12-17 from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). **NEA 2002**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002), Chapter I, https://oecd-nea.org/jcms/pl_28271 (read 2026-12-17 through a fetch tool that returned short quotations; the full PDF was blocked to direct download).
 
 | # | Claim | Source |
 |---|---|---|
-| 1 | Reactor held at half power more than nine hours; reduction resumed 23:10 on 25 April | Annex I, Table I-I, p. 53 |
-| 2 | Xenon-135 is made by fission and by decay of iodine-135; after shutdown no production by fission and no burnup; iodine decays faster than xenon, so xenon builds to a peak, about 10 to 11 hours after shutdown | DOE handbook, p. 38 |
-| 3 | A power cut has a smaller effect of the same kind; INSAG-7's annexes speak of xenon poisoning at low power | Annex I, 1-4.6.1, pp. 63-64 ("xenon poisoning of the core at low power and during the subsequent power rise"); Annex II, II-2.5.1, p. 116 (ORM fell "owing to the 50% power reduction"). **Note:** the "smaller effect" wording is a general-physics extension of the DOE shutdown case; the handbook pages read cover shutdown only. |
-| 4 | ORM 13.2 rods at 07:10; limit 15 | Annex I, Table I-I, p. 53; 1-4.8, p. 79 |
-| 5 | Calculation: ORM fell below 15 owing to the 50% power reduction; by 22:00 restored almost to initial value | Annex II, II-2.5.1, p. 116 (one-dimensional simulation with iodine-xenon kinetics) |
-| 6 | ORM 26 rods at 23:10 | Annex I, Table I-I, p. 53 |
-| 7 | 00:05 on 26 April: 720 MW thermal | Annex I, Table I-I, p. 53 |
-| 8 | 00:28: at about 500 MW, transfer from local to global (main range) automatic power control; thermal power fell to 30 MW, neutron power to zero; not envisaged in the programme | Annex I, Table I-I, p. 53; Annex II, Table II-III, p. 112 |
-| 9 | The local automatic control system used in-core detectors and operated above 10% of nominal power | INSAG-7, 2.4, pp. 4-6 |
-| 10 | 30 MW is about one percent of 3200 MW | Arithmetic (30/3200 = 0.94%) |
-| 11 | INSAG-1 (from the 1986 Vienna account): operator error; "a 'hold power' request was not entered" | INSAG-1, p. 23; INSAG-7, Section 3 item (3), p. 11 |
-| 12 | INSAG-7: "no operator error as such"; commission refers to an unknown cause and inability to control the power; Dyatlov, former Deputy Chief Engineer for Operations, in a private communication refers to the system not working properly | INSAG-7, Section 3 item (3), p. 11 |
-| 13 | Commission's presumed sequence: local regulator switched off for unknown reason (possibly a perturbation in the circuit); AR-1 to upper limit; AR-2 did not come into automatic (unacceptable imbalance); continued poisoning, power fell; senior reactor control engineer worked set points, put AR-1 into automatic, began restoring power | Annex I, 1-4.7.3, pp. 73-74 |
-| 14 | "On the basis of the incomplete information available it is very difficult to make an unambiguous analysis" | Annex I, 1-4.7.3, p. 73 |
-| 15 | At low power, operator relied on ex-core lateral ionization chambers; they could not show the distribution within the core or the axial distribution, being all at mid-plane | INSAG-7, 2.4, p. 6; Annex I, 1-3.4, p. 40 |
-| 16 | Core height 7 m, diameter 11.8 m | INSAG-7, 2.6, p. 6 |
-| 17 | Operator relied "mainly on experience and intuition"; up to 1000 manipulations per hour; control of a non-uniformly poisoned reactor at low power much harder than startup; operators had little or no experience | INSAG-7, 2.4, p. 6 |
-| 18 | Neutron power recorder showed zero for about 5 minutes, then 30-40 MW; power fell to the minimum controllable level | Annex I, 1-4.7.3 note, p. 74 |
-| 19 | Procedures 6.7 (reduction not below minimum controllable level, then restore) and 6.1 (short term shutdown = reduction to zero, type of power unspecified); neutron vs thermal interpretation; no clear definitions | Annex I, 1-4.7.3 note, p. 74 |
-| 20 | "It is impossible to draw a final conclusion on whether or not the personnel actions were correct" | Annex I, 1-4.7.3, p. 74 |
-| 21 | Pause of 4 to 5 minutes, then power raise | Annex II, Table II-III, p. 112 |
-| 22 | Some ORM rods withdrawn to compensate for xenon poisoning at low power and during rise to 200 MW; reactor brought to a state not complying with regulations, in which EPS could no longer guarantee termination; "It is not clear whether or not the personnel realized the serious consequences of their actions" | Annex I, 1-4.6.1, pp. 63-64 |
-| 23 | By 01:00 power rise ceased, stabilized at about 200 MW; log: 01:03 power 200 MW and stabilized | Annex I, 1-4.7.6, p. 76; Table I-I, p. 54 |
-| 24 | INSAG-7's chain of reasons: procedure altered ad hoc; inability to reach prescribed power due to conditions from half-power operation and the drop to very low power; rods, power distribution, thermal-hydraulics made the reactor highly unstable | INSAG-7, 5.2.2, p. 19 |
-| 25 | "the operating staff did not stop and think, but on the spot they modified the test conditions" | INSAG-7, 5.2.2, p. 19 |
-| 26 | Nothing in design, regulatory or operating documentation prohibited operation at 200 MW; no minimum permissible thermal power | Annex I, 1-4.7.6, pp. 76-77 |
-| 27 | INSAG-1's statement that continuous operation below 700 MW(th) was forbidden came from oral statements by Soviet experts after the Vienna meeting; no such rule existed; "it is clear that such a proscription should have applied" | INSAG-7, Section 3 item (2), pp. 10-11; 5.2.1, p. 18 |
-| 28 | Double peaked axial distribution, higher flux in upper part; almost all rods in upper position; xenon higher in centre than at edges; "perfectly normal" for that state; "very unfavourable ... in terms of kinetic stability in combination with the design of the RCPS" | Annex I, 1-4.6.1, p. 64 |
-| 29 | Upper and lower halves "proceeding almost independently", exacerbated by heavy xenon in the central region | INSAG-7, 2.6, p. 6 |
-| 30 | Rods have graphite displacers with water below | INSAG-7, 2.2, p. 4 (covered in episode one) |
-| 31 | Authors believe the 00:28 drop and subsequent rise "largely to blame for the tragic consequences"; new xenon reshaping the personnel were unable to control; no calculations of field dynamics from then to the accident | Annex I, 1-4.7.3 note, p. 74 |
-| 32 | ORM below the required minimum by 01:00 (recap) | INSAG-7, Section 3 item (5), p. 11 |
+| 1 | Unit 4 went into operation December 1983 | Annex II, II-1, p. 107 ("brought into operation in December 1983"); Annex I, 1-4.1, p. 51 ("commissioned in December 1983") |
+| 2 | Rated thermal power 3200 MW | Annex II, Table II-I, p. 105 |
+| 3 | Shutdown for medium-term maintenance scheduled for 25 April 1986 | Annex II, II-1, p. 107 |
+| 5 | Test of turbogenerator No. 8 supplying power during rundown for the unit's own needs | Annex I, 1-4.1, p. 51 |
+| 6 | Purpose: supply power during station blackout for a short period until the standby diesel generators could supply power | INSAG-1, Section 5, p. 3 ("to test the ability of a turbogenerator, during station blackout, to supply electrical energy for a short period until the standby diesel generators could supply emergency power"); Annex II, II-2.1, p. 111 |
+| 7 | The design required, for total loss of power in a design basis accident, that the feedwater pumps of the ECCS third subsystem be powered by the turbogenerator rundown | Annex I, 1-4.1, p. 51 |
+| 8 | Unit 4 commissioned without having been tested under these conditions; such tests should have been part of pre-operational testing | Annex I, 1-4.1, p. 51 |
+| 9 | 1982 tests at Unit 3; current could not be maintained long enough; excitation regulation had to be improved | Annex I, 1-4.1, p. 51; Annex II, II-2.1, p. 111 |
+| 10 | Additional tests 1984 and 1985 with a modernized rundown unit | Annex I, 1-4.1, p. 51 |
+| 11 | 1982 and 1984 programmes: one MCP per side; 1985 and 1986: two per side; 1984, 1985, 1986 programmes: ECCS disconnected by manual valves | Annex I, 1-4.1, p. 51 |
+| 12 | Commission: wrong to regard as purely electrical; should be classified as complex unit tests approved by General Designer, Chief Design Engineer, Scientific Manager and regulator | Annex I, 1-4.1, pp. 51-52 |
+| 13 | Regulations then in force (NSR-04-74, GSP-82) did not require such approval | Annex I, 1-4.1, p. 52 |
+| 14 | "nothing wrong with the programme itself"; safety measures "not entirely satisfactory"; causes lie in "the ignorance on the part of the programme developers of the characteristics of the behaviour of the RBMK-1000 reactor under the planned operating conditions" | Annex I, 1-4.1, p. 52 |
+| 15 | Planned steps: power to 700-1000 MW(th); block ECCS; four MCPs from station supply, four from the turbogenerator; isolate the turbogenerator | INSAG-1, p. 23 (the paragraph beginning "The planned basic steps in the test were") |
+| 16 | INSAG-7's annex gives 700 MW(th) as initially planned | Annex I, 1-4.7.9, p. 79 ("Had the tests been carried out at a power level of 700 MW(th), as was initially planned"). **Note:** NEA 2002 Chapter I says "about 1 000 MWt". The narration gives INSAG-1's range and INSAG-7's figure. |
+| 17 | 01:06 on 25 April: power reduction begins; ORM 31 manual control rods | Annex I, Table I-I, p. 53 |
+| 18 | ORM at nominal power should be 26-30 rods | Annex I, 1-4.8, p. 79; Annex II, II-1, p. 105 |
+| 19 | 03:47: thermal power 1600 MW (half of 3200) | Annex I, Table I-I, p. 53 |
+| 20 | 04:13 to 12:36: measurement of control system and vibration characteristics of TG 7 and 8 at 1500 MW | Annex I, Table I-I, p. 53 |
+| 21 | 07:10: ORM 13.2 rods | Annex I, Table I-I, p. 53 |
+| 22 | At ORM of 15 rods the reactor should be shut down immediately | Annex I, 1-4.8, p. 79; 1-4.7.1, p. 71 |
+| 23 | Operation with ORM of 15 or less from 07:00 until 13:30 on 25 April; commission assumes deliberate violation; PRIZMA unreliable (omitted positions of automatic regulators' 12 rods); procedures silent on unreliable calculation; not the cause of the accident | Annex I, 1-4.7.1, p. 71; 1-4.7.8, p. 78 |
+| 24 | 13:05: TG 7 disconnected | Annex I, Table I-I, p. 53 |
+| 25 | 14:00: ECCS disconnected per test programme | Annex I, Table I-I, p. 53; 1-4.7.2, p. 72 |
+| 26 | ECCS isolation permissible with Chief Engineer's authorization, which was given; did not affect initiation and development | INSAG-7, Section 3 item (1), p. 10 |
+| 27 | 14:00: postponement requested by the Kiev power grid controller | Annex I, Table I-I, p. 53; Annex II, Table II-III, p. 112 ("postponed by request of the grid controller Kievehnergo") |
+| 28 | Reason: "the electrical load dispatcher refused to allow further shutdown, as the power was needed for the grid" | NEA 2002, Chapter I, "Events leading to the accident" (quotation returned by fetch tool; not checked against the PDF) |
+| 29 | 23:10: power reduction continued (more than nine hours after 14:00) | Annex I, Table I-I, p. 53. INSAG-1 says about 9 h later, at 23:00. |
+| 30 | About 11 hours at half power with ECCS blocked; no violation only if part of the planned test, "which it clearly was not"; "indicative of an absence of safety culture" | INSAG-7, Section 3 item (1), p. 10 |
+| 31 | The test ran in the middle of the night | Annex I, Table I-I, p. 54 (test begins 01:23:04 on 26 April) |
 
 ## Less than fully confident
-- Claim 3 (a power reduction behaves like a smaller shutdown, for xenon) is general physics not stated on the DOE pages read; INSAG-7 supports only that xenon poisoning at low power cost reactivity.
-- Claim 2 is from a commercial mirror of the DOE handbook, not the official DOE copy.
-- The narration says "That fits the pattern of xenon" for the day's ORM curve. The working group attributes the fall to the power reduction; it does not itself say xenon explains the recovery by 22:00. This is labeled as fitting, not as the report's claim.
 
+- Claim 28 (the grid controller's reason) comes only from NEA 2002, read through a fetch tool that returned the sentence as a quotation; INSAG-7 records the request without a reason.
 
-Revised 2026-12-17 after a fact-check: xenon after a power cut now cited to the local DOE-HDBK-1019/2-93 p. 40 ("roughly 7 to 8 hours") in sources/doe/v2.txt, replacing the commercial mirror; 07:10 margin fall attributed to xenon by GRS-121 p. 40 ("instationary xenon poisoning"); "Anatoly" removed (INSAG-7 p. 11 gives "A.S. Dyatlov"); GRS-121 p. 41 on the prohibited restart added; LAC transfer at about 500 MW no longer implied to be forced by the 10% limit.
+- Claim 15: the planned power range there (700-1000 MW) differs from INSAG-7's 700 and NEA's "about 1 000". The narration states both.
+
+- "The rest of the day was at half power": 1600 MW at 03:47, then 1500 MW during the vibration measurements. "Half power" follows INSAG-7 Section 3 (1).
+
+Revised 2026-12-17 after a fact-check: times scoped to "up to the explosion" (chapter 10 uses INSAG-1, NEA and Ilyin); the ECCS given as disputed (Annex I pp. 72, 78 call it a violation of §2.10.5); test power as a fifth to a third (700–1000 of 3200 MW); "nobody ... was required to review it" (Annex I p. 52; Annex II p. 111 shows clearance was required for some programmes); diesel wording follows INSAG-1 p. 3 ("for a short period until").
+
+## Revised 2026-12-18
+
+A reminder of what the margin is was added after the first figure (31 rods): INSAG-7 §2.5, p. 6; §4.2, p. 14 (as in chapter 3).
 
 ## Revised 2026-12-19
-Xenon was given as the only cause of the lost reactivity. Two US reports name others, so the chapter now gives all three, and "In other words, xenon" is gone: INSAG-7 5.2.2, p. 19, says only "reactor conditions". The day's margin (claims 4 and 5) moved to chapter 8. The oral origin of INSAG-1's 700 MW statement (claim 27) and claim 19's detail were cut for length.
 
 | # | Claim | Source |
 |---|---|---|
-| 33 | The steam's collapse took reactivity away and, with xenon, prevented the return to 700-1000 MW | NUREG-1250 (1987), section 5, item (5) after p. 5-6 |
-| 34 | Rods withdrawn for xenon "and reactivity loss due to the cooling of the reactor core" | DOE/NE-0076 (1986), p. 3-2 |
-| 35 | Xenon cost fewer rods than steam or cooling; most of its rise was still to come | **The series' own calculation**, `models/Day.mo` and `tools/day.py`; labeled so in the narration. One average core: it can't show that xenon was heaviest in the middle. |
-| 36 | About an hour from the fall to the accident; xenon peaks about 10 to 11 hours after a shutdown | Annex I, Table I-I, pp. 53-54; DOE-HDBK-1019/2-93, module 3, p. 38 |
+| 35 | ORM below 26 rods at around 03:00, at about 2000 MW | Annex I, 1-4.7.1, p. 71 |
+| 41 | ORM 16.8 rods at 15:20; 26 at 23:10 | Annex I, Table I-I, p. 53 |
+
+## Revised 2026-12-19, second time
+
+The account now says who acted and why: the operators lowered the power to prepare the test and the maintenance shutdown, withdrew rods to hold it, put rods back as the xenon decayed, withdrew them again, and went ahead with the test while xenon was building. Nothing in the sources says they had to run it then (INSAG-7, 5.2.2, p. 19: they "did not stop and think"; GRS-121, p. 41: the reactor should have been shut down).
+
+| # | Claim | Source |
+|---|---|---|
+| 48 | Further tests in 1984 and 1985 | Annex I, 1-4.1, p. 51 |
+| 50 | The operators put rods back through the delay | Follows from the logged margins (claim 41), since the margin counts the rods' worth in the core |
+
+## Revised 2026-12-19, third time
+
+There is no word limit. What was cut for one is back: the fuel, the earlier programmes, the turbine measurements, the unreliable calculation, INSAG-7 on the eleven hours, the change of test conditions. The mechanism of the shutdown and of the void coefficient is now stated with quantities and times.
+
+| # | Claim | Source |
+|---|---|---|
+| 54 | Four of eight pumps on the turbine in the 1985 and 1986 programmes | Annex I, 1-4.1, p. 51 (two on each side); INSAG-1, p. 23 |
 
 ## Restored 2026-12-19
-Material cut earlier only to meet a word limit that no longer exists. The text now says who acted, and gives the causes by amount.
+
+Material cut earlier only to meet a word limit that no longer exists. The chapter had said that the xenon "decayed" through the delay. At half power the reactor burned most of it.
 
 | Claim | Source |
 |---|---|
-| The margin of the day before, and its recovery | Claims 4 and 5, above; GRS-121, p. 40 |
-| "very difficult to make an unambiguous analysis" | Claim 14, above |
-| Short-term shutdown defined as a reduction to zero power; no clear definitions | Claim 19, above |
-| The 700 MW rule came from oral remarks after Vienna | Claim 27, above |
-| About 12 rods' worth to graphite, 8 to steam, 4 to xenon | **The series' own calculation**, `tools/day.py`: medians 11.7, 8.0 and 3.7, from 23:10 to 01:22 |
+| The delay let the reactor burn away the extra xenon | The same calculation; INSAG-1, Table I, says the hold reduced xenon's buildup at test power |
 
-## Added 2026-12-19: why the withdrawn rods mattered
-| Claim | Source |
-|---|---|
-| 164 of 211 rods not inserted at 01:22:30 | Annex II, Fig. II-6, p. 119 |
-| Displacers push out the water; the lower half loses an absorber; power grows at the bottom; steam adds more | INSAG-7, 2.2, p. 4, and 2.6, p. 6; Annex I, 1-4.6.3, pp. 66-67; Annex II, II-2.5.3, pp. 119-121 |
-| Slowing the upper half does little, at first, to slow the lower | **The series' own wording** of INSAG-7, 2.6, p. 6 (the halves "proceeding almost independently") |
-
-## Added 2026-12-19: why 200 MW and 700 MW differ
-Steam content, the water near boiling, and the brake of the fuel: `ep1-ch06-sources.md`; Annex I, 1-4.6.1, p. 64 (3 degrees below boiling). At 700 MW the calculation gives about 11% steam in the settled state.
-
-Revised 2026-12-20: chapter 6 was split, so the pointers now name the two explanations.
-
-## Revised 2026-12-20: what the delay did, and the rods
+## Added 2026-12-19: how the power was lowered
 
 | Claim | Source |
 |---|---|
-| At half power, burning did most of the work of removing xenon | **The series' own calculation**: burnup over decay about 1.7 at 1500 MW (`models/Day.mo`); `ep1-ch05-sources.md` |
-| At 200 MW, new xenon could disappear only by decay, which takes far longer | The same calculation (burnup over decay about 0.2 at 200 MW); DOE-HDBK-1019/2-93, module 3, p. 38 |
-| At a margin of about 30, roughly 100 rods at 1.4 m | Annex I, 1-3.3, p. 39 |
+| The operators lower the regulators' target; the regulators insert rods | Annex I, 1-4.7.1, p. 71, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. 103 (the control system "automatically maintains the preset power level"); NUREG-1250, section 2.4 (the automatic regulating rods hold the power) |
+| The half-power operation was one reason the planned power could not be reached | INSAG-7, 5.2.2, p. 19 |
+
+## Revised 2026-12-20: why low power, why two reductions, the second programme, and the blocked shutdown
+
+| Claim | Source |
+|---|---|
+| No source read gives a reason for choosing 700-1000 MW | **Not found** in INSAG-1, INSAG-7, GRS-121, GRS-S-40, NUREG-1250 or DOE/NE-0076 |
+| "The reactor power operation was needed only to provide steam for initial turbine operation" | DOE/NE-0076, p. C-2 |
+| Low power was chosen for convenience; nobody asked what it would do to the reactor | **The series' own inference** |
+| Neither reactor power nor steam "should have played any further role" | DOE/NE-0076, p. C-3 |
+| "it is understood that previous similar tests had been done with the reactor shutdown during the rundown" | DOE/NE-0076, p. 3-3 |
+| A shutdown at the start was "the intent of the test procedure" | INSAG-1, p. 29 |
+| The programme had no explicit requirement to shut the reactor down at the start | GRS-121, 2.3.4, p. 46 (but p. 40 lists the automatic shutdown among what the programme provided for) |
+| Vibration measurements of turbines 7 and 8 at different loads "were planned in a different programme", partly carried out on 25 April by redistributing the load at constant power | Annex I, 1-4.7.5, p. 76; times, Table I-I, p. 53 |
+| The reduction would have had two steps without the grid controller | **The series' own reasoning**, from the two programmes |
+| The test called for one turbine to be out of service | DOE/NE-0076, p. C-2 |
+| 00:41 to 01:16, turbine 8 disconnected for vibration measurements, "not envisaged" in the rundown programme | Annex I, 1-4.7.5, p. 76; Table I-I, p. 54; "no load running", Annex II, Table II-III, p. 113 |
+| That made it necessary to disable the two-turbine protection | Annex I, 1-4.7.5, p. 76 |
+| Blocked at 00:43:27 (INSAG-7, p. 11), 00:43:35 (Annex I) or 00:43:37 (Annex II) | "about forty-three minutes past midnight" |
+| Blocked "to have the possibility of repeating the test" | DOE/NE-0076, p. C-3, quoting the Soviet report of 1986; INSAG-1, pp. 16 and 24; GRS-121, p. 41 |
+| INSAG-1: "a key violation of the test programme", "the crucial violation of procedure" | INSAG-1, pp. 16 and 24 |
+| Allowed, "and indeed was required by normal procedures at low power levels"; the trip "might well have caused the destruction of the reactor at the time of turbine trip rather than shortly afterwards"; that it would have saved the reactor "seems not to be valid" | INSAG-7, section 3 (4), p. 11, and section 5, p. 18 |
+| The staff cannot be blamed | Annex I, 1-4.7.5, p. 76 |
+| The safe time to shut down was earlier | **The series' own judgment** |
+
+## Split 2026-12-20
+
+The chapter had grown to an hour, and nearly half of it explained a shutdown that the story hadn't reached. Two explanations were taken out: `ep2-ch07a-rods-and-margin.txt` and `ep2-ch09a-low-power.txt`, each with its own sources file. Claim numbers missing above are there. New or reworded here:
+
+| Claim | Source |
+|---|---|
+| 720 MW at 00:05 | Annex I, Table I-I, p. 53 |
+| Midnight: turbine 7 off since 13:05; the emergency cooling disconnected since 14:00; the vibration measurements on turbine 8 still to come | Claims 24 and 25; Annex I, Table I-I, p. 54 |
+| The operators withdrawing rods again at midnight | The margin fell from 26 at 23:10 to 8 or fewer at 01:22:30: Annex I, Table I-I, p. 53 and p. 65. That some of the fall came before midnight is **the series' own calculation**, `models/Day.mo` |
+| Nobody had told the operators the danger of low power with most rods withdrawn | Annex I, 1-4.8, p. 81 (the designers "did not inform the operating personnel") |
+
+## Revised 2026-12-20: chapters renumbered
+
+The explanations became chapters 5, 6 and 12. This chapter now gives the full account of why the test was at low power:
+
+| Claim | Source |
+|---|---|
+| The level was chosen to be above the minimum allowable power, about 700 MW | INSAG-1, Table I, entry for 23:10:00 |
+| No such minimum was written down | INSAG-7, section 3 (2), pp. 10-11; Annex I, 1-4.7.6, pp. 76-77 |
+| In the planned range one turbine runs and the other is off | GRS-121, 2.1, p. 39 |
 
 
 

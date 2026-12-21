@@ -1,0 +1,77 @@
+How Chernobyl Failed. Episode one. Chapter seven. Why low power is dangerous.
+
+In chapter four, we heard that the void coefficient was strongest at low power, and that the Soviet commission called low power the most dangerous place. In the last two chapters, we heard what the rods could do. This chapter puts numbers on low power. Why the same small rise in power settles at full power and grows at low power. What prompt criticality is. And why, once a rise has begun, nobody can simply brake.
+
+Four things change at low power.
+
+Take two hundred megawatts, about six percent of full power, as the example. The low power matters in four ways.
+
+First, low power makes the operators withdraw rods. At low power, the core holds almost no steam to add reactivity, and the graphite cools, so the operators withdraw rods to hold the power, and the margin falls.
+
+Second, at low power, each added megawatt makes more new steam. In the series' own calculation, steam fills about a third of the space in the fuel channels at full power, and a little more power makes only a little more steam. At two hundred megawatts, the channels are nearly full of water, and the first steam to form takes up far more room than the water that boiled. So each added megawatt makes about three times as much new steam, by volume, as at full power. INSAG's first report makes the same point. Below about seven hundred megawatts, the report says, small changes in power lead to large changes in the volume of steam.
+
+Third, at low power, the reactor's natural brake is too weak. When the power rises, the fuel gets hotter, and hotter fuel takes reactivity away. At full power, the hotter fuel takes away more reactivity than the new steam adds, so a small rise in power dies out. At low power, the new steam adds more reactivity than the hotter fuel takes away, so a small rise in power grows. INSAG's first report puts the change from one behavior to the other at about twenty percent of full power. Two hundred megawatts is far below twenty percent.
+
+The cooled graphite makes that balance worse, by an indirect route. In this reactor, steam adds reactivity, and hotter graphite adds reactivity. Of all the coefficients that matter, an American report says, only the fuel's is negative. The graphite heats and cools over hours, so the graphite has no time to act in an excursion that lasts seconds. But the graphite cools for hours after the power comes down, and the operators withdraw rods to make up for the reactivity the graphite takes away. A Soviet study from nineteen eighty, quoted by the commission, says that a smaller margin shifts every coefficient in the positive direction, except the fuel's. So the cool graphite leads to withdrawn rods, and the withdrawn rods make the effect of steam stronger. In the end, the heating of the fuel is the only thing in the core still pushing back against a rise in power.
+
+Fourth, at low power, nearly all of the reactivity that steam can add is still to come. INSAG seven says that replacing all the water in the fuel channels with steam, in a core that has settled into steady refueling, adds four to five beta. At full power, a good part of the channels has already filled with steam, and the reactor is already balanced with that steam in place. At two hundred megawatts, the channels have almost all of their water left to lose.
+
+The same push, at two powers.
+
+A given amount of reactivity makes the power grow at the same rate whether the reactor starts at two hundred megawatts or at full power. So why is two hundred megawatts more dangerous? Because of what the reactor does next.
+
+The series' own model can show the difference. Take two copies of the same reactor, one at full power and one at two hundred megawatts. Add the same small amount of reactivity to each, a tenth of one beta, about the worth of a single rod. Then let no rod move.
+
+At full power, the power rises, and the fuel gets hotter by almost two hundred degrees. The hotter fuel takes away as much reactivity as the push and the new steam have added. The power stops rising at about one third above where it started.
+
+At two hundred megawatts, the same rise in percent is a very small rise in megawatts, so at first the fuel hardly gets hotter. But each added megawatt makes much more new steam than at full power. So the steam adds reactivity faster than the fuel takes reactivity away, and the rise feeds itself. In about forty-five seconds, the power passes the reactor's full rated power, sixteen times where the power started, and is still climbing.
+
+The model is simple, and several of its numbers are uncertain. When those numbers were varied at random, the reactor at two hundred megawatts did not pass full power within a minute every time. But in every trial, the power grew by a larger factor at two hundred megawatts than at full power. And an emergency shutdown with most rods fully withdrawn can add far more than a tenth of a beta.
+
+Two effects, at two times.
+
+So low power does two things, at two different times.
+
+Before anything goes wrong, low power prepares a large amount of reactivity to be added. After the operators lower the power, the graphite cools, the steam collapses, and xenon builds up. Each of those changes puts negative reactivity into the core. The operators withdraw rods to put in the same amount of positive reactivity, so the total stays close to zero, and the power holds steady. But the losses are not alike. Graphite takes hours to heat up again. Xenon takes hours to clear. Steam can come back in seconds. So some of the rods have been withdrawn to make up for steam that is missing, and the steam can come back all at once, with those rods still withdrawn.
+
+Once a rise begins, low power lets the added reactivity build up. When reactivity is added to a reactor, the power rises, the fuel heats, and the hotter fuel begins to cancel what was added. Until the fuel is hot enough, the reactivity goes on building. At full power, the fuel heats quickly. If the power doubles from full power, the extra heat warms the fuel by about forty-five degrees every second, and takes away about a tenth of a beta every second. If the power doubles from two hundred megawatts, the extra heat warms the fuel by only about three degrees every second, and takes away less than a hundredth of a beta. From two hundred megawatts, the power has to grow to about seventeen times its starting value before the fuel heats as quickly as that.
+
+That much is true of any reactor that depends on the heating of its fuel to stop a rise in power. At low power, the fuel acts late. What makes the RBMK so much worse is its steam. In an American boiling water reactor, the water also slows the neutrons, so steam takes reactivity away over the whole range of normal power, and helps to stop a rise. In the RBMK, the graphite slows the neutrons, the water mostly absorbs them, and steam adds reactivity. And the cooling of the graphite makes the steam's effect worse again. To make up for the cooling of the graphite, the operators withdraw more rods. The withdrawn rods leave more water under the displacers, and make the steam's effect stronger.
+
+Past one beta.
+
+Chapter three counted reactivity in beta, the share of the neutrons that are delayed, and called one beta the point where the time scale changes. Nothing sudden happens to the neutrons at one beta. But once a reactor passes that point, nothing the operators can do will act in time, so the idea deserves a careful explanation.
+
+Start again with what makes any reactor controllable. Nearly all the neutrons from a fission appear at once. The neutrons that appear at once are the prompt neutrons. A small share, about half of one percent in this reactor, appear late, when fragments of the split atoms decay. Some appear after a fraction of a second, and some after most of a minute. The late neutrons are the delayed neutrons, and their share is called beta.
+
+When a reactor runs at steady power, the prompt neutrons alone cannot keep the chain reaction going. The prompt neutrons fall short by one beta, and the delayed neutrons make up the difference. So when the operators add less than one beta of reactivity, the chain reaction still has to wait for delayed neutrons, and the power rises more slowly. Well below one beta, the power rises slowly enough for rods to stop the rise.
+
+At one beta of added reactivity, the waiting ends. The prompt neutrons alone now keep the chain reaction going. And prompt neutrons are fast. In this reactor, the American analysts calculated, one generation of neutrons follows another in less than one thousandth of a second.
+
+Here is what that speed does to the power. These times are the series' own calculation. The calculations assume that the reactivity stays constant, and that nothing in the reactor pushes back. With half a beta added, the power takes about fifteen seconds to grow tenfold. With one beta, about two seconds. With one and a half beta, about six tenths of a second. With two beta, about a third of a second.
+
+Now compare the rods. The rods move at four tenths of a meter per second. With half a beta added, a rod has time to travel six meters, most of the height of the core, while the power grows tenfold. With one and a half beta added, a rod travels about twenty-five centimeters. And with the rods fully withdrawn, the first part of each rod's travel pushes water out of the bottom of the core, and adds reactivity there. Faster instruments would not have helped. The instruments could show that the power was rising. The rods could not move far enough to matter.
+
+The German report of nineteen ninety-six says the same in general terms. Below one beta, growth can be controlled. Above one beta, inserting control rods cannot control the growth. What happens then depends on how much reactivity was added, and on how strongly and how quickly the reactor's own feedback, such as the heating of the fuel, takes reactivity away.
+
+Why nobody can simply brake.
+
+A rising power may not sound like a disaster. Here is an analogy. If a car is speeding up too fast, the driver takes a foot off the gas pedal, presses the brake pedal, and the car slows down at once. Why can the operators of a reactor not do the same? The analogy fails in three places, and each place shows something about the reactor.
+
+First, no foot was on the gas pedal. Reactivity is what makes the power rise, and reactivity comes from the condition of the core. How much steam is in the channels. How much water the displacers have pushed out. Nobody can let go of steam. And in this reactor, the power makes the steam. It is as if the car pressed its own gas pedal, and pressed harder the faster the car went.
+
+Second, the brake is far too slow, and at first the brake can work backward. The rods need eighteen seconds to go all the way in. And with most of the rods fully withdrawn, the first seconds of braking add reactivity at the bottom of the core.
+
+Third, a car gains speed by adding. A car that is speeding up steadily gains the same amount of speed in each second. A reactor gains power by multiplying, and past one beta, the power multiplies many times over in a second. So for a while the power can look harmless, below full power, and then there is no time left. Chapter thirteen shows how that multiplying went on the night of the accident.
+
+The driver of the car is right about one thing. The power of a reactor has no momentum. If someone could take all of the added reactivity away in an instant, the power would drop at once. But nothing that the operators have can take reactivity away in the second or so that is left.
+
+And the heat stays behind. The energy that has gone into the fuel cannot be taken back, and that energy is what breaks the fuel. The hot fuel also goes on boiling water after the power has passed its peak, so the steam goes on adding reactivity.
+
+So what stops such a rise? The heating of the fuel is the only brake that is fast enough. At full power, that brake takes hold early. At two hundred megawatts, that brake does almost nothing until the power is enormous. By then, the fuel can be hot enough to break apart.
+
+Recap.
+
+So, to recap. At low power, the operators withdraw rods to make up for lost steam, cooled graphite and xenon. Each added megawatt makes more new steam than at full power. The new steam adds more reactivity than the hotter fuel takes away, so a small rise grows instead of dying out. Nearly all the reactivity that steam can add is still to come. And the fuel, the only brake fast enough, heats too slowly to catch the rise. Past one beta, the power multiplies faster than any rod can move. And the rods themselves need eighteen seconds, and can add reactivity first.
+
+In the next chapter, we set the RBMK beside three other reactors. Three Mile Island, Hanford's N Reactor, and Canada's CANDU. Each shared something with the RBMK. And we look at what surrounded the RBMK's core, and why a full containment was never built.

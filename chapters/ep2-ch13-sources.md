@@ -1,74 +1,108 @@
-# Episode 2, chapter 13 (The first hours): sources
+# Episode 2, chapter 13 (Why the shutdown destroyed the reactor): sources
 
-Renumbered 2026-12-20, when two chapters joined episode one and one joined episode two: chapter numbers in the dated notes below are the numbers of that date. File and claim numbers above them are current.
+Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.
 
-INSAG-7 says almost nothing about the hours after the explosion, so this chapter rests on the sources below, all read 2026-12-17.
+**INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`; page numbers are the report's printed page numbers. **Annex I**: the SCSSINP commission report reprinted in INSAG-7. **Annex II**: the Abagyan working group report reprinted in INSAG-7. **INSAG-1**: IAEA Safety Series No. 75-INSAG-1 (1986), downloaded 2026-12-17 from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). **NEA 2002**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002), Chapter I, https://oecd-nea.org/jcms/pl_28271 (read 2026-12-17 through a fetch tool that returned short quotations; the full PDF was blocked to direct download). **GRS-121**, **GRS-S-40**: the German reactor safety organization's reports of 1996 and 1987. **NUREG-1250**, **NUREG-1251**: US Nuclear Regulatory Commission, 1987 and 1989. **DOE/NE-0076**: US Department of Energy, 1986. All are listed in `sources/README.md`.
 
-- **INSAG-1**: IAEA Safety Series No. 75-INSAG-1, *Summary Report on the Post-Accident Review Meeting on the Chernobyl Accident* (1986), PDF from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). Printed page numbers. It records what Soviet experts reported in August 1986; INSAG-7 superseded its account of the causes, not of the emergency response.
-- **Ilyin 1987**: L.A. Ilyin and O.A. Pavlovskij (Institute of Biophysics, USSR Ministry of Public Health), "Radiological consequences of the Chernobyl accident in the Soviet Union and measures taken to mitigate their impact", *IAEA Bulletin* 4/1987, pp. 17-19, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull29-4/29402791724.pdf. A Soviet-authored account.
-- **Salo 1986**: Anneli Salo, "Information exchange after Chernobyl", *IAEA Bulletin*, Autumn 1986, p. 18, https://www.iaea.org/sites/default/files/publications/magazines/bulletin/bull28-3/28302741822.pdf
-- **NEA 2002 ch. I / ch. III / ch. IV**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002 update), chapter pages https://oecd-nea.org/jcms/pl_28271 (I, site and accident sequence), https://oecd-nea.org/jcms/pl_28303 (III, reactions of national authorities), https://oecd-nea.org/jcms/pl_28312 (IV, dose estimates). The NEA site refused direct download; these were read through a fetch tool that returns short quotations, so the wording below is as quoted by that tool, not checked against the PDF.
-- **Chernobyl Forum 2006**: The Chernobyl Forum, *Chernobyl's Legacy: Health, Environmental and Socio-Economic Impacts*, second revised version (IAEA, 2006), https://www.iaea.org/sites/default/files/chernobyl.pdf (printed pages 14, 17, 35; it summarizes UNSCEAR 2000).
+Made on 2026-12-20 from the night's half of an explanation that had been split from chapter 8 (then chapter 6) the same day. Dates and claim numbers below are that chapter's.
 
 | # | Claim | Source |
 |---|---|---|
-| 1 | Accident at 01:23 on Saturday, 26 April 1986 | NEA 2002 ch. I ("01:23 hr on Saturday, 26 April 1986") |
-| 2 | Explosions produced "a shower of hot and highly radioactive debris, including fuel, core components, structural items and graphite" | NEA 2002 ch. I |
-| 3 | Hot graphite and fuel blown onto roofs of nearby buildings; fires in the hall of Unit 4, on the roof of Unit 3, and on the roof of the machine room housing both units' turbogenerators | INSAG-1, Section 6, p. 4 |
-| 4 | Fire units from Pripyat and Chernobyl "responded promptly and heroically fought the fire, which for a time threatened Unit 3" | INSAG-1, Section 6, p. 4 |
-| 5 | Three fire-fighting teams left Pripyat and Chernobyl to add to the teams at the site | INSAG-1, "1. Fire-fighting", p. 44 |
-| 6 | Main challenges: prevent spread to Unit 3; localize on the common machine hall roof; protect undamaged parts of Unit 4 (control room, pump compartments, cable trays); protect stored diesel oil, gas, chemicals | INSAG-1, "Fire-fighting", p. 44 |
-| 7 | Lack of hydraulic lifters to put firefighters on roofs | INSAG-1, "Fire-fighting", p. 44 |
-| 8 | Water and foam used; graphite blocks isolated and water quenched | INSAG-1, "Fire-fighting", pp. 44-45 |
-| 9 | Roof fires on Units 3 and 4 localized at 02:10 and 02:20; quenched at 05:00, about 3.5 hours after starting | INSAG-1, p. 44; Section 6, p. 4 |
-| 10 | Unit 3 shut down at the same time (05:00); Units 1 and 2 early on 27 April | INSAG-1, Section 6, p. 4 |
-| 11 | "These fires were put out by 05:00 hr of the same day, but by then the graphite fire had started" | NEA 2002 ch. I |
-| 12 | Water from emergency feedwater pumps went to other parts of the damaged circuit because channels and pipework were destroyed and the upper plate lifted and twisted; steam and white smoke on the first day, none on the second; water stopped when contaminated water flowed toward Units 1 and 2 | INSAG-1, "Accident management", p. 45 |
-| 13 | About 400 workers on site the night of 26 April | NEA 2002 ch. IV, "The liquidators" |
-| 14 | "The regular installed measurement system had completely broken down"; "the majority of the dosimetric instrumentation did not function properly in the high radiation fields and in many cases provided erroneous or very inaccurate data" | INSAG-1, "Diagnostic instrumentation", p. 49 |
-| 15 | "All of the dosimeters worn by the workers were over-exposed and did not allow an estimate of the doses received"; dosimetric service "inadequate until the middle of June of 1986"; biological dosimetry used for hospitalized patients | NEA 2002 ch. IV, "The liquidators" |
-| 16 | Need for personal integrating alarm dosimeters for emergency and fire-fighting teams; high airborne beta contamination caused severe beta skin burns | INSAG-1, p. 53 |
-| 17 | Some personnel accounts of the sequence "highly inaccurate" | INSAG-7, Annex II, II-2.3.4, pp. 115-116 |
-| 18 | Moscow alerted on 26 April; specialist team dispatched immediately; "Initially there were some problems in accurately reporting the severity of the accident situation at the plant and off-site" | INSAG-1, "Off-site emergency response", p. 54 |
-| 19 | Elevated radiation announced from Sweden and Finland on 28 April; first rumours pointed to Forsmark (Sweden); meteorology pointed to the USSR; composition suggested a reactor accident, and certain substances indicated high temperatures and graphite; USSR confirmed a severe accident on the evening of 28 April | Salo 1986, p. 18 |
-| 20 | "more than two and a half days" (01:23 on 26 April to the evening of 28 April) | Arithmetic |
-| 21 | Pripyat about 3 km from the reactor, 49 000 inhabitants | NEA 2002 ch. I |
-| 22 | Morning of 26 April: people told to stay indoors, windows and doors shut; schools and kindergartens closed | INSAG-1, p. 54 |
-| 23 | Outdoor activities at children's institutions forbidden on 26 April | Ilyin 1987, p. 18 |
-| 24 | Potassium iodide tablets distributed to the population of the surrounding zone, door to door by volunteers, from the morning of 26 April | INSAG-1, pp. 54-55 |
-| 25 | Cloud at first bypassed Pripyat; later, as release height fell and ground-level wind changed, the plume enveloped the town | Ilyin 1987, pp. 17-18 |
-| 26 | Up to 21:00 on 26 April, 14-140 mR/h in some streets; by 07:00 on 27 April, 180-600 mR/h in the area closest to the plant (Kurchatov Street), 180-300 on other streets | Ilyin 1987, p. 17 |
-| 27 | Soviet criteria: lower level (A) triggers consideration of emergency measures, upper level (B) where measures must be taken; forecast that public exposure might exceed the criterion | Ilyin 1987, pp. 17, 19 (table) |
-| 28 | Lower intervention level for evacuation (250 mSv) could be exceeded and eventually the upper (750 mSv) if people stayed | INSAG-1, p. 55 |
-| 29 | "once the graphite fire started, it soon became obvious that contamination would make the town uninhabitable" | NEA 2002 ch. III |
-| 30 | Announcement at 11:00 on 27 April; began 14:00; Pripyat evacuated in about two and a half hours | NEA 2002 ch. III |
-| 31 | Began 2:00 p.m., completed by 5:00 p.m. on 27 April | Ilyin 1987, p. 17 |
-| 32 | INSAG-1: started on the morning of 27 April, after evacuation routes set from first monitoring results and transport, escorts and relocation centres ready | INSAG-1, p. 55. **Conflicts** with claims 30-31 on the start time; the narration states all three. |
-| 33 | By the end of the evacuation, 0.36-0.54 R/h in the town, 0.72-1.0 R/h at Kurchatov Street | Ilyin 1987, p. 17 |
-| 34 | About 50 000 Pripyat residents evacuated within 40 hours | Chernobyl Forum 2006, p. 17 |
-| 35 | Same measures applied in following days to other population centres within about 30 km; tens of thousands of cattle evacuated | INSAG-1, p. 55 |
-| 36 | Total evacuees: 115 000 (Ilyin 1987, p. 18); about 135 000 (NEA 2002 ch. III; INSAG-1, p. 6); Chernobyl Forum 2006 gives 116 000 "evacuated immediately after the accident" (p. 35) | as listed. The narration says estimates range from about 115 000 to about 135 000. |
-| 37 | People mostly indoors on 26 and 27 April received gamma doses two to five times lower than outdoor levels | Ilyin 1987, p. 18 |
-| 38 | About 300 hospitalized, 203 with acute radiation syndrome | INSAG-1, Section 9, p. 6 |
-| 39 | 237 persons hospitalized and diagnosed with ARS | NEA 2002 ch. IV |
-| 40 | ARS diagnosed (confirmed) in 134 emergency workers per UNSCEAR 2000; 28 died in 1986 of ARS; two more died at Unit 4 from injuries unrelated to radiation | Chernobyl Forum 2006, p. 14 |
-| 41 | No clinical ARS among the 135 000 evacuated from the 30 km zone | INSAG-1, Section 9, p. 6 |
-| 42 | Helicopter drops: INSAG-1 says the operation began 28 April; NEA says 150 t on 27 April and 300 t on 28 April | INSAG-1, p. 45; NEA 2002 ch. I |
-| 43 | Materials and purposes: boron carbide (recriticality), dolomite (CO2 gas blanket), clay and sand (filtration, quench), lead (absorb heat, seal and shield) | INSAG-1, pp. 45-46 |
-| 44 | INSAG-1 amounts: B4C 40 t, dolomite 800 t, clay/sand 1800 t, lead 2400 t (about 5000 t); NEA: about 5000 t, and much may not have reached the target | INSAG-1, p. 46; NEA 2002 ch. I |
-| 45 | Substantial release until after 5 May, about nine days | INSAG-1, Section 6, p. 4 |
-| 46 | Graphite fire extinguished by 9 May | NEA 2002 ch. I. **Note:** the fetch tool reported that the same NEA page elsewhere says the fire was out "after the tenth day"; and that emissions continued "about twenty days". The narration uses only "by the ninth of May". |
+| 4 | About three quarters (75%) of the fuel assemblies from the first core charge | Annex II, II-1, p. 107 |
+| 33 | When the prescribed test power could not be restored, staff "did not stop and think" and modified test conditions on the spot | INSAG-7, 5.2.2, p. 19 |
+| 34 | Power reduction on 25 April and continued reduction after 00:00 on 26 April "did not play an initiating role in the accident" | Annex I, 1-4.6.1, p. 63 |
 
-## Left out for lack of a source
-- Any specific dosimeter scale limits (for example the often quoted maximum readings of the instruments on site), the names and actions of individual firefighters and operators, and what people in the control room said or believed: none of these appear in the sources above. The chapter says so explicitly.
-- The number of buses used for the evacuation, and what residents were told about returning: not in the sources read.
+## Revised 2026-12-19
 
-## Less than fully confident
-- All NEA 2002 wording came through a fetch tool limited to short quotations; the NEA PDF could not be downloaded to check it directly. Claim 44's "much of it may not have reached its target" is the tool's paraphrase of NEA's text.
-- UNSCEAR 2000 Annex J and UNSCEAR 2008 Annex D were not reachable (the UNSCEAR site returned an error page); UNSCEAR figures are cited through Chernobyl Forum 2006.
+| # | Claim | Source |
+|---|---|---|
+| 39 | Steam adds reactivity; hot graphite adds it; cooler fuel gives it back | Annex II, Table II-I, p. 105: void +2.0e-4 per %, graphite +6e-5 per degree, fuel -1.2e-5 per degree |
+| 44 | ORM 6 to 8 rods at 01:22:30 | Annex II, Table II-III, p. 113; Annex I, p. 65 (8 rods) |
+| 47 | The designers "did not inform the operating personnel" of the danger of a low ORM | Annex I, 1-4.8, p. 81 |
+
+## Revised 2026-12-19, third time
+
+| # | Claim | Source |
+|---|---|---|
+| 52 | A new core starts with about 240 extra absorbers; one was left in Unit 4; three quarters of the fuel at 10 to 15 MWd/kg | Annex II, II-1, pp. 106-107 |
+| 53 | Removing the absorbers shifted the void coefficient "significantly in the positive direction and also made [it] crucially sensitive to the extent of insertion of the control and protection rods" | INSAG-7, 4.2, p. 14 |
+| 58 | Power coefficient positive under the conditions of the accident | INSAG-7, 4.2, p. 14 |
+| 59 | The designers had "realized the full extent of the danger of reducing the ORM in terms of the ability of the EPS to perform its functions" and did not inform the staff | Annex I, 1-4.8, p. 81. The same report (p. 50) says the designers did not understand that the deficiencies could lead to a disaster. |
+
+## Added 2026-12-19: the water below the displacers, and the excursion
+
+| Claim | Source |
+|---|---|
+| Every rod's position at 01:22:30; 164 of 211 marked zero | Annex II, Fig. II-6, p. 119 (transcribed by eye; the count of entries, 211, checks) |
+| Reactivity dips in the first second, then rises; the flux maximum shifts to the bottom | Annex II, II-2.5.3, pp. 119-121 (all three models); Fig. II-11, p. 124 |
+| At 4 s the flux peaks about 1.25 m above the bottom, and is near zero at the top | Annex II, Fig. II-9, p. 122 (read by eye: 575 cm from the top) |
+| Water about 3 degrees below boiling; a small power rise could make much more steam in the lower core than in the upper | Annex I, 1-4.6.1, p. 64 |
+| The void coefficient "significantly enhanced" the power rise, because the inlet water was so near boiling | Annex II, II-2.5.3, p. 121 |
+| That none of the three models reproduced the real excursion | Annex II, II-2.5.3, p. 121 (on the page, not in the narration) |
+
+## Added 2026-12-19: why low power was dangerous
+
+| Claim | Source |
+|---|---|
+| Holding 700 MW would have left about six more rods' worth | **The series' own calculation**, `models/Day.mo` (DayWhatIf.no_fall): 13.2 rods against 7.1 |
+| At 700 MW "the accident might not have happened. However, this theory needs to be tested by studies which have not yet been carried out" | Annex I, 1-4.7.9, p. 79 |
+| The same shutdown from four powers: lower start, higher reactivity and more energy in the fuel; several times full power from all four | **The series' own calculation**, `models/NightPowers.mo`. The order holds in all eight variations tried, and the peak passes three times full power in every one. The model passes one beta from 200 MW in all eight, and from 3200 MW in none. Corrected 2026-12-20 with the model. |
+
+## Added 2026-12-19: from the hot inlet water to prompt criticality
+
+| Claim | Source |
+|---|---|
+| Steam condensed after the turbines returns as cooler feedwater; with less power there is less feedwater and the core inlet is hotter | INSAG-7, 2.9, p. 7 |
+| "The continuous reactivity addition by void formation led to a super-prompt critical excursion" | INSAG-1, p. 3 |
+| "The accident ended with a prompt neutron runaway" | INSAG-7, Annex I, 1-4.5, p. 63 (quoting its Ref. [36]), which names the low margin, the slightly subcooled inlet water, the void coefficient and the rod design as the conditions |
+| Not known for certain what started the excursion; the rod insertion "probably a decisive contributory factor" | INSAG-7, section 6 (4), p. 23 |
+| In the Soviet experts' calculation the reactivity reaches one beta at about 7 s (on the page) | Annex II, Fig. II-11, p. 124 |
+
+## Added 2026-12-19: the cooled graphite, and many failures at once
+
+| Claim | Source |
+|---|---|
+| Steam and hotter graphite add reactivity; the fuel temperature coefficient is the only negative one | INSAG-7, Annex II, Table II-I, p. 105; NUREG-1250, 2.3.2.3 ("the only coefficient that is negative") |
+| A smaller margin shifts all the coefficients in the positive direction except the fuel's | Annex I, 1-3.12, p. 48 (the 1980 study) |
+| The conditions of the final excursion, and "All of these conditions prevailed at the same time" | INSAG-7, 5.1, p. 16 |
+| Rods 18 s; no display or trip on the margin | INSAG-7, 2.3, p. 4; Annex I, 1-3.3, p. 38 |
+| Rod effect found in 1983, not corrected, its significance not passed on | INSAG-7, section 6 (4), p. 23; Annex I, 1-3.8, pp. 43-44; 1-4.8, p. 81 |
+| No rule against low power; designers not required to review the test | INSAG-7, 5.2.1, p. 18; Annex I, 1-4.1, p. 52 |
+| One failure fewer: without steam's reactivity the peak is 0.6 beta and the power 4.7 times the start; with sound rods the power only falls; with both faults the reactor passes prompt criticality | **The series' own calculation**, `models/NightPowers.mo`, OneLess. The sound rods' curve is assumed. |
+| Factors "in the safety features of the design, the actions of the operators, and the general safety and regulatory framework" | INSAG-7, 5.8, p. 22 |
+| The clearest case of a whole system failing | **The series' own view**, labeled so |
+
+## Corrected 2026-12-19
+
+The GRS-121 passage on reactor states and prompt criticality is in section 1.4, pp. 23-25; this file had said section 2.
+
+## Revised 2026-12-19: how strong the evidence about the rods is
+
+Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam through the fuel, and six groups of delayed neutrons), so two results in the narration changed. Without the steam's reactivity the power reaches almost five times its start, not about three; and from all four starting powers the power climbs to several times full power, where the text had said that it "runs away".
+
+## Added 2026-12-20: how low power let the reactivity build, and why nobody could simply brake
+
+| Claim | Source |
+|---|---|
+| The losses of the second reduction: graphite, steam, xenon; steam returns in seconds, graphite and xenon over hours | **The series' own calculation**, `models/Day.mo`. The response times are those in the models |
+| Five seconds after the button the fuel has cancelled 0.34 of 1.00 beta from full power, and 0.02 of 0.79 beta from 200 MW | **The series' own calculation**, `models/NightPowers.mo`, best values |
+| The withdrawn rods made the steam's effect stronger | INSAG-7, 4.2, p. 14; Annex I, 1-3.12, p. 48 |
+| One beta passed in 8, 7, 3 and 0 of eight runs, from 200, 700, 1,600 and 3,200 MW | **The series' own calculation**, `tools/lowpower.py`. The eight runs change the steam's response time, the void coefficient, the share of heat made in the water and the rods' curve |
+| Power after the button: 967 MW at 5 s, 2,932 at 6 s, 61,800 at 7 s (19 times full power), 233,000 at 7.4 s (73 times) | **The series' own calculation**, `models/Night.mo`, the grs copy. Rod travel: 1.4 s at 0.4 m/s |
+| The car | An analogy, labeled as one, used for where it fails |
+| The alarms were already on | INSAG-7, Annex I, Table I-I, p. 55: signals for the rate of rise and for excessive power at 01:23:43 |
+
+## Moved from chapter 9, 2026-12-20: the same push, at two powers
+
+| Claim | Source |
+|---|---|
+| One rod's worth is about a tenth of a beta | INSAG-7, Annex II, Table II-I, p. 105: all the rods, 10.5 percent, over 211 rods, divided by beta |
+
+## Added 2026-12-20, when this became chapter 12
+
+| Claim | Source |
+|---|---|
+| In chapter seven, a tenth of a beta started a rise that fed itself at 200 MW; the rods that night added about six times as much | `ep1-ch07-sources.md`, the same push; GRS-121, Fig. 7-4, as in `ep2-ch12-sources.md` |
 
 
-Revised 2026-12-17 after a fact-check: evacuation timing no longer said to be agreed (INSAG-1 p. 55: morning of 27 April); INSAG-1 p. 49 placed in its context (surveys of the damaged unit); beta burns per INSAG-1 pp. 6, 53; INSAG-1 p. 6 count of 29 deaths added beside Legacy p. 14's 28; Ilyin p. 17 "0.36-0.54 R/h" and the single criterion level; NEA "not actually dropped on the target"; the unsourced "popular retellings" removed; both Bulletin articles named. Not adopted: NUREG-1250's noon announcement and 45,000 residents (optional). Note: NEA gives both "the ninth of May" and "after the tenth day" for the graphite fire. Note: the UNSCEAR files in sources/ are HTML error pages, not PDFs; UNSCEAR figures are checked only through Chernobyl's Legacy.
-
-
-Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.

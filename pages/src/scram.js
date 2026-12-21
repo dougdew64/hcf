@@ -1,4 +1,4 @@
-// Shared: the control rods, drawn and moving. Used by chapters 5, 8, 9 and 12; meant for 4 and 11 too.
+// Shared: the control rods, drawn and moving. Used by chapters 6, 9, 10 and 13; meant for 4 and 11 too.
 // Geometry: INSAG-7, 2.2, p. 4 and Fig. 1: core 7 m; fully withdrawn, a rod leaves 1.25 m of water, a 4.5 m graphite
 // displacer and 1.25 m of water in the core. Speed 0.4 m/s: Annex II, p. 103.
 

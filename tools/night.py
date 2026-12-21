@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The last fifty seconds, models/Night.mo, run with Rumoca: when each copy passes 530 MW and one beta. Writes pages/data/night.json (chapter 11).
+"""The last fifty seconds, models/Night.mo, run with Rumoca: when each copy passes 530 MW and one beta. Writes pages/data/night.json (chapter 12).
 
 The record has 530 MW passed at 01:23:43, three seconds after the button. Checks Rumoca against a second solver written
 separately (solve, below: implicit steps for the neutrons), then repeats the run with each assumed or uncertain number changed.
@@ -63,7 +63,7 @@ def main():
     write(R)
 
 def write(R):
-    """pages/data/night.json for chapter 11: each copy's power until its average fuel reaches the DOE's failure energy."""
+    """pages/data/night.json for chapter 12: each copy's power until its average fuel reaches the DOE's failure energy."""
     t, r = rumoca({}, whole=True); keep = [i for i, x in enumerate(t) if (x < 38 and abs(x*2-round(x*2)) < 1e-6) or (x >= 38 and abs(x*20-round(x*20)) < 1e-6)]
     out = {"t": [round(t[i], 3) for i in keep], "flow": [round(r["soviet.flow_frac"][i], 4) for i in keep], "copies": {}}
     for c in COPIES:

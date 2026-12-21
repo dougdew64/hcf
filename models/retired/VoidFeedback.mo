@@ -1,4 +1,4 @@
-// How Chernobyl Failed, Episode 1, chapter 3: the void coefficient.
+// How Chernobyl Failed, Episode 1, chapter 4: the void coefficient.
 //
 // Two copies of the same lumped RBMK core, one at full power and one at seven percent, each under
 // the same automatic power regulator, as the real reactor was: INSAG-7 Annex II says the control
@@ -28,7 +28,7 @@
 //
 // A teaching model, not a reconstruction. The whole core is one point (no top and bottom), one
 // group of delayed neutrons, one fuel temperature, one core-average void fraction. The night's
-// actual initiating event, the emergency rods' positive scram, is chapter 4's.
+// actual initiating event, the emergency rods' positive scram, is chapter 5's.
 //
 // Where the numbers come from:
 //   c_void   INSAG-7, section 2.1: +2.0 to +2.5 x 10^-4 per percent void for the steady-state

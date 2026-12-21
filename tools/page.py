@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a chapter's web page: one self-contained file, with the prose taken from the narration script.
 
-  python3 tools/page.py ep2-ch08-the-test      pages/src/<name>.html -> pages/<name>.html
+  python3 tools/page.py ep2-ch09-the-test      pages/src/<name>.html -> pages/<name>.html
 
 The source file is plain HTML with these marks:
   <!--css--> <!--js--> <!--live--> <!--sources-->  shared style and code, simulator, sources table

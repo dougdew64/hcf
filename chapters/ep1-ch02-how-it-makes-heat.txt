@@ -2,7 +2,7 @@ How Chernobyl Failed. Episode one. Chapter two. How it makes heat.
 
 In the last chapter, we heard why the RBMK was chosen. Because the RBMK's equipment was available, not because its engineering was best. Refueled while running. A protection system shaped around the needs of the grid. In this chapter we go inside the machine, and follow the water through it. Then we set the RBMK beside a reactor many people know better. The pressurized water reactor at Three Mile Island.
 
-A one sentence reminder of the physics. Fission makes fast neutrons, a moderator slows them so that they cause more fission, and coolant carries away the heat. In the RBMK, two different materials do those two jobs. Graphite is the moderator. Ordinary water is the coolant. Hold on to that separation. The separation is the root of chapter three.
+A one sentence reminder of the physics. Fission makes fast neutrons, a moderator slows them so that they cause more fission, and coolant carries away the heat. In the RBMK, two different materials do those two jobs. Graphite is the moderator. Ordinary water is the coolant. Hold on to that separation. The separation is the root of chapter four.
 
 Start with the graphite. The core is a great stack of graphite blocks, seven meters tall and eleven point eight meters across. An American government comparison from nineteen eighty-six puts the mass of graphite at about one thousand seven hundred metric tons. Vertical ducts run through the columns of graphite, and in them run the fuel channels.
 
@@ -30,15 +30,15 @@ That mixture travels up through its own pipe, one pipe for each channel, to larg
 
 The water that does not boil stays in the drums. That water flows down, back toward the pumps. The steam that ran the turbines is condensed back into water, and returns as feedwater. Feedwater and recirculated water mix, and the pumps send the mixture back to the bottom of the core. The circuit is closed.
 
-One detail of this circuit matters a great deal later. The temperature of the water at the pump intakes, and so at the core inlet, depends on how much cool feedwater is coming back from the turbines. At high power, there is a lot of steam, so a lot of condensed feedwater, and the mixture entering the core is well below boiling. At low power, there is little steam and little feedwater. Then, the main report says, the coolant at the pump intakes and the core inlet gets hotter. Water enters the core close to its boiling point. Boiling can start almost at the bottom of the core. We will need this fact about low power in chapter three, and again on the night itself.
+One detail of this circuit matters a great deal later. The temperature of the water at the pump intakes, and so at the core inlet, depends on how much cool feedwater is coming back from the turbines. At high power, there is a lot of steam, so a lot of condensed feedwater, and the mixture entering the core is well below boiling. At low power, there is little steam and little feedwater. Then, the main report says, the coolant at the pump intakes and the core inlet gets hotter. Water enters the core close to its boiling point. Boiling can start almost at the bottom of the core. We will need this fact about low power in chapter four, and again on the night itself.
 
 The Soviet experts call this heat flow typical of single circuit boiling water reactors. Single circuit means one loop of water. The same water that passes through the fuel becomes the steam that drives the turbines.
 
-One more set of tubes runs through the graphite. The control and protection rods. The Soviet experts list two hundred and eleven of them, moving in their own channels, cooled by their own separate water circuit. Most enter from the top. A short set of rods enters from below. We come back to the rods in chapter four.
+One more set of tubes runs through the graphite. The control and protection rods. The Soviet experts list two hundred and eleven of them, moving in their own channels, cooled by their own separate water circuit. Most enter from the top. A short set of rods enters from below. We come back to the rods in chapter five.
 
 Two more features of the core, briefly, because both appear in the design tables. First, the fuel. When the fuel gets hotter, the chain reaction slows. The Soviet table gives that fuel temperature coefficient as negative. Second, the graphite. When the graphite gets hotter, the chain reaction speeds up. The table gives that coefficient as positive. The American comparison calls the positive graphite coefficient an undesirable feature of all graphite moderated reactors, but notes that American officials considered it of limited significance, because graphite temperatures change slowly.
 
-That leaves one coefficient, the one that matters most. What happens to the chain reaction when the water in the channels turns to steam. That question is chapter three.
+That leaves one coefficient, the one that matters most. What happens to the chain reaction when the water in the channels turns to steam. That question is chapter four. First, chapter three says what every one of these coefficients changes. Reactivity.
 
 Now the contrast. The President's Commission on the Accident at Three Mile Island, called the Kemeny Commission after its chairman, described the damaged reactor, Unit Two, in plain terms. Here is what the Commission says.
 
@@ -52,10 +52,10 @@ The core was different too. The Commission describes about one hundred tons of u
 
 And in a pressurized water reactor, the same water does both jobs. The American comparison of nineteen eighty-six puts the difference in one sentence. Most commercial reactors in the United States use water as the moderator as well as the coolant. That single fact changes how the reactor responds to steam. The World Nuclear Association states the result. In a reactor where the water is also the moderator, excess steam reduces the slowing of neutrons that the chain reaction needs. So power falls. The Association calls this fall in power a basic safety feature of most Western reactors.
 
-Finally, what surrounds the pressurized water reactor. The Commission describes three barriers. The fuel rods themselves. The reactor vessel and its closed coolant loop. And the containment building, which at Three Mile Island was a reinforced concrete structure one hundred and ninety-three feet high, with walls four feet thick. Chapter seven returns to what the RBMK had instead.
+Finally, what surrounds the pressurized water reactor. The Commission describes three barriers. The fuel rods themselves. The reactor vessel and its closed coolant loop. And the containment building, which at Three Mile Island was a reinforced concrete structure one hundred and ninety-three feet high, with walls four feet thick. Chapter eight returns to what the RBMK had instead.
 
 So here are the two machines side by side. The RBMK. Graphite to slow neutrons, water to cool the fuel, two separate materials. About sixteen hundred and sixty pressure tubes instead of one vessel. Water that boils in the core as a matter of course, at about seventy atmospheres. One circuit, so reactor water becomes turbine steam. And a core inlet that creeps toward boiling at low power.
 
 The pressurized water reactor at Three Mile Island. Water as both moderator and coolant. One steel vessel. Higher pressure, so the water in the core does not boil. Two circuits, with steam made in steam generators. And a containment building around it all.
 
-In the next chapter, we take the one difference that matters most. What happens in the RBMK when its water turns to steam. The void coefficient, why low power is the dangerous place, and a safety margin that the control room could not see.
+In the next chapter, reactivity. What the number counts, where it comes from, how it is measured, and why the power of a reactor follows it. Then, in chapter four, the one difference that matters most. What happens in the RBMK when its water turns to steam.

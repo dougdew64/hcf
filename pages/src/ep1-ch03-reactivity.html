@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RBMK: reactivity</title>
+<meta name="description" content="What reactivity is: the neutrons counted by generations, the units the series uses (percent, beta and rods), where reactivity comes from in Chernobyl’s reactor, and why the rods make up whatever the rest of the core puts in. Narrated, from public sources, with the day before the accident as the example.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: reactivity"><meta property="og:description" content="What reactivity is: the neutrons counted by generations, the units the series uses (percent, beta and rods), where reactivity comes from in Chernobyl’s reactor, and why the rods make up whatever the rest of the core puts in. Narrated, from public sources, with the day before the accident as the example.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-ch03-reactivity.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-ch03-reactivity.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style><!--css-->
+#hbal text{fill:#f2f4f4}#hbal text.dim{fill:#aab3b8}
+.ladder text{font-size:13px}.flow text{font-size:14px}
+</style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, chapter three.</p>
+<h1>Reactivity</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p>
+<dl class="gauges"><div><dt>Power</dt><dd id="gP"></dd><i id="bP" style="--c:#f2f4f4"></i></div><div><dt>Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div><div><dt>Total</dt><dd id="gT"></dd><i id="bT" style="--c:#f2f4f4"></i></div></dl></div>
+<div class="trio"><div><svg id="hbal" role="img" aria-label="The change in each part's share of the reactivity since 01:06 on 25 April, in rods' worth"></svg></div><div><svg id="hpow"></svg><svg id="hmar"></svg></div></div>
+<div class="film" id="hfilm"></div></div>
+<p class="small">The day before the accident, from 01:06 on 25 April to the test at 01:23 on 26 April. Left: how much reactivity each part of the core has put in since 01:06, in rods’ worth; ten rods’ worth is about one beta. The rods’ bar is whatever makes the total zero. Right: the recorded power, and the margin, the series’ own calculation (line) against the plant’s log (red). The bars are the series’ own calculation, from <code>models/Day.mo</code>, which loses margin too fast in the first hours.</p>
+<div class="leads" style="margin-top:26px"><p class="lead">Reactivity is the fractional change in the number of neutrons from one generation to the next. Positive, and the power rises. Zero, and the power holds, at any level. Negative, and the power falls. So reactivity says which way the power is going and how fast, not how high it is.</p>
+<p class="lead">Every part of the core puts in a share: the rods, the water and steam, the fuel’s and the graphite’s temperatures, xenon, the fuel’s age. At steady power the shares add up to zero, and the rods make up whatever the rest do not. That share of the rods is the margin. Through the day before the accident, the rest of the core put in more and more negative reactivity, and the operators withdrew rods to match it.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<!--contents-->
+<li><a href="#trust">Can you trust the calculation?</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<!--prose from="" to=""-->
+</div></div>
+</main>
+
+<template data-after="The handbook gives an example."><figure id="generations">
+<h3>The same thousand neutrons, generation after generation</h3>
+<svg id="fG"></svg>
+<ul class="key"><li><i class="l" style="background:var(--ink)"></i>Multiplication factor 1.002, reactivity +0.2%</li><li><i class="l" style="background:var(--muted)"></i>1, reactivity zero</li><li><i class="l ghost"></i>0.998, reactivity −0.2%</li></ul>
+<p>Each generation is the one before multiplied by the same factor, so the count grows, or shrinks, by the same fraction each time. At a reactivity of two tenths of a percent the gain is small in one generation, about two neutrons in a thousand, and large over many: 1,105 after 50 generations, 2,700 after 500.</p>
+<p>How long a generation lasts is a separate question, and the delayed neutrons answer it. That is the section on beta below.</p>
+<figcaption>The count after n generations is 1,000 × kⁿ: DOE-HDBK-1019/2-93, module 3, p. 18, with the handbook’s example (1,105 after 50 generations). The other lines use the same equation.</figcaption>
+</figure></template>
+
+<template data-after="The handbook adds a caution."><figure id="states">
+<h3>One beta marks where the power stops waiting for the delayed neutrons</h3>
+<div class="tw"><table><tr><th>Reactivity</th><th>Multiplication factor</th><th>The reactor is</th><th>The power</th><th>Power grows tenfold in, with no feedback</th></tr>
+<tr><td>Negative</td><td>Below 1</td><td>Subcritical</td><td>Falls</td><td>Never</td></tr>
+<tr><td>Zero</td><td>1</td><td>Critical: a steady chain reaction</td><td>Holds, at any level</td><td>Never</td></tr>
+<tr><td>0.5 beta</td><td>Above 1, below 1 + beta</td><td>Supercritical on the delayed neutrons: controllable with a suitable core and controls</td><td>Rises, at a pace the delayed neutrons set</td><td>About 15 s</td></tr>
+<tr><td class="up">1 beta</td><td class="up">1 + beta</td><td class="up">Prompt critical</td><td class="up">Rises as fast as the prompt neutrons allow</td><td class="up">About 1.9 s</td></tr>
+<tr><td class="up">1.5 beta</td><td class="up" rowspan="2">Above 1 + beta</td><td class="up" rowspan="2">Prompt supercritical: rods cannot control the growth</td><td class="up" rowspan="2">Rises in thousandths of a second; only fast feedback, such as hotter fuel, can stop it</td><td class="up">About 0.63 s</td></tr>
+<tr><td class="up">2 beta</td><td class="up">About 0.35 s</td></tr></table></div>
+<p>The rows run into each other: nothing sudden happens to the neutrons at exactly one beta, the handbook says, and the times shrink smoothly. But the RBMK’s rods moved at 0.4 meters a second. Below one beta the rods have seconds to act; above one beta, the rods travel centimeters while the power grows tenfold. Chapter 7 works that through.</p>
+<figcaption>The states, after GRS-121, Fig. 1-15, p. 24, and the text on p. 25, redrawn as a table; prompt critical and the dollar, DOE-HDBK-1019/2-93, module 4, pp. 15–16. The last column is the series’ own calculation, as in chapter 7 (<code>tools/push.py</code>): the reactivity held constant, nothing in the core pushing back, and the six groups of delayed neutrons of DOE/NE-0076, Table 8, p. 6-39.</figcaption>
+</figure></template>
+
+<template data-after="Some amounts on one scale."><figure id="scale">
+<h3>One scale, three units: percent, beta and rods</h3>
+<svg id="fS" class="ladder"></svg>
+<div class="tw"><table><tr><th>Amount</th><th>Percent</th><th>Beta</th><th>Rods’ worth</th><th>Source</th></tr>
+<tr><td>One fresh fuel assembly for a spent one</td><td>0.02%</td><td>0.04</td><td>0.4</td><td>INSAG-7, Table II-I</td></tr>
+<tr><td>One rod, over its full travel</td><td>0.05%</td><td>0.10</td><td>1</td><td>10.5% over 211 rods</td></tr>
+<tr><td>One beta: prompt critical</td><td>0.48%</td><td>1</td><td>9.6</td><td>DOE/NE-0076</td></tr>
+<tr><td>All the water in the channels to steam, steady refueling</td><td>1.9 to 2.4%</td><td>4 to 5</td><td>38 to 48</td><td>INSAG-7, 2.1</td></tr>
+<tr><td>All the control and protection rods, at least</td><td>10.5%</td><td>22</td><td>211</td><td>INSAG-7, Table II-I</td></tr></table></div>
+<p>The scale is logarithmic, in percent: each marked step to the right is ten times the one before. The table gives each amount in all three units. Each conversion uses one rod = 0.105 ÷ 211 = 0.050% and one beta = 0.48%, the series’ own arithmetic.</p>
+<figcaption>INSAG-7, Annex II, Table II-I, p. 105 (the fuel assembly, and the rods’ minimum efficiency, 10.5%); Annex II, II-1, p. 103 (211 rods); INSAG-7, 2.1, p. 3 (4 to 5 beta); DOE/NE-0076, p. F-3 (beta 0.0048).</figcaption>
+</figure></template>
+
+<template data-after="In beta, those numbers are easier to hear."><figure id="onebeta">
+<h3>What it takes to put in one beta, at the RBMK’s working point</h3>
+<div class="tw"><table><tr><th>Part of the core</th><th>Coefficient, from the design table</th><th>When the property rises</th><th>One beta takes</th></tr>
+<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--fuel)"></i>Fuel temperature</td><td>−1.2 × 10⁻⁵ per °C</td><td class="down">Negative reactivity</td><td>About 400 °C hotter</td></tr>
+<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--graphite)"></i>Graphite temperature</td><td>+6 × 10⁻⁵ per °C</td><td class="up">Reactivity added</td><td>About 80 °C hotter</td></tr>
+<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--steam)"></i>Steam</td><td>+2.0 × 10⁻⁴ per percent of the volume that is steam</td><td class="up">Reactivity added</td><td>About 24 percentage points more steam</td></tr></table></div>
+<p>A coefficient is a slope, and the slope holds only near the point it was measured at. Chapter 4 shows how far the steam’s coefficient moved: slightly negative with fresh fuel and many extra absorbers, strongly positive in a core that had burned its fuel down and lost its extra absorbers, and strongest at low power. The fuel’s coefficient is the one fast enough to stop a rise in power, and chapter 4 shows how much energy its four hundred degrees take.</p>
+<figcaption>INSAG-7, Annex II, Table II-I, p. 105. One beta divided by each coefficient, with beta 0.0048 (DOE/NE-0076, p. F-3), is the series’ own arithmetic.</figcaption>
+</figure></template>
+
+<template data-after="So the rods' share of the reactivity is whatever makes the total zero."><figure id="marginmodel">
+<h3>The sum in the day’s model: four shares in, the margin out</h3>
+<p>The day’s model, in <code>models/Day.mo</code>, is built from five parts in <code>models/Rbmk.mo</code>. Xenon, steam, the fuel’s temperature and the graphite’s each work out, from the recorded power, how much reactivity they have put into the core since 01:06. Each hands that number to this part, which does what the narration describes: the rods make up the rest. The opening film is this part’s output.</p>
+<div class="code"><!--modeltext Rbmk.Margin--></div>
+<p>Each <code>ReactivityPort</code> carries one share, as a fraction. <code>w_rod</code> turns a fraction into rods’ worth. The last equation is the balance: the margin starts at the 31 rods in the log, and every share the rest of the core puts in changes the margin by the same amount. A negative share, such as xenon’s, means the regulators or the operators withdrew rods, so the margin falls.</p>
+<p>The model treats the reactor as steady at every moment, so the total is exactly zero. On the day, while the operators lowered the power, the total was slightly negative, by less than a tenth of one rod’s worth.</p>
+<figcaption>The code is the file as the pages run it. How the four shares are worked out, and how well the margin agrees with the log, is on <a href="ep2-ch10-xenon.html#trust">chapter 10’s page</a>.</figcaption>
+</figure></template>
+
+<template data-after="There is a loop in all of this."><figure id="loop">
+<h3>The loop: reactivity changes the power, and the power changes the reactivity</h3>
+<div class="tw"><svg class="flow" viewBox="0 0 700 262" role="img" aria-label="Reactivity changes the power. The power changes the fuel temperature, the steam and, over hours, the graphite temperature. Each of those changes the reactivity: hotter fuel puts in negative reactivity; more steam and hotter graphite add reactivity in the RBMK." style="min-width:560px;max-width:700px">
+<defs><marker id="la" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>
+<g fill="none" stroke="var(--muted)" stroke-width="1.8">
+<path d="M152 117H246" marker-end="url(#la)"/>
+<path d="M368 117H408V41H456" marker-end="url(#la)"/><path d="M408 117H456" marker-end="url(#la)"/><path d="M408 117V193H456" marker-end="url(#la)"/>
+<path d="M618 41H660V193M618 117H660M618 193H660V244H82V143" marker-end="url(#la)"/></g>
+<rect x="10" y="95" width="142" height="44" rx="4" fill="var(--wash)" stroke="var(--ink)"/><text class="strong" x="81" y="122" text-anchor="middle">Reactivity</text>
+<rect x="248" y="95" width="120" height="44" rx="4" fill="var(--wash)" stroke="var(--ink)"/><text class="strong" x="308" y="122" text-anchor="middle">Power</text>
+<rect x="458" y="18" width="160" height="46" rx="4" fill="var(--fuel)"/><text class="strong" x="538" y="37" text-anchor="middle" style="fill:#1b1f22">Fuel temperature</text><text x="538" y="55" text-anchor="middle" style="fill:#1b1f22">at once; hotter: −</text>
+<rect x="458" y="94" width="160" height="46" rx="4" fill="var(--steam)"/><text class="strong" x="538" y="113" text-anchor="middle" style="fill:#1b1f22">Steam</text><text x="538" y="131" text-anchor="middle" style="fill:#1b1f22">in seconds; more: +</text>
+<rect x="458" y="170" width="160" height="46" rx="4" fill="var(--graphite)"/><text class="strong" x="538" y="189" text-anchor="middle" style="fill:#fff">Graphite temperature</text><text x="538" y="207" text-anchor="middle" style="fill:#fff">over hours; hotter: +</text>
+<text x="370" y="238" text-anchor="middle">each changes the reactivity, with its own sign</text>
+</svg></div>
+<p>Follow the loop from a small rise in power. The fuel heats at once and puts in negative reactivity. The steam grows within seconds and, in the RBMK, adds reactivity. The graphite heats over hours and adds reactivity too. If the negative wins, the power coefficient is negative, and the rise dies out by itself. If the positive wins, the power coefficient is positive, and only the rods can stop the rise. Which wins depends on the core and the power: chapter 7 shows the same push dying out at full power and growing at 200 megawatts.</p>
+<figcaption>The loop and its signs: GRS-121, p. 25 (the power coefficient, and what its sign means); INSAG-7, Annex II, Table II-I, p. 105 (the signs of the three coefficients); DOE-HDBK-1019/2-93, module 3, p. 26 (the fuel acts first). The drawing is an illustration.</figcaption>
+</figure></template>
+
+<section class="in" id="trust">
+<h2>Can you trust the calculation?</h2>
+<p class="prose">The opening film is the series’ own calculation of the day, from <code>models/Day.mo</code>, run ahead of time by <code>tools/day.py</code>. Only the starting margin, 31 rods at 01:06, comes from the log; nothing is fitted to the later readings, so each reading is a test.</p>
+<div class="tw"><table><tr><th>Time</th><th>The log</th><th>The model</th><th>90% of the uncertainty runs</th></tr>
+<tr><td>07:10, 25 April</td><td>13.2 rods</td><td>10.8</td><td>0.9 to 15.2</td></tr>
+<tr><td>15:20</td><td>16.8</td><td>17.5</td><td>9.5 to 22.5</td></tr>
+<tr><td>23:10</td><td>26</td><td>24.3</td><td>17.5 to 29.2</td></tr>
+<tr><td>01:22:30, 26 April</td><td>6 to 8, calculated after the accident</td><td>7.2</td><td>−4.5 to 15.9</td></tr></table></div>
+<p class="prose">The model loses margin too fast in the first hours: at 03:00 it has 21 rods where the log, read from its trend, has just under 26. What the film shows firmly is the shape of the day, which shares put in negative reactivity and when, and that the rods made up all of that negative reactivity. The size of each share is uncertain by several rods. What the calculation leaves out, how it was verified, and how to run it yourself are on <a href="ep2-ch10-xenon.html#trust">chapter 10’s page</a>.</p>
+</section>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The general physics is from the US Department of Energy’s fundamentals handbook of reactor theory (DOE-HDBK-1019/2-93), written for training, and from the German reactor safety organization’s account of the RBMK (GRS-121), which explains reactivity for that reactor. The RBMK’s own numbers are INSAG-7’s, and the American analysts’ of 1986. Each page number links to its page where the document allows it.</p>
+<!--documents auto-->
+<details><summary>Every claim in the narration</summary><!--sources--></details>
+<details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>The power: INSAG-7, Annex I, Table I-I, p. 53, and Annex II, Fig. II-3, p. 117, read by eye before 03:47. The margin in the log: Annex I, Table I-I, p. 53; for 01:22:30, Annex II, Table II-III, p. 113. The shares and the calculated margin: the series’ own calculation, <code>models/Day.mo</code> and <code>tools/day.py</code>, as on chapter 10’s page. One rod is 0.105 ÷ 211 of reactivity: INSAG-7, Annex II, Table II-I, p. 105.</td></tr>
+<tr><td>Generations</td><td>DOE-HDBK-1019/2-93, module 3, p. 18.</td></tr>
+<tr><td>The states</td><td>GRS-121, Fig. 1-15, p. 24, and p. 25; DOE-HDBK-1019/2-93, module 4, pp. 15–16; the times, the series’ own calculation, as chapter 7 (DOE/NE-0076, p. 6-39).</td></tr>
+<tr><td>One scale</td><td>INSAG-7, Annex II, Table II-I, p. 105, and II-1, p. 103; INSAG-7, 2.1, p. 3; DOE/NE-0076, p. F-3.</td></tr>
+<tr><td>The coefficients</td><td>INSAG-7, Annex II, Table II-I, p. 105; DOE/NE-0076, p. F-3.</td></tr>
+<tr><td>The loop</td><td>GRS-121, p. 25; INSAG-7, Annex II, Table II-I, p. 105.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. GRS-121’s Fig. 1-15 is not copied: its content is redrawn as a table. None is copied from a source.</p><!--/cite--></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-ch03-reactivity-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script><!--js-->
+<!--code scram--></script>
+<script>{
+<!--data D=day.json-->
+<!--code day-->
+// the opening film: through the day, each part's share of the reactivity since 01:06, and the rods' share that balances them
+const ROD = .105 / 211, BETA = .0048, beta = r => r * ROD / BETA;
+const PART = [["Xenon", "var(--xenon)", "xe"], ["Steam", "var(--steam)", "vo"], ["Fuel temperature", "var(--fuel)", "fu"], ["Graphite temperature", "var(--graphite)", "gr"]];
+const shares = t => { const o = PART.map(([n, c, k]) => ({n, c, v: at(T, d[k], t)})), s = o.reduce((a, q) => a + q.v, 0); return [...o, {n: "The rods", c: "#f2f4f4", v: -s, rods: true}]; };
+const SAY = [[0, "01:06, 25 April. Full power", "The reactor runs steadily at 3,200 megawatts, with a margin of 31 rods in the log. Every bar starts at zero: the bars show how much reactivity each part has put in since this moment."],
+  [2.68, "03:47. Down to 1,600 megawatts", "Less power makes less steam, which puts in negative reactivity, and the graphite begins to cool, which puts in more. Xenon builds. The cooler fuel adds some back. The regulators withdraw rods to make up the rest, and the margin falls."],
+  [6.7, "07:48. Xenon at its peak", "The iodine made at full power keeps turning into xenon, and the lower power burns less xenon away. Xenon has put in about 12 rods’ worth of negative reactivity, and the rods have made that up too. The log has 13.2 rods at 07:10; the model has 10.8, too low early in the day."],
+  [21, "22:06. The delay has burned the xenon away", "Nine hours at half power, at the grid controller’s request. Neutrons burned the extra xenon away, so xenon’s share is back near zero, and the rods went back in. The model has about 24 rods; the log has 26 at 23:10."],
+  [23.44, "00:32, 26 April. The fall to 30 megawatts", "Almost all the steam is gone, about 13 rods’ worth of negative reactivity. The nearly cold fuel adds back about 14. The graphite keeps cooling."],
+  [END, "01:23. The test", "At 200 megawatts, xenon, steam and the cooling graphite have put in about 37 rods’ worth of negative reactivity since 01:06. The cooler fuel has added back about 14. The rods make up the other 24, and the margin is about 7 rods; the plant’s record, worked out after the accident, gives 6 to 8. The total is still zero."]];
+const hb = $("#hbal"); let now = 0;
+const drawBal = () => { const W = hb.clientWidth || 360, narrow = W < 430, l = narrow ? 26 : 150, r = 46, rh = narrow ? 46 : 34, top = 24, rows = shares(now), H = top + rows.length * rh + 62, lo = -40, hi = 40;
+  const X = v => l + (v - lo) / (hi - lo) * (W - l - r);
+  let s = `<text class="dim" x="${l}" y="14">Put in since 01:06, rods’ worth</text>`;
+  for (const v of [-40, -20, 0, 20, 40]) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${H - 48}" stroke="${v ? "#454c50" : "#f2f4f4"}"/><text class="dim" x="${X(v)}" y="${H - 32}" text-anchor="middle">${v > 0 ? "+" + v : minus(v)}</text><text class="dim" x="${X(v)}" y="${H - 16}" text-anchor="middle">${v ? (v > 0 ? "+" : "\u2212") + Math.abs(beta(v)).toFixed(1) + " β" : "0 β"}</text>`;
+  rows.forEach((q, i) => { const y = top + i * rh + (narrow ? 18 : 6), x0 = X(Math.min(0, q.v)), w = Math.abs(X(q.v) - X(0));
+    if (q.rods) s += `<line x1="${l}" x2="${W - r}" y1="${y - 5}" y2="${y - 5}" stroke="#6b7479" stroke-dasharray="3 3"/>`;
+    s += `<text class="strong" x="${narrow ? l - 26 : l - 10}" y="${narrow ? y - 4 : y + 15}" text-anchor="${narrow ? "start" : "end"}">${q.n}</text><rect x="${x0}" y="${y}" width="${w}" height="20" rx="3" fill="${q.c}"/>`
+      + `<text class="strong" x="${q.v < 0 ? X(q.v) - 6 : X(q.v) + 6}" y="${y + 15}" text-anchor="${q.v < 0 ? "end" : "start"}">${q.v > .05 ? "+" : ""}${minus(q.v.toFixed(1))}</text>`; });
+  hb.setAttribute("viewBox", `0 0 ${W} ${H}`); hb.setAttribute("height", H); hb.innerHTML = s; };
+new ResizeObserver(drawBal).observe(hb);
+const base = () => ({x: [0, END], xt: dayT, fx: full, cursor: now, pick: q => hf.show(q), left: 46, spans: hold.map(z => ({x: z.x}))});
+const pP = chart($("#hpow"), () => ({...base(), h: 130, bottom: 8, y: [0, 3300], yt: [0, 1600, 3200], title: "Power, megawatts, recorded", fv: v => Math.round(v).toLocaleString("en") + " MW", series: [{name: "Power", c: "#f2f4f4", xs: T, ys: d.P}]}));
+const pM = chart($("#hmar"), () => ({...base(), h: 190, y: [0, 34], yt: [0, 15, 30], title: "Margin, rods", refs: [{y: 15, label: "15: shut down", x: 7.5}], fv: v => v.toFixed(1) + " rods", dots: logged, series: [{name: "Margin, calculated", c: "#f2f4f4", xs: T, ys: d.m}]}));
+const hf = film($("#hfilm"), {name: "The day’s reactivity balance", length: END, rate: .9, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent, auto: true, still: END, watch: hb, say: full, draw: q => { now = q; drawBal(); pP(); pM();
+  const s = SAY.filter(a => a[0] <= q + 1e-6).at(-1); $("#hsay").innerHTML = `<b>${s[1]}</b>${s[2]}`;
+  const P = at(T, d.P, q), m = at(T, d.m, q);
+  $("#gP").textContent = Math.round(P).toLocaleString("en") + " MW"; $("#bP").style.setProperty("--v", P / 3200);
+  $("#gM").textContent = m.toFixed(1) + " rods"; $("#bM").style.setProperty("--v", Math.max(0, m) / 31);
+  $("#gT").textContent = "0"; $("#bT").style.setProperty("--v", 0); }});
+hb.addEventListener("pointermove", e => { const i = Math.floor((e.clientY - hb.getBoundingClientRect().top - 24) / (hb.clientWidth < 430 ? 46 : 34)), q = shares(now)[i];
+  if (q) showTip(`<b>${q.n}</b><br>${minus((q.v > 0 ? "+" : "") + q.v.toFixed(1))} rods’ worth since 01:06<br>${minus((q.v > 0 ? "+" : "") + beta(q.v).toFixed(2))} beta<br>${full(now)}`, e); else tip.hidden = true; });
+hb.addEventListener("pointerleave", () => tip.hidden = true);
+
+// generations
+const G = [...Array(501).keys()], gen = k => G.map(n => 1000 * k ** n);
+chart($("#fG"), () => ({x: [0, 500], xt: [0, 100, 200, 300, 400, 500].map(n => [n, String(n)]), h: 280, y: [0, 3000], yt: [0, 1000, 2000, 3000], left: 48, title: "Neutrons in the generation", fx: n => "Generation " + Math.round(n), fv: v => Math.round(v).toLocaleString("en"),
+  dots: [], series: [{name: "1.002", c: "var(--ink)", xs: G, ys: gen(1.002), label: [420, -10, "end"]}, {name: "1", c: "var(--muted)", xs: G, ys: gen(1), label: [490, -8, "end"]}, {name: "0.998", c: "var(--ink)", dash: "6 5", xs: G, ys: gen(.998), label: [490, -8, "end"]}]}));
+
+// one scale, logarithmic, in percent
+const SC = [[.02, "a fresh fuel assembly"], [.0498, "one rod"], [.48, "one beta"], [2.15, "all the water to steam"], [10.5, "all the rods"]];
+const fS = $("#fS"), drawS = () => { const W = fS.clientWidth || 600, narrow = W < 560, y = narrow ? 112 : 70, H = y + 36, l = 34, r = 34, L = v => l + (Math.log10(v) + 2) / 3.2 * (W - l - r);
+  let s = `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="var(--ink)"/>`;
+  for (const v of [.01, .1, 1, 10]) s += `<line x1="${L(v)}" x2="${L(v)}" y1="${y - 5}" y2="${y + 5}" stroke="var(--ink)"/><text x="${L(v)}" y="${y + 22}" text-anchor="middle">${v}%</text>`;
+  SC.forEach(([v, n], i) => { const x = L(v), h = narrow ? 14 + 19 * (i === 4 ? 0 : 4 - i) : i % 2 ? 14 : 30; s += `<line x1="${x}" x2="${x}" y1="${y}" y2="${y - h}" stroke="var(--muted)"/><circle cx="${x}" cy="${y}" r="5" fill="var(--ink)"/>`
+    + `<text class="strong" x="${x}" y="${y - h - 5}" text-anchor="${i === 0 || narrow && i < 2 ? "start" : i === SC.length - 1 || narrow && i > 2 ? "end" : "middle"}">${n}</text>`; });
+  fS.setAttribute("viewBox", `0 0 ${W} ${H}`); fS.setAttribute("height", H); fS.setAttribute("role", "img"); fS.setAttribute("aria-label", "Five amounts of reactivity on a logarithmic scale; the table below gives the five amounts."); fS.innerHTML = s; };
+new ResizeObserver(drawS).observe(fS);
+listen(<!--total-->, () => {});
+}</script>
+</body></html>

@@ -20,3 +20,5 @@ Written 2026-12-20, when the introduction got its page. **INSAG-7**: IAEA Safety
 |---|---|
 | The power after the button, calculated | INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye; the dip in the first second, Annex I, 1-4.6.3, p. 66 |
 | What a shutdown is meant to do | An illustration, not a calculation: the power falls once the rods go in. The rods move at 0.4 m/s and take 18 s to go all the way in (INSAG-7, 2.3, p. 4; Annex I, 1-3.6, p. 41) |
+
+Revised 2026-12-21: the list of episode one's subjects now includes reactivity, the new chapter 3. No fact changed.

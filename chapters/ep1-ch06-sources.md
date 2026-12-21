@@ -1,73 +1,102 @@
-# Episode 1, chapter 6 (Why low power is dangerous): sources
+# Episode 1, chapter 6 (The rods and the margin): sources
+
+Renumbered again 2026-12-21, when a chapter on reactivity became chapter 3 and every later chapter moved up one. The title and the claim tables use the current numbers; notes below the tables keep the numbers of their dates.
 
 **INSAG-7**: IAEA Safety Series No. 75-INSAG-7 (1992), `sources/insag7.txt`; page numbers are the report's printed page numbers. **Annex I**: the SCSSINP commission report reprinted in INSAG-7. **Annex II**: the Abagyan working group report reprinted in INSAG-7. **INSAG-1**: IAEA Safety Series No. 75-INSAG-1 (1986), downloaded 2026-12-17 from INIS, https://inis.iaea.org/records/8e700-gms57 (file 53074791.pdf). **NEA 2002**: OECD Nuclear Energy Agency, *Chernobyl: Assessment of Radiological and Health Impacts* (2002), Chapter I, https://oecd-nea.org/jcms/pl_28271 (read 2026-12-17 through a fetch tool that returned short quotations; the full PDF was blocked to direct download). **GRS-121**, **GRS-S-40**: the German reactor safety organization's reports of 1996 and 1987. **NUREG-1250**, **NUREG-1251**: US Nuclear Regulatory Commission, 1987 and 1989. **DOE/NE-0076**: US Department of Energy, 1986. All are listed in `sources/README.md`.
 
-Made on 2026-12-20 from an explanation that had been split from chapter 8 (then chapter 6) the same day; the night's half went to chapter 12. Dates and claim numbers below are that chapter's.
+Made on 2026-12-20 from an explanation that had been split from chapter 8 (then chapter 6) the same day. What the delay did, and the rods at 01:22:30, went to chapter 9. Dates and claim numbers below are that chapter's.
 
 | # | Claim | Source |
 |---|---|---|
+| 22 | At ORM of 15 rods the reactor should be shut down immediately | Annex I, 1-4.8, p. 79; 1-4.7.1, p. 71 |
 
 ## Revised 2026-12-19
 
+The chapter now explains why the margin fell and recovered, and what "setting the stage" means for the rods. A sentence that repeated the one before it (on the emergency cooling) was removed. Claim 32 is replaced by 38.
+
+The old text said the delay left a reactor "whose neutron absorbers were still moving". The margin record says otherwise: it was recovering through the delay.
+
 | # | Claim | Source |
 |---|---|---|
+| 37 | At steady power, reactivity lost must be given back by withdrawing rods | GRS-121, "Operational Reactivity Margin" (rods withdrawn "upon changes of the load, e.g. for compensating xenon poisoning") |
+| 38 | Iodine-135 decays into xenon-135; about 95% of xenon comes that way; after a power cut xenon rises, then falls | DOE-HDBK-1019/2-93, module 3, pp. 35-36, 40-41 |
 | 39 | Steam adds reactivity; hot graphite adds it; cooler fuel gives it back | Annex II, Table II-I, p. 105: void +2.0e-4 per %, graphite +6e-5 per degree, fuel -1.2e-5 per degree |
+| 40 | Three causes, not one; xenon peaked in the morning and decayed through the delay | **The series' own calculation**, `models/Day.mo`, checked by `tools/day.py`; labeled so in the narration |
+| 43 | In the second reduction xenon rose, steam almost vanished, graphite cooled | Annex I, 1-4.6.1, pp. 63-64 (xenon); INSAG-1 Table I ("Calculated core average void is now zero", 01:19:30); NUREG-1250 section 5 (steam collapse); DOE/NE-0076, p. 3-2 ("cooling of the reactor core"). That the graphite was what cooled is **the series' own reasoning**. |
+| 45 | 30 rods is about 100 rods each lowered to 1.4 m; the scram at 30, 15 and 7 rods | Annex I, 1-3.3, p. 39 |
+| 46 | Water column under the displacer of a withdrawn rod | INSAG-7, 2.2, p. 4 |
 
-## Added 2026-12-19: why low power was dangerous
+## Revised 2026-12-19, third time
 
-| Claim | Source |
-|---|---|
-| Steam fills about a third of the channels at full power and almost none at 200 MW; each added megawatt makes about three times as much new steam at 200 MW | **The series' own calculation**, `tools/lowpower.py`: 33% against 3.5% settled (about 0 as that night, with eight pumps and water 3 degrees below boiling); ratio 3.4, 90% of runs 2.5 to 4.9 |
-| Below about 700 MW small power changes lead to large steam volume changes | INSAG-1, p. 23 ("highly non-linear") |
-| Power coefficient negative at full power, positive below about 20% | INSAG-1, pp. 3 and 23 |
-| Total loss of coolant adds 4 to 5 beta in the steady refueling regime | INSAG-7, 2.1, p. 3 |
+| # | Claim | Source |
+|---|---|---|
+| 55 | In the calculation the fuel gave back about a quarter of what the other three took | **The series' own calculation**, `tools/day.py`: +8 against -30 rods' worth by 07:10 |
+| 57 | Positions of absorber, displacer and water; graphite absorbs less than water; the rise at the bottom of the core | INSAG-7, 2.2, p. 4 and Fig. 1; chapter 5's sources |
 
-## Added 2026-12-19: from the hot inlet water to prompt criticality
-
-| Claim | Source |
-|---|---|
-| Delayed neutrons make control possible; above one beta the prompt neutrons alone sustain the chain reaction | GRS-121, section 1.4, pp. 23-25 (the table of reactor states, and the text on "prompt-overcritical"); DOE-HDBK-1019/2-93, module 4 |
-
-## Added 2026-12-19: the cooled graphite, and many failures at once
+## Restored 2026-12-19
 
 | Claim | Source |
 |---|---|
-| Steam and hotter graphite add reactivity; the fuel temperature coefficient is the only negative one | INSAG-7, Annex II, Table II-I, p. 105; NUREG-1250, 2.3.2.3 ("the only coefficient that is negative") |
-| A smaller margin shifts all the coefficients in the positive direction except the fuel's | Annex I, 1-3.12, p. 48 (the 1980 study) |
-| The graphite acts over hours | **The series' own calculation**: time constant about 1.6 h, longer in nitrogen (`models/Day.mo`) |
-| Rods 18 s; no display or trip on the margin | INSAG-7, 2.3, p. 4; Annex I, 1-3.3, p. 38 |
+| Neutrons, and then decay, remove xenon; at half power neutrons still remove more | DOE-HDBK-1019/2-93, module 3, pp. 36, 40-41, for the two removal terms; **the series' own calculation** for the ratio: burnup over decay about 3.7 at full power, 1.7 at 1500 MW, 0.2 at 200 MW (`models/Day.mo`) |
 
-## Added 2026-12-20: how low power let the reactivity build, and why nobody could simply brake
+## Added 2026-12-19: the water below the displacers, and the excursion
 
 | Claim | Source |
 |---|---|
-| If the power doubles, the fuel warms by about 45 degrees and 3 degrees per second, taking away about 0.1 and 0.007 beta per second; seventeen times | **The series' own arithmetic**: 3,200 or 200 MW of added heat, 215 t of fuel (DOE/NE-0076) at about 310 J/(kg K), and the fuel coefficient of INSAG-7, Annex II, Table II-I, p. 105. An added 3,200 MW on top of 200 MW is seventeen times 200 MW |
-| American boiling water reactors "have a strongly negative void coefficient throughout the power range", because the water is also the moderator | NUREG-1251, p. 2-2. The same page notes exceptions outside the range of normal power |
-| The withdrawn rods made the steam's effect stronger | INSAG-7, 4.2, p. 14; Annex I, 1-3.12, p. 48 |
-| Steam's reactivity still rising after the peak | The same run: 3.2 beta at 7.4 s, 4.4 beta at 8 s |
-| The car | An analogy, labeled as one, used for where it fails |
+| Displacer 4.5 m, core 7 m, 1.25 m of water at either end | INSAG-7, 2.2, p. 4; Fig. 1(a), p. 5 |
+| Rods move at 0.4 m/s, so 1.25 m takes about three seconds | Annex II, II-1, p. 103; arithmetic |
 
-## Moved from chapter 9, 2026-12-20: the same push, at two powers
+## Added 2026-12-19: how the power was lowered
 
 | Claim | Source |
 |---|---|
-| The same push at 200 megawatts and at full power | **The series' own calculation**, `models/Push.mo` and `tools/push.py`, checked against a second solver (within 0.2% in power). 240 random draws of the uncertain inputs: 200 MW passed full power within a minute in 199, and 3,200 MW settled in 202; the power grew by the larger factor at 200 MW in all 240 |
-| One rod's worth is about a tenth of a beta | INSAG-7, Annex II, Table II-I, p. 105: all the rods, 10.5 percent, over 211 rods, divided by beta |
+| The operators lower the regulators' target; the regulators insert rods | Annex I, 1-4.7.1, p. 71, quoting section 12 of the Operating Procedures ("using the set point adjusters of the automatic regulators"); Annex II, II-1, p. 103 (the control system "automatically maintains the preset power level"); NUREG-1250, section 2.4 (the automatic regulating rods hold the power) |
+| Less than a tenth of one rod's worth | **The series' own calculation:** a steady fall with period T needs about beta / (lambda T) of negative reactivity. With beta 0.0048 and a mean lambda of 0.08 per second (DOE-HDBK-1019/2-93, module 4), and one rod 0.050%: 0.009 rod for the whole first reduction, 0.03 for the second, 0.04 for a 10% step in five minutes. The fall at 00:28 is excluded. |
 
-## Added 2026-12-20, when this became chapter 6
+## Revised 2026-12-20: why the procedures required a shutdown at fifteen rods
 
-Prompt criticality, explained here in full, moved from chapter 11, which keeps a reminder.
+Added because the chapter stated the rule and gave no reason for it.
 
 | Claim | Source |
 |---|---|
-| Delayed neutrons come from the decay of fission fragments; half-lives from 0.23 to 55.6 seconds | DOE-HDBK-1019/2-93, module 4, Table 1, p. 12 |
-| Beta about half of one percent (0.0048); a neutron generation in 0.77 thousandths of a second | DOE/NE-0076, Appendix F, p. F-3 (PDF page 165) |
-| Below one beta growth can be controlled; above one beta it "cannot be controlled by active countermeasures, like the insertion of control rods"; the size depends on the reactivity and on the fast-acting feedback | GRS-121, section 1.4, pp. 24-25 |
-| Tenfold growth in 15, 1.9, 0.63 and 0.35 seconds at 0.5, 1, 1.5 and 2 beta | **The series' own calculation**, `tools/push.py`: constant reactivity, no feedback, the six delayed groups of DOE/NE-0076, Table 8, p. 6-39 (PDF page 82) |
-| Rods at 0.4 meters per second | INSAG-7, Annex I, 1-3.6, p. 41. The distances are arithmetic: 0.4 times 15 and 0.63 seconds |
-| Faster instruments would not have helped | **The series' own reasoning** from those distances |
-| Low power: the operators withdraw rods to hold the power | Annex I, 1-4.6.1, pp. 63-64; `ep1-ch05-sources.md` |
-| A tenth of a beta, and an emergency shutdown with most rods withdrawn can add far more | Annex I, 1-3.3, p. 39 (positive for eight seconds at a margin of 7) |
+| The procedures treated the margin as a way of controlling the power distribution, and not as an indicator of whether the emergency protection could do its job | Annex I, 1-4.8, pp. 80-81 ("unambiguously treat the ORM as a way of controlling the power density field") |
+| Core 7 m high, 11.8 m across; controlled "almost as if there were several independent reactors within the core volume" | INSAG-7, 2.6, p. 6 |
+| The tendency to xenon instability in a large, loosely coupled core, as the reason operators knew for the margin | INSAG-7, 4.2, p. 14 |
+| The personnel had not been told that the margin determined whether the emergency protection worked | Annex I, 1-4.8, pp. 81-82 |
+| Why too few rods should mean a shutdown: both corrections need rods that can be withdrawn, and without them a region's fuel could overheat at a normal total power | **Conjecture, the series' own reasoning. Not documented** in any source read. The narration says so. |
+| Why the limit was fifteen and not another number | **Not found** in any source read. The narration says so. |
+| Rods as brakes: the margin counts the brakes already applied, which can still be released | **The series' own analogy**, labeled as one in the narration. That the margin is the reactivity that would arise if all the rods were withdrawn: INSAG-7, 2.5, p. 6 |
+
+## Revised 2026-12-20: which rods, not how many
+
+Doug pointed out that a fully withdrawn rod adds reactivity near its own channel at any margin, and that the rules limited only the total. The chapter had said the margin "decided" whether the shutdown worked; that was too strong.
+
+| Claim | Source |
+|---|---|
+| "local introduction of positive reactivity in the lower part of the core"; "could cause the formation of a local critical mass" at "a particular core composition and power density field profile" | Annex I, 1-3.8, p. 43 |
+| A rod at 1.4 m has no water left below its displacer | Geometry: INSAG-7, 2.2, p. 4 (1.25 m) |
+| A partly inserted rod can offset some of what a withdrawn neighbor adds | **The series' own reasoning** |
+| A margin of 30 as about 100 rods at 1.4 m; the results at 30, 15 and 7 | Annex I, 1-3.3, p. 39 |
+| The margin is counted in "equivalent fully inserted RCPS rods" | Annex II, p. 105 |
+| 30 rods fully in and 181 fully withdrawn | **The series' own example**, from that definition; the shutdown is not calculated |
+| The staff apparently believed 15 rods was enough "no matter what the actual rod configuration was"; "This is far from true"; "No policy for proper rod positioning seemed to have applied during the test" | INSAG-7, 4.2, pp. 14-15 |
+| The margin's definition "is inappropriate for complete assurance that the control rod configuration secures fully adequate reactor protection" | INSAG-7, section 5, p. 17 |
+| A low margin makes a bad arrangement almost certain; a high margin doesn't guarantee a good one | **The series' own reasoning** |
+| A low margin makes the void coefficient more positive | INSAG-7, 4.2, p. 14; Annex I, p. 48 |
+| Full withdrawal "is not prohibited in other reactors", and "was unacceptable for the RBMK reactor, owing to the design of the manual control rods" | Annex I, 1-4.7.1, p. 72 |
+| No limit in force other than the total | Not stated outright by a source. Supported by INSAG-7, pp. 14-15 (no policy; restrictions "never imposed") and by the procedures as quoted in Annex I, 1-4.8, pp. 79-80. The procedures themselves have not been read, so the narration says "in the sources we have read" |
+| At most 150 rods fully withdrawn, the rest at least 0.5 m in; the commission's objection; a margin of 3 to 5 would have been possible | Annex I, 1-3.8, p. 44; also 1-4.8, p. 81 |
+| Afterward: minimum margin 30, and all rods but the shortened ones at least 1.2 m in | Annex I, 1-3.12, p. 49 |
+
+## Added 2026-12-20, when this became chapter 5
+
+| Claim | Source |
+|---|---|
+| The procedures asked for 26 to 30 rods at full power | Annex I, 1-4.8, p. 79 |
+| After a cut from full power to half, xenon keeps rising for roughly 7 to 8 hours | DOE-HDBK-1019/2-93, module 3, p. 40 |
+| 164 rods not inserted on the night | Annex II, Fig. II-6, p. 119 |
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The sentences that spoke of reactivity being lost or replaced now say what puts negative reactivity into the core and what balances it.
+
+Revised 2026-12-21: "a reactor holds a steady power only when its total reactivity is zero" now points to chapter 3. No fact changed.

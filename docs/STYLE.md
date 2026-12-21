@@ -2,8 +2,9 @@
 
 The series is heard, not read: a commute, about an hour per episode, a British male text-to-speech
 voice (Piper, en_GB-alan-medium). The listener is Doug: a former naval nuclear propulsion plant
-operator (so general reactor physics can move quickly: fission, neutrons, moderation, reactivity,
-delayed neutrons, decay heat need only a one-sentence reminder), and an engineer who is studying how
+operator (so general reactor physics can move quickly: fission, neutrons, moderation and decay heat need only a
+one-sentence reminder; reactivity and delayed neutrons have their own chapter, chapter 3, because every later chapter
+rests on them, Doug, 2026-12-21), and an engineer who is studying how
 controlled systems fail. What must be explained fully is everything specific to the RBMK, to the
 night, and to the organizations. The model for tone and form is `ep1-intro.txt`.
 

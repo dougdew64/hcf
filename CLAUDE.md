@@ -3,7 +3,7 @@
 **Purpose:** how Claude works in this repository, and where things are. **Status:** procedure,
 read at the start of every session. **Read when:** always, first.
 
-How Chernobyl Failed (HCF) is an audio account of the Chernobyl accident in twenty-three chapters, built
+How Chernobyl Failed (HCF) is an audio account of the Chernobyl accident in twenty-four chapters, built
 from public sources, with Modelica models of the night. It's becoming a set of web pages, one per
 narration, and the first of a series of accident reports. Doug's decisions, and Claude's, are in
 **[DECISIONS.md](DECISIONS.md): read it before changing anything.**
@@ -50,35 +50,35 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   (`cd ~/dev/rumoca/hrw/gpui && cargo run -- ~/dev/hcf/models/Night.mo`). HRW is in `~/dev/rumoca`,
   branch `hrw-rebase-0.11.0`; Doug edits it in parallel, so don't build or change it without asking.
 
-## State (2026-12-20)
-- **All 24 recordings are current** (the introduction and chapters 1 to 23).
-- **Reorganized on 2026-12-20:** the old chapter 6 became chapter 8 (the story up to midnight), chapter 5 (the rods and the
-  margin) and chapter 6 (why low power is dangerous) in episode one, and chapter 12 (why the shutdown destroyed the reactor).
-  Every later chapter moved up. Old addresses forward.
-- **Episodes one and two are complete as pages (2026-12-20):** the introduction and chapters 1 to 13, each opening with its
-  picture, to the standard in [docs/PAGES.md](docs/PAGES.md). Chapter 9 carries Rumoca and the day's model; chapter 11 shows
+## State (2026-12-21)
+- **All 25 recordings are current** (the introduction and chapters 1 to 24).
+- **Chapter 3 is new (2026-12-21): reactivity**, from the DOE handbook (DOE-HDBK-1019/2-93, modules 3 and 4), GRS-121 1.4.1
+  and INSAG-7's design table; its page opens with the day's balance from `models/Day.mo` and shows `Rbmk.Margin`. Every later
+  chapter moved up one, as on 2026-12-20 (when episode one gained two chapters and episode two one). Old addresses forward.
+- **Episodes one and two are complete as pages (2026-12-21):** the introduction and chapters 1 to 14, each opening with its
+  picture, to the standard in [docs/PAGES.md](docs/PAGES.md). Chapter 10 carries Rumoca and the day's model; chapter 12 shows
   `Night.mo`'s six cores (`tools/night.py` writes `pages/data/night.json`).
 - **`models/Day.mo`** gives the margin, xenon, steam, fuel and graphite from 01:06 on 25 April to the test,
   from the recorded power. `tools/day.py` runs it, verifies it and does the uncertainty runs. Known weakness:
   it loses margin too fast in the first hours (21 rods at 03:00; the record says just under 26).
-- **`models/WayOut.mo`** (2026-12-19) is chapter 22's way out, one-point: no button, let xenon and cooling graphite shut the
+- **`models/WayOut.mo`** (2026-12-19) is chapter 23's way out, one-point: no button, let xenon and cooling graphite shut the
   reactor down, then insert rods a group at a time, all the way. `tools/wayout.py` runs and verifies it.
 - **`Night.mo` was corrected on 2026-12-20:** heat now reaches the steam through the fuel, and there are six
-  delayed-neutron groups. Chapters 11, 12 and 15 use it; `tools/night.py` runs and checks it.
+  delayed-neutron groups. Chapters 12, 13 and 16 use it; `tools/night.py` runs and checks it.
 - **The models are built from components (2026-12-20):** `models/Rbmk.mo` is one Modelica package that every model loads
   (tools pass `--source-root`, pages join the two files). Day, Night, NightPowers, Push and WayOut give the same numbers
-  as before; WayOut's Drift was rebuilt on the corrected night physics (chapter 22's sources updated). Chapter 9 explains the
-  xenon component; chapter 11 explains the night's five parts. Open: the night's steam and Push's steam are worked out
+  as before; WayOut's Drift was rebuilt on the corrected night physics (chapter 23's sources updated). Chapter 10 explains the
+  xenon component; chapter 12 explains the night's five parts. Open: the night's steam and Push's steam are worked out
   differently (`Rbmk.Boiling`, `Rbmk.ChannelBoiling`); making them one would change the night's results, Doug's call.
 - **Next pages, when Doug chooses:** episode three. A two-axial-zone model with each rod's water column tracked would
-  sharpen chapters 4 and 11 and make chapter 22's question computable. Page design notes go in `docs/pages/`.
+  sharpen chapters 5 and 12 and make chapter 23's question computable. Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
   *VVUQ in Context*, the narrated accident-report tool (learning first from the US Chemical Safety
   Board's videos), and closing a VVUQ experience gap. Doug will consolidate them soon.
 - **Open: the mechanism of the rods' effect on the void coefficient.** No public source states it.
   Chan and Dastur (AECL), "The Physical Basis for the Void Reactivity Effect and Its Dependence on
   Absorber Rod Configuration in the RBMK-1000", Nucl. Sci. Eng. 103(3):283–288 (1989),
-  doi:10.13182/NSE89-A23679, is paywalled. If Doug supplies it, write the mechanism into chapter 3,
+  doi:10.13182/NSE89-A23679, is paywalled. If Doug supplies it, write the mechanism into chapter 4,
   cited. Until then the chapters give the effect (GRS-121's 1980 study: a smaller margin shifts all
   reactivity coefficients positive except the fuel temperature coefficient), not the mechanism.
 

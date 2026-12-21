@@ -118,6 +118,13 @@ Doug can overrule.
   would change the night's results and the chapters with them: Doug's call if wanted. WayOut's Drift still had the physics
   corrected in Night.mo on 2026-12-20 (steam following the chain reaction, one delayed group); rebuilt on the components,
   the push that sends the power up grew from about 0.001 to 0.002 beta, which chapter 22's narration still covers.
+- **Reactivity gets its own chapter, chapter 3** (Doug, 2026-12-21): reading chapter 3, as it then was, Doug saw that reactivity
+  was never defined or explained, though every chapter rests on it. The new chapter 3 counts neutrons by generations, defines
+  reactivity and its units (percent, beta, rods), says where it comes from and what a coefficient is, shows the balance the rods
+  make up, and the feedback loop; its page opens with the day's balance from `models/Day.mo`. Every later chapter moved up one
+  (Doug chose that over adding it to chapter 2), old addresses forward, and chapters 1, 2, 4, 6 and 7 now point to it. Chapter
+  7 no longer calls one beta "a line that changes everything": the DOE handbook says nothing sudden happens at one beta, only
+  that the time scale changes there (Claude). Chapter numbers in the entries above are the numbers of their dates.
 - **Run the day yourself is on chapter 9's page** (Claude, 2026-12-20; first on The rods and the margin), because the model
   is the day's xenon and margin.
 

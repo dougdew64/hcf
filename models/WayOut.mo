@@ -1,4 +1,4 @@
-// How Chernobyl Failed: was there a safe way out? For chapter 22.
+// How Chernobyl Failed: was there a safe way out? For chapter 23.
 //
 // A COUNTERFACTUAL, and the series' own. No report analyzes a slow shutdown from the state before the test. The sequence
 // tested here: don't press the emergency button; let the power go to zero; let xenon and the cooling graphite take reactivity

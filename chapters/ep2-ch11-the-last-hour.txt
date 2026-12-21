@@ -1,0 +1,71 @@
+How Chernobyl Failed. Episode two. Chapter eleven. The last hour.
+
+In the last chapter, the reactor's power fell to about thirty megawatts at twenty-eight minutes past midnight. Building xenon, lost steam and cooling graphite were putting negative reactivity into the core, and the operators withdrew rods to balance that negative reactivity. By three minutes past one in the morning, the operators held the reactor at two hundred megawatts. About six percent of full power. Well below the planned test power, and with too few rods left in the core.
+
+This chapter covers the hour before the test. Pumps are started. Feedwater is adjusted. Protection settings are changed. Most of those changes were permitted. But by the end of the hour, the reactor was in a state that no one in the control room could fully see.
+
+Protection settings.
+
+Three questions about the plant's protection arise in this hour, and the reports have argued about all three.
+
+At thirty-six minutes and twenty-four seconds past midnight, the operators lowered the trip point of a protection on steam pressure in the steam separator drums, from fifty-five to fifty kilograms per square centimeter. The steam separator drums, you will remember, are where steam from the core is separated from water. INSAG seven's annex says that this protection was designed to stop the turbine, not to protect the reactor, and that the operators were entitled to choose this set point. The annex says the personnel should not be blamed for lowering the trip point.
+
+Second, at about forty-three minutes past midnight, the operators blocked the protection that would shut the reactor down if both turbines stopped. The reports give slightly different times for the blocking, a few seconds apart. INSAG's first report, in nineteen eighty-six, had put the blocking at the start of the test, and had said that this trip would have saved the reactor. INSAG seven changes both. The trip was blocked earlier, INSAG seven says, and the trip was blocked in accordance with operating and test procedures. INSAG seven adds that the procedures required the blocking at such low power. And INSAG seven says that, in the light of what is now known about the control rods, the claim that this trip would have saved the reactor seems not to be valid. In INSAG seven's words, the trip might well have caused the destruction of the reactor at the time of turbine trip, rather than shortly afterwards. A German safety report of nineteen ninety-six still gives the older reason for the blocking, that the trip was blocked so that the test could be repeated.
+
+Third, the steam drum water level. Six times in this hour, the recordings show the water level in the drums swinging past the emergency set point. The protection on low water level had two settings, a shallower one and a deeper one, to be chosen according to the power. The rules required the operators to switch to the shallower setting, and they did not. INSAG seven says that keeping the deeper setting was technically a violation, but that the deeper protection remained in service throughout, and that the change would not have affected the accident.
+
+So the nineteen eighty-six picture, of operators switching off safety systems, is not the picture of nineteen ninety-two. But INSAG seven still has a criticism. INSAG seven says that disabling reactor protection seems to have been regarded rather lightly, both in the procedures and by the operators. The report also notes that at Chernobyl Unit Four, operators could readily disable safety systems and bypass automatic trips, often just by connecting jumper wires to accessible terminals, and that the procedures allowed such actions in some circumstances.
+
+The test turbine runs down early.
+
+From forty-one minutes past midnight to sixteen minutes past one, turbine number eight was disconnected from the grid so that the staff could measure its vibration as it ran down. The disconnection was not part of the rundown test programme. The disconnection belonged to a separate programme of vibration measurements. With turbine seven already stopped, disconnecting turbine eight was the step that required the two turbine trip to be blocked.
+
+Eight pumps.
+
+At three minutes past one and seven minutes past one, the operators started the last two of the reactor's eight main circulating pumps, one on each side. The reactor has two cooling loops, each with four pumps. In normal operation, three run in each loop, and the fourth is a standby.
+
+The test programme called for running all eight pumps. Four pumps were to be fed by the turbine during its rundown, and four from the outside supply. The programme said the extra pumps were there, in its words, to cool down the reactor during the test. Nothing at the time forbade running all eight.
+
+But think about what eight pumps do at two hundred megawatts. In normal operation, each pump moves about eight thousand cubic meters of water an hour. At low power, the procedures limited each pump to six and a half to seven thousand cubic meters an hour, to keep the pumps from cavitating. On this night, some pumps ran at up to seven and a half thousand. The commission counts the higher flow as a violation, though studies after the accident found that the pumps did not cavitate.
+
+Little steam, and water near boiling.
+
+INSAG seven spells out the result. With all eight pumps running, the flow through the core was higher than at full power, and the steam content of the core, already low because the power was low, fell further. And because the power was low, the water entering the bottom of the core was barely below boiling. INSAG seven says that the water may not have been below boiling at all.
+
+At normal full power, water enters the core at two hundred and seventy degrees Celsius and leaves at two hundred and eighty-four. Before the pumps, the cooler feedwater returning from the turbines mixes with the recirculating water and keeps the pump inlets cool. At low power, there is little feedwater, so the water reaching the pumps and the core inlet is hotter.
+
+The Soviet commission puts a number on how close the water was to boiling. Just before the test, the water entering the core was only about three degrees below boiling. With the water so close to boiling, the commission says, a small rise in power, for whatever reason, could produce a much larger increase in steam in the lower part of the core than in the upper part.
+
+Here is where episode one becomes real. Steam adds reactivity in this reactor. And INSAG's first report explains why low power is worse. Below about seven hundred megawatts, the relationship between the mass of steam and its volume is highly nonlinear. Small changes in power, and so in the mass of steam, lead to large changes in the volume of steam, which is what the void coefficient responds to. INSAG seven says the core was in a condition of enhanced susceptibility to runaway positive feedback, if power were to increase. INSAG seven also notes that the high flow brought the pumps closer to cavitation.
+
+The commission adds one more point. The high flow from eight pumps played a part, but the main cause of this delicate state, the commission says, was the low power itself. Similar conditions could occur during any power reduction.
+
+The feedwater.
+
+Meanwhile, the steam drums were hard to manage. INSAG's first report says the increased flow caused problems with the drum level, and the operators fought to keep the drum level up.
+
+The Soviet working group's chronology gives some of the numbers. At six minutes past one, the feedwater flow was raised to between twelve hundred and fourteen hundred tonnes an hour to restore the drum level. At nine minutes past one, the feedwater flow was cut sharply, to ninety tonnes an hour on one side and one hundred and eighty on the other. The water at the pump inlets reached two hundred and eighty point eight degrees on the left side and two hundred and eighty-three point two on the right.
+
+INSAG's first report, in nineteen eighty-six, made much of the feedwater changes in the last minutes. The commission disagrees with part of that account. Where the Soviet report of nineteen eighty-six said that an operator reduced the feedwater shortly before the test, the commission notes that the operator in fact brought the feedwater back to the average value for two hundred megawatts, about one hundred and twenty tonnes an hour on each side.
+
+By the start of the test, the commission lists the conditions. Two hundred megawatts. Coolant flow of fifty-six thousand cubic meters an hour. Feedwater of two hundred tonnes an hour. And the plant's parameters close to stable.
+
+What the control room could see.
+
+Now the hardest question of the hour. How much did the operators know about the state of their reactor?
+
+The operational reactivity margin, as episode one explained, was not shown on any instrument. INSAG seven says the computer and instruments used to calculate it were about fifty meters from the control console, and that the system needed ten to fifteen minutes to cycle through its measurements and calculate the margin. The Soviet commission says that the design made no provision for a device to measure the margin. An operator had to work the margin out from the rod positions by hand, or ask the plant computer and wait a few minutes for the answer.
+
+At twenty-two minutes and thirty seconds past one, the plant computer recorded the reactor's state on magnetic tape. That record is the basis for the most important number of the night. But the margin was not calculated then. The commission says the calculation was made after the accident, from that tape, at the Smolensk nuclear power plant. The Smolensk calculation gave a margin of eight rods. The Soviet working group gives a different picture. With a standard assumed shape of the power distribution, the calculation gives one point nine rods. With the real measured shape, it gives six to eight. Either way, the limit was fifteen, at which the reactor was to be shut down immediately.
+
+And the people in the control room did not have that calculated margin. The commission says the control room staff did not have the results and did not know the calculated parameters, including the margin, at that time.
+
+INSAG's first report had said the opposite. That first report said that the operator got a printout before the test showing that too many rods were out, and that at that point he should have shut the reactor down. INSAG seven, drawing on the commission, says that it is likely the operator did not know the value of the margin during the critical part of the test. INSAG seven adds that the operator probably knew that the rising xenon was reducing the margin. And INSAG seven says the operators saw the margin's lower limit as a matter of controlling the power distribution. The operators were not aware that the lower limit had a safety meaning, because a lower margin made the void coefficient more positive. Nor, INSAG seven says, were the operators alerted to the need to keep some rods partly inserted, ready to cut reactivity fast.
+
+The recordings themselves were patchy. During the last hour, the program that recorded the plant's signals stopped three times, while the plant computer restarted. The program recorded the positions of only nine of the two hundred and eleven control rods. The program did not record the reactor's power, its reactivity, or the flow in each channel. And the program's timing was uncertain, because the program ran at one of the lowest priorities on the computer. These gaps are part of why, as we will hear, so much of the last minute has to be reconstructed by calculation.
+
+Recap.
+
+So, to recap the last hour. Protection settings were changed, but INSAG seven found most of the changes allowed, and none of them a cause. All eight pumps were started, as the test programme said. At two hundred megawatts, the result was a core with little steam, with water entering only about three degrees below boiling, and ready to make steam quickly if the power rose. The margin, recalculated after the accident, was eight rods or fewer, against a limit of fifteen. And the people at the controls did not have that number.
+
+In the next chapter, at twenty-three minutes and four seconds past one, the test begins. We will follow the last minute, second by second.

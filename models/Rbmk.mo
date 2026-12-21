@@ -3,7 +3,7 @@
 // Each component is one thing that changes the reactor's reactivity or carries its heat, with its own sources, so that a
 // page can show one component beside the paragraph that explains it. The models join them:
 //   Day.mo       the hours from 01:06 on 25 April to the test: Xenon, Steam, FuelTemperature, Graphite and Margin
-//   WayOut.mo    chapter 22's slow shutdown: Day.mo's core, and Xenon and Graphite again for the reactor left to itself
+//   WayOut.mo    chapter 23's slow shutdown: Day.mo's core, and Xenon and Graphite again for the reactor left to itself
 //   Night.mo     the last fifty seconds: Neutrons, Fuel and Boiling, with the night's rods and stand-in (in Night.mo)
 //   Push.mo      the same push at 200 MW and at full power: Neutrons, Fuel and ChannelBoiling
 //

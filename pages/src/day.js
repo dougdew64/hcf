@@ -1,4 +1,4 @@
-// Shared by the pages that show the day (chapters 8, 9 and 12): its clock and its record. Needs `D`, pages/data/day.json.
+// Shared by the pages that show the day (chapters 3, 9, 10 and 13): its clock and its record. Needs `D`, pages/data/day.json.
 const T = D.t, d = D.day, END = 24.28;
 const clock = t => { const m = Math.round((t + 1.1) * 60), h = Math.floor(m / 60) % 24; return String(h).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 const date = t => t + 1.1 >= 24 ? "26 April" : "25 April";

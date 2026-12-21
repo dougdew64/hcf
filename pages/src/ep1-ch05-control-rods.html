@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RBMK: the control rods</title>
+<meta name="description" content="An RBMK control rod sent down to stop the reactor first pushed water out of the bottom of the core, and added reactivity there for about three seconds. A full stroke took eighteen seconds. Narrated, from public sources.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the control rods"><meta property="og:description" content="An RBMK control rod sent down to stop the reactor first pushed water out of the bottom of the core, and added reactivity there for about three seconds. A full stroke took eighteen seconds. Narrated, from public sources.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep1-ch05-control-rods.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep1-ch05-control-rods.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style><!--css--></style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode one, chapter five.</p>
+<h1>The control rods</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Travel</dt><dd id="gD"></dd><i id="gDb" style="--c:#f2f4f4"></i></div><div><dt>Reactivity, top</dt><dd id="gTop"></dd><i id="gTopb" style="--c:var(--steam)"></i></div><div><dt>Reactivity, bottom</dt><dd id="gBot"></dd><i id="gBotb" style="--c:var(--alarm)"></i></div></dl></div>
+<svg id="hrod"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber</li><li><i style="background:var(--d-water)"></i>Water above the displacer</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-low)"></i>Water below the displacer</li></ul>
+<p class="small">One rod, from fully withdrawn, at 0.4 meters a second. The dimensions are INSAG-7’s drawing: a core 7 meters tall, and below the absorber 1.25 meters of water, a 4.5 meter graphite displacer and 1.25 meters of water. The marks say which way each change pushes the reactivity; how much depends on where the power is.</p><div class="leads" style="margin-top:26px"><p class="lead">Under the absorber of most RBMK rods hung a graphite displacer, 4.5 meters long, to keep water out of a withdrawn rod’s channel. In a core 7 meters tall, a fully withdrawn rod left 1.25 meters of water below the displacer. Press the emergency button, and the displacer pushed that water out of the bottom of the core before the absorber could do much at the top.</p>
+<p class="lead">For the first 1.25 meters, about three seconds, the rod added reactivity at the bottom of the core. A full stroke took eighteen seconds. The effect was found in 1983, at Ignalina and at Chernobyl Unit 4, and was not fixed.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<!--contents-->
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<!--prose from="" to=""-->
+</div></div>
+</main>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<!--documents auto-->
+<details><summary>Every claim in the narration</summary><!--sources--></details>
+<details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>Dimensions: INSAG-7, 2.2, p. 4, and Fig. 1, p. 5. Speed, 0.4 meters a second: Annex II, II-1, p. 103. Eighteen seconds for a full stroke: INSAG-7, 2.3, p. 4. Water replaced by graphite absorbs fewer neutrons: Annex I, 1-3.8, p. 43. Where reactivity rises and falls: Annex II, Fig. II-10, p. 123, redrawn.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep1-ch05-control-rods-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script><!--js-->
+<!--code scram--></script>
+<script>{
+// the opening film: one rod's whole stroke
+const T = 17.5, el = $("#hrod"); let tc = 0;
+const SAY = [[0, "Fully withdrawn", "The absorber sits above the core. In the core: 1.25 meters of water, the 4.5 meter graphite displacer, and 1.25 meters of water at the bottom."],
+  [.02, "The button: the rod starts down", "At the top, the absorber begins to enter, and takes reactivity away there. At the bottom, the displacer pushes the water out, and graphite, which absorbs fewer neutrons, takes its place: reactivity is added at the bottom."],
+  [3.13, "1.25 meters: the water below is gone", "About three seconds in, the displacer reaches the bottom of the core. From now on, everything the rod changes takes reactivity away: absorber replaces water at the top, and water replaces graphite behind it."],
+  [9, "Halfway", "The absorber is now well into the core. A rod that was already 1.25 meters in when the button was pressed would have taken reactivity away from the start."],
+  [17.5, "Eighteen seconds", "The absorber is all the way in. On the night of the accident, the rods stopped part of the way down."]];
+const drawRod = () => { const W = el.clientWidth || 600, H = 330, top = 40, k = (H - top - 10) / 7, x = W * .32, cw = Math.min(54, W * .12), dz = .4 * tc, y = z => top + Math.max(-top / k, Math.min(7, z)) * k;
+  const seg = (a, b, f) => b > a ? `<rect x="${x}" y="${y(a)}" width="${cw}" height="${Math.max(0, y(b) - y(a))}" fill="var(--d-${f})"/>` : "";
+  const mark = (a, b, sign, col, txt) => b - a > .02 ? `<rect x="${x + cw + 8}" y="${y(a)}" width="8" height="${y(b) - y(a)}" fill="var(--${col})"/><text class="strong" x="${x + cw + 22}" y="${(y(a) + y(b)) / 2 + 6}" style="font-size:19px">${sign}</text><text x="${x + cw + 40}" y="${(y(a) + y(b)) / 2 + 5}">${txt}</text>` : "";
+  const n = Math.min(dz, 1.25), dn = Math.max(0, dz - 1.25);
+  el.setAttribute("viewBox", `0 0 ${W} ${H}`); el.setAttribute("height", H); el.setAttribute("role", "img"); el.setAttribute("aria-label", `One rod ${dz.toFixed(1)} meters into its stroke`);
+  el.innerHTML = `<rect x="0" y="${top}" width="${W}" height="${7 * k}" fill="var(--d-core)"/>${seg(-2, dz, "rod")}${seg(dz, dz + 1.25, "water")}${seg(dz + 1.25, dz + 5.75, "gr")}${seg(dz + 5.75, 7, "low")}
+    ${mark(0, dz, "\u2212", "steam", "absorber replaces water")}${mark(5.75, 5.75 + n, "+", "alarm", "graphite replaces water")}${mark(1.25, 1.25 + Math.min(dz, 4.5), "\u2212", "steam", dz > 0 ? "water replaces graphite" : "")}
+    <line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="1.5"/><text x="4" y="${top - 10}">top of the core</text><text x="4" y="${top + 7 * k - 8}">bottom</text>`; };
+new ResizeObserver(drawRod).observe(el);
+const hf = film($("#hfilm"), {name: "Seconds after the emergency button", length: T, rate: 1, stops: SAY.map(s => s[0]), read: () => $("#hsay").textContent, auto: true, still: 3.13, watch: el, say: v => v.toFixed(1) + " seconds", draw: v => { tc = v; drawRod();
+  const s = SAY.filter(a => a[0] <= v).at(-1), dz = .4 * v; $("#hsay").innerHTML = `<b>${v.toFixed(1)} s. ${s[1]}</b>${s[2]}`;
+  $("#gD").textContent = dz.toFixed(1) + " of 7 m"; $("#gTop").textContent = dz > 0 ? "removes" : "–"; $("#gBot").textContent = dz <= 0 ? "–" : dz < 1.25 ? "adds" : "removes";
+  $("#gDb").style.setProperty("--v", dz / 7); $("#gTopb").style.setProperty("--v", Math.min(1, dz / 7)); $("#gBotb").style.setProperty("--v", dz > 0 && dz < 1.25 ? 1 : 0); }});
+listen(<!--total-->, () => {});
+}</script>
+</body></html>

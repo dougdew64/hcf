@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test"; import fs from "node:fs";
 const url = n => new URL(`../pages/${n}.html`, import.meta.url).href;
-const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", HEAT = "ep1-ch02-how-it-makes-heat", VOID = "ep1-ch03-void-coefficient", ROD = "ep1-ch04-control-rods", RODS = "ep1-ch05-rods-and-margin", LOWP = "ep1-ch06-low-power", CONTRAST = "ep1-ch07-contrasts", STORY = "ep2-ch08-the-test", HOUR = "ep2-ch10-the-last-hour", MINUTE = "ep2-ch11-the-last-minute", FIRST = "ep2-ch13-the-first-hours", DAY = "ep2-ch09-xenon", SHUT = "ep2-ch12-why-the-shutdown", PAGES = [INTRO, WHY, HEAT, VOID, ROD, RODS, LOWP, CONTRAST, STORY, DAY, HOUR, MINUTE, SHUT, FIRST];
+const INTRO = "ep1-intro", WHY = "ep1-ch01-why-built-that-way", HEAT = "ep1-ch02-how-it-makes-heat", REACT = "ep1-ch03-reactivity", VOID = "ep1-ch04-void-coefficient", ROD = "ep1-ch05-control-rods", RODS = "ep1-ch06-rods-and-margin", LOWP = "ep1-ch07-low-power", CONTRAST = "ep1-ch08-contrasts", STORY = "ep2-ch09-the-test", HOUR = "ep2-ch11-the-last-hour", MINUTE = "ep2-ch12-the-last-minute", FIRST = "ep2-ch14-the-first-hours", DAY = "ep2-ch10-xenon", SHUT = "ep2-ch13-why-the-shutdown", PAGES = [INTRO, WHY, HEAT, REACT, VOID, ROD, RODS, LOWP, CONTRAST, STORY, DAY, HOUR, MINUTE, SHUT, FIRST];
 const D = JSON.parse(fs.readFileSync(new URL("../pages/data/day.json", import.meta.url)));
 const open = async (page, name, errors = []) => { page.on("pageerror", e => errors.push(String(e))); await page.goto(url(name)); return errors; };
 const ready = page => expect(page.locator("body")).toHaveAttribute("data-sim", "ready");
@@ -64,9 +64,9 @@ test("the rods' film passes through the recorded rod positions", async ({page}) 
   await scrub(page, "#hfilm", 0); const full = await low(); await expect(page.locator("#gM")).toHaveText("31 rods");
   await scrub(page, "#hfilm", 33); expect(await low()).toBeGreaterThan(full * 1.3); await expect(page.locator("#hsay")).toContainText("164 are not inserted"); await expect(page.locator("#gP")).toHaveText("200 MW"); await expect(page.locator("#gM")).toHaveText("6 to 8 rods"); expect(errors).toEqual([]);
 });
-test("every page begins with its picture, before any text, and the night repeats chapter 5's film", async ({page}) => {
+test("every page begins with its picture, before any text, and the night repeats chapter 6's film", async ({page}) => {
   const first = []; for (const n of PAGES) { await open(page, n); expect(await page.evaluate(() => document.querySelector("h1").nextElementSibling.id)).toBe("hero"); await expect(page.locator("#hero svg, #hero table").first()).toBeVisible(); first.push(await page.evaluate(() => document.querySelector("#hero svg")?.id ?? "")); }
-  expect(first).toEqual(["hpow", undefined, "hloop", "hchan", "hrod", "hcore", "upow", undefined, "hday", "hcore", "hloop", "hlast", "hcore", "hweeks"].map(x => x ?? ""));
+  expect(first).toEqual(["hpow", undefined, "hloop", "hbal", "hchan", "hrod", "hcore", "upow", undefined, "hday", "hcore", "hloop", "hlast", "hcore", "hweeks"].map(x => x ?? ""));
 });
 test("the channel follows its clock", async ({page}) => {
   const errors = await open(page, RODS); await page.locator("#channel").scrollIntoViewIfNeeded();
@@ -168,7 +168,7 @@ test("the contents are a vertical list with nothing to scroll sideways", async (
     r.slice(1).forEach(([x, y], i) => { expect(x).toBe(r[i][0]); expect(y).toBeGreaterThan(r[i][1]); });
     expect(await page.locator("nav.toc .in").evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0); }
 });
-test("chapter 5's film is the machine at any time: no clock and no button, only the margin falling", async ({page}) => {
+test("chapter 6's film is the machine at any time: no clock and no button, only the margin falling", async ({page}) => {
   const errors = await open(page, RODS), say = page.locator("#hsay");
   await scrub(page, "#hfilm", 0); await expect(page.locator("#gM")).toHaveText("30 rods"); await expect(say).toContainText("26 to 30");
   await scrub(page, "#hfilm", 999); await expect(page.locator("#gM")).toHaveText("7 rods"); await expect(page.locator("#gW")).toHaveText("164");
@@ -176,11 +176,13 @@ test("chapter 5's film is the machine at any time: no clock and no button, only 
   for (const f of [0, 5, 10, 16]) { await scrub(page, "#hfilm", f); await expect(say).not.toContainText(/April|seconds|after the/); }
   expect(await page.locator("#hfilm input").getAttribute("max")).toBe("16"); expect(errors).toEqual([]);
 });
-test("chapter 12's film goes past the button, and passes prompt criticality", async ({page}) => {
+test("chapter 13's film goes past the button, and passes prompt criticality", async ({page}) => {
   const errors = await open(page, SHUT); await scrub(page, "#hfilm", 999); await expect(page.locator("#hsay")).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(errors).toEqual([]);
 });
 test("the old addresses forward to the new pages, keeping the place", async ({page}) => {
-  for (const [o, n] of [["ep2-ch06-the-test", STORY], ["ep2-ch07a-rods-and-margin", RODS], ["ep2-ch09a-low-power", LOWP]]) { await page.goto(url(o) + "#sources"); await expect(page).toHaveURL(new RegExp(n + "\\.html#sources$")); }
+  for (const [o, n] of [["ep2-ch06-the-test", STORY], ["ep2-ch07a-rods-and-margin", RODS], ["ep2-ch09a-low-power", LOWP],
+    ...["ep1-ch03-void-coefficient", "ep1-ch04-control-rods", "ep1-ch05-rods-and-margin", "ep1-ch06-low-power", "ep1-ch07-contrasts", "ep2-ch08-the-test", "ep2-ch09-xenon",
+      "ep2-ch10-the-last-hour", "ep2-ch11-the-last-minute", "ep2-ch12-why-the-shutdown", "ep2-ch13-the-first-hours"].map(o => [o, o.replace(/ch(\d\d)/, (_, n) => "ch" + String(+n + 1).padStart(2, "0"))])]) { await page.goto(url(o) + "#sources"); await expect(page).toHaveURL(new RegExp(n + "\\.html#sources$")); }
 });
 test("the rightmost column, beside the labels, is a fully withdrawn rod at every margin drawn", async ({page}) => {
   for (const n of [RODS, DAY, SHUT]) { await open(page, n);
@@ -191,7 +193,7 @@ test("the rightmost column, beside the labels, is a fully withdrawn rod at every
 // One class of a model file, as the page shows it: the lines from "model Name" to "end Name;", indentation inside a package taken off.
 const component = (file, name) => { const mo = fs.readFileSync(new URL(`../models/${file}.mo`, import.meta.url), "utf8"), m = mo.match(new RegExp(`^( *)(model|block|connector|function) ${name}\\b[\\s\\S]*?^\\1end ${name};`, "m"));
   return m[0].split("\n").map(l => l.startsWith(m[1]) ? l.slice(m[1].length) : l).join("\n"); };
-test("chapter 9 shows the xenon component exactly as models/Rbmk.mo has it, beside the paragraph about xenon", async ({page}) => {
+test("chapter 10 shows the xenon component exactly as models/Rbmk.mo has it, beside the paragraph about xenon", async ({page}) => {
   const errors = await open(page, DAY);
   const shown = await page.locator("#xenonmodel .code").textContent(), want = component("Rbmk", "Xenon");
   expect(shown).toBe(want);
@@ -208,20 +210,20 @@ test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", asyn
   const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
   expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
 });
-test("chapter 7 opens with the four reactors: the RBMK shares every feature and has none of the defences", async ({page}) => {
+test("chapter 8 opens with the four reactors: the RBMK shares every feature and has none of the defences", async ({page}) => {
   const errors = await open(page, CONTRAST), t = page.locator("#hcompare");
   for (const r of await t.locator("tr").all()) { const c = r.locator("td"); if (await c.count() < 5) continue; expect(await c.nth(1).getAttribute("class")).not.toBe("df"); }
   expect(await t.locator("td.rf").count()).toBeGreaterThan(5); expect(await t.locator("td.df").count()).toBeGreaterThan(5);
   await page.locator("#speed").scrollIntoViewIfNeeded(); await expect(page.locator("#speedsvg")).toContainText("1.5 s"); await expect(page.locator("#speedsvg")).toContainText("18 s");
   await page.locator("#enclosure").scrollIntoViewIfNeeded(); await expect(page.locator("#encsvg")).toContainText("The cover plate lifts"); expect(errors).toEqual([]);
 });
-test("chapter 10's film runs the last hour on chapter 2's circuit, and ends with the margin the control room did not have", async ({page}) => {
+test("chapter 11's film runs the last hour on chapter 2's circuit, and ends with the margin the control room did not have", async ({page}) => {
   const errors = await open(page, HOUR); await scrub(page, "#hfilm", 0); await expect(page.locator("#hsay")).toContainText("00:28"); await expect(page.locator("#gN")).toHaveText("6 of 8");
   await scrub(page, "#hfilm", 6); await expect(page.locator("#gN")).toHaveText("8 of 8"); await expect(page.locator("#hloop")).toContainText("two-turbine trip: blocked");
   await scrub(page, "#hfilm", 9); await expect(page.locator("#hsay")).toContainText("01:23:04"); await expect(page.locator("#hloop")).toContainText("8 rods. Limit: 15"); await expect(page.locator("#gM")).toHaveText("none");
   await page.locator("#margin").scrollIntoViewIfNeeded(); await expect(page.locator("#marginsvg")).toContainText("1.9"); expect(errors).toEqual([]);
 });
-test("chapter 11's film follows the record to 01:24, and its table matches tools/night.py", async ({page}) => {
+test("chapter 12's film follows the record to 01:24, and its table matches tools/night.py", async ({page}) => {
   const errors = await open(page, MINUTE), N = JSON.parse(fs.readFileSync(new URL("../pages/data/night.json", import.meta.url)));
   await scrub(page, "#hfilm", 0); await expect(page.locator("#hsay")).toContainText("01:23:00"); await expect(page.locator("#gD")).toHaveText("0.0 of 7 m");
   await scrub(page, "#hfilm", 6 + 15.1 * 24 / 22); await expect(page.locator("#hsay")).toContainText("01:23:43"); await expect(page.locator("#gP")).toHaveText("> 530 MW"); await expect(page.locator("#gD")).toHaveText("1.2 of 7 m");
@@ -229,7 +231,7 @@ test("chapter 11's film follows the record to 01:24, and its table matches tools
   const rows = await page.locator("#betaT tr").evaluateAll(r => r.slice(1).map(x => [...x.children].map(c => c.textContent)));
   expect(rows.length).toBe(7); expect(rows[1][2]).toContain(N.copies.grs_rise.t530.toFixed(1)); expect(rows[4][2]).toBe("never"); expect(errors).toEqual([]);
 });
-test("chapter 13's timeline: the roof fires out at 05:00, Pripyat evacuated on 27 April, the reactor burning until 9 May", async ({page}) => {
+test("chapter 14's timeline: the roof fires out at 05:00, Pripyat evacuated on 27 April, the reactor burning until 9 May", async ({page}) => {
   const errors = await open(page, FIRST), u = h => Math.log10(h) - Math.log10(.25);
   await scrub(page, "#hfilm", u(2)); await expect(page.locator("#gR")).toHaveText("burning"); await expect(page.locator("#gC")).toHaveText("–");
   await scrub(page, "#hfilm", u(30)); await expect(page.locator("#hsay")).toContainText("07:00, 27 April"); await expect(page.locator("#gR")).toHaveText("out"); await expect(page.locator("#gC")).toHaveText("burning"); await expect(page.locator("#gP")).toHaveText("180–600");
@@ -243,17 +245,31 @@ test("a film holds at each new segment long enough to read the segment's text, t
   await expect(page.locator("#hfilm")).toHaveAttribute("data-reading", "no", {timeout: 15000}); await page.waitForTimeout(400);
   expect(+(await page.locator("#hfilm input").inputValue())).toBeGreaterThan(+v1); expect(errors).toEqual([]);
 });
-test("chapters 2, 3 and 4 open with their films: the water's circuit, steam in two cores, and one rod's stroke", async ({page}) => {
+test("chapters 2, 4 and 5 open with their films: the water's circuit, steam in two cores, and one rod's stroke", async ({page}) => {
   let errors = await open(page, HEAT); await scrub(page, "#hfilm", 2); await expect(page.locator("#hsay")).toContainText("About a third of the way up"); await scrub(page, "#hfilm", 7.5); await expect(page.locator("#hsay")).toContainText("At low power"); expect(errors).toEqual([]);
   errors = await open(page, VOID); await scrub(page, "#hfilm", 100); await expect(page.locator("#gR")).toHaveText("+4.5 beta"); await expect(page.locator("#gF")).toHaveText("−2.0 beta"); expect(errors).toEqual([]);
   errors = await open(page, ROD); await scrub(page, "#hfilm", 2); await expect(page.locator("#gBot")).toHaveText("adds"); await scrub(page, "#hfilm", 4); await expect(page.locator("#gBot")).toHaveText("removes"); await scrub(page, "#hfilm", 17.5); await expect(page.locator("#gD")).toHaveText("7.0 of 7 m"); expect(errors).toEqual([]);
 });
-test("chapter 11 shows the night model's five parts exactly as models/Rbmk.mo and models/Night.mo have them, each beside its paragraph", async ({page}) => {
+test("chapter 12 shows the night model's five parts exactly as models/Rbmk.mo and models/Night.mo have them, each beside its paragraph", async ({page}) => {
   const errors = await open(page, MINUTE);
   for (const [id, file, name, after] of [["nightmodel", "Rbmk", "Boiling", "Less flow means more steam"], ["holdmodel", "Night", "Hold", "The other reports of the time"], ["rodsmodel", "Night", "EmergencyRods", "The Soviet commission reports a calculation"], ["kinmodel", "Rbmk", "Neutrons", "In those seconds"], ["fuelmodel", "Rbmk", "Fuel", "What carried the reactor"]]) {
     expect(await page.locator(`#${id} .code`).textContent()).toBe(component(file, name));
     for (const line of await page.locator(`#${id} .lines li > code:first-child`).allTextContents()) expect(component(file, name)).toContain(line);
     expect(await page.evaluate(i => document.getElementById(i).previousElementSibling.textContent, id)).toContain(after);
   }
+  expect(errors).toEqual([]);
+});
+test("chapter 3's film: the shares add to zero at every moment, the rods' bar is the change in the margin, and the margin part is models/Rbmk.mo's", async ({page}) => {
+  const errors = await open(page, REACT);
+  for (const t of [0, 2.68, 6.7, 21, 23.44, 24.28]) {
+    await scrub(page, "#hfilm", t);
+    const v = (await page.locator("#hbal text.strong").allTextContents()).filter(s => /^[+\u2212-]?\d/.test(s)).map(s => +s.replace("\u2212", "-"));
+    expect(v.length).toBe(5); expect(Math.abs(v.reduce((a, b) => a + b, 0))).toBeLessThan(.3);
+    const m = +(await page.locator("#gM").textContent()).replace(" rods", "").replace("\u2212", "-"); expect(Math.abs(31 - v[4] - m)).toBeLessThan(.15);
+  }
+  await expect(page.locator("#hsay")).toContainText("The total is still zero");
+  expect(await page.locator("#marginmodel .code").textContent()).toBe(component("Rbmk", "Margin"));
+  for (const [id, after] of [["generations", "The handbook gives an example."], ["states", "The handbook adds a caution."], ["scale", "Some amounts on one scale."], ["onebeta", "In beta, those numbers"], ["marginmodel", "So the rods' share"], ["loop", "There is a loop"]])
+    expect((await page.evaluate(i => document.getElementById(i).previousElementSibling.textContent, id)).replace("\u2019", "'")).toContain(after);
   expect(errors).toEqual([]);
 });

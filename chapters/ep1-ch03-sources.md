@@ -1,89 +1,66 @@
-# Episode 1, Chapter 3 — The void coefficient: sources
+# Episode 1, chapter 3, "Reactivity": sources
 
-Source key: **INSAG-7** main text (printed pages; PDF page = printed + 10), **Annex I** (SCSSINP commission, 1991), **Annex II** (USSR experts' working group, 1991), all in `sources/insag7.txt`; **WNA** RBMK appendix, https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/appendices/rbmk-reactors (read 2026-12-17).
+Written 2026-12-21, when Doug asked for a chapter that defines and explains reactivity, and every later chapter moved up one.
 
-| # | Claim in the script | Source |
+Sources, abbreviated below:
+- **DOE handbook**: DOE-HDBK-1019/2-93, *DOE Fundamentals Handbook, Nuclear Physics and Reactor Theory*, volume 2 of 2, US Department of Energy, January 1993, https://www.osti.gov/servlets/purl/10144945; `sources/doe/doe-hdbk-1019-v2.pdf`, text in `sources/doe/v2.txt`. Module 3 (Reactor Theory, Nuclear Parameters) and module 4 (Reactor Theory, Reactor Operations) number their pages separately. Pages are the printed ones; in the text, the footer "Page N" ends page N.
+- **GRS-121**: Gesellschaft für Anlagen- und Reaktorsicherheit, *The Accident and the Safety of RBMK-Reactors*, GRS-121, 1996, English edition, section 1.4.1, "Basic Concepts of Reactor Physics", pp. 23–26; `sources/us/grs-121-eng.txt`. Its footers end each page, so the text before footer N is on page N.
+- **INSAG-7**: IAEA Safety Series No. 75-INSAG-7, 1992; `sources/insag7.txt`. Annex II is the report of the Soviet experts' working group (1991). Table II-I, p. 105, is the design table of Chernobyl Unit 4.
+- **DOE/NE-0076**: *Report of the US Department of Energy's Team Analyses of the Chernobyl-4 Atomic Energy Station Accident Sequence*, 1986, Appendix F, p. F-3.
+
+| # | Claim | Source |
 |---|---|---|
-| 1 | Definitions: voids, void fraction, void coefficient (ratio of reactivity change to void change), may be positive or negative | INSAG-7 §2.1, p. 3 |
-| 2 | Power coefficient: total reactivity change from a power change, divided by the power change; positive or negative | INSAG-7 §2.1, p. 3 |
-| 3 | "The void coefficient of reactivity is the dominant component of the power coefficient of reactivity of RBMK type reactors" | INSAG-7 §2.1, p. 3 (verbatim) |
-| 4 | Water a more effective absorber than steam; in the RBMK the absorbing properties of the cooling water are significant; steam → fewer absorbed → reactivity up | WNA ("water is both a more efficient coolant and a more effective neutron absorber than steam"; "the neutron absorbing properties of the cooling water are a significant factor in the operating characteristics") |
-| 5 | In a PWR losing water loses moderation, power falls; in the RBMK graphite still moderates | WNA (contrast with Western reactors); chapter 2 sources for PWR water as moderator (GAO p. 11). "Mostly you lose an absorber" is the WNA mechanism restated. |
-| 6 | Void coefficient depends on lattice pitch, rods inserted, additional absorbers, enrichment, burnup | INSAG-7 §2.1, p. 3 |
-| 7 | Post-accident calculations: −1.3×10⁻⁴ per % void (fresh load) to +(2.0–2.5)×10⁻⁴ (steady refuelling); total loss of coolant −2β (fresh) and +(4–5)β (steady refuelling); β the delayed neutron fraction | INSAG-7 §2.1, p. 3 (checked against the PDF page image, since the OCR text renders −2β as "-2/3") |
-| 8 | Removal of fixed additional absorbers as fuel burned shifted void coefficient significantly positive and made it "crucially sensitive" to rod insertion | INSAG-7 §4.2, p. 14 |
-| 9 | Measurements: Leningrad 1 −0.22β (211 AA) to +5.1β (32 AA); Chernobyl 1 −0.16β (215 AA) to +4.9β (39 AA); Chernobyl 2 −0.38β (179 AA) to +5.3β (40 AA). Script: "slightly negative with about two hundred absorbers, rising to about plus five beta with only thirty to forty left" | Annex I §I-3.2, p. 36 |
-| 10 | At about +5β the reactor became "unstable and difficult to control" (first azimuthal harmonic time fell to 3 min) | Annex I §I-3.2, p. 36 |
-| 11 | 1976 decision to go to 2% enrichment to improve stability; even so the void coefficient approached +5β with burnup; similar burnups at Chernobyl 4 before the accident | Annex I §I-3.2, p. 36 |
-| 12 | Main report: design documentation stated the void coefficient negative | INSAG-7 §2.1, p. 3 (citing Annex II §II-3) |
-| 13 | Commission: high positive value "originally foreseen in the design" | Annex I §I-3.2, p. 35 |
-| 14 | No safety analysis of the void coefficient in the design documentation; plants operated with values obtained in practice | Annex I §I-3.2, p. 37 |
-| 15 | Designers' DBA curve: reactivity rises to +2β, then falls and becomes negative, reactor shuts itself down; so shutdown after coolant leaks "not considered"; calculations of 1980, 1985, 1987 show +5β and runaway | Annex I §I-3.2, p. 37 |
-| 16 | Fast power coefficient remained negative under normal operating conditions | INSAG-7 §2.1, p. 3; Annex II Table II-I, p. 105 (−0.5×10⁻⁴ /MW at the working point) |
-| 17 | All data on the coefficients were for power above 50% of nominal; no calculations or data below 50%; designers did not expect dangerous behaviour at low power and imposed no restrictions | Annex I §I-3.2, p. 36 |
-| 18 | INSAG-1's claimed proscription below 700 MW(th) was based on incorrect information; there should have been one, but there was none | INSAG-7 §5.2.1, p. 18 |
-| 19 | Low power → hotter inlet (little feedwater) | INSAG-7 §2.9, p. 8 |
-| 20 | Subcooling near zero → boiling almost at the core inlet; reactivity very sensitive to inlet temperature | INSAG-7 §2.8, p. 7 |
-| 21 | 1980 study (Scientific Research and Design Institute for Power Technology): higher channel flow impairs dynamics; lower ORM shifts all coefficients positive except fuel temperature; at low power, power peaking factor above 10 | Annex I §I-3.12, pp. 48–49 |
-| 22 | Under the circumstances of the accident the void coefficient overwhelmed the other components; the power coefficient became positive | INSAG-7 §4.2, p. 14 |
-| 23 | "No matter how paradoxical it may seem, low power levels proved to be the most dangerous ones and the safety of the reactor at these levels had not been studied or analysed in the design documentation" | Annex I §I-4.7.9, p. 79 (verbatim) |
-| 24 | In-core distribution control 10–120% (total power 5–120%); local automatic control and protection above 10%; below that only ex-core detectors, all at the core mid-plane, unable to show axial distribution; operation "blindly" | INSAG-7 §2.4, pp. 4–5; Annex I §I-3.4, p. 40 ('blindly'). Script simplifies to "above about ten percent". |
-| 25 | ORM definition: extra reactivity if all control and safety rods withdrawn, as a multiple of a standard rod | INSAG-7 §2.5, p. 6; §4.2, p. 14 ("equivalent" control rods) |
-| 26 | Procedures: 26–30 rods at rated steady power; below 26 with Chief Engineer's authorization; at 15 shut down immediately | Annex II §II-1, pp. 105–106; Annex I §I-4.8, p. 79 |
-| 27 | Operators saw the ORM as for power distribution control; seemed unaware of its effect on void and power coefficients | INSAG-7 §4.2, p. 14 |
-| 28 | ORM determined EPS effectiveness (forward reference to chapter 4) | Annex I §I-3.4, pp. 39–40; §I-4.8, p. 82 |
-| 29 | Computer about 50 m from the console; about 4,000 input points; 10–15 min per cycle | INSAG-7 §2.5, p. 6 |
-| 30 | Commission: SKALA basic cycle 5 min; after the accident ORM recalculated every 5 min "rather than every 15 min" | Annex I §I-4.3.2, p. 56 area; §I-3.12, p. 49. **Sources differ** (10–15 vs 5 vs 15 min); stated in narration as "other figures". |
-| 31 | No device to measure ORM; operator summed rod positions or asked the computer and waited a few minutes | Annex I §I-4.7.1, Notes, pp. 71–72 |
-| 32 | No alarm or trip on ORM in the design | Annex I §I-3.3, p. 38 |
-| 33 | ORM not among the important parameters in the procedures | Annex I §I-4.7.1, Notes, p. 72 |
-| 34 | ORM "not conveniently available to the operator, nor was it incorporated into the reactor's protection system" | INSAG-7 §4.2, p. 14 (verbatim) |
-| 35 | If no effective facility in the control room, operators "ill served by the plant's design" | INSAG-7 §5.1, p. 17 |
-| 36 | After the accident: additional absorbers (30, later 80; Appendix says up to 90); minimum ORM 30 instead of 15; ORM numeric indication in the control room; lower limit 700 MW(th) for steady operation | Annex I §I-3.12, p. 49; INSAG-7 Appendix, pp. 27–28 |
-| 37 | Reactivity is calculated from the core's condition (steam, fuel temperature, rods); the condition is what builds up | Series' own explanation of point kinetics with feedback; no source quoted. Added 2026-12-17. |
-| 38 | Fuel temperature coefficient −1.2×10⁻⁵ per degree | INSAG-7 Annex II, Table II-I, p. 105 |
-| 39 | β = 0.0048 (American analysts, 1986) | DOE/NE-0076 Appendix F, PDF page 165 ("0.0048 and 0.77 milliseconds"); NUREG-1250 gives the same |
-| 40 | One β needs about 400 degrees | Arithmetic: 0.0048 / 1.2×10⁻⁵ = 400 |
-| 41 | 215 metric tons of uranium dioxide in the core | DOE/NE-0076 Table 3, PDF page 46 |
-| 42 | UO₂ heat capacity about 310 J/(kg·K) near 700 °C | IAEA-TECDOC-1496 (2006), p. 25, eq. 2: 84.2 J/(mol·K) at 1000 K ÷ 0.27003 kg/mol = 312 |
-| 43 | About 27 billion joules; about 8 seconds of full output | Arithmetic: 215,000 × 310 × 400 = 2.7×10¹⁰ J; ÷ 3.2×10⁹ W (INSAG-7 Annex II Table II-I) = 8.3 s |
-| 44 | With exponential growth, energy delivered ≈ one e-folding interval × present power | Mathematics of the exponential (∫ P₀e^(t/τ) dt = τP); series' own explanation |
-| 45 | Most intense part of the core almost six times the average power density during the excursion | INSAG-7 Annex I, p. 66: "the volumetric peaking factor was Kv = 5.8" (Ref. [28]) |
-| 46 | Fuel begins to break apart at 220 cal/g (Japanese experiments, cited by the commission) | INSAG-7 Annex I, p. 66 |
+| 1 | Last chapter: graphite slows the neutrons, water boils in about 1,660 channels; the design tables give the fuel a negative coefficient and the graphite a positive one | Chapter 2 and `ep1-ch02-sources.md` (INSAG-7 Annex II, Table II-I, p. 105) |
+| 2 | Each fission releases two to three fast neutrons; graphite slows (moderates) them; a slow neutron can cause the next fission; some neutrons are absorbed by atoms that do not split, some escape the core | GRS-121, p. 23 ("During each fission two to three neutrons (fission neutrons) are generated ... slowed down (moderated) in a moderator (graphite in the case of the RBMK) ... Some neutrons are absorbed by non-fissionable atoms or they escape from the core") |
+| 3 | Each neutron causes a fission, is absorbed without fission (water, graphite, rods, xenon, the uranium itself), or leaks out | DOE handbook, module 3, pp. 2, 8 (absorption in non-fissionable material, "absorbed parasitically in fissionable material", leakage). The list of absorbers is the series' own, for the RBMK: water (chapter 4, WNA), rods, xenon (GRS-121, p. 26) |
+| 4 | The effective multiplication factor: neutrons produced by fission in one generation divided by those absorbed or leaked in the generation before | DOE handbook, module 3, p. 8 |
+| 5 | k = 1 critical, self-sustaining; k > 1 supercritical, more each generation; k < 1 subcritical | DOE handbook, module 3, p. 8 |
+| 6 | "Critical is not a word for danger" | The series' own gloss of item 5: critical is the steady, self-sustaining state (DOE handbook, module 3, p. 8; GRS-121, p. 24, "critical, stable chain reaction") |
+| 7 | Reactivity is the fractional change in neutron population per generation, (k − 1)/k | DOE handbook, module 3, p. 18 (definition), p. 22 (summary: "Reactivity is the fractional change in neutron population per generation") |
+| 8 | GRS gives the same definition for the RBMK | GRS-121, p. 23 ("the reactivity which is calculated according to the correlation = (keff - 1)/keff") |
+| 9 | k = 1.002 gives a reactivity of about 0.002; 1,000 neutrons become about 1,105 after 50 generations | DOE handbook, module 3, p. 18 (1,105 after 50 generations), p. 19 (0.001996) |
+| 10 | Positive: power rises; zero: steady; negative: falls (chapter 1's rule) | GRS-121, p. 24, Fig. 1-15 and the text after it; chapter 1 |
+| 11 | Reactivity is a number calculated from the condition of the core: rods, fuel temperature, steam | As chapter 1 (GRS-121, p. 23, "The neutron balance in the reactor core which determines the temporal procedure of the reactor power"); the series' own wording |
+| 12 | "The amount of reactivity ... determines what the neutron population, and consequently the reactor power, are doing at any given time" | DOE handbook, module 3, p. 21 |
+| 13 | The same reactor steady at 3,200 MW and at 200 MW has zero reactivity both times | The series' own example, from items 5 and 7: k = 1 at any size of generation |
+| 14 | To change power, reactivity is added, then brought back to zero by the operators or by the reactor's own changes such as hotter fuel; needed only while the power changes | The series' own explanation from items 7 and 12; the fuel's negative coefficient, item 31 |
+| 15 | Reactivity is not stored; it changes back when the condition changes back | The series' own explanation (as chapter 4, item 37, and `docs/STYLE.md`) |
+| 16 | Reactivity is dimensionless and usually small; units such as Δk/k, %Δk/k, pcm | DOE handbook, module 3, p. 19 |
+| 17 | The Soviet design table gives the rods' worth in percent | INSAG-7 Annex II, Table II-I, p. 105 ("Minimum efficiency of RCPS rods (%) 10.5") |
+| 18 | More than 99% of fission neutrons appear at once (prompt); a small share later, on the decay of unstable fission products (delayed) | GRS-121, p. 23 ("More than 99 % of the fisssion neutrons are generated directly (promptly) upon fission. A proportion of 0.5 to 0.7 % is released in a delayed way upon decay of unstable fission products") |
+| 19 | Delayed neutron half lives from about a quarter of a second to almost a minute | DOE handbook, module 4, Table 1, p. 12 (0.23 s to 55.6 s) |
+| 20 | Beta is the delayed share and depends on the fuel: uranium-235 0.0065, plutonium-239 0.0020 | DOE handbook, module 4, p. 11 (definition), Table 1, p. 12 |
+| 21 | As fuel burns, plutonium is made from uranium-238 and fissions, and the average delayed share falls | DOE handbook, module 4, p. 12 ("can change from 0.0070 to 0.0055 as uranium-235 is burned out and plutonium-239 is produced from uranium-238", for a light water reactor with low-enriched fuel). The handbook's example is for that reactor; the direction, not the numbers, is used here |
+| 22 | Beta for Chernobyl 4's fuel at the time: 0.0048 (American analysts) | DOE/NE-0076, Appendix F, p. F-3 ("0.0048 and 0.77 milliseconds"), as chapter 4 |
+| 23 | One generation of prompt neutrons follows another in about three quarters of a thousandth of a second in the RBMK | DOE/NE-0076, Appendix F, p. F-3 (prompt neutron lifetime 0.77 ms) |
+| 24 | Below beta, prompt neutrons alone cannot sustain the chain reaction; rises wait on delayed neutrons; "the reliance of the chain reaction on delayed neutrons makes the rate of change of reactor power controllable" | DOE handbook, module 4, p. 10 (quotation), p. 14 ("If the positive reactivity added is less than the value of βeff, the emission of prompt fission neutrons alone is not sufficient ... the power rise is controllable") |
+| 25 | At beta, prompt neutrons alone suffice: prompt critical; the dollar equals beta | DOE handbook, module 4, pp. 15–16 |
+| 26 | INSAG-7 counts reactivity in beta | INSAG-7 §2.1, p. 3 (as chapter 4, item 7) |
+| 27 | Nothing sudden at one beta; the period changes regularly on both sides; one beta marks the change from delayed to prompt time scales; approaching prompt critical is likely to damage a reactor | DOE handbook, module 4, p. 16 ("The prompt critical condition does not signal a dramatic change in neutron behavior. The reactor period changes in a regular manner between reactivities above and below this reference ... a convenient condition for marking the transition from delayed neutron to prompt neutron time scales. A reactor whose reactivity even approaches prompt critical is likely to suffer damage") |
+| 28 | All the control and protection rods worth at least 10.5%; 211 rods; one rod about 0.05%, about a tenth of a beta; ten rods about one beta | INSAG-7 Annex II, Table II-I, p. 105 (10.5%); Annex II §II-1, p. 103 (211 rods, as chapter 2). Arithmetic: 0.105 / 211 = 0.00050; 0.0048 / 0.00050 = 9.6. As chapter 7, which uses the same figure |
+| 29 | Replacing a spent assembly with a fresh one: 0.02%, under half a rod; all water to steam in steady refueling: 4 to 5 beta, roughly 40 to 50 rods | INSAG-7 Annex II, Table II-I, p. 105 (0.02%); INSAG-7 §2.1, p. 3 (4 to 5 beta). Arithmetic: 0.02 / 0.050 = 0.4 rod; 4 × 9.6 = 38, 5 × 9.6 = 48 rods |
+| 30 | In the RBMK the graphite slows the neutrons and the water mostly absorbs them; steam absorbs fewer, so steam adds reactivity | As chapter 4, items 4 and 5 (WNA) |
+| 31 | The Doppler effect: uranium-238's resonance capture broadens as the fuel heats, so more neutrons are captured without fission and the reactivity falls | DOE handbook, module 3, p. 26 (uranium-238 and plutonium-240 named as the dominant nuclides; "Raising the temperature causes the nuclei to vibrate more rapidly ... effectively broadening the energy range of neutrons that may be resonantly absorbed in the fuel") |
+| 32 | The fuel heats as soon as the power rises; heat takes seconds to reach the moderator, so the fuel's effect acts first | DOE handbook, module 3, p. 26 ("fuel temperature immediately increases following an increase in reactor power. The time for heat to be transferred to the moderator is measured in seconds"). The handbook writes of water-moderated reactors |
+| 33 | Graphite coefficient positive; graphite temperatures change slowly | INSAG-7 Annex II, Table II-I, p. 105; GAO, p. 21, as chapter 2 ("graphite temperatures change slowly"). "Over hours" is **the series' own calculation**, as chapter 7 (a time constant of about 1.6 hours, `models/Day.mo`) |
+| 34 | Xenon-135 from the decay of iodine-135; a strong absorber; "a neutron poison particularly important for reactor operation"; chapter 6 explains it, chapter 10 follows it through the day | GRS-121, p. 26 |
+| 35 | Burnup and fission products reduce reactivity; a core is loaded with excess reactivity, balanced by additional absorbers removed over time | GRS-121, p. 26 ("Excess Reactivity") |
+| 36 | The RBMK's additional absorbers were fixed in channels and removed as the fuel burned | Chapter 1 (INSAG-7 §4.2, p. 14) |
+| 37 | Reactivity coefficient: change in reactivity per unit change in a parameter; positive if reactivity is added as the parameter rises; the total change is the coefficient times the change | DOE handbook, module 3, p. 21; GRS-121, p. 25 |
+| 38 | Fuel −1.2×10⁻⁵ per °C; graphite +6×10⁻⁵ per °C; steam +2.0×10⁻⁴ per percent of void, at the working point | INSAG-7 Annex II, Table II-I, p. 105 |
+| 39 | One beta: about 400 degrees of fuel, about 80 degrees of graphite, about 24 percentage points of steam | Arithmetic: 0.0048 / 1.2×10⁻⁵ = 400; 0.0048 / 6×10⁻⁵ = 80; 0.0048 / 2.0×10⁻⁴ = 24. Each uses the coefficient at the working point; the real coefficients change with the state of the core (chapter 4) |
+| 40 | In a steady reactor the shares add to zero; the rods' negative reactivity cancels the rest | The series' own explanation from items 5 and 7; as chapter 4, item 25 and the margin paragraph (GRS-121, p. 28) |
+| 41 | After the power is lowered the graphite cools and puts in negative reactivity; the regulators or operators withdraw rods to hold the power | Chapter 6 and its sources (Annex I, 1-4.6.1, pp. 63–64) |
+| 42 | While the power is lowered slowly, the total is very close to zero: less than a tenth of one rod's worth for the reduction before the accident | **The series' own calculation**, as chapter 6 (`ep1-ch06-sources.md`: beta / (lambda T), with beta 0.0048 and lambda 0.08 per second, DOE handbook, module 4, p. 13) |
+| 43 | The rods' share is the operational reactivity margin; it falls when the rest of the core puts in negative reactivity | Chapter 4 (INSAG-7 §2.5, p. 6) and chapter 6 |
+| 44 | The day's model does this sum: xenon, steam, fuel and graphite, and the rods make up the difference | `models/Day.mo` and `models/Rbmk.mo` (`Rbmk.Margin`); chapter 10 |
+| 45 | Power coefficient: reactivity change over the power change; when reactivity is admitted the power rises at first; negative: a new steady state by itself; positive: an increase can be restricted short of core destruction only by active measures such as inserting rods | GRS-121, p. 25 |
+| 46 | "Sufficiently negative feedback ... an essential precondition for the safe operation of nuclear reactors" | GRS-121, p. 26 |
+| 47 | A negative temperature coefficient is desirable because it makes the reactor more self-regulating | DOE handbook, module 3, pp. 25–26 (an under-moderated core is "more self-regulating"; the moderator temperature coefficient's "self-regulating effect"), p. 28 (summary: "A negative temperature coefficient of reactivity is desirable because it makes the reactor more self-regulating") |
+| 48 | The 1973 rules: desirable that the power coefficient not be positive | Chapter 1 and its sources (GSP-73) |
 
-## Left out for lack of a source
-- An explanation of what one beta of reactivity means physically (prompt criticality). No public source fetched; the script only names beta as the delayed neutron fraction and the report's unit, as INSAG-7 does.
-- The ORM at the moment of the accident (6–8 rods by post-accident calculation, Annex II §II-2.5 and Annex I chronology) is held for episode 2, not used here.
-
-## Less than fully confident
-- Item 30: the sources disagree on the ORM computation cycle; narration says so.
-- Item 5: "mostly you lose an absorber" is a plain-language restatement of WNA's mechanism, not a quotation from INSAG-7 (which does not explain the mechanism).
-
-Revised 2026-12-17 after a fact-check: the fast power coefficient is now given as disputed. INSAG-7 p. 3 and Annex II Table II-I give it negative at normal operation; Annex I p. 36 reports measurements in which it rose from −4×10⁻⁴ to +0.6×10⁻⁴ β per MW(th) as the void coefficient rose to +5 β (valid above 50% power), at burnups similar to Unit 4's. "No safety analysis" attributed to the commission alone (Annex I p. 37). 1976: a decision to move to 2% enrichment (Annex I p. 36).
-
-## Revised 2026-12-18: the low-power reactivity accident class (three paragraphs after the commission's "paradoxical" quote)
-| Claim | Source |
-|---|---|
-| US NRC 1989 report on Chernobyl's implications for US plants | NUREG-1251 Vol. 1, *Implications of the Accident at Chernobyl for Safety Regulation of Commercial Nuclear Power Plants in the United States*, April 1989 (`sources/us/nureg-1251-vol1.txt`) |
-| Low power generally considered safer than full power | NUREG-1251 §2.2, p. 2-9: "low-power operation is generally considered to be a safer condition than high- or full-power operation" |
-| Reactivity accidents (feedwater increase, control assembly withdrawals, ...) analyzed starting from zero power | NUREG-1251 §2.2.1(3), p. 2-10: "Increase in feedwater flow, control assembly withdrawals, boron dilution, pressurized-water-reactor rod ejection, and boiling-water-reactor rod drop are all analyzed at zero power" |
-| The brake is fuel heating, which follows the power | The series' own mechanism, quantified later in this chapter (items 41–46) |
-| Standard events not self-feeding; every one ended by a scram | NUREG-1251 §2.1.1, p. 2-3: "None of these standard events are significantly autocatalytic in nature (because positive coefficients are not significant) and control rod response is sufficiently rapid [except for ATWS analyses] so that all of these events are satisfactorily terminated by a scram" |
-| Where steam could add reactivity, fuel heating would in most cases make up for it | NUREG-1251 §2.1.3, p. 2-8, on the closest US analogy to Chernobyl: "In most cases, positive moderator void effects will be compensated by fuel heatup effects" |
-| Slow scram that could first add reactivity | Chapter 4 (INSAG-7 Annex I) |
-
-## Revised 2026-12-18: the margin defined more fully
-| Claim | Source |
-|---|---|
-| ORM definition: extra reactivity if all control and safety rods withdrawn, as a multiple of the reactivity controlled by a standard rod | INSAG-7 §2.5, p. 6 |
-| "The definition is not precise" | INSAG-7 §4.2, p. 14 |
-| ORM of about 30 effective rods ≈ about 100 rods each lowered to the 1.4 m level | Annex I §I-3.4, p. 39 (research ref. [20]) |
-| "Margin below boiling" reworded as "barely below boiling" so that "margin" means only the ORM in this series | wording only |
-| Margin as the negative reactivity the rods put in, cancelling the rest of the core in a steady reactor; GRS: "the reactivity equivalent of all control rods (completely or partially) inserted into the core" | GRS-121 (1996), p. 28, `sources/us/grs-121-eng.txt`; replaces "holds back" (2026-12-18, later the same day) |
-
-## Revised 2026-12-20: what the margin says about a shutdown
-
-The chapter said the margin "decided" whether the emergency rods would stop the reactor. That was too strong: the margin is a total, and what a shutdown does first depends on which rods are fully withdrawn. Sources: INSAG-7, 4.2, pp. 14-15 (safety assured by 15 rods "no matter what the actual rod configuration was" is "far from true"); section 5, p. 17; Annex I, 1-3.8, p. 43 (the effect is local). That the margin is a "rough guide" is the series' own wording. Full treatment: chapter 5, "Which rods, not how many", and `ep1-ch05-sources.md`.
-
-
-Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+## Left out
+- The six-factor formula and the infinite multiplication factor (DOE handbook, module 3, pp. 2–14): the chapter needs only the effective factor.
+- A breakdown of where an RBMK's neutrons end, generation by generation. No source in the library gives one for the RBMK.
+- The handbook's example of the average generation time with delayed neutrons is in volume 1 (DOE-HDBK-1019/1-93, module 2, pp. 30–31), whose public address is not recorded; the chapter uses volume 2 instead.
+- The fast power coefficient's value: INSAG-7's table and the Soviet commission give it in different units and disagree in sign at low power (chapter 4, item 16 and its note).

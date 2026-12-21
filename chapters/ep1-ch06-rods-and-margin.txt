@@ -1,0 +1,81 @@
+How Chernobyl Failed. Episode one. Chapter six. The rods and the margin.
+
+In the last chapter, we heard how the rods were built, and how a rod sent down to stop the reactor could first add reactivity at the bottom of the core. This chapter is about how the rods were used, hour by hour. Why lowering the power makes the operators withdraw rods. What the margin counts, and what the margin leaves out. And why the limit of fifteen rods limited only one of the two things that mattered.
+
+What the margin counts.
+
+Recall the operational reactivity margin from chapter four. The margin is the negative reactivity that all the rods in the core are putting in, added up and counted in rods' worth. A large margin means many rods partly inserted. A small margin means nearly every rod fully withdrawn. The procedures asked for twenty-six to thirty rods at full power.
+
+How do the operators lower the power? The operators set a lower target for the reactor's automatic regulators. The regulators then insert control rods. Inserted rods absorb more neutrons, the reactivity becomes slightly negative, and the power falls. When the power reaches the new target, the regulators withdraw rods just far enough to bring the reactivity back to zero, and the power holds steady.
+
+A slow reduction needs very little of that insertion. In the series' own calculation, for a reduction as slow as the one on the twenty-fifth of April, the regulators had to insert less than a tenth of one rod's worth. So the insertion that lowers the power is too small to see in the margin. The large rod movements that follow a reduction have a different cause.
+
+Where the rods go.
+
+Why would lowering the power make the operators withdraw rods? As chapter three explained, a reactor holds a steady power only when its total reactivity is zero. If something in the core makes the reactivity negative, the power falls, unless the operators add the same amount of positive reactivity. The operators add that positive reactivity by withdrawing rods.
+
+When the operators lower the power, four things in the core change, because the power is lower. Three of those changes put negative reactivity into the core.
+
+The first is xenon. Xenon one thirty-five absorbs neutrons very strongly, so more xenon means more negative reactivity. Most of the xenon comes from the decay of iodine one thirty-five, which fission makes. Two things remove xenon. Neutrons burn xenon away, and xenon decays. At full power, the neutrons do most of the work. When the power drops, fewer neutrons are there to burn the xenon, and that change is immediate. But the iodine made at the old, higher power goes on decaying into xenon for hours. So after a power reduction, the amount of xenon rises for several hours. The amount falls only when the iodine has run down far enough for the burning and the decay to overtake the supply.
+
+The second is steam. In this reactor, the void coefficient is positive, so steam adds reactivity. At lower power, less water boils. Less steam means less reactivity.
+
+The third is the graphite. The graphite's temperature coefficient is positive too, so hotter graphite adds reactivity. At lower power, the graphite cools over several hours, and the reactivity falls as the graphite cools.
+
+The fuel works the other way. The fuel's temperature coefficient is negative, so cooler fuel adds reactivity. But in the series' own calculation of the day before the accident, the cooler fuel put in only about a quarter as much positive reactivity as the negative reactivity that the xenon, the steam and the graphite put in. To hold the power steady, the operators put in the difference by withdrawing rods, and the margin falls.
+
+What waiting does.
+
+The losses do not all last. The steam comes back as soon as the power rises again. The graphite warms again over hours. And the xenon passes a peak, and then falls. The United States Department of Energy's reactor theory handbook says that after a cut from full power to half power, xenon keeps rising for roughly seven to eight hours.
+
+How fast the xenon falls after its peak depends on the power. At half power, neutrons are still plentiful. In the series' own calculation, the neutrons burn xenon away almost twice as fast as xenon decays. So a reactor held at half power for some hours after the peak burns the extra xenon away, the reactivity rises, and the operators can insert rods again. At very low power, few neutrons are left to burn xenon. The extra xenon can disappear only by decay, and decay takes far longer. In chapter ten, both of these xenon histories happen on the same day.
+
+Why fifteen rods meant a shutdown.
+
+The procedures said that if the margin fell to fifteen rods, the reactor should be shut down immediately. Why would the procedures require that shutdown? Part of the answer is documented. The Soviet commission says the procedures treated the margin as a way of controlling how the power was distributed through the core. The core was seven meters high and almost twelve meters across, so large that the main report says the power distribution had to be controlled almost as if there were several independent reactors inside. And xenon made the distribution unstable. Where the power falls, fewer neutrons burn the xenon away, the xenon builds up, and the xenon pushes the power in that region down further.
+
+The sources we have do not explain the rest, why too few rods should mean a shutdown, or why the limit was fifteen. So here is the series' own explanation. Treat the explanation as reasonable conjecture. No source we have read documents the explanation.
+
+To raise the power in a weak region, the operators withdraw rods from that region. To lower the power in a strong region, the operators insert rods there. But inserting rods takes reactivity away from the whole core, so to hold the total power steady, the operators must withdraw rods somewhere else. Both corrections need rods that are still in the core and can be withdrawn. When few such rods are left, the operators can no longer correct the distribution and also hold the total power. The power in one region could then climb until the fuel there overheats, while the total power looks normal. On this reasoning, the limit of fifteen rods meant, shut the reactor down while you can still control the distribution of the power.
+
+If the rule still seems backward, an analogy may help. The analogy is the series' own, and it is only an analogy. Think of the rods as brakes. A low margin then looks like a safe condition, because almost every rod is out of the core, and almost every rod can still be inserted. Plenty of braking is left. But controlling the distribution takes more than braking. The operators must also be able to add reactivity where the power sags, and they add reactivity by withdrawing rods. Only a rod that is still in the core can be withdrawn. So the margin does not count the brakes that are left to apply. The margin counts the brakes that are already applied, and can still be released.
+
+That reason is about control. The commission says the procedures did not present the margin as a measure of whether the emergency shutdown would work. In fact a low margin strongly affected whether the shutdown would work as well, and the operators had not been told. But the margin was only a rough guide to whether the shutdown would work, for a reason we come to now.
+
+The water below the rods.
+
+Now look at the bottom of the core. Recall the parts of a rod from the last chapter. Under the absorber hangs a graphite displacer, four and a half meters long. The core is seven meters tall. So when a rod is fully withdrawn, and the rod's absorber is above the core, the displacer hangs in the middle of the core and does not reach the bottom. The channel is cooled by water, and water fills the space that is left. Below each displacer, at the bottom of the core, stands a column of water one and a quarter meters long.
+
+The water below the displacer matters because water absorbs neutrons. As long as the water is there, the water helps to hold down the chain reaction at the bottom of the core.
+
+When an operator presses the emergency button, the rods that enter from the top start down together, at about forty centimeters a second. In about three seconds, each displacer pushes the water out of the bottom of the channel and takes the water's place. Graphite absorbs fewer neutrons than water. So for those three seconds, in every channel whose rod was fully withdrawn, the emergency shutdown is taking an absorber out of the bottom of the core.
+
+As we heard in the last chapter, the Soviet commission cites research, done after the accident, on the total effect over the whole core. With a margin of about thirty rods, the emergency shutdown adds strong negative reactivity. With about fifteen, the shutdown adds less than one beta of negative reactivity in the first six seconds. With seven, the reactivity added during the first eight seconds is positive. The emergency shutdown speeds up the very chain reaction that the shutdown is meant to stop.
+
+Which rods, not how many.
+
+Those results make it sound as if the margin decides whether an emergency shutdown will work. The margin does not decide the outcome by itself. The margin is a total. The margin adds together the worth of every rod in the core, and says nothing about where each rod is. What a shutdown does in its first seconds depends on where each rod is.
+
+Take one rod that is fully withdrawn. When that rod is inserted, its displacer pushes the water out of the bottom of its own channel, and reactivity is added there, next to the fuel channels around it. That push of reactivity happens whatever the margin is. The commission calls the effect a local introduction of positive reactivity in the lower part of the core. The commission says that in some states of the core, the effect could form a local critical mass. A local critical mass is a region at the bottom of the core able to sustain a chain reaction by itself.
+
+Now take a rod that is already inserted one point four meters. The displacer of that rod already reaches the bottom of the core, and the water below the displacer is already gone. When that rod is inserted further, the rod only takes reactivity away. If that rod stands near a fully withdrawn rod, then, in the series' own reasoning, the one can offset some of what the other adds. So the question is not only how many rods are in the core. The question is which rods are fully withdrawn, and what stands near them.
+
+Here are two arrangements with the same margin. The commission describes a margin of about thirty rods as roughly one hundred rods, each inserted one point four meters. But thirty rods inserted all the way, with the other one hundred and eighty-one fully withdrawn, is also a margin of thirty, because the margin is counted in fully inserted rods. In an emergency shutdown, the first arrangement has about one hundred rods that take reactivity away from the start. The second arrangement has none. The second arrangement's thirty inserted rods have nowhere further to go, and most of the others begin by pushing water out of the bottom of the core. That second arrangement is the series' own example, chosen to be extreme. We know of no reactor that was run that way, and we have not calculated the shutdown. The example shows only that the total cannot tell the two apart.
+
+INSAG seven makes the same point. The staff of Unit Four, INSAG seven says, apparently believed that as long as the margin was above the limit of fifteen rods, the demands of safety were met, no matter what the actual rod configuration was. INSAG seven's answer is, this is far from true. INSAG seven goes on to question the margin itself, as a measure inappropriate for complete assurance that the configuration of the rods protects the reactor.
+
+Then why did a low margin matter to the shutdown at all? For two reasons. First, a low margin leaves few good arrangements to choose from. At a margin of seven, nearly every rod has to be fully withdrawn, wherever the remaining rods are. So a low margin makes a bad arrangement almost certain, but a high margin does not guarantee a good one. That conclusion is the series' own reasoning. Second, a low margin makes the void coefficient more positive. The same displaced water, followed by the same boiling, then adds more reactivity.
+
+So what was missing was a rule about the arrangement. The stops let every rod be withdrawn all the way. The commission says that full withdrawal was not prohibited in other reactors, but was unacceptable in this one, because of the design of its rods. INSAG seven says that no policy for proper rod positioning seemed to have applied during the test. In the sources we have read, the only limit in force on how far the operators could withdraw the rods was the limit on the total.
+
+Such a rule had been proposed. After the effect was discovered, the chief design engineer recommended that no more than one hundred and fifty rods be fully withdrawn, and that the rest be inserted at least half a meter. The restriction was never imposed. On the night of the accident, as we will hear, one hundred and sixty-four rods were not inserted at all. The commission did not think the recommendation was good enough, because the recommendation would still have let a shutdown add reactivity at the bottom of the core. And the commission noticed something else. A reactor could have obeyed the recommendation with a margin of only three to five rods, far below the limit of fifteen. A rule about the arrangement and a rule about the total are two different rules. This reactor needed both.
+
+After the accident, the reactors were given both. The minimum margin was raised from fifteen rods to thirty. And the upper stops were moved, so that every rod except the shortened ones stayed at least one point two meters in the core. The second change is the one that deals with the water. No operator has to remember the second change, and no computer has to calculate it.
+
+Recap.
+
+So, to recap. To lower the power, the regulators insert very little. What follows takes much more. At the lower power, xenon builds up for hours, the steam collapses and the graphite cools. Each of those changes puts negative reactivity into the core, and the operators withdraw rods to put in the same amount of positive reactivity, so that the power stays steady. Waiting at half power lets the reactor burn the extra xenon away. At very low power, only decay removes the extra xenon, and decay is slow.
+
+The margin counts the worth of all the rods in the core. The margin does not say which rods are fully withdrawn, and below every fully withdrawn rod stands a column of water that an emergency shutdown pushes out of the core. The rules limited the total, and nothing limited the arrangement. This reactor needed both limits.
+
+In the next chapter, the other half of the danger. Why low power is dangerous in this reactor, and why, once the power begins to rise, nobody can simply brake.
