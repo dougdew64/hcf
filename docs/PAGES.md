@@ -44,7 +44,7 @@ set the standard, so change this file when an iteration changes the standard.
 tools/render.sh chapters/<name>.txt "<title>"     # the recording
 python3 tools/align.py chapters/<name>.txt        # sentence times -> pages/data/<name>.times.json
 python3 tools/day.py                              # the day model -> pages/data/day.json (chapter 9)
-python3 tools/night.py                            # runs and checks models/Night.mo (chapters 12 and 15)
+python3 tools/night.py                            # runs and checks models/Night.mo -> pages/data/night.json (chapter 11)
 python3 tools/lowpower.py                         # the low-power results -> pages/data/lowpower.json (chapters 6 and 12)
 python3 tools/push.py                             # the same push at two powers -> pages/data/push.json (chapter 6)
 python3 tools/page.py <name>                      # pages/src/<name>.html -> pages/<name>.html

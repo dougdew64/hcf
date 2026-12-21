@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chernobyl, the last minute</title>
+<meta name="description" content="The last minute at Chernobyl, from 01:23:04 to 01:24: the test, the emergency button, the rods, the surge in power and the rupture of the fuel channels. What the recordings show, what was calculated, and where the reports disagree. Narrated, from public sources.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="How Chernobyl Failed">
+<meta property="og:title" content="How Chernobyl Failed: the last minute"><meta property="og:description" content="The last minute at Chernobyl, from 01:23:04 to 01:24: the test, the emergency button, the rods, the surge in power and the rupture of the fuel channels. What the recordings show, what was calculated, and where the reports disagree. Narrated, from public sources.">
+<meta property="og:url" content="https://dougdew64.github.io/hcf/pages/ep2-ch11-the-last-minute.html"><meta property="og:image" content="https://dougdew64.github.io/hcf/pages/ep2-ch11-the-last-minute.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style><!--css--></style></head><body>
+<header><div class="in">
+<p class="where">How Chernobyl Failed. Episode two, chapter eleven.</p>
+<h1>The last minute</h1>
+<div id="hero">
+<div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Core flow</dt><dd id="gF"></dd><i id="gFb" style="--c:var(--d-low)"></i></div><div><dt>Rod travel</dt><dd id="gD"></dd><i id="gDb" style="--c:#f2f4f4"></i></div><div><dt>Power, recorded</dt><dd id="gP"></dd><i id="gPb" style="--c:var(--alarm)"></i></div></dl></div>
+<svg id="hlast"></svg>
+<div class="film" id="hfilm"></div></div>
+<ul class="key"><li><i style="background:var(--alarm)"></i>The record</li><li><i class="l" style="background:#f2f4f4"></i>The series’ model, the GRS rods</li><li><i class="l" style="background:#79b8f2"></i>The Soviet rods</li><li><i class="l" style="background:#a3abb0"></i>The DOE team’s rods</li><li><i class="l" style="background:repeating-linear-gradient(90deg,#f2f4f4 0 4px,transparent 4px 8px)"></i>Dashed: power rising before the button</li></ul>
+<p class="small">Left: one fully withdrawn rod, as in chapter 4, from the button at 01:23:40. Right: the power, on a scale where each line is ten times the one below. The red marks are the recordings. The lines are the series’ own model, <code>models/Night.mo</code>: one core for each published estimate of what the rods added, each with the power flat or rising before the button, because the reports disagree on both. Each line stops where the fuel of its core reaches the energy at which the DOE team estimated the fuel failed. The model is one point, so the lines show when, not how high.</p>
+<div class="leads" style="margin-top:26px"><p class="lead">At 01:23:04 the test began. For 36 seconds the flow through the core fell slowly, and the reports disagree on whether the power rose. At 01:23:40, for reasons never established, the emergency button was pressed, and the rods began to fall from the top of the core.</p>
+<p class="lead">Three seconds later the recordings show the power past 530 megawatts and rising fast. Nine seconds after the button a fuel channel ruptured, and the rods stopped part of the way down. The order of events is recorded. How high the power went was never measured. The calculations run from a few times the starting power to a hundred times full power.</p></div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="in">
+<h2>Contents</h2>
+<ol>
+<!--contents-->
+<li><a href="#trust">Can you trust the calculation?</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div></nav>
+
+<main>
+<div class="in"><div class="wide">
+<!--prose from="" to=""-->
+</div></div>
+</main>
+
+<template data-after="So the shape is agreed, and the size is not."><figure id="peaks">
+<h3>Nobody measured the peak, and the calculations of the peak run from a few times the starting power to a hundred times full power</h3>
+<div class="tw"><table><tr><th>Calculation</th><th>How high the power went</th><th>Source</th></tr>
+<tr><td>Two calculations the Soviet commission cites</td><td>Several tens of times, in about 5 seconds</td><td>Annex I, 1-4.6.3, p. 67</td></tr>
+<tr><td>A third calculation</td><td>About 30 times. With the starting power’s shape changed by 20 percent: 31 or 64 times after 6.5 seconds</td><td>Annex I, 1-4.6.3, pp. 67 and 70</td></tr>
+<tr><td>The Soviet working group’s three models</td><td>3.5 times, about 9 times, and about 80 times the starting power. None reproduces the runaway 3 seconds after the button</td><td>Annex II, II-2.5.3, p. 121</td></tr>
+<tr><td>INSAG’s first report, 1986, quoting a Soviet calculation</td><td>A first peak of 100 times full power, within 4 seconds</td><td>INSAG-1, Section 5, p. 4</td></tr></table></div>
+<figcaption>The instruments could not follow the rise, so nobody measured the peak (Annex I, 1-4.6.3, p. 66). The record gives only the start: past 530 megawatts at 01:23:43.</figcaption>
+</figure></template>
+
+<template data-after="When did the reactor pass one beta?"><figure id="beta">
+<h3>In the series’ model, each core that passes 530 megawatts passes one beta 1 to 3.5 seconds later</h3>
+<svg id="betasvg"></svg>
+<div class="tw"><table id="betaT"><tr><th>The rods’ reactivity, from</th><th>Power before the button</th><th>Past 530 MW, seconds after the button</th><th>Past one beta</th><th>Highest reactivity</th></tr></table></div>
+<figcaption>The series’ own calculation, <code>models/Night.mo</code>, run by <code>tools/night.py</code>. The record has 530 megawatts passed 3 seconds after the button. In brackets, the range over ten runs with each assumed number changed. The reports: the DOE team had the reactor prompt critical already at 3 seconds; one of the Soviet working group’s models had one beta at about 7 seconds. The model’s steam adds the reactivity the rods leave short of one beta.</figcaption>
+</figure></template>
+
+<template data-after="The commission explains how the fuel failed, using Japanese experiments."><figure id="fuel">
+<h3>The fuel failed in three steps, by the energy stored in it</h3>
+<div class="tw"><table><tr><th>Energy stored in the fuel</th><th>In the Japanese experiments</th></tr>
+<tr><td>About 220 calories a gram</td><td>The fuel begins to break up</td></tr>
+<tr><td>About 285</td><td>The fuel ruptures</td></tr>
+<tr><td>About 320</td><td>The fuel explodes into small pieces</td></tr></table></div>
+<figcaption>Annex I, 1-4.6.3, p. 67. The fuel in the experiments was not identical to the reactor’s, so the energies may differ; the commission holds that the mechanism is the same, and that the fuel in some channels in the lower part of the core reached these levels.</figcaption>
+</figure></template>
+
+<section class="trust" id="trust"><div class="in">
+<h2>Can you trust the calculation?</h2>
+<div class="two"><div>
+<p>For when, roughly. For how high, no.</p>
+<p>The model of the last fifty seconds, <code>models/Night.mo</code>, takes the recorded flow, the published constants of the core and three published estimates of what the rods added, and runs each with the power flat until the button and with the power rising, as the reports disagree. <strong>Nothing was adjusted to fit the record of 01:23:43</strong>, so that record is a test.</p>
+<h3>Where the model agrees with the record</h3>
+<p>With the GRS rods and the power rising, and with the DOE team’s rods and the power rising, the model passes 530 megawatts 2.7 seconds after the button. The record says 3. With the Soviet rods the model is early, by 0.8 seconds with the power flat and 1.8 with the power rising. With the GRS rods and the power flat, the model is a second late.</p>
+<h3>Where the model doesn’t</h3>
+<p>With the DOE team’s rods and the power flat, the power never passes 530 megawatts. Either the DOE team’s estimate of the rods is too small, or the power rose before the button, or the model leaves out what made the difference: the power moving to the bottom of the core.</p>
+</div><div>
+<h3>How the model was checked</h3>
+<p>A second solver, written separately in <code>tools/night.py</code>, gives the same times to within 0.001 seconds.</p>
+<h3>How uncertain the model is</h3>
+<p>Ten runs change each assumed number: how fast the steam follows the heat, the water’s margin below boiling, how fast heat leaves the fuel, the share of heat made in the water, the stand-in’s gains and the steam’s reactivity. The times to 530 megawatts move by a quarter of a second at most; the times to one beta by up to 1.2 seconds.</p>
+<h3>What the model leaves out</h3>
+<p>The whole core is one point, so the model cannot show the power moving to the bottom, or the hottest fuel. The drum pressure is held constant, though the pressure rose. Until the button, a stand-in holds the power to its recorded or reported course, in place of the pressure and the automatic rods, which have no published curves. The fuel never breaks up, so the lines stop where the average fuel reaches the energy at which the DOE team estimated the fuel failed.</p>
+<h3>What to use the model for</h3>
+<p>Which published inputs can reach the record’s 530 megawatts at about 3 seconds, and that prompt criticality follows within seconds in each that does. Not the size of the peak.</p>
+</div></div>
+</div></section>
+
+<section class="in" id="sources">
+<h2>Sources</h2>
+<p class="prose">The main source is INSAG-7 (IAEA Safety Series No. 75-INSAG-7, 1992) and the two Soviet reports that INSAG-7 reprints. The list below gives a page for each claim in the narration, and each page number links to its document. Where the document allows it, the link opens that page.</p>
+<!--documents auto-->
+<details><summary>Every claim in the narration</summary><!--sources--></details>
+<details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
+<tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film</td><td>The record: Annex I, Table I-I, pp. 54-55: 01:23:04, the valves closed; 01:23:10, the button for the design basis accident; 01:23:40, the emergency button; 01:23:43, past 530 megawatts; 01:23:46, the rundown pumps disconnected; 01:23:47, the flow down 40 percent; 01:23:48, the drum pressures; 01:23:49, a fuel channel ruptured; 01:24, the rods stopped. The flow 10 to 15 percent lower 35 seconds after the start: Annex I, 1-4.6.2, p. 65. No rise in power before the button, by the commission’s account: Annex I, 1-4.6.2, p. 65. The rod: INSAG-7, 2.2, p. 4, and Fig. 1, p. 5; 0.4 meters a second: Annex I, 1-3.6, p. 41; only half way down: Annex I, 1-4.6.3, p. 69. The lines: the series’ own calculation, <code>models/Night.mo</code>, whose sources are listed in the model’s own text.</td></tr>
+<tr><td>The peak</td><td>Annex I, 1-4.6.3, pp. 66, 67 and 70; Annex II, II-2.5.3, p. 121; INSAG-1, Section 5, p. 4.</td></tr>
+<tr><td>One beta</td><td>The series’ own calculation, <code>models/Night.mo</code> and <code>tools/night.py</code>. The DOE team: DOE/NE-0076, Appendix C, p. C-4. The Soviet working group: Annex II, Fig. II-11, p. 124, read by eye.</td></tr>
+<tr><td>The fuel</td><td>Annex I, 1-4.6.3, p. 67.</td></tr>
+</table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
+</section>
+
+<div class="bar"><div class="in">
+<audio preload="metadata" src="../audio/ep2-ch11-the-last-minute-en_GB-alan-medium.m4b"></audio>
+<button id="play">Play</button><button class="q" id="back">Back 15 s</button>
+<div class="mid"><div class="sec" id="sec"></div><input type="range" id="pos" min="0" step="0.1" value="0" aria-label="Place in the recording"></div>
+<label><input type="checkbox" id="stopfig" checked>Stop at figures</label>
+</div></div>
+
+<script><!--js-->
+<!--code scram--></script>
+<script>{
+<!--data N=night.json-->
+const COPY = [["grs", "GRS, 1996", "#f2f4f4", "var(--ink)"], ["soviet", "Soviet, as the DOE read it", "#79b8f2", "var(--link)"], ["doe", "DOE team, 1986", "#a3abb0", "var(--muted)"]];
+const LABEL = {grs: "GRS, 1996", soviet: "The Soviet curve, as the DOE read it", doe: "The DOE team, 1986"};
+// the film runs in units u: 0 to 6 covers 01:23:00 to 01:23:28, 6 to 30 covers 01:23:28 to 01:23:50
+const tOf = u => u < 6 ? u * 28 / 6 : 28 + (u - 6) * 22 / 24, uOf = t => t < 28 ? t * 6 / 28 : 6 + (t - 28) * 24 / 22;
+const flow = t => t < 4 ? 1 : t < 22 ? 1 - .02 * (t - 4) / 18 : Math.max(.85, .98 - .105 * (t - 22) / 17);
+const EV = [[0, "01:23:00. Close to stable", "200 megawatts, eight pumps, water entering the core about 3 °C below boiling, and a margin of 8 rods or fewer. The Soviet commission describes the plant’s parameters as close to stable."],
+  [4, "01:23:04. The test begins", "The emergency stop valves of turbine 8 close. Four of the eight main pumps are now powered by the slowing turbine, and slow with the turbine. The protection that would have shut the reactor down when the second turbine stopped was blocked at about 00:43."],
+  [10, "01:23:10. A button for the test", "A button installed for the test imitates the signal for the design basis accident, to start a diesel generator and connect the rundown equipment."],
+  [22, "The flow falls, slowly", "The flow through the core falls, by 10 to 15 percent 35 seconds after the start. Less flow means more steam; the rising drum pressure offsets the extra steam only a little. The Soviet commission says the recordings show no rise in power. Other reports have the power rising from 01:23:31, to about 10 or 11 percent of full power at the button: the dashed lines."],
+  [40, "01:23:40. The emergency button", "The senior reactor control engineer presses the emergency protection button. Why is not established. The rods start down from the top. Below each withdrawn rod’s absorber, the graphite displacer pushes the water out of the bottom of the core, and adds reactivity there."],
+  [43, "01:23:43. Past 530 megawatts", "Three seconds after the button, the recordings show the signals for a fast rise in power and for excessive power. The power has passed 530 megawatts. The rods are 1.2 meters in."],
+  [46, "01:23:46. The rundown pumps disconnected", "The two pairs of pumps on the running-down turbine are disconnected, half a second apart. Somewhere in these seconds the reactor passed prompt criticality; the recordings do not show the moment."],
+  [47, "01:23:47. The flow collapses", "The flow through the other four pumps falls by 40 percent. The pressure and the water level in the steam drums rise sharply. Both automatic power controllers report failures in their measuring systems."],
+  [48, "01:23:48. The drum pressures", "75.2 kilograms per square centimeter on the left side, 88.2 on the right. The commission reads the difference as a sign that the runaway began locally."],
+  [49, "01:23:49. A fuel channel ruptures", "The reactor space protection signals a pressure rise: the rupture of a fuel channel. The power to the emergency rods’ drives is lost. The rods are 3.6 meters in, about half way."],
+  [50, "01:24. Severe shocks", "The operating log: severe shocks; the rods stopped moving before reaching their lower limit switches. Nobody measured how high the power went."]];
+const svg = $("#hlast"); let tc = 0;
+const drawHero = () => { const W = svg.clientWidth || 700, narrow = W < 640, H = narrow ? 300 : 360, top = 34, bot = 30, ph = H - top - bot, rw = narrow ? 46 : 120, x0 = rw + (narrow ? 36 : 70), x1 = W - (narrow ? 8 : 150);
+  const X = t => x0 + (uOf(t) - uOf(28)) / (30 - uOf(28)) * (x1 - x0), Y = p => top + (6 - Math.log10(Math.max(100, p))) / 4 * ph;
+  // the rod, as in chapter 4: 7 m core; absorber, 1.25 m water, 4.5 m displacer, 1.25 m water
+  const k = ph / 7, rx = narrow ? 8 : 40, cw = narrow ? 22 : 40, dz = Math.min(3.6, Math.max(0, .4 * (tc - 40))), y = z => top + Math.max(-1, Math.min(7, z)) * k;
+  const seg = (a, b, f) => b > a ? `<rect x="${rx}" y="${y(a)}" width="${cw}" height="${Math.max(0, y(b) - y(a))}" fill="var(--d-${f})"/>` : "";
+  let s = `<rect x="${rx - 6}" y="${top}" width="${cw + 12}" height="${ph}" fill="var(--d-core)"/>${seg(-.2, dz, "rod")}${seg(dz, dz + 1.25, "water")}${seg(dz + 1.25, dz + 5.75, "gr")}${seg(dz + 5.75, 7, "low")}`
+    + `<text x="${rx - 6}" y="${top - 16}" style="fill:#a3abb0">${narrow ? "rod" : "one rod, 7 m core"}</text>`;
+  if (!narrow && dz > 0 && dz < 1.25) s += `<text class="strong" x="${rx + cw + 10}" y="${y(6.4)}" style="fill:var(--alarm)">+</text>`;
+  // the power
+  for (const p of [100, 1e3, 1e4, 1e5, 1e6]) s += `<line x1="${x0}" x2="${x1}" y1="${Y(p)}" y2="${Y(p)}" stroke="#343a3f"/><text x="${x0 - 6}" y="${Y(p) + 4}" text-anchor="end" style="fill:#a3abb0">${p.toLocaleString("en")}</text>`;
+  s += `<line x1="${x0}" x2="${x1}" y1="${Y(3200)}" y2="${Y(3200)}" stroke="#a3abb0" stroke-dasharray="4 4"/><text x="${x1}" y="${Y(3200) - 5}" text-anchor="end" style="fill:#a3abb0">full power</text><text x="${x0 - 6}" y="${top - 12}" text-anchor="end" style="fill:#a3abb0">MW</text>`;
+  for (const v of [28, 32, 36, 40, 42, 44, 46, 48, 50]) if (!narrow || v % 4 === 0) s += `<text x="${X(v)}" y="${H - 8}" text-anchor="middle" style="fill:#a3abb0">:${v}</text>`;
+  for (const [t, n] of [[40, "button"], [43, "530 MW"], [46, ""], [47, ""], [48, ""], [49, "channel"]]) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${H - bot}" stroke="var(--alarm)" stroke-width="${t === 40 || t === 49 ? 1.5 : .8}" opacity="${tc >= t ? .9 : .25}"/>${n && !narrow ? `<text x="${X(t) + 3}" y="${top - 6}" style="fill:var(--alarm)">${n}</text>` : ""}`;
+  for (const [key, , c] of COPY) for (const r of ["", "_rise"]) { const q = N.copies[key + r]; let d = "";
+    N.t.forEach((t, i) => { if (t < 28 || t > tc || q.P[i] == null) return; d += (d ? "L" : "M") + X(t).toFixed(1) + " " + Y(q.P[i]).toFixed(1); });
+    s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" ${r ? 'stroke-dasharray="5 4"' : ""}/>`; }
+  if (tc >= 43) s += `<circle cx="${X(43)}" cy="${Y(530)}" r="6" fill="var(--alarm)" stroke="#15181b" stroke-width="2"/><text class="strong" x="${X(43) + 5}" y="${H - bot - 6}" style="fill:var(--alarm)">past 530 MW</text>`;
+  s += `<circle cx="${X(Math.max(28, Math.min(tc, 40)))}" cy="${Y(200)}" r="${tc <= 40 ? 6 : 0}" fill="var(--alarm)" stroke="#15181b" stroke-width="2"/>`;
+  s += `<line x1="${X(Math.max(28, tc))}" x2="${X(Math.max(28, tc))}" y1="${top}" y2="${H - bot}" stroke="#f2f4f4" stroke-width="1.2"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `01:23:${String(Math.floor(tc)).padStart(2, "0")}. One rod ${dz.toFixed(1)} meters in, and the power from the series' model, against the record`);
+  svg.innerHTML = s; };
+new ResizeObserver(drawHero).observe(svg);
+film($("#hfilm"), {name: "The last minute", length: 30, rate: 1, stops: EV.map(e => uOf(e[0])), read: () => $("#hsay").textContent, auto: true, still: uOf(49), watch: svg,
+  say: u => "01:23:" + String(Math.floor(tOf(u))).padStart(2, "0"), draw: u => { tc = tOf(u); drawHero();
+    const e = EV.filter(a => a[0] <= tc + 1e-6).at(-1), dz = Math.min(3.6, Math.max(0, .4 * (tc - 40))); $("#hsay").innerHTML = `<b>${e[1]}</b>${e[2]}`;
+    const f = tc >= 47 ? null : flow(tc); $("#gF").textContent = f == null ? "falling fast" : Math.round(f * 100) + "%"; $("#gFb").style.setProperty("--v", f ?? .5);
+    $("#gD").textContent = dz.toFixed(1) + " of 7 m"; $("#gDb").style.setProperty("--v", dz / 7);
+    $("#gP").textContent = tc < 40 ? "200 MW" : tc < 43 ? "–" : tc < 49 ? "> 530 MW" : "unknown"; $("#gPb").style.setProperty("--v", tc < 43 ? 200 / 3200 : 1); }});
+
+// reactivity in beta after the button, and the table
+const T = N.t, after = T.map((t, i) => [t, i]).filter(([t]) => t >= 38);
+chart($("#betasvg"), () => ({h: 300, x: [38, 50], y: [-1, 2.5], yt: [-1, 0, 1, 2], fy: v => v + " β", xt: [[38, ":38"], [40, ":40 button"], [42, ":42"], [44, ":44"], [46, ":46"], [48, ":48"], [50, ":50"]], left: 44,
+  refs: [{y: 1, label: "one beta: prompt critical", left: true}], fx: t => "01:23:" + t.toFixed(1), fv: v => v.toFixed(2) + " β",
+  series: COPY.flatMap(([key, , , c]) => ["", "_rise"].map(r => { const q = N.copies[key + r], k = after.filter(([, i]) => q.P[i] != null); return {name: LABEL[key] + (r ? ", rising" : ", flat"), c, w: 2, dash: r ? "5 4" : "", xs: k.map(([t]) => t), ys: k.map(([, i]) => q.rho[i])}; })),
+  dots: [{x: 43, lo: 1, hi: 1, label: "DOE team: prompt critical at :43", dy: -10}]}));
+const f2 = v => v == null ? "never" : v.toFixed(1), rg = r => r[0] == null ? "" : ` (${f2(r[0])} to ${f2(r[1])})`;
+$("#betaT").insertAdjacentHTML("beforeend", COPY.flatMap(([key]) => ["", "_rise"].map(r => { const q = N.copies[key + r]; return `<tr><td>${LABEL[key]}</td><td>${r ? "Rising from 01:23:31" : "Flat at 200 MW"}</td><td>${f2(q.t530)}${rg(q.range530)}</td><td>${f2(q.tbeta)}${rg(q.rangebeta)}</td><td>${q.top.toFixed(1)} β</td></tr>`; })).join("") + `<tr><td><strong>The record</strong></td><td></td><td><strong>3</strong></td><td>Not recorded</td><td></td></tr>`);
+listen(<!--total-->, () => {});
+}</script>
+</body></html>

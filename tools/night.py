@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The last fifty seconds, models/Night.mo, run with Rumoca: when each copy passes 530 MW and one beta.
+"""The last fifty seconds, models/Night.mo, run with Rumoca: when each copy passes 530 MW and one beta. Writes pages/data/night.json (chapter 11).
 
 The record has 530 MW passed at 01:23:43, three seconds after the button. Checks Rumoca against a second solver written
 separately (solve, below: implicit steps for the neutrons), then repeats the run with each assumed or uncertain number changed.
@@ -11,7 +11,7 @@ B, L = .0048, .77e-3; G = ((.033, .219, .196, .395, .115, .042), (.0124, .0305, 
 COPIES = [(r, u) for r in ("soviet", "doe", "grs") for u in (False, True)]; name = lambda r, u: r+("_rise" if u else "")
 CASES = [{}, dict(tau_v=.5), dict(tau_v=2), dict(dT_sub=2), dict(dT_sub=4), dict(kp=.01, ki=.025), dict(dT_nom=400), dict(dT_nom=800), dict(direct=.03), dict(direct=.1), dict(c_void=.025)]
 
-def rumoca(ch):
+def rumoca(ch, whole=False):
     s = open(os.path.join(ROOT, "models/Night.mo")).read()
     for k, v in ch.items(): s, c = re.subn(rf"(  parameter Real {k}(?:\(unit = \"[^\"]*\"\))? = )[\d.e-]+", rf"\g<1>{v}", s); assert c == 1, k
     with tempfile.TemporaryDirectory() as d:
@@ -19,6 +19,7 @@ def rumoca(ch):
         subprocess.run([RUMOCA, "--cache-dir", os.path.join(d, "c"), "sim", m, "-m", "Night", "--dt", "0.02", "--rtol", "1e-8", "--atol", "1e-10", "-o", f], check=True, capture_output=True)
         s = open(f).read()
     j = json.JSONDecoder().raw_decode(s[s.rindex('payload: {"version"')+9:])[0]; r = dict(zip(j["names"], j["allData"][1:])); t = j["allData"][0]
+    if whole: return t, r
     def first(key, level):
         y = r[key]; i = next((i for i, q in enumerate(y) if t[i] >= 40 and q > level), None)
         return None if i is None else t[i]-40 if not i or y[i-1] > level else t[i-1]+(t[i]-t[i-1])*(level-y[i-1])/(y[i]-y[i-1])-40
@@ -57,4 +58,17 @@ def main():
         for x, y in zip(s, R[0][n]): assert (x is None) == (y is None), n; worst = max(worst, abs(x-y) if x is not None else 0)
     print(f"largest difference between the two solvers: {worst:.3f} s")
     for c, r in zip(CASES, R): print(f"{str(c or 'nominal'):28}", "  ".join(f"{k} {f(v[0])}/{f(v[1])}" for k, v in r.items()))
+    write(R)
+
+def write(R):
+    """pages/data/night.json for chapter 11: each copy's power until its average fuel reaches the DOE's failure energy."""
+    t, r = rumoca({}, whole=True); keep = [i for i, x in enumerate(t) if (x < 38 and abs(x*2-round(x*2)) < 1e-6) or (x >= 38 and abs(x*20-round(x*20)) < 1e-6)]
+    out = {"t": [round(t[i], 3) for i in keep], "flow": [round(r["soviet.flow_frac"][i], 4) for i in keep], "copies": {}}
+    for c in COPIES:
+        n = name(*c); failed = r[n+".fuel_failed"]
+        out["copies"][n] = {"P": [None if failed[i] else round(r[n+".P_MW"][i], 1) for i in keep], "rho": [round(r[n+".rho_dollars"][i], 3) for i in keep], "rods": [round(r[n+".rho_rods_dollars"][i], 3) for i in keep],
+          "t530": R[0][n][0], "tbeta": R[0][n][1], "top": round(R[0][n][2], 2), "range530": [min((x[n][0] for x in R if x[n][0] is not None), default=None), None if any(x[n][0] is None for x in R) else max(x[n][0] for x in R)],
+          "rangebeta": [min((x[n][1] for x in R if x[n][1] is not None), default=None), None if any(x[n][1] is None for x in R) else max(x[n][1] for x in R)],
+          "fail": next((round(t[i] - 40, 2) for i in range(len(t)) if failed[i]), None)}
+    json.dump(out, open(os.path.join(ROOT, "pages/data/night.json"), "w"), separators=(",", ":")); print("pages/data/night.json")
 if __name__ == "__main__": main()
