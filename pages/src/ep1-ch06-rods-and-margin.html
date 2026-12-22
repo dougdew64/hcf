@@ -15,9 +15,10 @@
 <div class="scene"><p class="say" id="hsay"></p>
 <dl class="gauges"><div><dt>Margin</dt><dd id="gM"></dd><i id="bM" style="--c:#f2f4f4"></i></div><div><dt>Rods fully withdrawn</dt><dd id="gW"></dd><i id="bW" style="--c:#f2f4f4"></i></div><div><dt>Rods with water below</dt><dd id="gL"></dd><i id="bL" style="--c:var(--d-low)"></i></div></dl></div>
 <svg id="hcore"></svg>
+<div id="hcond"></div>
 <div class="film" id="hfilm"></div></div>
 <ul class="key"><li><i style="background:var(--d-rod)"></i>Absorber</li><li><i style="background:var(--d-gr)"></i>Graphite displacer</li><li><i style="background:var(--d-water)"></i>Water above the displacer</li><li><i style="background:var(--d-low)"></i>Water below the displacer</li><li><i style="background:var(--xenon);opacity:.5"></i>More xenon, deeper violet</li></ul>
-<p class="small">The core from the side, 7 meters tall, at any time, not on one day. Each column stands for six of the 211 rods. Two states are published. The Soviet commission describes a margin of about 30 as roughly 100 rods, each 1.4 meters in. And Unit Four’s plant computer recorded every rod at a margin of about 7, on the night of the accident, which the drawing uses as its example of a low margin. Between the two, the drawing interpolates. A rod inserted less than 1.25 meters still has some water below it, so more rods have water below than are fully withdrawn. That count is rounded to 5, because the drawing moves rods in columns of six. Not every rod had a displacer of this kind: 24 rods entered from below, and 12 had no displacer.</p>
+<p class="small">The core from the side, 7 meters tall, at any time, not on one day. Each column stands for six of the 211 rods. Two states are published. The Soviet commission describes a margin of about 30 as roughly 100 rods, each 1.4 meters in. And Unit Four’s plant computer recorded every rod at a margin of about 7, on the night of the accident, which the drawing uses as its example of a low margin. Between the two, the drawing interpolates. A rod inserted less than 1.25 meters still has some water below it, so more rods have water below than are fully withdrawn. That count is rounded to 5, because the drawing moves rods in columns of six. Not every rod had a displacer of this kind: 24 rods entered from below, and 12 had no displacer. The two conditions light as the drawing passes the rule of 15 rods and the 150 rods fully withdrawn proposed in 1983; the list is the introduction’s.</p>
 <div class="leads" style="margin-top:26px"><p class="lead">The operators lower the power. At the lower power, xenon builds up for hours, less water boils, and the graphite cools. Each change puts negative reactivity into the core. To hold the lower power, the operators withdraw rods, adding the same amount of positive reactivity, and the margin falls. The margin counts the total worth of the rods in the core, and the rules limited only that total.</p>
 <p class="lead">What the total leaves out is where the rods are. Under every fully withdrawn rod stands a column of water, and an emergency shutdown pushes that water out of the bottom of the core. At a low margin, nearly every rod is fully withdrawn. Watch the bright blue at the bottom of the core.</p></div>
 </div></header>
@@ -77,6 +78,7 @@
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film: the rule and the two conditions</td><td>The rule, shut down immediately at 15 rods: Annex I, 1-4.8, p. 79; the margin treated as a means of controlling the power distribution: Annex I, 1-4.8, p. 80; the operators “not aware that it had safety significance”: INSAG-7, 3 (5), p. 11. The proposal of 150 rods fully withdrawn, never imposed: Annex I, 1-3.8, p. 44; INSAG-7, 4.2, p. 15.</td></tr>
 <tr><td>One channel</td><td>INSAG-7, 2.2, p. 4, for why the displacer is there; Annex I, 1-3.8, p. 43, for graphite absorbing less than water; Annex II, Fig. II-10, p. 123, for where reactivity rises and falls; rod speed, p. 103.</td></tr>
 <tr><td>Why a margin of 15 required a shutdown</td><td>That the procedures treated the margin as a way of controlling the power distribution: INSAG-7, Annex I, 1-4.8, p. 80. The large, loosely coupled core: INSAG-7, 2.6. The tendency to xenon instability: 4.2, p. 14. <strong>Why too few rods should mean a shutdown is the series’ own explanation: reasonable conjecture, not documented.</strong> No source read for this page says why the limit was 15.</td></tr>
 <tr><td>The same margin, two arrangements</td><td>A fully withdrawn rod’s “local introduction of positive reactivity”, and the “local critical mass”: INSAG-7, Annex I, 1-3.8, p. 43. The recommended limit of 150 rods, and that it would have allowed a margin of 3 to 5: p. 44. Never imposed, no policy for rod positioning, and “far from true”: INSAG-7, 4.2, p. 15. The margin’s definition as “inappropriate for complete assurance”: INSAG-7, section 5, p. 17. Full withdrawal “unacceptable for the RBMK reactor”: Annex I, 1-4.7.1, p. 72. The margin counted in fully inserted rods: Annex II, p. 105. The changes afterward: Annex I, 1-3.12, p. 49. That a rod partly in can offset a withdrawn neighbor is the series’ own reasoning. The plant’s operating procedures themselves were not available; INSAG-7 quotes them.</td></tr>
@@ -92,15 +94,20 @@
 </div></div>
 
 <script><!--js-->
-<!--code scram--></script>
+<!--code scram-->
+<!--code conditions--></script>
 <script>{
 // the opening film: the machine at any time, with no clock. The margin falls as the operators withdraw rods to hold a lower power.
 const hv = rodView($("#hcore"), {h: w => Math.max(170, Math.min(320, w * .3)), labels: true}), LEN = 16;
 const mAt = f => f < 2 ? 30 : f < 14 ? 30 - 23 * (f - 2) / 12 : 7;
 const SAY = [[0, "At steady full power, with xenon at its steady level, the operating procedures ask for a margin of 26 to 30 rods. The Soviet commission describes a margin of about 30 as roughly 100 rods, each inserted 1.4 meters, so that their displacers reach the bottom of the core."], [2, "The operators lower the power. At the lower power, xenon builds up for hours, less water boils, and the graphite cools. Each change puts negative reactivity into the core. To hold the lower power, the operators withdraw rods, adding the same amount of positive reactivity, and the margin falls."],
-  [14, "At a margin of about 7, most rods are fully withdrawn. Under each one, 1.25 meters of water stand at the bottom of the core, and an emergency shutdown would push that water out first. The margin is still above zero, and no rule limits how many rods are fully withdrawn."]];
+  [2 + 12 * 15 / 23, "The margin reaches 15. The procedures say that at 15 rods the reactor should be shut down immediately. The procedures treat the margin as a way to control how the power is spread through the core. The operators, INSAG-7 says, were not aware that the limit had safety significance."],
+  [14, "At a margin of about 7, most rods are fully withdrawn. Under each one, 1.25 meters of water stand at the bottom of the core, and an emergency shutdown would push that water out first. No rule limits how many rods are fully withdrawn. One was proposed in 1983, no more than 150, and never imposed."]];
+const cond = conditions($("#hcond"), {title: "Two of the conditions named in 1983", extra: {margin: ["Margin 14 rods, below the rule of 15"], rods: ["211 rods fully withdrawn, against the 150 proposed"]}});
 const draw = f => { const m = mAt(f), d = depths(m), wet = Math.round(6 * d.filter(v => v < 1.25).length / 5) * 5, out = 211 - Math.round(partway(m));
-  hv.set(d); $("#hsay").innerHTML = `<b>Margin ${Math.round(m)} rods</b>${SAY.filter(s => s[0] <= f).at(-1)[1]}`;
+  hv.set(d); $("#hsay").innerHTML = `<b>Margin ${Math.round(m)} rods</b>${SAY.filter(s => s[0] <= f + 1e-9).at(-1)[1]}`;
+  const lit = [...(m <= 15 + 1e-9 ? ["margin"] : []), ...(out > 150 ? ["rods"] : [])];
+  cond.only(lit, {margin: m <= 15 + 1e-9 ? `Margin ${Math.round(m)} rods, ${m < 14.5 ? "below" : "at"} the rule of 15` : "", rods: out > 150 ? `${out} rods fully withdrawn, against the 150 proposed` : ""});
   $("#gM").textContent = Math.round(m) + " rods"; $("#gW").textContent = out; $("#gL").textContent = wet;
   $("#bM").style.setProperty("--v", m / 30); $("#bW").style.setProperty("--v", out / 211); $("#bL").style.setProperty("--v", wet / 211); };
 hv.label("The core from the side, with its control rods. Play the film to see the operators withdraw rods as the margin falls from 30 to 7, and the water collect below the withdrawn rods.");

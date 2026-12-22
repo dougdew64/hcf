@@ -49,6 +49,7 @@ Revised 2026-12-17 after a fact-check: shortened rods now given as disputed, 24 
 ## Revised 2026-12-18: two INSAG-7 sentences added
 | Claim | Source |
 |---|---|
+| The Scientific Manager warned of the case: power lowered to half, the margin reduced by poisoning (xenon), the axial field distorted; "Triggering of the EPS in this case may lead to the introduction of positive reactivity" | Annex I, 1-3.8, p. 44 |
 | "Apparently, there was a widespread view that the conditions under which the positive scram effect would be important would never occur. However, they did appear in almost every detail in the course of the actions leading to the accident." (added to the 1983 paragraph) | INSAG-7 §4.1, p. 13 |
 | The extra steam alone could not reproduce the published power history; the positive scram reactivity "when added to that provided by voids from increased boiling, was sufficient to generate a severe reactivity driven transient" (added to the paragraph on how the world learned of it) | INSAG-7 §4.1, p. 13 |
 | "The rods did not do it alone ... the steam carried it the rest of the way": plain restatement of the above and of INSAG-7 §5.1, p. 16: the rod insertion "worsened to a destructive level the conditions already prevailing because of the positive power coefficient" |  INSAG-7 §5.1, p. 16 |
@@ -70,3 +71,5 @@ Revised 2026-12-20: the pointer "Chapter six comes back to this" now names the n
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+
+Revised 2026-12-21: the Scientific Manager's warning of 1983 and its conditions added before INSAG-7's sentence, for the series' theme (`docs/pages/four-ways-in.md`). The opening film gains the warning's path, from its discovery to the control room in 1986, beside the conditions the introduction's film lights.

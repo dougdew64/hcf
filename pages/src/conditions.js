@@ -31,14 +31,37 @@ function conditions(el, o = {}) {
   // each row keeps the height of its tallest note at the present width, so nothing below the list moves as the film plays
   let w = 0; const fit = () => { const W = el.getBoundingClientRect().width; if (!W || Math.abs(W - w) < .5) return; w = W;
     rows.forEach((r, i) => { const at = r.querySelector(".at"), was = at.textContent; r.style.minHeight = "0"; let h = 0;
-      for (const [, x] of [[0, ""], ...CONDITIONS[i].notes]) { at.textContent = x; h = Math.max(h, r.getBoundingClientRect().height); }
+      for (const [, x] of [[0, ""], ...CONDITIONS[i].notes, ...(o.extra?.[CONDITIONS[i].id] ?? []).map(q => [0, q])]) { at.textContent = x; h = Math.max(h, r.getBoundingClientRect().height); }
       at.textContent = was; r.style.minHeight = Math.ceil(h) + "px"; }); };
   fit(); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(() => { w = 0; fit(); });
-  return (t, mark) => {
+  // a film that isn't on the day's clock lights the conditions it shows: c.only(["margin"], {margin: "Margin 13"}, "margin")
+  const only = (ids, notes = {}, mark) => { clk.textContent = ""; CONDITIONS.forEach((c, i) => { rows[i].dataset.on = ids.includes(c.id) ? "yes" : "no";
+    rows[i].dataset.mark = mark === c.id ? "yes" : "no"; rows[i].querySelector(".at").textContent = notes[c.id] ?? ""; }); };
+  return Object.assign((t, mark) => {
     clk.textContent = t == null ? "" : clockOf(t);
     CONDITIONS.forEach((c, i) => { const lit = t != null && c.on.some(([a, b]) => t >= a - 1e-9 && t < b), n = t == null ? null : c.notes.filter(q => q[0] <= t + 1e-9).at(-1);
       rows[i].dataset.on = lit ? "yes" : "no"; rows[i].dataset.mark = mark === c.id ? "yes" : "no";
       rows[i].querySelector(".at").textContent = n ? n[1] : ""; });
     return CONDITIONS.filter(c => t != null && c.on.some(([a, b]) => t >= a - 1e-9 && t < b)).length;
-  };
+  }, {only});
 }
+
+// The warning's path, from its discovery in 1983 to the control room in 1986: each step lights in turn, and the path stops
+// short of the control room. Annex I, 1-3.8, pp. 43-44; INSAG-7, 4.2, p. 15; Annex II, Fig. II-6, p. 119.
+const PATH = [["November and December 1983", "Found at the startup of Ignalina Unit 1 and of Chernobyl Unit 4"],
+  ["The Scientific Manager", "Warns of the effect’s “extremely dangerous nature”, and names the conditions"],
+  ["The Chief Design Engineer", "Proposes to limit the rods fully withdrawn to 150, the rest at least half a meter in"],
+  ["Every RBMK plant", "Told that the restriction is intended"],
+  ["Never imposed", "“Apparently the matter was forgotten.” The rods are not changed"],
+  ["26 April 1986, Unit 4", "No limit on rods fully withdrawn. At 01:22:30, 164 of 211 are out of the core"]];
+function warningPath(el) {
+  el.classList.add("wpath");
+  el.innerHTML = `<ol>${PATH.map(([a, b], i) => `<li${i === 4 ? ' class="stop"' : ""}><b>${a}</b><span>${b}</span></li>`).join("")}</ol>`;
+  const li = [...el.querySelectorAll("li")];
+  return k => li.forEach((x, i) => x.dataset.on = i <= k ? "yes" : "no");
+}
+
+// A stage keeps the height of the taller of its drawing and the layer laid over it, at the present width
+function stage(el) { const fit = () => { el.style.minHeight = "0"; el.style.minHeight = Math.ceil(Math.max(...[...el.children].map(c => c.getBoundingClientRect().height))) + "px"; };
+  fit(); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(fit); return fit; }
+

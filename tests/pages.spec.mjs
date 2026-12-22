@@ -214,6 +214,20 @@ test("the introduction's film goes back to the 1983 warning, and lights each con
   await scrub(page, "#hfilm", 14.8); await expect(say).toContainText("Every condition"); expect(await lit()).toBe(6); await expect(page.locator("#hcond .clk")).toHaveText("26 April, 01:23");
   await scrub(page, "#hfilm", 15.7); await expect(say).toContainText("would never occur"); expect(await lit()).toBe(6); expect(errors).toEqual([]);
 });
+test("chapter 5's film follows one rod's stroke, then the warning of 1983 to the control room, where it never arrived", async ({page}) => {
+  const errors = await open(page, ROD), say = page.locator("#hsay"), on = () => page.locator("#hpath li[data-on=yes]").count();
+  await scrub(page, "#hfilm", 3.13); await expect(say).toContainText("the water below is gone"); expect(await on()).toBe(0); await expect(page.locator("#hover")).toHaveAttribute("data-on", "no");
+  await scrub(page, "#hfilm", 18.2); await expect(say).toContainText("Ignalina"); expect(await on()).toBe(1); await expect(page.locator("#hover")).toHaveAttribute("data-on", "yes");
+  await scrub(page, "#hfilm", 21.1); await expect(say).toContainText("never imposed"); expect(await on()).toBe(5);
+  await scrub(page, "#hfilm", 22.4); await expect(say).toContainText("would never occur"); expect(await on()).toBe(6); expect(await page.locator("#hcond li[data-on=yes]").count()).toBe(0); expect(errors).toEqual([]);
+});
+test("chapter 6's film passes the rule of 15 rods and the 150 rods proposed, and lights those two conditions", async ({page}) => {
+  const errors = await open(page, RODS), lit = id => page.locator(`#hcond li[data-id=${id}]`);
+  await scrub(page, "#hfilm", 2); await expect(lit("margin")).toHaveAttribute("data-on", "no");
+  await scrub(page, "#hfilm", 10); await expect(page.locator("#hsay")).toContainText("shut down immediately"); await expect(lit("margin")).toHaveAttribute("data-on", "yes"); await expect(lit("margin")).toContainText("the rule of 15");
+  await scrub(page, "#hfilm", 14); await expect(page.locator("#hsay")).toContainText("never imposed"); await expect(lit("rods")).toHaveAttribute("data-on", "yes"); await expect(lit("rods")).toContainText("164 rods fully withdrawn");
+  expect(await page.locator("#hcond li[data-on=yes]").count()).toBe(2); expect(errors).toEqual([]);
+});
 test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", async ({page}) => {
   const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
   expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
