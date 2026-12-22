@@ -15,8 +15,9 @@
 <div class="scene"><p class="say" id="hsay"></p>
 <dl class="gauges"><div><dt>Power</dt><dd id="gP"></dd></div><div><dt>Turbine 7</dt><dd id="gT7"></dd></div><div><dt>Emergency cooling</dt><dd id="gE"></dd></div></dl></div>
 <svg id="hday"></svg>
+<div id="hcond"></div>
 <div class="film" id="hfilm"></div></div>
-<p class="small">The reactor’s power, from the plant’s record. Between 01:06 and 03:47 the line is read from a published figure. Between logged values the line is straight, so the power at midnight is an estimate. The log gives 720 megawatts at 00:05. The band is the power planned for the test, 700 to 1,000 megawatts.</p>
+<p class="small">The reactor’s power, from the plant’s record. Between 01:06 and 03:47 the line is read from a published figure. Between logged values the line is straight, so the power at midnight is an estimate. The log gives 720 megawatts at 00:05. The band is the power planned for the test, 700 to 1,000 megawatts. The conditions are the introduction’s: the ones the 1983 warning named, each lit when the record shows it.</p>
 <div class="leads" style="margin-top:26px"><p class="lead">Unit Four was due to shut down for maintenance on 25 April 1986, and the staff planned a test on the way down. Could a turbine that was slowing down, with its steam cut off, power the reactor’s pumps until the diesel generators started? The design depended on the answer being yes, and nobody had ever shown that a slowing turbine could power the pumps at Unit Four. The staff treated the test as an electrical one, so the people who designed the reactor didn’t have to review the test.</p>
 <p class="lead">The test was meant for the afternoon. The grid still needed the plant’s electricity, the grid controller refused a further reduction, and the test moved into the night. This page tells that story, up to midnight. Episode one explained the machine: <a href="ep1-ch06-rods-and-margin.html">the rods and the margin</a>, and <a href="ep1-ch07-low-power.html">why low power is dangerous</a>.</p></div>
 </div></header>
@@ -100,6 +101,7 @@
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film: the margin and the conditions</td><td>The margin of 13.2 rods at 07:10 and 16.8 at 15:20: Annex I, Table I-I, p. 53. The rule, shut down immediately at 15 rods: Annex I, 1-4.8, p. 79. The margin below 15 “owing to the 50% power reduction”: Annex II, p. 116. The conditions: as in the introduction’s film, Annex I, 1-3.8, p. 44.</td></tr>
 <tr><td>The plan</td><td>INSAG-1 (1986), p. 23, for the pumps and their supplies. The drawing is simplified, and leaves out turbine 7, the steam drums and the feedwater.</td></tr>
 <tr><td>Why the test was at low power</td><td>No source read gives a reason. The level was kept above about 700 MW: INSAG-1, Table I, at 23:10. That this limit wasn’t written down: INSAG-7, section 3, pp. 10-11. Reactor power needed “only to provide steam for initial turbine operation”: DOE/NE-0076, p. C-2. One turbine in that range: GRS-121, p. 39. <strong>That low power was chosen for convenience is the series’ own inference.</strong></td></tr>
 <tr><td>Two programmes, and the blocked shutdown</td><td>The vibration measurements as “a different programme”, and why the protection had to be disabled: INSAG-7, Annex I, 1-4.7.5, p. 76; times, pp. 53-54. Blocked so that the test could be repeated: DOE/NE-0076, p. C-3, INSAG-1, p. 24, and GRS-121, p. 41. Allowed, required at low power, and no certain rescue: INSAG-7, pp. 11 and 18. Earlier tests with the reactor shut down: DOE/NE-0076, p. 3-3. Whether the programme meant the reactor to shut down: yes, INSAG-1, p. 29; no explicit requirement, GRS-121, p. 46.</td></tr>
@@ -117,20 +119,24 @@
 </div></div>
 
 <script><!--js-->
-<!--code scram--></script>
+<!--code scram-->
+<!--code conditions--></script>
 <script>{
 <!--data D=day.json-->
 <!--code day-->
-// the opening film: the story's events along the power
+// the opening film: the story's events along the power, and the conditions named in 1983 as they arise (conditions.js)
+const cond = conditions($("#hcond"));
 const MID = 22.9, EV = [[0, 0, "The operators begin to lower the power, for the test and for the maintenance shutdown.", "lower the power"], [5, 2.68, "Half power. The staff stops here on purpose, to measure the vibration of both turbines for a second programme.", "half power"],
+  [8, H(7, 10) - 1.1, "The log gives the margin as 13.2 rods. Xenon, building up at half power, has cut the margin. The procedures say that at 15 rods the reactor should be shut down immediately. Nobody shuts the reactor down.", "margin 13.2"],
   [11, 11.98, "The measurements are done, and the staff disconnects turbine 7. The test needs only turbine 8.", "turbine 7 off"], [15, 12.9, "The staff disconnects the emergency cooling, as the test programme says. Then the grid controller in Kiev asks the plant to wait. The grid needs the power.", "asked to wait"],
+  [18, H(15, 20) - 1.1, "The log gives the margin as 16.8 rods, back above 15, as the xenon burns away. The reactor waits at half power, for the grid.", "margin 16.8"],
   [22, 22.06, "More than nine hours late, the operators lower the power again.", "lower again"], [27, MID, "Midnight. The power is near the level planned for the test. The test hasn’t started, and the first hour of 26 April will go wrong.", ""]];
 const LEG = [...EV.map(e => [e[0], e[1]]), [31, MID]], tAt = f => at(LEG.map(q => q[0]), LEG.map(q => q[1]), f); let hf = 0;
 const hp = chart($("#hday"), () => { const t = tAt(hf), n = T.filter(x => x < t).length; return {x: [0, MID + .3], xt: innerWidth < 700 ? ticks([6, "06:00"], [12, "12:00"], [18, "18:00"], [24, "00:00"]) : ticks([3, "03:00"], [6, "06:00"], [9, "09:00"], [12, "12:00"], [15, "15:00"], [18, "18:00"], [21, "21:00"], [24, "00:00"]), y: [0, 3400], yt: [0, 1600, 3200], left: 48, top: 30, h: 270, fy: v => v.toLocaleString("en"), fv: v => (Math.round(v / 10) * 10).toLocaleString("en") + " MW", fx: full, title: "Power, megawatts", cursor: t, pick: x => hfm.show(at(LEG.map(q => q[1]), LEG.map(q => q[0]), x)),
   band: [[0, 700, 0, 1000], [MID + .3, 700, 0, 1000]], bandc: "var(--fuel)", refs: [{y: 1000, label: "planned for the test", left: true}], spans: [{x: [3.12, 11.5], label: "planned stop"}, {x: hold[0].x, label: "waiting for the grid"}],
   series: [{name: "All of it", c: "var(--muted)", w: 1.5, dash: "3 4", xs: T, ys: d.P}, {name: "Power", c: "var(--alarm)", w: 3, xs: [...T.slice(0, n), t], ys: [...d.P.slice(0, n), at(T, d.P, t)]}]}; });
 const hfm = film($("#hfilm"), {name: "The day, from 01:06 to midnight", length: 31, stops: EV.map(e => e[0]), read: () => $("#hsay").textContent,  auto: true, still: 31, watch: $("#hday"), say: f => full(tAt(f)), draw: f => { hf = f; const t = tAt(f), e = EV.filter(e => e[0] <= f).at(-1); hp();
-  $("#hsay").innerHTML = `<b>${full(t)}</b>${e[2]}`; $("#gP").textContent = (Math.round(at(T, d.P, t) / 10) * 10).toLocaleString("en") + " MW"; $("#gT7").textContent = t >= 11.98 ? "off" : "on"; $("#gE").textContent = t >= 12.9 ? "cut off" : "ready"; }});
+  $("#hsay").innerHTML = `<b>${full(t)}</b>${e[2]}`; $("#gP").textContent = (Math.round(at(T, d.P, t) / 10) * 10).toLocaleString("en") + " MW"; $("#gT7").textContent = t >= 11.98 ? "off" : "on"; $("#gE").textContent = t >= 12.9 ? "cut off" : "ready"; cond(t + 1.1); }});
 
 // the day
 let t = 0, night = false;

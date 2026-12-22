@@ -176,8 +176,17 @@ test("chapter 6's film is the machine at any time: no clock and no button, only 
   for (const f of [0, 5, 10, 16]) { await scrub(page, "#hfilm", f); await expect(say).not.toContainText(/April|seconds|after the/); }
   expect(await page.locator("#hfilm input").getAttribute("max")).toBe("16"); expect(errors).toEqual([]);
 });
-test("chapter 13's film goes past the button, and passes prompt criticality", async ({page}) => {
-  const errors = await open(page, SHUT); await scrub(page, "#hfilm", 999); await expect(page.locator("#hsay")).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(errors).toEqual([]);
+test("chapter 13's film: the conditions meet, the button, prompt criticality, then INSAG-7's verdict", async ({page}) => {
+  const errors = await open(page, SHUT), say = page.locator("#hsay"), lit = () => page.locator("#hcond li[data-on=yes]").count();
+  await scrub(page, "#hfilm", 0); expect(await lit()).toBe(0); await scrub(page, "#hfilm", 29); await expect(say).toContainText("Five of the six conditions"); expect(await lit()).toBe(5);
+  await scrub(page, "#hfilm", 33 + 6.9 / .55); await expect(say).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(await lit()).toBe(6);
+  await scrub(page, "#hfilm", 999); await expect(say).toContainText("almost every detail"); expect(await lit()).toBe(6); expect(errors).toEqual([]);
+});
+test("chapters 9 and 10 light the margin's condition at 07:10 and put it out at 15:20, as the log has it", async ({page}) => {
+  let errors = await open(page, STORY), m = () => page.locator("#hcond li[data-id=margin]");
+  await scrub(page, "#hfilm", 8); await expect(page.locator("#hsay")).toContainText("13.2 rods"); await expect(m()).toHaveAttribute("data-on", "yes");
+  await scrub(page, "#hfilm", 18); await expect(page.locator("#hsay")).toContainText("16.8 rods"); await expect(m()).toHaveAttribute("data-on", "no"); expect(errors).toEqual([]);
+  errors = await open(page, DAY); await scrub(page, "#hfilm", 8); await expect(m()).toHaveAttribute("data-on", "yes"); await scrub(page, "#hfilm", 29); expect(await page.locator("#hcond li[data-on=yes]").count()).toBe(5); expect(errors).toEqual([]);
 });
 test("the old addresses forward to the new pages, keeping the place", async ({page}) => {
   for (const [o, n] of [["ep2-ch06-the-test", STORY], ["ep2-ch07a-rods-and-margin", RODS], ["ep2-ch09a-low-power", LOWP],
@@ -283,7 +292,7 @@ test("chapter 12 shows the night model's five parts exactly as models/Rbmk.mo an
 });
 test("chapter 3's film: the shares add to zero at every moment, the rods' bar is the change in the margin, and the margin part is models/Rbmk.mo's", async ({page}) => {
   const errors = await open(page, REACT);
-  for (const t of [0, 2.68, 6.7, 21, 23.44, 24.28]) {
+  for (const t of [0, 2.68, 6.6, 21, 23.44, 24.28]) {
     await scrub(page, "#hfilm", t);
     const v = (await page.locator("#hbal text.strong").allTextContents()).filter(s => /^[+\u2212-]?\d/.test(s)).map(s => +s.replace("\u2212", "-"));
     expect(v.length).toBe(5); expect(Math.abs(v.reduce((a, b) => a + b, 0))).toBeLessThan(.3);
