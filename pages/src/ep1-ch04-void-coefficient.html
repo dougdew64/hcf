@@ -68,8 +68,8 @@
 // the opening film: steam fills one channel; the reactivity it adds, fresh fuel and steady refueling
 const SAY = [[0, "No steam", "A fuel channel full of water. Graphite slows the neutrons; the water carries the heat, and absorbs some neutrons."],
   [15, "Steam forms", "As water turns to steam, fewer neutrons are absorbed in the channel. In a core settled into steady refueling, that adds reactivity: the chain reaction speeds up."],
-  [50, "Half steam", "With fresh fuel and its extra absorbers, the same steam takes a little reactivity away. The difference is what the core holds, not the steam."],
-  [100, "All steam", "All the water turned to steam: about −2 beta with fresh fuel, but +4 to +5 beta in steady refueling. One beta is enough for the power to run away faster than any rod."]];
+  [50, "Half steam", "In a core of fresh fuel, with its extra absorbers, the same steam takes a little reactivity away. The steam does the same thing in both cores; what differs is the rest of the core."],
+  [100, "All steam", "All the water turned to steam: about −2 beta with fresh fuel, but +4 to +5 beta in steady refueling. Beta is the share of neutrons that are delayed, about half of one percent. At one beta of reactivity the chain reaction no longer waits for the delayed neutrons, and the power rises faster than any rod can move."]];
 const L = 100, ch = $("#hchan"), bub = Array.from({length: 160}, (_, i) => ({x: (i * .618034) % 1, z: (i * .7548777) % 1, s: (i * .5698403) % 1})); let v = 0;
 const drawChan = () => { const W = ch.clientWidth || 300, H = 280, w = Math.min(90, W * .35), x0 = (W - w) / 2;
   let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--d-gr)" rx="4"/><rect x="${x0}" y="6" width="${w}" height="${H - 12}" fill="var(--d-low)" opacity=".75"/>`;

@@ -18,7 +18,7 @@ Sources used (all checked 2026-12-17):
 | 4 | Four ways a control action can be hazardous: required action not provided or not followed; unsafe action provided; safe action too late, too early, out of sequence; safe action stopped too soon or applied too long | Leveson §8.3, p. 217; also §4.3, p. 88. |
 | 5 | STPA meant for finding hazards in a design; applied here after an accident | Leveson §8.3, p. 217 ("assess the safety controls provided in the system design"); the after-the-fact use is the script's, stated as such. |
 | 6 | Operators regarded the ORM limit as necessary for control of the spatial power distribution, not aware of its safety significance via the increase in positive void coefficient as ORM fell; not sensitized to keeping rods partly inserted; likely did not know the ORM value during the critical part of the test | INSAG-7 §3 (5), p. 11. |
-| 7 | Positive scram effect found 1983; did not reach the operators in a form that changed what they did | INSAG-7 §4.1, p. 14 (Chief Design Engineer promulgated information, recommended procedural measures "were not adopted"); §6 (4), p. 23 (dissemination "not followed up"). The phrase "in a form that changed what they did" is the script's summary. |
+| 7 | Positive scram effect found 1983; did not reach the operators in a form that changed what they did | INSAG-7 §4.1, p. 13 (Chief Design Engineer promulgated information, recommended procedural measures "were not adopted"); §6 (4), p. 23 (dissemination "not followed up"). The phrase "in a form that changed what they did" is the script's summary. |
 | 8 | "Avoiding hindsight bias requires changing our emphasis in analyzing the role of humans in accidents from what they did wrong to why it made sense for them to act the way they did" | Leveson §2.4.2, p. 39. |
 | 9 | "Critical actions of the operators were most ill judged"; "Most reprehensibly, unapproved changes in the test procedure were deliberately made on the spot, although the plant was known to be in a condition very different from that intended for the test" | INSAG-7 §6 (6), p. 24. |
 | 10 | In Leveson's drawing, written and trained procedures are an input to the human controller | Leveson figure 8.8, p. 228 (also figures in ch. 9, pp. 265 to 266). |
@@ -27,7 +27,7 @@ Sources used (all checked 2026-12-17):
 | 13 | Sustained operation below 700 MW(th) not proscribed in design, regulatory limitations or operating instructions; after the fact such a proscription should have applied | INSAG-7 §3 (2), p. 11. |
 | 14 | Violations largely the result of poor quality and contradictory operating documentation caused by poor quality of the design | INSAG-7 Annex I §1-5.2, p. 86. |
 | 15 | Scientific management, four and a half years after: "deep rooted philosophy that one only has to write correct reactor operating instructions to guarantee safety"; "the safety of nuclear power plants cannot be based on instructions" | INSAG-7 Annex I §1-4.8, Note, p. 82. |
-| 16 | Displacers forced water from the lower channel, positive reactivity in the lower core | INSAG-7 Annex I §1-3.8, p. 43; §4.1, p. 14. |
+| 16 | Displacers forced water from the lower channel, positive reactivity in the lower core | INSAG-7 Annex I §1-3.8, p. 43; §2.2, p. 4. |
 | 17 | Rod insertion "probably a decisive contributory factor" | INSAG-7 §6 (4), p. 23. |
 | 18 | Insertion time 18 to 21 s for all RCPS rods; "not fast enough for a reactor with a large positive reactivity feedback" | INSAG-7 Annex I §1-3.5, p. 40. |
 | 19 | No provision for ORM to trigger the alarm system or the EPS | INSAG-7 Annex I §1-3.3, p. 38. |
@@ -37,7 +37,7 @@ Sources used (all checked 2026-12-17):
 | 23 | Positive scram "a result of faulty design of the rods" | INSAG-7 §6 (4), p. 23. |
 | 24 | Humans supervising automation need a model of the automated controller and of the controlled process | Leveson §8.5, p. 228. |
 | 25 | Design documentation stated the void coefficient negative | INSAG-7 §2.1, p. 3. |
-| 26 | "A widespread view that the conditions under which the positive scram effect would be important would never occur. However, they did appear in almost every detail" | INSAG-7 §4.1, p. 14. |
+| 26 | "A widespread view that the conditions under which the positive scram effect would be important would never occur. However, they did appear in almost every detail" | INSAG-7 §4.1, p. 13. |
 | 27 | Designers at the highest level kept asserting RBMK extremely safe, causing complacency among personnel | INSAG-7 Annex I §1-5.1, p. 85. |
 | 28 | Incentives and penalties based on economic priority; in conflict, encourage choosing production; played a role on 26 April 1986 | INSAG-7 Annex I §1-5.2, p. 86. |
 | 29 | "An insufficiently effective regulatory regime that was unable to counter pressures for production" | INSAG-7 §6 (8), p. 25. |
@@ -67,3 +67,6 @@ Material cut earlier only to meet a word limit that no longer exists. Wording on
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed.
+
+Revised 2026-12-21: a paragraph after "the two models never met" joins the introduction's statement of the theme to this chapter's (`docs/pages/four-ways-in.md`). Its facts: the operators "were not aware that it had safety significance" (INSAG-7, 3 (5), p. 11); the margin "not conveniently available to the operator" (4.2, p. 14); restrictions "never imposed" (4.2, p. 15); the conditions "would never occur ... did appear" (4.1, p. 13); the margin at 15 rods or less before the accident (Annex I, p. 78). "One claim, not two", "held at every level" and "the two models met only in the last seconds" are the series' own reading. Page references for INSAG-7 §4.1 corrected from p. 14 to p. 13 (rows 7 and 26), and row 16's second source corrected to §2.2, p. 4, where the displaced water is described.
+

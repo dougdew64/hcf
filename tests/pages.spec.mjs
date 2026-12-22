@@ -182,10 +182,10 @@ test("chapter 13's film: the conditions meet, the button, prompt criticality, th
   await scrub(page, "#hfilm", 33 + 6.9 / .55); await expect(say).toContainText("passes prompt criticality"); await expect(page.locator("#gM")).toHaveText("+1.0 beta"); expect(await lit()).toBe(6);
   await scrub(page, "#hfilm", 999); await expect(say).toContainText("almost every detail"); expect(await lit()).toBe(6); expect(errors).toEqual([]);
 });
-test("chapters 9 and 10 light the margin's condition at 07:10 and put it out at 15:20, as the log has it", async ({page}) => {
+test("chapters 9 and 10 light the margin's condition at 07:00 and put it out at 13:30, as the commission has it", async ({page}) => {
   let errors = await open(page, STORY), m = () => page.locator("#hcond li[data-id=margin]");
   await scrub(page, "#hfilm", 8); await expect(page.locator("#hsay")).toContainText("13.2 rods"); await expect(m()).toHaveAttribute("data-on", "yes");
-  await scrub(page, "#hfilm", 18); await expect(page.locator("#hsay")).toContainText("16.8 rods"); await expect(m()).toHaveAttribute("data-on", "no"); expect(errors).toEqual([]);
+  await scrub(page, "#hfilm", 13); await expect(page.locator("#hsay")).toContainText("back above 15 by 13:30"); await expect(m()).toHaveAttribute("data-on", "no"); expect(errors).toEqual([]);
   errors = await open(page, DAY); await scrub(page, "#hfilm", 8); await expect(m()).toHaveAttribute("data-on", "yes"); await scrub(page, "#hfilm", 29); expect(await page.locator("#hcond li[data-on=yes]").count()).toBe(5); expect(errors).toEqual([]);
 });
 test("the old addresses forward to the new pages, keeping the place", async ({page}) => {
@@ -219,7 +219,7 @@ test("the introduction's film goes back to the 1983 warning, and lights each con
   const errors = await open(page, INTRO), say = page.locator("#hsay"), lit = () => page.locator("#hcond li[data-on=yes]").count(), on = id => page.locator(`#hcond li[data-id=${id}]`);
   await scrub(page, "#hfilm", 9.5); await expect(say).toContainText("Ignalina"); expect(await lit()).toBe(0); expect(await page.locator("#hcond li").count()).toBe(6);
   await scrub(page, "#hfilm", 11.6); await expect(say).toContainText("13.2 rods"); await expect(on("margin")).toHaveAttribute("data-on", "yes"); await expect(on("half")).toHaveAttribute("data-on", "yes"); expect(await lit()).toBe(2);
-  await scrub(page, "#hfilm", 12.4); await expect(on("margin")).toHaveAttribute("data-on", "no"); await expect(on("margin")).toContainText("16.8");
+  await scrub(page, "#hfilm", 12.4); await expect(on("margin")).toHaveAttribute("data-on", "no"); await expect(on("margin")).toContainText("13:30");
   await scrub(page, "#hfilm", 14.8); await expect(say).toContainText("Every condition"); expect(await lit()).toBe(6); await expect(page.locator("#hcond .clk")).toHaveText("26 April, 01:23");
   await scrub(page, "#hfilm", 15.7); await expect(say).toContainText("would never occur"); expect(await lit()).toBe(6); expect(errors).toEqual([]);
 });

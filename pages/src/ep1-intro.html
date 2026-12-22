@@ -44,7 +44,7 @@
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
 <tr><td>The opening film</td><td>The power after the button: INSAG-7, Annex II, Fig. II-11 (Model 1), p. 124, read by eye, and the dip in the first second, Annex I, 1-4.6.3, p. 66. That none of the group’s three models reproduced the real excursion: Annex II, p. 121. The button, the signals at 01:23:43 and the rupture at 01:23:49: Annex I, Table I-I, p. 55. Rod speed: Annex I, 1-3.6, p. 41. The grey line is an illustration, not a calculation.</td></tr>
-<tr><td>The opening film, after the seconds: the conditions</td><td>The 1983 discovery, the warning and its conditions, and the proposals: Annex I, 1-3.8, pp. 43-44. The other two conditions: INSAG-7, 5.1, p. 16 (the rods’ configuration and “the conditions already prevailing because of the positive power coefficient”). The times: Annex I, Table I-I, pp. 53-55 (03:47, 07:10 at 13.2 rods, 13:05, 14:00, 15:20 at 16.8 rods, 00:28, 01:23:40); the margin below 15 “by 01:00:00”, INSAG-7, 3 (5), p. 11; at 01:22:30 a margin of 8 rods and two peaks “with a maximum above”, Annex I, p. 65; 164 of 211 rods not inserted, Annex II, Fig. II-6, p. 119; water 3 °C below boiling, Annex I, p. 64. The rule of 15 rods: Annex I, 1-4.8, p. 79. The quotation: INSAG-7, 4.1, p. 13. That the margin was not displayed: INSAG-7, 4.2, p. 14. The list itself is the series’ assembly, and the last caption the series’ summary of INSAG-7, 4.1 to 4.2 and 3 (5), p. 11.</td></tr>
+<tr><td>The opening film, after the seconds: the conditions</td><td>The 1983 discovery, the warning and its conditions, and the proposals: Annex I, 1-3.8, pp. 43-44. The other two conditions: INSAG-7, 5.1, p. 16 (the rods’ configuration and “the conditions already prevailing because of the positive power coefficient”). The times: Annex I, Table I-I, pp. 53-55 (03:47, 07:10 at 13.2 rods, 13:05, 14:00, 15:20 at 16.8 rods, 00:28, 01:23:40); the margin at 15 or less from 07:00 to 13:30 and again before the accident, Annex I, p. 78; “by 01:00:00”, INSAG-7, 3 (5), p. 11; at 01:22:30 a margin of 8 rods and two peaks “with a maximum above”, Annex I, p. 65; 164 of 211 rods not inserted, Annex II, Fig. II-6, p. 119; water 3 °C below boiling, Annex I, p. 64. The rule of 15 rods: Annex I, 1-4.8, p. 79. The quotation: INSAG-7, 4.1, p. 13. That the margin was not displayed: INSAG-7, 4.2, p. 14. The list itself is the series’ assembly, and the last caption the series’ summary of INSAG-7, 4.1 to 4.2 and 3 (5), p. 11.</td></tr>
 </table></div><p class="small">Images: every drawing and plot was made for this page. None is copied from a source.</p><!--/cite--></details>
 </section>
 
@@ -65,17 +65,17 @@ const LEN = 9, ev = [[0, "01:23:40", "The senior reactor control engineer presse
   [1.6, "01:23:42", "Then the power rises. The rods’ graphite displacers are pushing water out of the bottom of the core, and that adds reactivity at the bottom."],
   [3, "01:23:43", "The plant records the signals that the power is rising too fast."],
   [5.6, "01:23:46", "In the calculation, the power passes full power, 3,200 megawatts."],
-  [6.85, "01:23:47", "In the calculation, the reactor passes prompt criticality, at more than three times full power. The calculation stops soon afterward, because the fuel breaks apart."],
+  [6.85, "01:23:47", "In the calculation, the reactor passes prompt criticality, at more than three times full power: the prompt neutrons alone now sustain the chain reaction, and the power rises in thousandths of a second. The calculation stops soon afterward, because the fuel breaks apart."],
   [8.6, "01:23:49", "The plant records a fuel channel rupturing. The reactor is destroying itself."]];
 // after the seconds, the film goes back: the warning of 1983, then the day before, as each condition arose (conditions.js)
-const B = 9.4, K = [H(1, 6), H(3, 47), H(7, 10), H(15, 20), D2 + H(0, 28), D2 + H(1, 22, 30), D2 + H(1, 23, 40)], V0 = 10, DV = .8,
+const B = 9.4, K = [H(1, 6), H(3, 47), H(7, 10), H(13, 30), D2 + H(0, 28), D2 + H(1, 22, 30), D2 + H(1, 23, 40)], V0 = 10, DV = .8,
   VK = K.map((_, i) => V0 + i * DV), V1 = VK.at(-1), Q = V1 + .8, W = Q + 1, END = W + .6;
 const tOf = v => v < V0 ? null : v >= V1 ? K.at(-1) : (i => K[i] + (K[i + 1] - K[i]) * (v - VK[i]) / DV)(Math.floor((v - V0) / DV));
 const later = [[B, "1983. The warning", "The effect was found in 1983, at the startup of Ignalina Unit 1 and of Chernobyl Unit 4 itself. The reactor’s Scientific Manager warned when it would matter: the conditions below. The proposals to fix the rods, and to limit how many could be pulled fully out, were not carried out."],
   [VK[0], "25 April, 01:06. The day before", "The operators begin to lower the power, for a test of the turbine. Watch the conditions."],
   [VK[1], "03:47. Half power", "The power is held at half, while the staff measures the turbines’ vibration. The first condition the warning named."],
-  [VK[2], "07:10. The margin below 15", "Xenon has cut the margin to 13.2 rods. The rule says that at 15 the reactor should be shut down immediately. It keeps running."],
-  [VK[3], "15:20. The margin back", "The margin is back above 15, at 16.8 rods. The grid controller has asked the plant to put off the test."],
+  [VK[2], "07:10. The margin below 15", "Xenon has cut the margin to 13.2 rods; the commission says it was 15 or less from 07:00. The rule says that at 15 the reactor should be shut down immediately. It keeps running."],
+  [VK[3], "13:30. The margin back", "The commission says the margin was back above 15 by 13:30, as the xenon burned away. At 14:00 the grid controller will ask the plant to put off the test."],
   [VK[4], "26 April, 00:28. Low power", "The power falls to 30 megawatts. At low power the water in the core is close to boiling."],
   [VK[5], "01:22:30. The computer records the core", "A margin of 8 rods, 164 rods fully out of the core, and the power peaked high in the core. Nobody in the control room has the margin."],
   [VK[6], "01:23:40. The button", "Every condition the warning named has arisen."],

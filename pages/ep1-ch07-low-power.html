@@ -122,6 +122,25 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .code{font:13px/1.5 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:var(--wash);border-radius:4px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre}.code .c{color:var(--muted)}
 .lines{list-style:none;margin:14px 0 0;padding:0;max-width:44em}.lines li{margin:0 0 12px}.lines code{display:block;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;color:var(--xenon);overflow-x:auto;white-space:pre;margin-bottom:2px}
 .lanes2{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:16px;line-height:1.4}.lanes2 th{text-align:left;font-size:15px;color:#b9c0c4;font-weight:600;padding:0 10px 8px}.lanes2 td{padding:8px 10px;vertical-align:top;border-top:1px solid #343a3f}.lanes2 td.yr{font-weight:700;font-variant-numeric:tabular-nums;width:3.2em}.lanes2 td.rf{background:color-mix(in srgb,var(--fuel) 22%,transparent)}.lanes2 td.ri{background:color-mix(in srgb,var(--xenon) 30%,transparent)}
+/* the conditions named in 1983 (conditions.js): a lamp for each, lit when the record shows it arisen */
+.conds{margin:14px 0 4px}.conds .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin:0 0 6px;font-size:15px}.conds .clk{color:#b9c0c4;font-variant-numeric:tabular-nums}
+.conds ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 26px}
+.conds li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 10px;align-items:baseline;font-size:15px;line-height:1.35;padding:3px 0;color:#8d969b;transition:color .3s}
+.conds li>i{width:12px;height:12px;border-radius:50%;border:2px solid #6b7478;align-self:center;transition:background .3s,border-color .3s}
+.conds .short{display:none}.conds .when{grid-column:2;font-size:13.5px;color:#9aa3a8;font-variant-numeric:tabular-nums}.conds .by::after{content:". "}.conds .at:empty{display:none}
+.conds li[data-on=yes]{color:#f2f4f4}.conds li[data-on=yes]>i{background:var(--alarm);border-color:var(--alarm)}.conds li[data-on=yes] .at{color:#d9dddf}
+.conds li[data-mark=yes] .nm{text-decoration:underline;text-decoration-color:var(--alarm);text-underline-offset:3px}
+@media(max-width:820px){.conds .long,.conds .when{display:none}.conds .short{display:inline}.conds ol{grid-template-columns:1fr 1fr;gap:2px 12px}.conds li{font-size:14px;grid-template-columns:12px minmax(0,1fr);gap:0 7px}.conds li>i{width:10px;height:10px}}
+/* the warning's path (conditions.js): steps light in turn; the stop is marked */
+.wpath ol{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wpath li{position:relative;padding:8px 10px;border:1px solid #454c50;border-radius:6px;font-size:14px;line-height:1.35;color:#8d969b;transition:color .3s,border-color .3s,background .3s}
+.wpath li b{display:block;font-size:14px;color:inherit}.wpath li[data-on=yes]{color:#f2f4f4;border-color:#9aa3a8}
+.wpath li.stop[data-on=yes]{border-color:var(--alarm);background:color-mix(in srgb,var(--alarm) 18%,transparent)}
+@media(max-width:820px){.wpath ol{grid-template-columns:1fr 1fr}.wpath li{font-size:13px;padding:6px 8px}}
+/* a stage: a drawing, and what replaces it later in the same film laid over it; the stage holds the taller of the two */
+.stage{position:relative}.stage>.over{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transition:opacity .4s}.stage>.over[data-on=yes]{opacity:1;visibility:visible}
+.conds .by:has(+ .at:empty)::after{content:""}
+.say .nums{display:block;margin-top:.4em;font-size:15px;color:var(--muted)}
 </style></head><body>
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode one, chapter seven.</p>
@@ -573,9 +592,13 @@ const PUSH = {"tenfold":{"0.1":231.576,"0.25":60.993,"0.5":15.051,"0.75":4.936,"
   const pw = chart($("#upow"), () => ({...common(), left: 48, y: [0, 6400], yt: [0, 3200, 6400], fy: v => v.toLocaleString("en"), fv: v => MW(v) + " MW", title: "Power, megawatts", refs: [{y: 3200, label: "full power", dy: 16}], series: lines("P")}));
   const rh = chart($("#urho"), () => ({...common(), y: [-.05, .8], yt: [0, .2, .4, .6, .8], fv: v => v.toFixed(2) + " beta", title: "Reactivity, beta", series: lines("rho")}));
   const now = (n, key) => at(PUSH.runs[k][n].t, PUSH.runs[k][n][key], te), draw = () => { pw(); rh();
-    $("#usay").innerHTML = `<b>${Math.round(te)} seconds after the push.</b> ` + two.map(([n, name]) => { const q = PUSH.runs[k][n], gone = te >= q.t.at(-1) && q.off, P = now(n, "P"); return `<span style="display:block">From ${name}: ${gone ? `past twice full power after ${Math.round(q.t.at(-1))} seconds` : `${MW(P)} megawatts, ${(P / q.P[0]).toFixed(P / q.P[0] < 10 ? 1 : 0)} times the start`}. ${gone ? "By then, steam" : "Steam"} ${b2(now(n, "steam"))} beta, hotter fuel ${b2(now(n, "fuel"))}.</span>`; }).join(""); };
+    const lo = PUSH.runs[k].low, fu = PUSH.runs[k].full, loGone = te >= lo.t.at(-1) && lo.off, fuGone = te >= fu.t.at(-1) && fu.off;
+    const head = te < 1.5 ? "The push: both copies get the same reactivity, added in one second. Then no rod moves."
+      : !loGone ? "Both powers rise, and each reactor answers. Hotter fuel takes reactivity away; new steam adds it. At 200 megawatts the water is close to boiling, so the steam adds more than the fuel takes away."
+      : `From 200 megawatts the power has passed twice full power, after ${Math.round(lo.t.at(-1))} seconds, with no rod moving. ` + (fuGone ? "From full power, the same push has run away too." : `From full power, the same push has left the power at ${MW(now("full", "P"))} megawatts.`);
+    $("#usay").innerHTML = `<b>${Math.round(te)} seconds after the push.</b>${head}<span class="nums">` + two.map(([n, name]) => { const q = PUSH.runs[k][n], gone = te >= q.t.at(-1) && q.off, P = now(n, "P"); return `<span style="display:block">From ${name}: ${gone ? `past twice full power after ${Math.round(q.t.at(-1))} seconds` : `${MW(P)} megawatts, ${(P / q.P[0]).toFixed(P / q.P[0] < 10 ? 1 : 0)} times the start`}. ${gone ? "By then, steam" : "Steam"} ${b2(now(n, "steam"))} beta, hotter fuel ${b2(now(n, "fuel"))}.</span>`; }).join("") + "</span>"; };
   $("#uset").innerHTML = PUSH.runs.map((q, i) => `<button class="btn" type="button" aria-pressed="${i === k}">${q.push} beta</button>`).join("");
-  const uf = film($("#ufilm"), {name: "Seconds after the push", length: 60, rate: 6, auto: true, still: 60, watch: $("#hero"), say: v => Math.round(v) + " seconds", draw: v => { te = v; draw(); }});
+  const uf = film($("#ufilm"), {name: "Seconds after the push", length: 60, rate: 6, stops: [0, 2, PUSH.runs[k].low.t.at(-1)], read: () => $("#usay").textContent, auto: true, still: 60, watch: $("#hero"), say: v => Math.round(v) + " seconds", draw: v => { te = v; draw(); }});
   $$("#uset button").forEach((b, i) => b.onclick = () => { k = i; $$("#uset button").forEach((q, j) => q.setAttribute("aria-pressed", j === i)); uf.stop(); uf.show(60); });
   $("#un").textContent = PUSH.draws[3]; $("#ua").textContent = PUSH.draws[0]; $("#ub").textContent = PUSH.draws[1];
   $("#uT").innerHTML = "<table><tr><th class=n>Push, beta</th><th>Start</th><th class=n>After 5 s, MW</th><th class=n>15 s</th><th class=n>30 s</th><th class=n>60 s</th></tr>" + PUSH.runs.flatMap(q => two.map(([n, name]) => `<tr><td class=n>${q.push}</td><td>${name}</td>${[5, 15, 30, 60].map(t => `<td class=n>${q[n].off && t > q[n].t.at(-1) ? "past 6,400" : MW(at(q[n].t, q[n].P, t))}</td>`).join("")}</tr>`)).join("") + "</table>";

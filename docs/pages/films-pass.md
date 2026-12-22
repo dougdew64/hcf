@@ -45,7 +45,7 @@ destructive level the conditions already prevailing because of the positive powe
 | Condition | Named by | When it arose on the night |
 |---|---|---|
 | The power reduced to half, with a turbine switched off | 1983 warning (p. 44) | 03:47, half power; 13:05, turbine 7 disconnected (Annex I timeline, p. 53) |
-| The margin reduced by xenon | 1983 warning (p. 44) | Below 15 "owing to the 50% power reduction" (Annex II, p. 116); 13.2 rods at 07:10 (p. 53); 8 at 01:22:30 (p. 65); 6 to 8 by another calculation (p. 116) |
+| The margin reduced by xenon | 1983 warning (p. 44) | 15 rods or less "from 07:00 until 13:30 on 25 April and from approximately 13:00 [01:00] on 26 April until the time of the accident" (Annex I, p. 78; INSAG-7, 3 (5), p. 11, has "by 01:00:00"); below 15 "owing to the 50% power reduction" (Annex II, p. 116); 13.2 rods at 07:10 (p. 53); 8 at 01:22:30 (p. 65); 6 to 8 by another calculation (p. 116) |
 | The axial field distorted | 1983 warning (p. 44); INSAG-7 p. 16 | Before the test, "double peaked ... with a maximum above" (p. 65; Annex II, p. 116) |
 | Rods fully withdrawn | 1983 proposals: limit the rods fully withdrawn to 150 (p. 44); INSAG-7 p. 16 | 164 of 211 not inserted at 01:22:30 (Annex II, Fig. II-6, p. 119) |
 | Low power, the water close to boiling: the power coefficient positive | INSAG-7 p. 16; Annex I, p. 64 | 00:28, the fall to 30 MW; 01:07, eight pumps; 01:23, 200 MW and water 3 °C below boiling (p. 64) |
@@ -85,10 +85,20 @@ established"). Chapter 1's timeline already brings the organizations in.
   before, lighting each condition as the record shows it (`pages/src/conditions.js`, shared; Doug chose the
   introduction as the checklist's first appearance). The margin's lamp goes out at 15:20 and lights again by 01:00.
   On a phone the list's last rows need a short scroll.
-- Next, in order: chapter 5 (the warning's path, the list unlit), chapter 6 (the rule of 15 and the 150 proposed),
-  the four day films each with its own job (3 the balance, 9 the decisions, 10 xenon and the rods, 13 the conditions
-  meeting and the verdict), chapters 11 and 12 (the last conditions), chapter 14 (pointing on), then chapters 4 and 7
-  (beta, prompt criticality, chapter 7's numbers), then the prose of chapters 13 and 24.
+- **2026-12-21, the rest of the films (done).** Chapter 5: the warning's path, from its discovery to the control room,
+  laid over the rod drawing once the stroke ends; the narration gains the Scientific Manager's warning. Chapter 6: the rule
+  of 15 and the 150 proposed, the two conditions lit as the drawing passes them. Chapter 9 (the decisions): the margin
+  below the rule from 07:00, the commission's assumption of a deliberate violation, back by 13:30. Chapter 10 (xenon and
+  the rods) and chapter 13 (the conditions meeting, then INSAG-7's verdict) share `rodfilm.js`, which now carries the
+  list; chapter 13 gives its own captions and verdict. Chapters 11 and 12 light the last conditions. Chapter 14 points to
+  episode three. Chapter 4 glosses beta, the introduction prompt criticality; chapter 7's film is told in words, its
+  numbers kept on a second line. Chapter 3's xenon peak is the model's 07:42. The margin's lamp follows the commission's
+  times, 07:00 to 13:30 and again by 01:00.
+- **Prose:** chapter 13 states the theme as the night's verdict (recording made again); chapter 24 joins the introduction's
+  statement to its own (recording made again; its sources' page for INSAG-7 §4.1 corrected to p. 13).
+- **Not yet in any film:** the unapproved changes to the test programme made on the spot (INSAG-7, 6 (6), p. 24). Chapter 13's
+  narration has them; a film would need the sources' account of which changes, read first.
+- **Next:** step 3 of the plan, all of chapter 3.
 
 ## Appendix: every film's narration, as it stands (2026-12-21)
 Extracted by sweeping each hero film's slider in Chromium; numbers inside one caption that change continuously are shown once.

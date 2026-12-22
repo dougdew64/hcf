@@ -106,3 +106,6 @@ Revised 2026-12-20: `models/Night.mo` was corrected (heat reaches the steam thro
 
 
 Revised 2026-12-20: every pronoun whose noun was not in the same sentence, or that could mean two things, now repeats its noun (Doug: prefer the clearer sentence, even when it is longer). No fact changed. The same for reactivity being lost.
+
+Revised 2026-12-21, for the series' theme (`docs/pages/four-ways-in.md`): the organizations' paragraph now says the plants were told the rods would be restricted, and the restriction was never imposed (INSAG-7, 4.2, p. 15), and that the operators "were not aware that it had safety significance" (INSAG-7, 3 (5), p. 11); before, it said nobody had told the operators what the effect meant, which overstated the sources. A new paragraph states the theme as the night's verdict: the Scientific Manager's warning and its conditions (Annex I, 1-3.8, p. 44), the 164 of 211 rods not inserted at 01:22:30 (Annex II, Fig. II-6, p. 119) against the 150 proposed (Annex I, p. 44), the water close to boiling (Annex I, p. 64), and INSAG-7's two sentences (4.1, p. 13). The recap adds that every condition the warning named had arisen. The opening film now shows the conditions meeting through the day, then INSAG-7's verdict (6 (2), p. 23; 5.1, p. 16; 4.1, p. 13).
+

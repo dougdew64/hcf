@@ -62,6 +62,8 @@ The Soviet commission, in its report, quoted one of the Three Mile Island operat
 
 Those two sentences are the theme. The engineer's model and the operator's model have to meet. At Chernobyl, the two models never met.
 
+The introduction put the same theme another way. The design left the reactor's safety to its operators, through a margin and a set of procedures. But the operators were not aware that the margin had anything to do with safety. No instrument showed the margin. And nobody turned the warning of nineteen eighty-three into a rule. Designers, operators, and the organizations above them all acted as if the dangerous conditions would never occur. That is one claim, not two. A model in which the dangerous conditions never occur is a wrong model, and at Chernobyl it was held at every level, from the designers who did not change the rods to the shift that ran the reactor with less margin than the rule allowed. On the night, the conditions arose, one by one, and the two models met only in the last seconds, when the button was pressed.
+
 Let's recap. At Chernobyl, four kinds of controller each acted on a wrong model of the reactor. The operators misread the meaning of the reactivity margin and never learned of the positive scram. The procedures did not forbid the state the reactor reached. The protection system added reactivity, acted too slowly, and was never connected to the margin. And the organizations believed the reactor was safe, rewarded production, and let the warnings fade.
 
 And, as the main report says, it is not known for certain what started the power excursion. What is known is how many controllers, at how many levels, were acting on the wrong picture of the reactor when the excursion happened.

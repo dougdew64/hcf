@@ -140,7 +140,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /* a stage: a drawing, and what replaces it later in the same film laid over it; the stage holds the taller of the two */
 .stage{position:relative}.stage>.over{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transition:opacity .4s}.stage>.over[data-on=yes]{opacity:1;visibility:visible}
 .conds .by:has(+ .at:empty)::after{content:""}
-
+.say .nums{display:block;margin-top:.4em;font-size:15px;color:var(--muted)}
 </style></head><body>
 <header><div class="in">
 <p class="where">How Chernobyl Failed. Episode one, chapter five.</p>
@@ -478,6 +478,7 @@ function film(el, o) {
 // Shared by the films that show the conditions "that would never occur" (INSAG-7, 4.1, p. 13). The list is the series' own
 // assembly: the Scientific Manager's warning of 1983 (Annex I, 1-3.8, p. 44), the proposal of the same year to limit the
 // rods fully withdrawn, and INSAG-7's own account (5.1, p. 16). Each condition lights when the day's record shows it arising.
+// The margin's times are the commission's (Annex I, p. 78; its "13:00 on 26 April" can only be 01:00, as INSAG-7, 3 (5), p. 11 has it).
 // Times are hours from 00:00 on 25 April 1986, so 26 April 01:23:40 is 25.394. Sources: docs/pages/films-pass.md, part 2.
 //
 //   const c = conditions($("#hcond"));   c(t) draws the list as it stood at time t; c(t, "margin") also marks one row
@@ -486,9 +487,10 @@ const CONDITIONS = [
   {id: "half", name: "The power lowered to half, a turbine off", short: "Half power, a turbine off", by: "Warning, 1983",
     on: [[H(3, 47), Infinity]], notes: [[H(3, 47), "03:47, half power"], [H(13, 5), "03:47, half power. 13:05, turbine 7 off"],
       [D2 + H(0, 28), "00:28, the power falls to 30 MW. Turbine 7 off since 13:05"]]},
-  {id: "margin", name: "The margin cut by xenon, below the rule of 15 rods", short: "Margin below 15 rods", by: "Warning, 1983",
-    on: [[H(7, 10), H(15, 20)], [D2 + H(1, 0), Infinity]], notes: [[H(7, 10), "07:10, 13.2 rods in the log"], [H(15, 20), "15:20, back to 16.8 rods. Out, for now"],
-      [D2 + H(1, 0), "Below 15 again by 01:00"], [D2 + H(1, 22, 30), "01:22:30, 8 rods, worked out after the accident"]]},
+  {id: "margin", name: "The margin cut by xenon to 15 rods or less", short: "Margin 15 rods or less", by: "Warning, 1983",
+    on: [[H(7, 0), H(13, 30)], [D2 + H(1, 0), Infinity]], notes: [[H(7, 0), "From 07:00, 15 rods or less, the commission says"], [H(7, 10), "07:10, 13.2 rods in the log"],
+      [H(13, 30), "13:30, back above 15, the commission says. Out, for now"], [H(15, 20), "15:20, 16.8 rods in the log. Out, for now"],
+      [D2 + H(1, 0), "15 or less again by 01:00"], [D2 + H(1, 22, 30), "01:22:30, 8 rods, worked out after the accident"]]},
   {id: "axial", name: "The power distorted along the core’s height", short: "Power peaked high in the core", by: "Warning, 1983",
     on: [[D2 + H(1, 22, 30), Infinity]], notes: [[D2 + H(1, 22, 30), "01:22:30, two peaks, the larger at the top"]]},
   {id: "rods", name: "More rods fully withdrawn than the 150 proposed", short: "Over 150 rods fully out", by: "Proposal, 1983",
