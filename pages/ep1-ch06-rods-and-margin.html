@@ -570,7 +570,7 @@ const clockOf = t => { const d = t >= D2 ? 26 : 25, h = t % D2, hh = Math.floor(
   return `${d} April, ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`; };
 function conditions(el, o = {}) {
   el.classList.add("conds");
-  el.innerHTML = `<p class="ch"><b>${o.title ?? "The conditions named in 1983"}</b><span class="clk"></span></p><ol>${CONDITIONS.map(c =>
+  el.innerHTML = `<p class="ch"><b>${o.title ?? "The conditions named in 1983"}</b><span class="clk">${clockOf(D2 + H(1, 23, 40))}</span></p><ol>${CONDITIONS.map(c =>
     `<li data-id="${c.id}"><i aria-hidden="true"></i><span class="nm"><span class="long">${c.name}</span><span class="short">${c.short}</span></span><span class="when"><span class="by">${c.by}</span><span class="at"></span></span></li>`).join("")}</ol>`;
   const rows = [...el.querySelectorAll("li")], clk = el.querySelector(".clk");
   // each row keeps the height of its tallest note at the present width, so nothing below the list moves as the film plays
@@ -580,10 +580,11 @@ function conditions(el, o = {}) {
       at.textContent = was; r.style.minHeight = Math.ceil(h) + "px"; }); };
   fit(); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(() => { w = 0; fit(); });
   // a film that isn't on the day's clock lights the conditions it shows: c.only(["margin"], {margin: "Margin 13"}, "margin")
-  const only = (ids, notes = {}, mark) => { clk.textContent = ""; CONDITIONS.forEach((c, i) => { rows[i].dataset.on = ids.includes(c.id) ? "yes" : "no";
+  const only = (ids, notes = {}, mark) => { clk.style.visibility = "hidden"; CONDITIONS.forEach((c, i) => { rows[i].dataset.on = ids.includes(c.id) ? "yes" : "no";
     rows[i].dataset.mark = mark === c.id ? "yes" : "no"; rows[i].querySelector(".at").textContent = notes[c.id] ?? ""; }); };
   return Object.assign((t, mark) => {
-    clk.textContent = t == null ? "" : clockOf(t);
+    // the clock always holds a time, hidden when there is none, so the heading never changes its height
+    clk.textContent = clockOf(t ?? D2 + H(1, 23, 40)); clk.style.visibility = t == null ? "hidden" : "";
     CONDITIONS.forEach((c, i) => { const lit = t != null && c.on.some(([a, b]) => t >= a - 1e-9 && t < b), n = t == null ? null : c.notes.filter(q => q[0] <= t + 1e-9).at(-1);
       rows[i].dataset.on = lit ? "yes" : "no"; rows[i].dataset.mark = mark === c.id ? "yes" : "no";
       rows[i].querySelector(".at").textContent = n ? n[1] : ""; });
