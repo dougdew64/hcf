@@ -73,6 +73,7 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **The plan (2026-12-21): four ways in** (film, account, model, simulation), each correct on its own. Next come the vocabulary,
   then the films pass, then all of chapter 3, then the other chapters, then a preface: [docs/pages/four-ways-in.md](docs/pages/four-ways-in.md).
   The theme and how the films carry it (the conditions that "would never occur") are in the same file.
+  Steps 1 and 2 done (2026-12-21): every film now carries the conditions (`pages/src/conditions.js`); notes in `docs/pages/films-pass.md`. Next, step 3: all of chapter 3.
 - **Next pages, when Doug chooses:** episode three. A two-axial-zone model with each rod's water column tracked would
   sharpen chapters 5 and 12 and make chapter 23's question computable. Page design notes go in `docs/pages/`.
 - **The study ideas are in `docs/STUDY.html`:** learning through the Manhattan Project and Chernobyl,
