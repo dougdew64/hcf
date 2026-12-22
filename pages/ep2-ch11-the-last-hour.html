@@ -122,6 +122,25 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .code{font:13px/1.5 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:var(--wash);border-radius:4px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre}.code .c{color:var(--muted)}
 .lines{list-style:none;margin:14px 0 0;padding:0;max-width:44em}.lines li{margin:0 0 12px}.lines code{display:block;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace;color:var(--xenon);overflow-x:auto;white-space:pre;margin-bottom:2px}
 .lanes2{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:16px;line-height:1.4}.lanes2 th{text-align:left;font-size:15px;color:#b9c0c4;font-weight:600;padding:0 10px 8px}.lanes2 td{padding:8px 10px;vertical-align:top;border-top:1px solid #343a3f}.lanes2 td.yr{font-weight:700;font-variant-numeric:tabular-nums;width:3.2em}.lanes2 td.rf{background:color-mix(in srgb,var(--fuel) 22%,transparent)}.lanes2 td.ri{background:color-mix(in srgb,var(--xenon) 30%,transparent)}
+/* the conditions named in 1983 (conditions.js): a lamp for each, lit when the record shows it arisen */
+.conds{margin:14px 0 4px}.conds .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin:0 0 6px;font-size:15px}.conds .clk{color:#b9c0c4;font-variant-numeric:tabular-nums}
+.conds ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 26px}
+.conds li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 10px;align-items:baseline;font-size:15px;line-height:1.35;padding:3px 0;color:#8d969b;transition:color .3s}
+.conds li>i{width:12px;height:12px;border-radius:50%;border:2px solid #6b7478;align-self:center;transition:background .3s,border-color .3s}
+.conds .short{display:none}.conds .when{grid-column:2;font-size:13.5px;color:#9aa3a8;font-variant-numeric:tabular-nums}.conds .by::after{content:". "}.conds .at:empty{display:none}
+.conds li[data-on=yes]{color:#f2f4f4}.conds li[data-on=yes]>i{background:var(--alarm);border-color:var(--alarm)}.conds li[data-on=yes] .at{color:#d9dddf}
+.conds li[data-mark=yes] .nm{text-decoration:underline;text-decoration-color:var(--alarm);text-underline-offset:3px}
+@media(max-width:820px){.conds .long,.conds .when{display:none}.conds .short{display:inline}.conds ol{grid-template-columns:1fr 1fr;gap:2px 12px}.conds li{font-size:14px;grid-template-columns:12px minmax(0,1fr);gap:0 7px}.conds li>i{width:10px;height:10px}}
+/* the warning's path (conditions.js): steps light in turn; the stop is marked */
+.wpath ol{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wpath li{position:relative;padding:8px 10px;border:1px solid #454c50;border-radius:6px;font-size:14px;line-height:1.35;color:#8d969b;transition:color .3s,border-color .3s,background .3s}
+.wpath li b{display:block;font-size:14px;color:inherit}.wpath li[data-on=yes]{color:#f2f4f4;border-color:#9aa3a8}
+.wpath li.stop[data-on=yes]{border-color:var(--alarm);background:color-mix(in srgb,var(--alarm) 18%,transparent)}
+@media(max-width:820px){.wpath ol{grid-template-columns:1fr 1fr}.wpath li{font-size:13px;padding:6px 8px}}
+/* a stage: a drawing, and what replaces it later in the same film laid over it; the stage holds the taller of the two */
+.stage{position:relative}.stage>.over{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transition:opacity .4s}.stage>.over[data-on=yes]{opacity:1;visibility:visible}
+.conds .by:has(+ .at:empty)::after{content:""}
+
 </style>
 <style>#hloop .flag{fill:#f2f4f4;font-weight:600}#hloop .tag{fill:var(--alarm);font-weight:700}#hero .gauges div{width:132px}</style></head><body>
 <header><div class="in">
@@ -130,9 +149,10 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div id="hero">
 <div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Main pumps running</dt><dd id="gN"></dd><i id="gNb" style="--c:var(--steam)"></i></div><div><dt>Feedwater, t/h</dt><dd id="gF"></dd><i id="gFb" style="--c:var(--d-low)"></i></div><div><dt>Margin on the console</dt><dd id="gM"></dd><i id="gMb" style="--c:var(--alarm)"></i></div></dl></div>
 <svg id="hloop" viewBox="0 0 760 380" role="img" aria-label="One loop of the RBMK's circuit during the last hour before the test: the pumps, the fuel channel in the graphite core, the steam drum, the turbine and condenser, and the feedwater, with the changes of each step marked." style="max-width:860px"></svg>
+<div id="hcond"></div>
 <div class="film" id="hfilm"></div></div>
 <ul class="key"><li><i style="background:var(--d-low)"></i>Water</li><li><i style="background:#cfe4f1"></i>Water and steam</li><li><i style="background:#f2f4f4"></i>Steam</li><li><i style="background:var(--alarm)"></i>What the control room did not have</li></ul>
-<p class="small">Chapter 2’s circuit, set in the night’s last hour. A schematic of one loop, not to scale. Times and values from the Soviet commission’s and the Soviet experts’ reports in INSAG-7. A dash means the reports read give no value at that moment.</p><div class="leads" style="margin-top:26px"><p class="lead">In the hour before the test, the operators started the last two of the eight main pumps, as the test programme said. At 200 megawatts, the extra flow left a core with little steam, and water entering the core only about 3 degrees Celsius below boiling, ready to make steam fast if the power rose.</p>
+<p class="small">Chapter 2’s circuit, set in the night’s last hour. A schematic of one loop, not to scale. Times and values from the Soviet commission’s and the Soviet experts’ reports in INSAG-7. A dash means the reports read give no value at that moment. The conditions are the introduction’s, each lit when the record shows it.</p><div class="leads" style="margin-top:26px"><p class="lead">In the hour before the test, the operators started the last two of the eight main pumps, as the test programme said. At 200 megawatts, the extra flow left a core with little steam, and water entering the core only about 3 degrees Celsius below boiling, ready to make steam fast if the power rose.</p>
 <p class="lead">Protection settings were changed in the same hour. INSAG-7 found most of the changes allowed, and none of them a cause. The margin, calculated after the accident from the computer’s record of 01:22:30, was 8 rods or fewer, against a limit of 15. No instrument in the control room showed the margin, and the staff did not have the number.</p></div>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
@@ -502,7 +522,73 @@ function film(el, o) {
   // out of sight, a film waits
   new IntersectionObserver(e => { if (on && !e.at(-1).isIntersecting) stop(); }, {rootMargin: "400px"}).observe(el);
   return {show, play, stop, stops};
-}</script>
+}
+// Shared by the films that show the conditions "that would never occur" (INSAG-7, 4.1, p. 13). The list is the series' own
+// assembly: the Scientific Manager's warning of 1983 (Annex I, 1-3.8, p. 44), the proposal of the same year to limit the
+// rods fully withdrawn, and INSAG-7's own account (5.1, p. 16). Each condition lights when the day's record shows it arising.
+// Times are hours from 00:00 on 25 April 1986, so 26 April 01:23:40 is 25.394. Sources: docs/pages/films-pass.md, part 2.
+//
+//   const c = conditions($("#hcond"));   c(t) draws the list as it stood at time t; c(t, "margin") also marks one row
+const H = (h, m, s = 0) => h + m / 60 + s / 3600, D2 = 24;
+const CONDITIONS = [
+  {id: "half", name: "The power lowered to half, a turbine off", short: "Half power, a turbine off", by: "Warning, 1983",
+    on: [[H(3, 47), Infinity]], notes: [[H(3, 47), "03:47, half power"], [H(13, 5), "03:47, half power. 13:05, turbine 7 off"],
+      [D2 + H(0, 28), "00:28, the power falls to 30 MW. Turbine 7 off since 13:05"]]},
+  {id: "margin", name: "The margin cut by xenon, below the rule of 15 rods", short: "Margin below 15 rods", by: "Warning, 1983",
+    on: [[H(7, 10), H(15, 20)], [D2 + H(1, 0), Infinity]], notes: [[H(7, 10), "07:10, 13.2 rods in the log"], [H(15, 20), "15:20, back to 16.8 rods. Out, for now"],
+      [D2 + H(1, 0), "Below 15 again by 01:00"], [D2 + H(1, 22, 30), "01:22:30, 8 rods, worked out after the accident"]]},
+  {id: "axial", name: "The power distorted along the core’s height", short: "Power peaked high in the core", by: "Warning, 1983",
+    on: [[D2 + H(1, 22, 30), Infinity]], notes: [[D2 + H(1, 22, 30), "01:22:30, two peaks, the larger at the top"]]},
+  {id: "rods", name: "More rods fully withdrawn than the 150 proposed", short: "Over 150 rods fully out", by: "Proposal, 1983",
+    on: [[D2 + H(1, 22, 30), Infinity]], notes: [[D2 + H(1, 22, 30), "01:22:30, 164 of 211 rods out of the core"]]},
+  {id: "boil", name: "Low power, the water near boiling", short: "Low power, water near boiling", by: "INSAG-7, 1992",
+    on: [[D2 + H(0, 28), Infinity]], notes: [[D2 + H(0, 28), "00:28, 30 MW"], [D2 + H(1, 3), "01:03, 200 MW"], [D2 + H(1, 7), "01:07, eight pumps, the water nearer boiling"],
+      [D2 + H(1, 23, 4), "01:23:04, the water 3 °C below boiling"]]},
+  {id: "button", name: "The emergency protection triggered", short: "Emergency protection triggered", by: "Warning, 1983",
+    on: [[D2 + H(1, 23, 40), Infinity]], notes: [[D2 + H(1, 23, 40), "01:23:40, the button"]]}];
+const clockOf = t => { const d = t >= D2 ? 26 : 25, h = t % D2, hh = Math.floor(h), mm = Math.floor((h - hh) * 60 + 1e-6);
+  return `${d} April, ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`; };
+function conditions(el, o = {}) {
+  el.classList.add("conds");
+  el.innerHTML = `<p class="ch"><b>${o.title ?? "The conditions named in 1983"}</b><span class="clk"></span></p><ol>${CONDITIONS.map(c =>
+    `<li data-id="${c.id}"><i aria-hidden="true"></i><span class="nm"><span class="long">${c.name}</span><span class="short">${c.short}</span></span><span class="when"><span class="by">${c.by}</span><span class="at"></span></span></li>`).join("")}</ol>`;
+  const rows = [...el.querySelectorAll("li")], clk = el.querySelector(".clk");
+  // each row keeps the height of its tallest note at the present width, so nothing below the list moves as the film plays
+  let w = 0; const fit = () => { const W = el.getBoundingClientRect().width; if (!W || Math.abs(W - w) < .5) return; w = W;
+    rows.forEach((r, i) => { const at = r.querySelector(".at"), was = at.textContent; r.style.minHeight = "0"; let h = 0;
+      for (const [, x] of [[0, ""], ...CONDITIONS[i].notes, ...(o.extra?.[CONDITIONS[i].id] ?? []).map(q => [0, q])]) { at.textContent = x; h = Math.max(h, r.getBoundingClientRect().height); }
+      at.textContent = was; r.style.minHeight = Math.ceil(h) + "px"; }); };
+  fit(); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(() => { w = 0; fit(); });
+  // a film that isn't on the day's clock lights the conditions it shows: c.only(["margin"], {margin: "Margin 13"}, "margin")
+  const only = (ids, notes = {}, mark) => { clk.textContent = ""; CONDITIONS.forEach((c, i) => { rows[i].dataset.on = ids.includes(c.id) ? "yes" : "no";
+    rows[i].dataset.mark = mark === c.id ? "yes" : "no"; rows[i].querySelector(".at").textContent = notes[c.id] ?? ""; }); };
+  return Object.assign((t, mark) => {
+    clk.textContent = t == null ? "" : clockOf(t);
+    CONDITIONS.forEach((c, i) => { const lit = t != null && c.on.some(([a, b]) => t >= a - 1e-9 && t < b), n = t == null ? null : c.notes.filter(q => q[0] <= t + 1e-9).at(-1);
+      rows[i].dataset.on = lit ? "yes" : "no"; rows[i].dataset.mark = mark === c.id ? "yes" : "no";
+      rows[i].querySelector(".at").textContent = n ? n[1] : ""; });
+    return CONDITIONS.filter(c => t != null && c.on.some(([a, b]) => t >= a - 1e-9 && t < b)).length;
+  }, {only});
+}
+
+// The warning's path, from its discovery in 1983 to the control room in 1986: each step lights in turn, and the path stops
+// short of the control room. Annex I, 1-3.8, pp. 43-44; INSAG-7, 4.2, p. 15; Annex II, Fig. II-6, p. 119.
+const PATH = [["November and December 1983", "Found at the startup of Ignalina Unit 1 and of Chernobyl Unit 4"],
+  ["The Scientific Manager", "Warns of the effect’s “extremely dangerous nature”, and names the conditions"],
+  ["The Chief Design Engineer", "Proposes to limit the rods fully withdrawn to 150, the rest at least half a meter in"],
+  ["Every RBMK plant", "Told that the restriction is intended"],
+  ["Never imposed", "“Apparently the matter was forgotten.” The rods are not changed"],
+  ["26 April 1986, Unit 4", "No limit on rods fully withdrawn. At 01:22:30, 164 of 211 are out of the core"]];
+function warningPath(el) {
+  el.classList.add("wpath");
+  el.innerHTML = `<ol>${PATH.map(([a, b], i) => `<li${i === 4 ? ' class="stop"' : ""}><b>${a}</b><span>${b}</span></li>`).join("")}</ol>`;
+  const li = [...el.querySelectorAll("li")];
+  return k => li.forEach((x, i) => x.dataset.on = i <= k ? "yes" : "no");
+}
+
+// A stage keeps the height of the taller of its drawing and the layer laid over it, at the present width
+function stage(el) { const fit = () => { el.style.minHeight = "0"; el.style.minHeight = Math.ceil(Math.max(...[...el.children].map(c => c.getBoundingClientRect().height))) + "px"; };
+  fit(); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(fit); return fit; }</script>
 <script>{
 // the opening film: chapter 2's circuit, through the last hour
 // [clock, title, text, pumps, feedwater text, feedwater t/h for the drawing (0: no value), flags]
@@ -526,7 +612,9 @@ svg.innerHTML = `<rect x="240" y="40" width="120" height="290" rx="6" fill="var(
 <circle cx="445" cy="330" r="26" fill="var(--steam)"/><text id="np" x="445" y="337" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:20px">6</text><text x="445" y="372" text-anchor="middle">pumps</text>
 <text x="520" y="194">feedwater</text><text x="386" y="292">inlet</text>
 <g id="flags"></g>`;
-const draw = f => { const k = Math.min(LEN - 1, Math.floor(f)), [clk, title, text, n, fwT, fw, g] = SEG[k];
+// the conditions named in 1983, as they stood at each step's time (conditions.js)
+const cond = conditions($("#hcond")), hoursOf = c => { const [, h, m, x] = c.match(/(\d\d):(\d\d)(?::(\d\d))?/); return D2 + H(+h, +m, +(x ?? 0)); };
+const draw = f => { const k = Math.min(LEN - 1, Math.floor(f)), [clk, title, text, n, fwT, fw, g] = SEG[k]; cond(hoursOf(clk));
   $("#np").textContent = n; $("#pin").setAttribute("stroke-width", 3 + n); $("#pret").setAttribute("stroke-width", 3 + n);
   $("#fw").setAttribute("stroke-width", fw ? 1 + fw / 140 : 1.5); $("#fw").setAttribute("stroke-dasharray", fw ? "" : "3 5");
   let s = "";

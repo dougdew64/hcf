@@ -14,9 +14,10 @@
 <div id="hero">
 <div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Core flow</dt><dd id="gF"></dd><i id="gFb" style="--c:var(--d-low)"></i></div><div><dt>Rod travel</dt><dd id="gD"></dd><i id="gDb" style="--c:#f2f4f4"></i></div><div><dt>Power, recorded</dt><dd id="gP"></dd><i id="gPb" style="--c:var(--alarm)"></i></div></dl></div>
 <svg id="hlast"></svg>
+<div id="hcond"></div>
 <div class="film" id="hfilm"></div></div>
 <ul class="key"><li><i style="background:var(--alarm)"></i>The record</li><li><i class="l" style="background:#f2f4f4"></i>The series’ model, the GRS rods</li><li><i class="l" style="background:#79b8f2"></i>The Soviet rods</li><li><i class="l" style="background:#a3abb0"></i>The DOE team’s rods</li><li><i class="l" style="background:repeating-linear-gradient(90deg,#f2f4f4 0 4px,transparent 4px 8px)"></i>Dashed: power rising before the button</li></ul>
-<p class="small">Left: one fully withdrawn rod, as in chapter 5, from the button at 01:23:40. Right: the power, on a scale where each line is ten times the one below. The red marks are the recordings. The lines are the series’ own model, <code>models/Night.mo</code>: one core for each published estimate of what the rods added, each with the power flat or rising before the button, because the reports disagree on both. Each line stops where the fuel of its core reaches the energy at which the DOE team estimated the fuel failed. The model is one point, so the lines show when, not how high.</p>
+<p class="small">Left: one fully withdrawn rod, as in chapter 5, from the button at 01:23:40. Right: the power, on a scale where each line is ten times the one below. The red marks are the recordings. The lines are the series’ own model, <code>models/Night.mo</code>: one core for each published estimate of what the rods added, each with the power flat or rising before the button, because the reports disagree on both. Each line stops where the fuel of its core reaches the energy at which the DOE team estimated the fuel failed. The model is one point, so the lines show when, not how high. Below: the conditions named in 1983, as in the introduction; at 01:23:40 the last one lights.</p>
 <div class="leads" style="margin-top:26px"><p class="lead">At 01:23:04 the test began. For 36 seconds the flow through the core fell slowly, and the reports disagree on whether the power rose. At 01:23:40, for reasons never established, the emergency button was pressed, and the rods began to fall from the top of the core.</p>
 <p class="lead">Three seconds later the recordings show the power past 530 megawatts and rising fast. Nine seconds after the button a fuel channel ruptured, and the rods stopped part of the way down. The order of events is recorded. How high the power went was never measured. The calculations run from a few times the starting power to a hundred times full power.</p></div>
 </div></header>
@@ -188,7 +189,8 @@
 </div></div>
 
 <script><!--js-->
-<!--code scram--></script>
+<!--code scram-->
+<!--code conditions--></script>
 <script>{
 <!--data N=night.json-->
 const COPY = [["grs", "GRS, 1996", "#f2f4f4", "var(--ink)"], ["soviet", "Soviet, as the DOE read it", "#79b8f2", "var(--link)"], ["doe", "DOE team, 1986", "#a3abb0", "var(--muted)"]];
@@ -231,8 +233,9 @@ const drawHero = () => { const W = svg.clientWidth || 700, narrow = W < 640, H =
   svg.setAttribute("aria-label", `01:23:${String(Math.floor(tc)).padStart(2, "0")}. One rod ${dz.toFixed(1)} meters in, and the power from the series' model, against the record`);
   svg.innerHTML = s; };
 new ResizeObserver(drawHero).observe(svg);
+const hcond = conditions($("#hcond"));  // the conditions named in 1983: five have arisen; the button lights the sixth (conditions.js)
 film($("#hfilm"), {name: "The last minute", length: 30, rate: 1, stops: EV.map(e => uOf(e[0])), read: () => $("#hsay").textContent, auto: true, still: uOf(49), watch: svg,
-  say: u => "01:23:" + String(Math.floor(tOf(u))).padStart(2, "0"), draw: u => { tc = tOf(u); drawHero();
+  say: u => "01:23:" + String(Math.floor(tOf(u))).padStart(2, "0"), draw: u => { tc = tOf(u); drawHero(); hcond(D2 + H(1, 23, tc));
     const e = EV.filter(a => a[0] <= tc + 1e-6).at(-1), dz = Math.min(3.6, Math.max(0, .4 * (tc - 40))); $("#hsay").innerHTML = `<b>${e[1]}</b>${e[2]}`;
     const f = tc >= 47 ? null : flow(tc); $("#gF").textContent = f == null ? "falling fast" : Math.round(f * 100) + "%"; $("#gFb").style.setProperty("--v", f ?? .5);
     $("#gD").textContent = dz.toFixed(1) + " of 7 m"; $("#gDb").style.setProperty("--v", dz / 7);

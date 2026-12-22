@@ -69,6 +69,7 @@
 <details><summary>Every claim in the narration</summary><!--sources--></details>
 <details open><summary>What the figures rest on</summary><!--cite--><div class="tw"><table>
 <tr><th>Figure</th><th>Source</th></tr>
+<tr><td>The opening film’s last words: what episode three asks</td><td>The 1986 account, which laid blame “almost entirely on actions of the operating staff”, and its correction: INSAG-7, 6 (6), p. 24. The warning that never became a rule: INSAG-7, 4.2, p. 15.</td></tr>
 <tr><td>The opening film</td><td>The roof fires, localized at 02:10 and 02:20 and out at 05:00: INSAG-1, p. 44, and Section 6, p. 4. The graphite fire started by 05:00, and out by 9 May: NEA 2002, chapter I. Material pouring out until after 5 May: INSAG-1, Section 6, p. 4. Indoors from the morning of 26 April: INSAG-1, p. 54. The evacuation announced at 11:00 and begun at 14:00 on 27 April: NEA 2002, chapter III; complete by 17:00: Ilyin 1987, p. 17. The dose rates: Ilyin 1987, p. 17. The helicopters from 27 April (NEA 2002, chapter I) or 28 April (INSAG-1, p. 45). Sweden and Finland on 28 April, and the Soviet confirmation that evening: Salo 1986, p. 18.</td></tr>
 <tr><td>The dose rates</td><td>Ilyin 1987, pp. 17-18.</td></tr>
 <tr><td>The counts</td><td>INSAG-1, Section 9, p. 6; NEA 2002, chapter IV; Chernobyl Forum 2006, p. 14.</td></tr>
@@ -99,7 +100,7 @@ const EV = [[H0, "01:23, 26 April. The explosions", "Hot, highly radioactive deb
   [day(28, 0), "27 or 28 April. Helicopters", "Helicopters begin dropping boron carbide, dolomite, clay, sand and lead into the reactor; the sources differ on the day. About 5,000 tonnes in all, and much of the material misses."],
   [day(28, 20), "The evening of 28 April. The world is told", "Sweden and Finland announced raised radiation levels on 28 April; the first rumors pointed to a Swedish plant, the weather to the Soviet Union. That evening, more than two and a half days after the explosion, the Soviet Union confirms a severe accident at Chernobyl."],
   [day(5 + 30, 24), "After 5 May. Still pouring out", "Radioactive material keeps pouring out until after 5 May, about nine days after the accident."],
-  [day(9 + 30, 0), "By 9 May. The graphite fire out", "The Nuclear Energy Agency puts the graphite fire out by 9 May, about two weeks after the explosion."]];
+  [day(9 + 30, 0), "By 9 May. The graphite fire out", "The Nuclear Energy Agency puts the graphite fire out by 9 May, about two weeks after the explosion. Episode three asks why the reactor failed: the first account, in 1986, which blamed the operators almost entirely; the correction of 1992; and the warning of 1983 that never became a rule."]];
 const svg = $("#hweeks"); let hc = H0;
 const drawW = () => { const W = svg.clientWidth || 700, narrow = W < 640, lw = narrow ? 0 : 120, x0 = lw + 8, x1 = W - 10, X = h => x0 + (Math.log10(Math.max(H0, h)) - L0) / (L1 - L0) * (x1 - x0);
   const lanes = [["On the roofs", 0], ["In the reactor", 1], ["Pripyat", 2], ["Helicopters", 3], ["The world", 4]], top = 20, lh = narrow ? 44 : 50, H = top + lanes.length * lh + 34, yl = i => top + i * lh + (narrow ? 14 : 8);

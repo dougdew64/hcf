@@ -15,9 +15,10 @@
 <div id="hero">
 <div class="scene"><p class="say" id="hsay"></p><dl class="gauges"><div><dt>Main pumps running</dt><dd id="gN"></dd><i id="gNb" style="--c:var(--steam)"></i></div><div><dt>Feedwater, t/h</dt><dd id="gF"></dd><i id="gFb" style="--c:var(--d-low)"></i></div><div><dt>Margin on the console</dt><dd id="gM"></dd><i id="gMb" style="--c:var(--alarm)"></i></div></dl></div>
 <svg id="hloop" viewBox="0 0 760 380" role="img" aria-label="One loop of the RBMK's circuit during the last hour before the test: the pumps, the fuel channel in the graphite core, the steam drum, the turbine and condenser, and the feedwater, with the changes of each step marked." style="max-width:860px"></svg>
+<div id="hcond"></div>
 <div class="film" id="hfilm"></div></div>
 <ul class="key"><li><i style="background:var(--d-low)"></i>Water</li><li><i style="background:#cfe4f1"></i>Water and steam</li><li><i style="background:#f2f4f4"></i>Steam</li><li><i style="background:var(--alarm)"></i>What the control room did not have</li></ul>
-<p class="small">Chapter 2’s circuit, set in the night’s last hour. A schematic of one loop, not to scale. Times and values from the Soviet commission’s and the Soviet experts’ reports in INSAG-7. A dash means the reports read give no value at that moment.</p><div class="leads" style="margin-top:26px"><p class="lead">In the hour before the test, the operators started the last two of the eight main pumps, as the test programme said. At 200 megawatts, the extra flow left a core with little steam, and water entering the core only about 3 degrees Celsius below boiling, ready to make steam fast if the power rose.</p>
+<p class="small">Chapter 2’s circuit, set in the night’s last hour. A schematic of one loop, not to scale. Times and values from the Soviet commission’s and the Soviet experts’ reports in INSAG-7. A dash means the reports read give no value at that moment. The conditions are the introduction’s, each lit when the record shows it.</p><div class="leads" style="margin-top:26px"><p class="lead">In the hour before the test, the operators started the last two of the eight main pumps, as the test programme said. At 200 megawatts, the extra flow left a core with little steam, and water entering the core only about 3 degrees Celsius below boiling, ready to make steam fast if the power rose.</p>
 <p class="lead">Protection settings were changed in the same hour. INSAG-7 found most of the changes allowed, and none of them a cause. The margin, calculated after the accident from the computer’s record of 01:22:30, was 8 rods or fewer, against a limit of 15. No instrument in the control room showed the margin, and the staff did not have the number.</p></div>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="in">
@@ -91,7 +92,8 @@
 </div></div>
 
 <script><!--js-->
-<!--code scram--></script>
+<!--code scram-->
+<!--code conditions--></script>
 <script>{
 // the opening film: chapter 2's circuit, through the last hour
 // [clock, title, text, pumps, feedwater text, feedwater t/h for the drawing (0: no value), flags]
@@ -115,7 +117,9 @@ svg.innerHTML = `<rect x="240" y="40" width="120" height="290" rx="6" fill="var(
 <circle cx="445" cy="330" r="26" fill="var(--steam)"/><text id="np" x="445" y="337" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:20px">6</text><text x="445" y="372" text-anchor="middle">pumps</text>
 <text x="520" y="194">feedwater</text><text x="386" y="292">inlet</text>
 <g id="flags"></g>`;
-const draw = f => { const k = Math.min(LEN - 1, Math.floor(f)), [clk, title, text, n, fwT, fw, g] = SEG[k];
+// the conditions named in 1983, as they stood at each step's time (conditions.js)
+const cond = conditions($("#hcond")), hoursOf = c => { const [, h, m, x] = c.match(/(\d\d):(\d\d)(?::(\d\d))?/); return D2 + H(+h, +m, +(x ?? 0)); };
+const draw = f => { const k = Math.min(LEN - 1, Math.floor(f)), [clk, title, text, n, fwT, fw, g] = SEG[k]; cond(hoursOf(clk));
   $("#np").textContent = n; $("#pin").setAttribute("stroke-width", 3 + n); $("#pret").setAttribute("stroke-width", 3 + n);
   $("#fw").setAttribute("stroke-width", fw ? 1 + fw / 140 : 1.5); $("#fw").setAttribute("stroke-dasharray", fw ? "" : "3 5");
   let s = "";
