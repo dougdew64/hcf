@@ -5,7 +5,7 @@
 
 The source file is plain HTML with these marks:
   <!--css--> <!--js--> <!--live--> <!--sources-->  shared style and code, simulator, sources table
-  <!--code name-->                              pages/src/name.js: scram (moving rods), day (the day's record), rodfilm (the day's film)
+  <!--code name-->                              pages/src/name.js: scram (moving rods), day (the day's record), rodfilm (the day's film), conditions (the conditions named in 1983)
   <!--documents INSAG-7, INSAG-1-->             links to those documents, from pages/data/documents.json; auto: every one the page cites
   <!--contents-->                               a list item linking to each heading of the prose
   <!--cite--> ... <!--/cite-->                  a table whose cited pages become links, as they do in the sources table

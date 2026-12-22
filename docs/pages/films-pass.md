@@ -78,6 +78,18 @@ established"). Chapter 1's timeline already brings the organizations in.
 9. Chapter 14: ends at 9 May, with nothing pointing on to the investigation.
 10. Prompt criticality is used in four films and shown in none.
 
+## Progress
+- **2026-12-21, the introduction (done).** Its narration states the theme after the hook: the 1983 warning and its
+  conditions, INSAG-7's two sentences, and who acted as if the conditions would never occur; reactivity's gloss follows
+  chapter 3. Its film, after the seconds that follow the button, goes back to the 1983 warning and then runs the day
+  before, lighting each condition as the record shows it (`pages/src/conditions.js`, shared; Doug chose the
+  introduction as the checklist's first appearance). The margin's lamp goes out at 15:20 and lights again by 01:00.
+  On a phone the list's last rows need a short scroll.
+- Next, in order: chapter 5 (the warning's path, the list unlit), chapter 6 (the rule of 15 and the 150 proposed),
+  the four day films each with its own job (3 the balance, 9 the decisions, 10 xenon and the rods, 13 the conditions
+  meeting and the verdict), chapters 11 and 12 (the last conditions), chapter 14 (pointing on), then chapters 4 and 7
+  (beta, prompt criticality, chapter 7's numbers), then the prose of chapters 13 and 24.
+
 ## Appendix: every film's narration, as it stands (2026-12-21)
 Extracted by sweeping each hero film's slider in Chromium; numbers inside one caption that change continuously are shown once.
 

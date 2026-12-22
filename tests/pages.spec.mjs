@@ -206,6 +206,14 @@ test("the introduction's film: the power the shutdown should give, and the power
   await scrub(page, "#hfilm", 3); await expect(say).toContainText("01:23:43"); await scrub(page, "#hfilm", 9); await expect(say).toContainText("01:23:49"); await expect(say).toContainText("rupturing");
   await expect(page.locator("#hpow")).toContainText("01:23:43, power rising too fast"); await expect(page.locator("#hpow")).toContainText("A shutdown that works"); expect(errors).toEqual([]);
 });
+test("the introduction's film goes back to the 1983 warning, and lights each condition when the record shows it arising", async ({page}) => {
+  const errors = await open(page, INTRO), say = page.locator("#hsay"), lit = () => page.locator("#hcond li[data-on=yes]").count(), on = id => page.locator(`#hcond li[data-id=${id}]`);
+  await scrub(page, "#hfilm", 9.5); await expect(say).toContainText("Ignalina"); expect(await lit()).toBe(0); expect(await page.locator("#hcond li").count()).toBe(6);
+  await scrub(page, "#hfilm", 11.6); await expect(say).toContainText("13.2 rods"); await expect(on("margin")).toHaveAttribute("data-on", "yes"); await expect(on("half")).toHaveAttribute("data-on", "yes"); expect(await lit()).toBe(2);
+  await scrub(page, "#hfilm", 12.4); await expect(on("margin")).toHaveAttribute("data-on", "no"); await expect(on("margin")).toContainText("16.8");
+  await scrub(page, "#hfilm", 14.8); await expect(say).toContainText("Every condition"); expect(await lit()).toBe(6); await expect(page.locator("#hcond .clk")).toHaveText("26 April, 01:23");
+  await scrub(page, "#hfilm", 15.7); await expect(say).toContainText("would never occur"); expect(await lit()).toBe(6); expect(errors).toEqual([]);
+});
 test("chapter 1 opens with the two lanes, from the decree of 1966 to 1986", async ({page}) => {
   const errors = await open(page, WHY), y = await page.locator("#hero .lanes2 td.yr").allTextContents();
   expect(y[0]).toBe("1966"); expect(y.at(-1)).toBe("1986"); expect(y).toContain("1984"); await expect(page.locator("#choice")).toContainText("Chosen, 19 June 1969"); expect(errors).toEqual([]);
