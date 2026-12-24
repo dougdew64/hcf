@@ -38,6 +38,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
   sources table, then re-render. If the chapter has a page, run `tools/align.py` and `tools/page.py` too.
 - **Before recording or building:** `python3 tools/pronouns.py <script or pages/src/page>`, and check each pronoun's noun.
 - **After editing a model a page uses:** `npm run vendor`, `tools/day.py`, `tools/page.py`, `npm test`, `npm run test:browser`.
+- **After changing a model, a chapter's sources or a page's sources table:** `python3 tools/manifest.py`, which checks
+  `hrw-project.toml` (what HRW shows about each model) against the files.
 - **Rendering:** `tools/render.sh chapters/<file>.txt "How Chernobyl Failed. Episode X. Chapter Y. Name"`
   (Alan voice only), then `tools/stale.sh` until it reports all recordings current. Check a doubtful
   word with Piper's `PiperVoice.phonemize` before rendering; respellings go in `~/dev/audio/pronounce.sed`.
@@ -48,7 +50,8 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 - **The models:** `models/Night.mo` (01:23:00 to 01:23:50; six copies of one point-kinetics core
   for the disputed inputs); `models/README.txt` says what it shows and how to open it in HRW
   (`cd ~/dev/rumoca/hrw/gpui && cargo run -- ~/dev/hcf/models/Night.mo`). HRW is in `~/dev/rumoca`,
-  branch `hrw-rebase-0.11.0`; Doug edits it in parallel, so don't build or change it without asking.
+  branch `hrw-rebase-0.11.1`. HRW reads `hrw-project.toml`, at this repository's root, to know which chapters and
+  films use which model; keep it true when a model, chapter or film changes (see that file's header).
 
 ## State (2026-12-21)
 - **All 25 recordings are current** (the introduction and chapters 1 to 24).
@@ -97,5 +100,6 @@ narration, and the first of a series of accident reports. Doug's decisions, and 
 | Recordings (not in git) | `audio/` |
 | Web pages (edit `pages/src/`), and their standard | `pages/`, [docs/PAGES.md](docs/PAGES.md) |
 | Models | `models/` |
+| What HRW knows about the models | [hrw-project.toml](hrw-project.toml), checked by `tools/manifest.py` |
 | Tools | `tools/` |
 | Reference library (not in git) | `sources/` |

@@ -8,13 +8,14 @@ Every model needs Rbmk.mo. Rumoca finds it with --source-root, or with MODELICAP
 
   ~/dev/rumoca/target/release/rumoca sim ~/dev/hcf/models/Night.mo -m Night --source-root ~/dev/hcf/models/Rbmk.mo
 
-For HRW, set MODELICAPATH the same way (not yet tried in HRW):
+HRW needs nothing set: like rumoca, it compiles a model with the other .mo files in its folder, so it finds Rbmk.mo.
 
   cd ~/dev/rumoca/hrw/gpui
-  MODELICAPATH=~/dev/hcf/models cargo run -- ~/dev/hcf/models/Night.mo
+  cargo run -- ~/dev/hcf/models/Night.mo
 
-The model declares its stop time, 50 seconds, in annotation(experiment(StopTime = 50)). If HRW
-does not yet read it, set the stop time to 50 seconds on the Simulation tab (the default is 2).
+HRW runs to the stop time the model declares, 50 seconds here (annotation(experiment(StopTime = 50))). Checked
+2026-12-23 with HRW on Rumoca 0.11.1: Day, Night, NightPowers, Push and WayOut's Quiet compile and run in HRW.
+What HRW knows about this project (which chapters use which model) is in ../hrw-project.toml.
 
 Split into components on 2026-12-20: Day.mo, Night.mo, NightPowers.mo, Push.mo and WayOut's quiet shutdown give the same
 numbers, to the last digit printed, as before. WayOut's Drift was rebuilt on the corrected night components and changed
@@ -62,7 +63,7 @@ pressure and the regulator's rods); without the stand-in the falling flow alone 
 which INSAG-7's recordings rule out. After a copy's fuel_failed turns true, its numbers are not an account of
 anything.
 
-Checked 2026-12-20: Rumoca runs it, and a separate solver agrees to 0.001 s. This version not yet opened in HRW. The sources are in ../sources/
+Checked 2026-12-20: Rumoca runs it, and a separate solver agrees to 0.001 s. Opened in HRW on 2026-12-23: it compiles and runs. The sources are in ../sources/
 (INSAG-7, and in sources/us the DOE team's report DOE/NE-0076, NUREG-1250, NUREG-1251, GRS-121,
 GRS-S-40) and ../sources/iaea (IAEA-TECDOC-1496).
 
@@ -83,7 +84,7 @@ file. Nothing is fitted to the margin after 01:06. Run, verify and vary it with:
   01:22   6 to 8          7.2     -4.5 to 15.9
 
 It loses margin too fast in the first hours: 21 rods at 03:00, where the record says just under 26.
-Checked 2026-12-19: Rumoca runs it, and a separate solver agrees to 0.01 rod. Not yet opened in HRW.
+Checked 2026-12-19: Rumoca runs it, and a separate solver agrees to 0.01 rod. Opened in HRW on 2026-12-23: it compiles and runs.
 
 WayOut.mo: a counterfactual for chapter 23, needing Rbmk.mo, Day.mo and Night.mo beside it. WayOut: what xenon and the cooling
 graphite take away if the power goes to zero at 01:23, or at 00:28. RodsIn: the withdrawn rods inserted all together, or a
