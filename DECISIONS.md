@@ -140,6 +140,12 @@ Doug can overrule.
   the vocabulary, the films pass, all of chapter 3, the other chapters, then a preface. Plan and reasons:
   `docs/pages/four-ways-in.md`.
 
+- **HCF stays its own repository, and HRW reads it in place through `hrw-project.toml`** (Doug, 2026-12-23). HRW, in
+  `~/dev/rumoca`, finds the file by walking up from a model's folder and shows the model's chapters, the films and
+  figures its runs draw, and the curves that are not the model's. Nothing is decided by name; a copied model loses the
+  link on purpose. Each figure's label is its row in the page's sources table, so HRW shows HCF's words, and
+  `tools/manifest.py` checks that (Claude). HMS, if it comes, gets a manifest of its own (Doug).
+
 ## The repository
 
 - **Moved from `~/dev/audio/hcf` to `~/dev/hcf` and made a git repository** (Doug, 2026-12-19).

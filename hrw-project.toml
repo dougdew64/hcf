@@ -1,0 +1,163 @@
+# What HRW needs to know about this project. HRW is the observatory for the Rumoca compiler
+# (github.com/dougdew64/rumoca, folder hrw/). When a model in this repository is opened in HRW, HRW
+# finds this file by looking in the model's folder and each folder above it, and shows the model's
+# place in the series: the chapters that use it, and the films and figures its runs draw.
+#
+# Keep it true. When a model, a chapter, a page or a figure changes, change this file in the same
+# commit. Every "what" is the label of that figure's row in the page's own sources table, so HRW
+# shows this project's words. Nothing here is decided by name: a model is this project's because an
+# entry lists its file.
+
+[project]
+name = "How Chernobyl Failed"
+short = "HCF"
+# What the project has. HRW shows what is declared and nothing else.
+has = ["narrative"]
+contents = "docs/CONTENTS.md"
+sources = "sources/README.md"
+
+# The chapters the models below are used in. `id` is the file name, without extension, in
+# chapters/ (the narration) and pages/ (the web page, when it exists).
+[[chapter]]
+id = "ep1-ch03-reactivity"
+number = 3
+title = "Reactivity"
+
+[[chapter]]
+id = "ep1-ch06-rods-and-margin"
+number = 6
+title = "The rods and the margin"
+
+[[chapter]]
+id = "ep1-ch07-low-power"
+number = 7
+title = "Why low power is dangerous"
+
+[[chapter]]
+id = "ep2-ch09-the-test"
+number = 9
+title = "The test"
+
+[[chapter]]
+id = "ep2-ch10-xenon"
+number = 10
+title = "Xenon"
+
+[[chapter]]
+id = "ep2-ch12-the-last-minute"
+number = 12
+title = "The last minute"
+
+[[chapter]]
+id = "ep2-ch13-why-the-shutdown"
+number = 13
+title = "Why the shutdown destroyed the reactor"
+
+[[chapter]]
+id = "ep3-ch16-the-correction"
+number = 16
+title = "The 1992 correction"
+
+[[chapter]]
+id = "ep4-ch23-no-safe-way-out"
+number = 23
+title = "No safe way out"
+
+# The models. `chapters` lists the chapters whose sources table or page names the file.
+# `drives` lists the films and figures drawn from the model's runs: the page, the figure's label in
+# that page's sources table, the data file the page reads, and the tool that ran the model to write it.
+# `live` lists the pages where the reader's browser runs the model again.
+
+[[model]]
+file = "models/Rbmk.mo"
+role = "library"
+about = "The components every model is built from, one Modelica package: xenon, steam, fuel and graphite for the hours; the chain reaction, the fuel and the steam for the seconds"
+chapters = ["ep1-ch03-reactivity", "ep2-ch10-xenon", "ep2-ch12-the-last-minute", "ep4-ch23-no-safe-way-out"]
+
+[[model]]
+file = "models/Day.mo"
+about = "01:06 on 25 April to the test, in hours: why the margin fell, recovered and fell again. Day is the account; DayWhatIf holds counterfactuals"
+chapters = ["ep1-ch03-reactivity", "ep1-ch06-rods-and-margin", "ep1-ch07-low-power", "ep2-ch09-the-test", "ep2-ch10-xenon", "ep2-ch13-why-the-shutdown"]
+live = ["ep2-ch10-xenon"]
+
+  [[model.drives]]
+  page = "ep1-ch03-reactivity"
+  what = "The opening film"
+  data = "pages/data/day.json"
+  written_by = "tools/day.py"
+
+  [[model.drives]]
+  page = "ep2-ch09-the-test"
+  what = "The opening film: the margin and the conditions"
+  data = "pages/data/day.json"
+  written_by = "tools/day.py"
+
+  [[model.drives]]
+  page = "ep2-ch10-xenon"
+  what = "Xenon, the causes, the delay, the bars"
+  data = "pages/data/day.json"
+  written_by = "tools/day.py"
+
+  [[model.drives]]
+  page = "ep2-ch13-why-the-shutdown"
+  what = "The core drawings and the opening film"
+  data = "pages/data/day.json"
+  written_by = "tools/day.py"
+  note = "The rods' positions between the two published states are the series' own estimate, from the calculated margin"
+
+[[model]]
+file = "models/Night.mo"
+about = "The last fifty seconds, 01:23:00 to 01:23:50: six copies of one core for the two disputed inputs"
+chapters = ["ep2-ch12-the-last-minute", "ep2-ch13-why-the-shutdown", "ep3-ch16-the-correction", "ep4-ch23-no-safe-way-out"]
+
+  [[model.drives]]
+  page = "ep2-ch12-the-last-minute"
+  what = "One beta"
+  data = "pages/data/night.json"
+  written_by = "tools/night.py"
+
+  [[model.drives]]
+  page = "ep2-ch12-the-last-minute"
+  what = "The model’s parts"
+  data = "pages/data/night.json"
+  written_by = "tools/night.py"
+
+[[model]]
+file = "models/NightPowers.mo"
+about = "The same shutdown from four starting powers, a counterfactual on Night.mo's core; OneLess takes away the steam's reactivity"
+chapters = ["ep1-ch07-low-power", "ep2-ch13-why-the-shutdown"]
+
+  [[model.drives]]
+  page = "ep1-ch07-low-power"
+  what = "Why low power was dangerous"
+  data = "pages/data/lowpower.json"
+  written_by = "tools/lowpower.py"
+
+  [[model.drives]]
+  page = "ep2-ch13-why-the-shutdown"
+  what = "How the reactivity builds, and the last seconds"
+  data = "pages/data/lowpower.json"
+  written_by = "tools/lowpower.py"
+
+[[model]]
+file = "models/Push.mo"
+about = "The same small push of reactivity at 200 MW and at full power, the rods held still"
+chapters = ["ep1-ch07-low-power"]
+
+  [[model.drives]]
+  page = "ep1-ch07-low-power"
+  what = "The same small push, the opening film"
+  data = "pages/data/push.json"
+  written_by = "tools/push.py"
+
+[[model]]
+file = "models/WayOut.mo"
+about = "A counterfactual for chapter 23: the reactor left to shut itself down, then the rods inserted a group at a time"
+chapters = ["ep4-ch23-no-safe-way-out"]
+
+# Curves in the films that a reader could take for a model's, and are not.
+[[not_from_model]]
+pages = ["ep2-ch13-why-the-shutdown"]
+what = "Power and reactivity in the seconds after the emergency button, in the control-rod film"
+source = "INSAG-7, Annex II, Fig. II-11, p. 124 (Model 1), read by eye"
+file = "pages/src/scram.js"
